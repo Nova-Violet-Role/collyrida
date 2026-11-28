@@ -1,4 +1,6 @@
-import Init.Omega
+import Mathlib
+
+noncomputable section
 
 /-!
 Lean cover for the Caliber POOL: failover routing (src/caliber/pool.ts).

@@ -1,4 +1,4 @@
-import Init.Omega
+import Mathlib
 
 /-!
 Lean cover for the Caliber REPORT (src/caliber/report.ts).
@@ -13,9 +13,8 @@ looks like data.
 cluster and no pool, the report has no rows. `absent_is_not_zero` records the
 distinction a `null` field carries and a `0` field would destroy.
 
-The file imports `Init.Omega` only: the properties are structural, and pulling the
-whole Mathlib graph for them invites the artifact-read failures that cost this
-session hours.
+The file imports the whole Mathlib library, per L4D-2: the full battery is the
+default, and narrowing a proof to avoid a dependency is a defect, not a virtue.
 -/
 
 namespace CaliberReport

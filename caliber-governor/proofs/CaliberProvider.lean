@@ -1,4 +1,4 @@
-import Init.Omega
+import Mathlib
 
 /-!
 Lean cover for the Caliber PROVIDER FACTORY (adapter/provider.ts).
@@ -17,7 +17,7 @@ And one precedence law for the headers:
 * `explicit_wins` — a caller's tin beats the binding's default. Getting this
   backwards would let a batch job's default silence a human turn.
 
-Structural proofs; `Init.Omega` only, per L4D-2.
+Structural proofs over the full Mathlib import, per L4D-2.
 -/
 
 namespace CaliberProvider

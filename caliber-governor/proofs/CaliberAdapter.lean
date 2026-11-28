@@ -1,4 +1,4 @@
-import Mathlib.Tactic
+import Mathlib
 
 /-!
 Lean cover for the Caliber ADAPTER's enforcement property

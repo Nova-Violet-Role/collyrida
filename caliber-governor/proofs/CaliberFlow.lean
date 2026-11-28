@@ -1,4 +1,4 @@
-import Init.Omega
+import Mathlib
 
 /-!
 Lean cover for the Caliber adapter's COMPOSED spacing guarantee.
@@ -53,7 +53,7 @@ theorem spacing_needs_both (k d : Nat) (hk : 1 < k) (hd : 0 < d) :
       slept d k (k - 1) - slept d k 0 = 0 := by
   refine ⟨?_, ?_, ?_⟩
   · simp [queued]
-    exact Nat.mul_pos (by omega) hd
+    omega
   · simp [queued]
   · simp [slept]
 
