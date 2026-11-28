@@ -24,6 +24,10 @@ const upstream = (() => {
     return entry[1];
 })();
 export function createCaliberCompatibleProvider(options) {
-    return createCaliber({ tin: "bulk", ...options, upstream });
+    // The provider's own count is what the governor must charge: without it the
+    // adapter can only estimate the request, and the estimate is a fraction of
+    // the bill. A compatible gateway reports the count when it is asked, so the
+    // adapter asks. A caller can still turn it off by passing its own value.
+    return createCaliber({ tin: "bulk", includeUsage: true, ...options, upstream });
 }
 //# sourceMappingURL=provider-openai-compatible.js.map

@@ -315,6 +315,94 @@ const promptTokens = (options) => {
         return 0;
     }
 };
+/**
+ * The provider's own token count for a turn.
+ *
+ * The AI SDK v5 counts `inputTokens.total` and `outputTokens.total`; the v4
+ * SDK counts `promptTokens` and `completionTokens`; both carry the wire
+ * block's own total under `raw`. The wire total is read first, then the two
+ * halves — the same order the Lean model reads them in
+ * (`CaliberGovernor.billedOf`).
+ *
+ * `undefined` means the provider reported nothing, and the request estimate
+ * stands: that is the documented fallback, and it is why the binding asks
+ * the provider for the count.
+ */
+const billedTokensOf = (usage) => {
+    if (!usage || typeof usage !== "object")
+        return undefined;
+    const report = usage;
+    const raw = report.raw;
+    if (raw && typeof raw === "object") {
+        const total = raw.total_tokens;
+        if (typeof total === "number" && Number.isFinite(total))
+            return total;
+    }
+    const input = report.inputTokens;
+    const output = report.outputTokens;
+    const inputTotal = input && typeof input === "object" ? input.total : undefined;
+    const outputTotal = output && typeof output === "object" ? output.total : undefined;
+    if (typeof inputTotal === "number" && typeof outputTotal === "number")
+        return inputTotal + outputTotal;
+    const prompt = report.promptTokens;
+    const completion = report.completionTokens;
+    if (typeof prompt === "number" && typeof completion === "number")
+        return prompt + completion;
+    return undefined;
+};
+/**
+ * Watch a stream for the provider's count.
+ *
+ * A streaming call reports its count with the stream's last part, which
+ * arrives after the call has returned, so the settlement waits for it. The
+ * parts are handed on unchanged: the tap reads, it never rewrites.
+ */
+const tapStreamForUsage = (source, caliber, flow) => new ReadableStream({
+    async start(controller) {
+        const reader = source.getReader();
+        try {
+            for (;;) {
+                const { done, value } = await reader.read();
+                if (done)
+                    break;
+                const billed = billedTokensOf(value?.usage);
+                if (billed !== undefined)
+                    await Effect.runPromise(caliber.settle(MODEL_SCOPE, flow, billed));
+                controller.enqueue(value);
+            }
+            controller.close();
+        }
+        catch (error) {
+            controller.error(error);
+            throw error;
+        }
+        finally {
+            reader.releaseLock();
+        }
+    },
+    cancel(reason) {
+        return source.cancel(reason);
+    },
+});
+/**
+ * Settle a turn against the provider's own count, when the provider gave one.
+ *
+ * A non-streaming call reports its count on the result; a streaming one
+ * reports it with the stream's last part, so the stream is tapped for it.
+ * When the provider reports nothing the estimate stands — the documented
+ * fallback.
+ */
+const settleIfBilled = async (caliber, flow, result) => {
+    const billed = billedTokensOf(result?.usage);
+    if (billed !== undefined) {
+        await Effect.runPromise(caliber.settle(MODEL_SCOPE, flow, billed));
+        return result;
+    }
+    const stream = result?.stream;
+    if (!stream)
+        return result;
+    return { ...result, stream: tapStreamForUsage(stream, caliber, flow) };
+};
 const governedCall = async (caliber, options, run, tin = "bulk", queue, flow) => {
     if (!(await Effect.runPromise(caliber.isEnabled())))
         return run();
@@ -327,7 +415,7 @@ const governedCall = async (caliber, options, run, tin = "bulk", queue, flow) =>
         try {
             const result = await run();
             await Effect.runPromise(caliber.observe(MODEL_SCOPE, Date.now() - start));
-            return result;
+            return await settleIfBilled(caliber, flow, result);
         }
         catch (error) {
             const status = statusOf(error);
@@ -338,14 +426,6 @@ const governedCall = async (caliber, options, run, tin = "bulk", queue, flow) =>
         }
     });
 };
-/**
- * The queue shared by every governed model call.
- *
- * Model-level calls all account against `MODEL_SCOPE`, so one queue is the right
- * unit: two models on one provider are one flow, exactly as `caliberFetch` treats
- * the same scope. A per-model queue would give each model its own slot and let
- * them depart together — the defect this queue exists to prevent.
- */
 const modelQueue = new FlowQueue();
 /**
  * Wrap a model so its calls are governed, for SDKs that replace the `fetch`

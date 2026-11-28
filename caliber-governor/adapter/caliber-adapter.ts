@@ -21,8 +21,8 @@
  * has no use for them. A binding that forgets to set them is not broken — it
  * simply paces every request as `bulk`, which is the safe direction.
  */
-import { Caliber } from "../service"
-import type { LossSignal, Tin } from "../types"
+import { Caliber } from "../src/caliber/service"
+import type { LossSignal, Tin } from "../src/caliber/types"
 import { Effect } from "effect"
 
 /** Statuses the governor treats as a loss signal. */

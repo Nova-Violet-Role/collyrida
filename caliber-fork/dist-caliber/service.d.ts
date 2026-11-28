@@ -2,6 +2,7 @@ import { Context, Effect, Layer } from "effect";
 import type { CaliberConfig, CaliberStats, LossSignal, Tin } from "./types";
 export interface Interface {
     readonly paceDelayMs: (scope: string, tin: Tin, costTokens?: number, flow?: string) => Effect.Effect<number>;
+    readonly settle: (scope: string, flow: string, billedTokens: number) => Effect.Effect<void>;
     readonly observe: (scope: string, rttMs: number) => Effect.Effect<void>;
     readonly onLoss: (scope: string, kind: LossSignal) => Effect.Effect<void>;
     readonly windowOf: (scope: string) => Effect.Effect<number>;

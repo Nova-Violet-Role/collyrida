@@ -16,6 +16,11 @@ const FLOW_TTL_MS = 60_000;
  * (interactive 100, bulk 50, probe 12), so a compaction burst cannot starve
  * the human turn. A flow that goes quiet for FLOW_TTL_MS gives its share
  * back. Nothing here writes a token cap; it only delays.
+ *
+ * The bucket is charged what the provider bills, in two steps: the request
+ * estimate before the send (the pace must happen before the bytes) and the
+ * provider's own bill after the response. A turn therefore ends charged what
+ * it was billed, not what the request looked like.
  */
 export class Governor {
     cfg;
@@ -36,6 +41,7 @@ export class Governor {
                 lastRttMs: 0,
                 pacedCount: 0,
                 lossCount: 0,
+                chargedTokens: 0,
             };
             this.entries.set(scope, e);
         }
@@ -47,7 +53,16 @@ export class Governor {
             flows = new Map();
             this.flows.set(scope, flows);
         }
-        flows.set(flow, { tin, lastSeenMs: this.now() });
+        const existing = flows.get(flow);
+        // The pending charge survives the touch: it is the estimate of a turn that
+        // is still in flight, and the next call on the same flow is not a new turn.
+        const state = {
+            tin,
+            lastSeenMs: this.now(),
+            pendingTokens: existing?.pendingTokens,
+        };
+        flows.set(flow, state);
+        return state;
     }
     /** Live flows for a scope; flows quiet past the TTL are forgotten. */
     activeFlows(scope) {
@@ -89,16 +104,16 @@ export class Governor {
         return bucket;
     }
     /**
-     * Delay this send. `costTokens` is the request's estimated size: it drains
-     * the flow's bucket whether or not the tin is paced, because the provider
-     * bills the request either way. The delay is the larger of the CoDel early
-     * signal and the bucket deficit, capped so a deep deficit never sleeps for
-     * long.
+     * Charge a flow's bucket and report the resulting deficit.
+     *
+     * The bucket refills at the flow's share of the window's rate, capped at the
+     * burst allowance, and the charge may take it below zero — that negative
+     * balance IS the backpressure. The debt is floored at what the pace cap can
+     * repay, so a burst cannot hold the flow at the cap forever.
+     * Proved: CaliberGovernor.settle_ge_floor, CaliberGovernor.deficit_le_cap.
      */
-    paceDelayMs(scope, tin, costTokens = 0, flow = "") {
+    drain(scope, flow, share, costTokens) {
         const e = this.entry(scope);
-        this.touchFlow(scope, flow, tin);
-        const share = this.shareOf(scope, flow, tin);
         // A share that floors to zero tokens per minute leaves the bucket unable to
         // refill and the deficit rule silent, so the flow would send without limit.
         // One token per minute is the floor: slow, still capped by MAX_PACE_MS, and
@@ -108,22 +123,54 @@ export class Governor {
         const now = this.now();
         bucket.tokens = Math.min(share.burst, bucket.tokens + Math.max(0, now - bucket.lastRefillMs) * rate);
         bucket.lastRefillMs = now;
-        // The negative balance IS the backpressure, but it must be bounded: a debt
-        // the rate cannot repay is never repaid, so a burst would hold the flow at
-        // the cap forever. Measured before this floor: a 20-request burst at a low
-        // share never recovered in 1000 simulated minutes. The floor is exactly what
-        // the cap can repay, which makes the state bound and the output bound agree.
-        // Proved in lean-cover/CaliberGovernor.lean (recovery_bounded, deficit_le_cap).
         const debtFloor = -MAX_PACE_MS * rate;
         bucket.tokens = Math.max(debtFloor, bucket.tokens - Math.max(0, costTokens));
+        return bucket.tokens < 0 && rate > 0 ? Math.floor(-bucket.tokens / rate) : 0;
+    }
+    /**
+     * Delay this send. `costTokens` is the request's estimated size: it drains
+     * the flow's bucket whether or not the tin is paced, because the provider
+     * bills the request either way. The delay is the larger of the CoDel early
+     * signal and the bucket deficit, capped so a deep deficit never sleeps for
+     * long.
+     */
+    paceDelayMs(scope, tin, costTokens = 0, flow = "") {
+        const e = this.entry(scope);
+        const state = this.touchFlow(scope, flow, tin);
+        const share = this.shareOf(scope, flow, tin);
+        const cost = Math.max(0, costTokens);
+        const deficit = this.drain(scope, flow, share, cost);
+        e.chargedTokens += cost;
+        state.pendingTokens = (state.pendingTokens ?? 0) + cost;
         if (tin === "interactive" && this.cfg.interactiveNeverPaced)
             return 0;
-        const deficit = bucket.tokens < 0 && rate > 0 ? Math.floor(-bucket.tokens / rate) : 0;
         const codel = e.lastRttMs > 0 ? e.codel.paceDelayMs(e.lastRttMs) : 0;
         const delay = Math.min(MAX_PACE_MS, Math.max(codel, deficit));
         if (delay > 0)
             e.pacedCount += 1;
         return delay;
+    }
+    /**
+     * Settle a turn against the provider's bill.
+     *
+     * The request estimate went in before the send; the bill comes back after
+     * the response. The flow is charged the REST of the bill, so the turn ends
+     * charged exactly what the provider billed. A settlement that arrives twice
+     * finds nothing pending and charges nothing.
+     * Proved: CaliberGovernor.turn_charge_is_billed, CaliberGovernor.owed_none_zero.
+     */
+    settle(scope, flow, billedTokens) {
+        const e = this.entries.get(scope);
+        const state = this.flows.get(scope)?.get(flow);
+        if (!e || !state || state.pendingTokens === undefined)
+            return;
+        const owed = Math.max(0, billedTokens - state.pendingTokens);
+        state.pendingTokens = undefined;
+        if (owed <= 0)
+            return;
+        const share = this.shareOf(scope, flow, state.tin);
+        this.drain(scope, flow, share, owed);
+        e.chargedTokens += owed;
     }
     observe(scope, rttMs) {
         const e = this.entry(scope);
@@ -150,6 +197,7 @@ export class Governor {
             pacedCount: e.pacedCount,
             lossCount: e.lossCount,
             flowRatePerMin: e.law.rateFor(this.cfg.sustainableTokensPerMin),
+            chargedTokens: e.chargedTokens,
         };
     }
     scopes() {

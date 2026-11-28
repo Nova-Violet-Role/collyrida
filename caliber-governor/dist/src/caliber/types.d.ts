@@ -33,6 +33,9 @@ export interface CaliberStats {
     readonly pacedCount: number;
     readonly lossCount: number;
     readonly flowRatePerMin: number;
+    /** Tokens this scope has been charged: the request estimate, plus the
+     * provider's own bill once the turn settles. */
+    readonly chargedTokens: number;
 }
 export interface CaliberConfig {
     readonly sustainableTokensPerMin: number;
