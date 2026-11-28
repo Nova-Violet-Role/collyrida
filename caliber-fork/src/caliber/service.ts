@@ -5,6 +5,7 @@ import { DEFAULT_CALIBER_CONFIG } from "./types"
 
 export interface Interface {
   readonly paceDelayMs: (scope: string, tin: Tin, costTokens?: number, flow?: string) => Effect.Effect<number>
+  readonly settle: (scope: string, flow: string, billedTokens: number) => Effect.Effect<void>
   readonly observe: (scope: string, rttMs: number) => Effect.Effect<void>
   readonly onLoss: (scope: string, kind: LossSignal) => Effect.Effect<void>
   readonly windowOf: (scope: string) => Effect.Effect<number>
@@ -99,6 +100,7 @@ const disabledStats: CaliberStats = {
   pacedCount: 0,
   lossCount: 0,
   flowRatePerMin: 0,
+  chargedTokens: 0,
 }
 
 const makeService = (cfg: CaliberConfig, enabledOverride?: boolean) => {
@@ -107,6 +109,10 @@ const makeService = (cfg: CaliberConfig, enabledOverride?: boolean) => {
   return Service.of({
     paceDelayMs: (scope, tin, costTokens = 0, flow = "") =>
       Effect.sync(() => (enabled() ? governor.paceDelayMs(scope, tin, costTokens, flow) : 0)),
+    settle: (scope, flow, billedTokens) =>
+      Effect.sync(() => {
+        if (enabled()) governor.settle(scope, flow, billedTokens)
+      }),
     observe: (scope, rttMs) =>
       Effect.sync(() => {
         if (enabled()) governor.observe(scope, rttMs)

@@ -26,6 +26,16 @@ dispatching the two zips that already live as the two trees.
   made in lean-cover, built with `LAKE_JOBS=1`, then mirrored.
 - The switch for the governor is config presence, never an env var
   (`service.ts:40-52`). Numeric knobs read live from env at use time.
+- Every cover file is a MODULE: `module` first, `public import Mathlib`,
+  `public` on the declarations. Without it the axiom audit cannot read the
+  theorems from another file; with it, an exported theorem may not unfold
+  a definition whose body is private, so `rfl` becomes `simp [def]`.
+- A subject lives in ONE module: the CoDel guard sits beside the CoDel
+  pace rule in `Caliber.lean` because a cross-module body cannot be
+  unfolded.
+- The live tree at `D:\OPENCODE-SRC\opencode-dev` is NOT a git repository
+  (no `.git`, measured). The collyrida repo is the versioned truth; the
+  live tree is synced from it and verified by sha256.
 
 ## Dead ends
 
@@ -35,7 +45,13 @@ dispatching the two zips that already live as the two trees.
   committed file. The normalization task closed with nothing to convert;
   the first reading was a blind instrument and is retired.
 - Running governor tests in the bare tree: missing `effect` and
-  `@ai-sdk/*`; installing into the fresh repo is a separate decision
-  until the monorepo gains a lockfile posture.
+  `@ai-sdk/*`; the live tree is where the suites run.
 - A fresh second Mathlib download for the shipped proofs copy: refused;
   the declared home is reused.
+- Running `lake build` inside the shipped proofs copy started a second
+  Mathlib download (718 MB) and crashed the shell. The second home was
+  deleted. The proofs copy is a MIRROR verified by hash, never a build
+  site.
+- A separate `CaliberCodel.lean` module for the CoDel guard: dropped. An
+  exported theorem may not unfold another module's definition body, so
+  the guard joined the pace rule in `Caliber.lean`.

@@ -261,6 +261,28 @@ describe("governor token bucket", () => {
     expect(governor.paceDelayMs(SCOPE, "bulk", 1_000)).toBe(0)
   })
 
+  test("a settled turn is charged exactly what the provider billed", () => {
+    // The request estimate goes in before the send; the provider's own bill
+    // comes back after it. The flow must end charged the BILL, not the
+    // estimate: on the live probe the estimate was 52 tokens against a billed
+    // 604, so the governor was pacing a pipe it thought was nearly empty.
+    const governor = new Governor({ ...cfg, burstAllowanceTokens: 0 }, () => 0)
+    governor.paceDelayMs(SCOPE, "bulk", 52, "flow-a")
+    governor.settle(SCOPE, "flow-a", 604)
+    expect(governor.stats(SCOPE)?.chargedTokens).toBe(604)
+  })
+
+  test("a settled turn cannot be settled twice", () => {
+    // Two seams can see the same turn: the fetch seam knows the request
+    // estimate, the model seam knows the bill. The settlement is what makes
+    // them agree, and it must land on the bill once, not twice.
+    const governor = new Governor({ ...cfg, burstAllowanceTokens: 0 }, () => 0)
+    governor.paceDelayMs(SCOPE, "bulk", 52, "flow-a")
+    governor.settle(SCOPE, "flow-a", 604)
+    governor.settle(SCOPE, "flow-a", 604)
+    expect(governor.stats(SCOPE)?.chargedTokens).toBe(604)
+  })
+
   test("the window scales the deficit delay", () => {
     const slow = new Governor({ ...cfg, burstAllowanceTokens: 0 }, () => 0)
     const fast = new Governor({ ...cfg, burstAllowanceTokens: 0 }, () => 0)

@@ -4,7 +4,7 @@
 - [open] #4 config guard cycle — validate config at construction; resolveCaliberConfig clamps to safe positive values
 - [open] #5 abort slot release design — only after rate-safety model proves cancellation cannot over-send
 - [open] #6 dist rebuild and three-tree sync — recompile dist, hash-verify core equality live/governor/fork
-- [open] #7 billed-token accounting A+F (charge usage after response; force includeUsage on compatible path) — NEXT.md:21-134: charged 52 of 604 billed (11.6x); closes the shaping meter
+- [in_progress] #7 billed-token accounting A+F (charge usage after response; force includeUsage on compatible path) — A1 (mechanism) landed: RED live suite 35 pass 2 fail (settle is not a function) -> MODEL in CaliberGovernor.lean (Pending = Option Nat, owed, turn_charge_is_billed, settleSigned floor) -> PROVE lake 18272 jobs exit 0 -> PORT-BACK governor.ts (pendingTokens undefined vs 0, drain extracted, settle method), types.ts chargedTokens, service.ts settle, hashes live/gov/fork equal -> GREEN llm 82/82 (37 in caliber.test) tsgo llm+opencode clean -> YELLOW opencode 13/13 dummy GREEN. Drift caught by the model: TS used 0 for "no pending" (charged twice); fixed to undefined. A2 (adapter settles from the provider usage + includeUsage) still open.
 - [open] #8 prune wiring C (FlowQueue.prune on growth threshold) — NEXT.md:83-92; prune exists at caliber-adapter, called nowhere
 - [open] #9 per-entry knobs E (factory caliberConfig overrides into shared singleton first-build) — NEXT.md:113-122; provider.ts:131-141; env stays the fallback default
 - [open] #10 stream-tap status G (last-sample ttfb/ttft/thinkMs/interChunk into cal status tool) — NEXT.md:138-146; operator-facing

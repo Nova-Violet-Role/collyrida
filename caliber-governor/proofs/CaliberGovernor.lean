@@ -194,4 +194,88 @@ public theorem paceDelay_zero (codel deficit : Nat) (h1 : codel = 0) (h2 : defic
   rw [h1, h2, Nat.max_zero]
   exact Nat.min_eq_right (Nat.zero_le MAX_PACE_MS)
 
+/-! ## The charge accounting: what the provider actually bills
+
+`governor.ts` v0.0.0 charged the REQUEST estimate only — the body length in
+characters, four to a token — and never the completion. The provider bills
+prompt AND completion, so on the live probe the governor charged 52 tokens
+for a turn the provider billed 604: it was pacing a pipe it believed was
+nearly empty.
+
+The fix is a settlement, not a bigger estimate: the estimate goes in before
+the send (the pace must happen before the bytes), and the provider's own
+bill comes back after the response. The settlement charges the REST of the
+bill, so the flow ends charged exactly what the provider billed, and a
+settlement that arrives twice lands on the bill once.
+-/
+
+/-- The request estimate charged before the send: the body length in
+characters, four to a token. -/
+public def estimateTokens (bodyChars : Nat) : Nat := (bodyChars + 3) / 4
+
+/-- What a flow has been charged for the turn in flight: `none` when nothing
+is pending. The TypeScript carries this as `undefined`, and the distinction
+carries weight: a turn that estimated nothing still owes the whole bill,
+while a settled turn owes nothing at all. -/
+public abbrev Pending := Option Nat
+
+/-- How much is still owed once the provider's bill arrives: the bill minus
+what was already charged, never negative — and zero when nothing is pending,
+so a settled turn cannot be charged twice. -/
+public def owed (pending : Pending) (billed : Nat) : Nat :=
+  match pending with
+  | none => 0
+  | some estimated => max 0 (billed - estimated)
+
+/-- Nothing pending means nothing owed: a second settlement is free. -/
+public theorem owed_none_zero (billed : Nat) : owed none billed = 0 := by
+  simp [owed]
+
+/-- With a pending estimate, the settlement covers exactly the rest of the
+bill: the truncated subtraction is the remainder, and the remainder is never
+negative. -/
+public theorem owed_eq_sub (estimated billed : Nat) :
+    owed (some estimated) billed = billed - estimated := by
+  simp only [owed]
+  exact Nat.max_eq_right (Nat.zero_le _)
+
+/-- One governed turn, charged in two steps: the estimate before the send and
+the settlement after the response. -/
+public def turnCharge (estimated billed : Nat) : Int :=
+  (estimated : Int) + (owed (some estimated) billed : Int)
+
+/-- The turn ends charged exactly what the provider billed. -/
+public theorem turn_charge_is_billed (estimated billed : Nat) (h : estimated ≤ billed) :
+    turnCharge estimated billed = (billed : Int) := by
+  unfold turnCharge
+  rw [owed_eq_sub estimated billed]
+  have hcast : ((billed - estimated : ℕ) : ℤ) = (billed : ℤ) - (estimated : ℤ) := by
+    rw [Nat.cast_sub h]
+  rw [hcast]
+  omega
+
+/-- Refill then floor, with a SIGNED charge: a negative charge is a refund,
+which is what an over-estimated request needs. -/
+public def settleSigned (tokens : Int) (elapsed rate burst : Nat) (cost : Int) : Int :=
+  max (debtFloor rate) (refill tokens elapsed rate burst - cost)
+
+/-- Settling the bill cannot break the floor: the balance stays at or above
+the debt the cap can repay. -/
+public theorem settleSigned_ge_floor (tokens : Int) (elapsed rate burst : Nat) (cost : Int) :
+    debtFloor rate ≤ settleSigned tokens elapsed rate burst cost :=
+  le_max_left _ _
+
+/-- So the settled balance still yields a deficit within the cap: the
+settlement cannot put a flow into a debt it can never repay. -/
+public theorem settleSigned_deficit_le_cap (tokens : Int) (elapsed rate burst : Nat) (cost : Int)
+    (hrate : 0 < rate) :
+    deficitOf (settleSigned tokens elapsed rate burst cost) rate ≤ MAX_PACE_MS :=
+  deficit_le_cap _ _ hrate (settleSigned_ge_floor _ _ _ _ _)
+
+/-- The settlement charge is never negative: a flow is never credited tokens
+it was not charged. -/
+public theorem owed_nonneg (pending : Pending) (billed : Nat) : 0 ≤ owed pending billed := by
+  unfold owed
+  split <;> omega
+
 end CaliberGovernor
