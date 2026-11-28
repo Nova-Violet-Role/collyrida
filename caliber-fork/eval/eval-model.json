@@ -1,0 +1,1683 @@
+{
+  "generatedAt": "2026-11-28T01:18:51.655Z",
+  "note": "The provider is a MODEL with a queue and a 429 ceiling, not a live endpoint. Loss figures are modelled, not observed.",
+  "provider": {
+    "sustainableTokensPerMin": 60000,
+    "overloadAtTokensPerMin": 90000,
+    "baseRttMs": 400,
+    "costTokensPerRequest": 1200,
+    "windowMs": 60000
+  },
+  "config": {
+    "sustainableTokensPerMin": 60000,
+    "burstAllowanceTokens": 20000,
+    "targetLatencyMs": 400,
+    "codelIntervalSamples": 32,
+    "toolSizing": false,
+    "interactiveNeverPaced": false
+  },
+  "demand": [
+    8,
+    16,
+    24,
+    32,
+    48,
+    64,
+    96,
+    128,
+    192,
+    256
+  ],
+  "sweep": {
+    "ungoverned": [
+      {
+        "demand": 8,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 8,
+        "meanRttMs": 400,
+        "perMinute": 60000,
+        "offeredTokensPerMin": 72000000,
+        "offeredRatio": 1200
+      },
+      {
+        "demand": 16,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 16,
+        "meanRttMs": 400,
+        "perMinute": 60000,
+        "offeredTokensPerMin": 72000000,
+        "offeredRatio": 1200
+      },
+      {
+        "demand": 24,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 24,
+        "meanRttMs": 400,
+        "perMinute": 60000,
+        "offeredTokensPerMin": 72000000,
+        "offeredRatio": 1200
+      },
+      {
+        "demand": 32,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 32,
+        "meanRttMs": 400,
+        "perMinute": 60000,
+        "offeredTokensPerMin": 72000000,
+        "offeredRatio": 1200
+      },
+      {
+        "demand": 48,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 48,
+        "meanRttMs": 400,
+        "perMinute": 60000,
+        "offeredTokensPerMin": 72000000,
+        "offeredRatio": 1200
+      },
+      {
+        "demand": 64,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 64,
+        "meanRttMs": 439,
+        "perMinute": 60000,
+        "offeredTokensPerMin": 72000000,
+        "offeredRatio": 1200
+      },
+      {
+        "demand": 96,
+        "losses": 21,
+        "lossPct": 21.9,
+        "elapsedMs": 96,
+        "meanRttMs": 504,
+        "perMinute": 60000,
+        "offeredTokensPerMin": 72000000,
+        "offeredRatio": 1200
+      },
+      {
+        "demand": 128,
+        "losses": 53,
+        "lossPct": 41.4,
+        "elapsedMs": 128,
+        "meanRttMs": 504,
+        "perMinute": 60000,
+        "offeredTokensPerMin": 72000000,
+        "offeredRatio": 1200
+      },
+      {
+        "demand": 192,
+        "losses": 117,
+        "lossPct": 60.9,
+        "elapsedMs": 192,
+        "meanRttMs": 504,
+        "perMinute": 60000,
+        "offeredTokensPerMin": 72000000,
+        "offeredRatio": 1200
+      },
+      {
+        "demand": 256,
+        "losses": 181,
+        "lossPct": 70.7,
+        "elapsedMs": 256,
+        "meanRttMs": 504,
+        "perMinute": 60000,
+        "offeredTokensPerMin": 72000000,
+        "offeredRatio": 1200
+      }
+    ],
+    "queueOnly": [
+      {
+        "demand": 8,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 9600,
+        "meanRttMs": 400,
+        "perMinute": 50,
+        "offeredTokensPerMin": 60000,
+        "offeredRatio": 1
+      },
+      {
+        "demand": 16,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 19200,
+        "meanRttMs": 400,
+        "perMinute": 50,
+        "offeredTokensPerMin": 60000,
+        "offeredRatio": 1
+      },
+      {
+        "demand": 24,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 28800,
+        "meanRttMs": 400,
+        "perMinute": 50,
+        "offeredTokensPerMin": 60000,
+        "offeredRatio": 1
+      },
+      {
+        "demand": 32,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 38400,
+        "meanRttMs": 400,
+        "perMinute": 50,
+        "offeredTokensPerMin": 60000,
+        "offeredRatio": 1
+      },
+      {
+        "demand": 48,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 57600,
+        "meanRttMs": 400,
+        "perMinute": 50,
+        "offeredTokensPerMin": 60000,
+        "offeredRatio": 1
+      },
+      {
+        "demand": 64,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 76800,
+        "meanRttMs": 405,
+        "perMinute": 50,
+        "offeredTokensPerMin": 60000,
+        "offeredRatio": 1
+      },
+      {
+        "demand": 96,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 115200,
+        "meanRttMs": 412,
+        "perMinute": 50,
+        "offeredTokensPerMin": 60000,
+        "offeredRatio": 1
+      },
+      {
+        "demand": 128,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 153600,
+        "meanRttMs": 415,
+        "perMinute": 50,
+        "offeredTokensPerMin": 60000,
+        "offeredRatio": 1
+      },
+      {
+        "demand": 192,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 230400,
+        "meanRttMs": 418,
+        "perMinute": 50,
+        "offeredTokensPerMin": 60000,
+        "offeredRatio": 1
+      },
+      {
+        "demand": 256,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 307200,
+        "meanRttMs": 419,
+        "perMinute": 50,
+        "offeredTokensPerMin": 60000,
+        "offeredRatio": 1
+      }
+    ],
+    "reno": [
+      {
+        "demand": 8,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 1,
+        "meanRttMs": 400,
+        "perMinute": 480000,
+        "offeredTokensPerMin": 576000000,
+        "offeredRatio": 9600
+      },
+      {
+        "demand": 16,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 1,
+        "meanRttMs": 400,
+        "perMinute": 960000,
+        "offeredTokensPerMin": 1152000000,
+        "offeredRatio": 19200
+      },
+      {
+        "demand": 24,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 1,
+        "meanRttMs": 400,
+        "perMinute": 1440000,
+        "offeredTokensPerMin": 1728000000,
+        "offeredRatio": 28800
+      },
+      {
+        "demand": 32,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 1,
+        "meanRttMs": 400,
+        "perMinute": 1920000,
+        "offeredTokensPerMin": 2304000000,
+        "offeredRatio": 38400
+      },
+      {
+        "demand": 48,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 1,
+        "meanRttMs": 400,
+        "perMinute": 2880000,
+        "offeredTokensPerMin": 3456000000,
+        "offeredRatio": 57600
+      },
+      {
+        "demand": 64,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 1,
+        "meanRttMs": 439,
+        "perMinute": 3840000,
+        "offeredTokensPerMin": 4608000000,
+        "offeredRatio": 76800
+      },
+      {
+        "demand": 96,
+        "losses": 21,
+        "lossPct": 21.9,
+        "elapsedMs": 8830,
+        "meanRttMs": 504,
+        "perMinute": 652.3,
+        "offeredTokensPerMin": 782786,
+        "offeredRatio": 13.05
+      },
+      {
+        "demand": 128,
+        "losses": 23,
+        "lossPct": 18,
+        "elapsedMs": 70640,
+        "meanRttMs": 474,
+        "perMinute": 108.7,
+        "offeredTokensPerMin": 130464,
+        "offeredRatio": 2.17
+      },
+      {
+        "demand": 192,
+        "losses": 44,
+        "lossPct": 22.9,
+        "elapsedMs": 82131,
+        "meanRttMs": 505,
+        "perMinute": 140.3,
+        "offeredTokensPerMin": 168316,
+        "offeredRatio": 2.81
+      },
+      {
+        "demand": 256,
+        "losses": 46,
+        "lossPct": 18,
+        "elapsedMs": 162569,
+        "meanRttMs": 485,
+        "perMinute": 94.5,
+        "offeredTokensPerMin": 113380,
+        "offeredRatio": 1.89
+      }
+    ],
+    "vegas": [
+      {
+        "demand": 8,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 58800,
+        "meanRttMs": 400,
+        "perMinute": 8.2,
+        "offeredTokensPerMin": 9796,
+        "offeredRatio": 0.16
+      },
+      {
+        "demand": 16,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 68400,
+        "meanRttMs": 400,
+        "perMinute": 14,
+        "offeredTokensPerMin": 16842,
+        "offeredRatio": 0.28
+      },
+      {
+        "demand": 24,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 78000,
+        "meanRttMs": 400,
+        "perMinute": 18.5,
+        "offeredTokensPerMin": 22154,
+        "offeredRatio": 0.37
+      },
+      {
+        "demand": 32,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 87600,
+        "meanRttMs": 400,
+        "perMinute": 21.9,
+        "offeredTokensPerMin": 26301,
+        "offeredRatio": 0.44
+      },
+      {
+        "demand": 48,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 106800,
+        "meanRttMs": 400,
+        "perMinute": 27,
+        "offeredTokensPerMin": 32360,
+        "offeredRatio": 0.54
+      },
+      {
+        "demand": 64,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 126000,
+        "meanRttMs": 404,
+        "perMinute": 30.5,
+        "offeredTokensPerMin": 36571,
+        "offeredRatio": 0.61
+      },
+      {
+        "demand": 96,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 164400,
+        "meanRttMs": 411,
+        "perMinute": 35,
+        "offeredTokensPerMin": 42044,
+        "offeredRatio": 0.7
+      },
+      {
+        "demand": 128,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 202800,
+        "meanRttMs": 414,
+        "perMinute": 37.9,
+        "offeredTokensPerMin": 45444,
+        "offeredRatio": 0.76
+      },
+      {
+        "demand": 192,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 279600,
+        "meanRttMs": 417,
+        "perMinute": 41.2,
+        "offeredTokensPerMin": 49442,
+        "offeredRatio": 0.82
+      },
+      {
+        "demand": 256,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 356400,
+        "meanRttMs": 419,
+        "perMinute": 43.1,
+        "offeredTokensPerMin": 51717,
+        "offeredRatio": 0.86
+      }
+    ],
+    "caliber": [
+      {
+        "demand": 8,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 1,
+        "meanRttMs": 400,
+        "perMinute": 480000,
+        "offeredTokensPerMin": 576000000,
+        "offeredRatio": 9600
+      },
+      {
+        "demand": 16,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 1,
+        "meanRttMs": 400,
+        "perMinute": 960000,
+        "offeredTokensPerMin": 1152000000,
+        "offeredRatio": 19200
+      },
+      {
+        "demand": 24,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 8800,
+        "meanRttMs": 400,
+        "perMinute": 163.6,
+        "offeredTokensPerMin": 196364,
+        "offeredRatio": 3.27
+      },
+      {
+        "demand": 32,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 18400,
+        "meanRttMs": 400,
+        "perMinute": 104.3,
+        "offeredTokensPerMin": 125217,
+        "offeredRatio": 2.09
+      },
+      {
+        "demand": 48,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 37600,
+        "meanRttMs": 400,
+        "perMinute": 76.6,
+        "offeredTokensPerMin": 91915,
+        "offeredRatio": 1.53
+      },
+      {
+        "demand": 64,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 61092,
+        "meanRttMs": 434,
+        "perMinute": 62.9,
+        "offeredTokensPerMin": 75427,
+        "offeredRatio": 1.26
+      },
+      {
+        "demand": 96,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 99492,
+        "meanRttMs": 423,
+        "perMinute": 57.9,
+        "offeredTokensPerMin": 69473,
+        "offeredRatio": 1.16
+      },
+      {
+        "demand": 128,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 137892,
+        "meanRttMs": 421,
+        "perMinute": 55.7,
+        "offeredTokensPerMin": 66835,
+        "offeredRatio": 1.11
+      },
+      {
+        "demand": 192,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 214692,
+        "meanRttMs": 422,
+        "perMinute": 53.7,
+        "offeredTokensPerMin": 64390,
+        "offeredRatio": 1.07
+      },
+      {
+        "demand": 256,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 291492,
+        "meanRttMs": 422,
+        "perMinute": 52.7,
+        "offeredTokensPerMin": 63233,
+        "offeredRatio": 1.05
+      }
+    ],
+    "caliberNoQueue": [
+      {
+        "demand": 8,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 1,
+        "meanRttMs": 400,
+        "perMinute": 480000,
+        "offeredTokensPerMin": 576000000,
+        "offeredRatio": 9600
+      },
+      {
+        "demand": 16,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 1,
+        "meanRttMs": 400,
+        "perMinute": 960000,
+        "offeredTokensPerMin": 1152000000,
+        "offeredRatio": 19200
+      },
+      {
+        "demand": 24,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 8800,
+        "meanRttMs": 400,
+        "perMinute": 163.6,
+        "offeredTokensPerMin": 196364,
+        "offeredRatio": 3.27
+      },
+      {
+        "demand": 32,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 18400,
+        "meanRttMs": 400,
+        "perMinute": 104.3,
+        "offeredTokensPerMin": 125217,
+        "offeredRatio": 2.09
+      },
+      {
+        "demand": 48,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 37600,
+        "meanRttMs": 400,
+        "perMinute": 76.6,
+        "offeredTokensPerMin": 91915,
+        "offeredRatio": 1.53
+      },
+      {
+        "demand": 64,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 61092,
+        "meanRttMs": 434,
+        "perMinute": 62.9,
+        "offeredTokensPerMin": 75427,
+        "offeredRatio": 1.26
+      },
+      {
+        "demand": 96,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 99492,
+        "meanRttMs": 423,
+        "perMinute": 57.9,
+        "offeredTokensPerMin": 69473,
+        "offeredRatio": 1.16
+      },
+      {
+        "demand": 128,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 137892,
+        "meanRttMs": 421,
+        "perMinute": 55.7,
+        "offeredTokensPerMin": 66835,
+        "offeredRatio": 1.11
+      },
+      {
+        "demand": 192,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 214692,
+        "meanRttMs": 422,
+        "perMinute": 53.7,
+        "offeredTokensPerMin": 64390,
+        "offeredRatio": 1.07
+      },
+      {
+        "demand": 256,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 291492,
+        "meanRttMs": 422,
+        "perMinute": 52.7,
+        "offeredTokensPerMin": 63233,
+        "offeredRatio": 1.05
+      }
+    ]
+  },
+  "tightnessDemand": 256,
+  "tightness": {
+    "ungoverned": [
+      {
+        "overloadMultiple": 3,
+        "overloadTokensPerMin": 180000,
+        "losses": 106,
+        "lossPct": 41.4,
+        "elapsedMs": 256
+      },
+      {
+        "overloadMultiple": 2,
+        "overloadTokensPerMin": 120000,
+        "losses": 156,
+        "lossPct": 60.9,
+        "elapsedMs": 256
+      },
+      {
+        "overloadMultiple": 1.75,
+        "overloadTokensPerMin": 105000,
+        "losses": 169,
+        "lossPct": 66,
+        "elapsedMs": 256
+      },
+      {
+        "overloadMultiple": 1.5,
+        "overloadTokensPerMin": 90000,
+        "losses": 181,
+        "lossPct": 70.7,
+        "elapsedMs": 256
+      },
+      {
+        "overloadMultiple": 1.25,
+        "overloadTokensPerMin": 75000,
+        "losses": 194,
+        "lossPct": 75.8,
+        "elapsedMs": 256
+      },
+      {
+        "overloadMultiple": 1,
+        "overloadTokensPerMin": 60000,
+        "losses": 206,
+        "lossPct": 80.5,
+        "elapsedMs": 256
+      }
+    ],
+    "queueOnly": [
+      {
+        "overloadMultiple": 3,
+        "overloadTokensPerMin": 180000,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 307200
+      },
+      {
+        "overloadMultiple": 2,
+        "overloadTokensPerMin": 120000,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 307200
+      },
+      {
+        "overloadMultiple": 1.75,
+        "overloadTokensPerMin": 105000,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 307200
+      },
+      {
+        "overloadMultiple": 1.5,
+        "overloadTokensPerMin": 90000,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 307200
+      },
+      {
+        "overloadMultiple": 1.25,
+        "overloadTokensPerMin": 75000,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 307200
+      },
+      {
+        "overloadMultiple": 1,
+        "overloadTokensPerMin": 60000,
+        "losses": 206,
+        "lossPct": 80.5,
+        "elapsedMs": 307200
+      }
+    ],
+    "reno": [
+      {
+        "overloadMultiple": 3,
+        "overloadTokensPerMin": 180000,
+        "losses": 24,
+        "lossPct": 9.4,
+        "elapsedMs": 78951
+      },
+      {
+        "overloadMultiple": 2,
+        "overloadTokensPerMin": 120000,
+        "losses": 47,
+        "lossPct": 18.4,
+        "elapsedMs": 179634
+      },
+      {
+        "overloadMultiple": 1.75,
+        "overloadTokensPerMin": 105000,
+        "losses": 46,
+        "lossPct": 18,
+        "elapsedMs": 143572
+      },
+      {
+        "overloadMultiple": 1.5,
+        "overloadTokensPerMin": 90000,
+        "losses": 46,
+        "lossPct": 18,
+        "elapsedMs": 162569
+      },
+      {
+        "overloadMultiple": 1.25,
+        "overloadTokensPerMin": 75000,
+        "losses": 69,
+        "lossPct": 27,
+        "elapsedMs": 301868
+      },
+      {
+        "overloadMultiple": 1,
+        "overloadTokensPerMin": 60000,
+        "losses": 67,
+        "lossPct": 26.2,
+        "elapsedMs": 235739
+      }
+    ],
+    "vegas": [
+      {
+        "overloadMultiple": 3,
+        "overloadTokensPerMin": 180000,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 356400
+      },
+      {
+        "overloadMultiple": 2,
+        "overloadTokensPerMin": 120000,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 356400
+      },
+      {
+        "overloadMultiple": 1.75,
+        "overloadTokensPerMin": 105000,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 356400
+      },
+      {
+        "overloadMultiple": 1.5,
+        "overloadTokensPerMin": 90000,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 356400
+      },
+      {
+        "overloadMultiple": 1.25,
+        "overloadTokensPerMin": 75000,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 356400
+      },
+      {
+        "overloadMultiple": 1,
+        "overloadTokensPerMin": 60000,
+        "losses": 202,
+        "lossPct": 78.9,
+        "elapsedMs": 356400
+      }
+    ],
+    "caliber": [
+      {
+        "overloadMultiple": 3,
+        "overloadTokensPerMin": 180000,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 291492
+      },
+      {
+        "overloadMultiple": 2,
+        "overloadTokensPerMin": 120000,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 291492
+      },
+      {
+        "overloadMultiple": 1.75,
+        "overloadTokensPerMin": 105000,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 291492
+      },
+      {
+        "overloadMultiple": 1.5,
+        "overloadTokensPerMin": 90000,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 291492
+      },
+      {
+        "overloadMultiple": 1.25,
+        "overloadTokensPerMin": 75000,
+        "losses": 1,
+        "lossPct": 0.4,
+        "elapsedMs": 326035
+      },
+      {
+        "overloadMultiple": 1,
+        "overloadTokensPerMin": 60000,
+        "losses": 11,
+        "lossPct": 4.3,
+        "elapsedMs": 298600
+      }
+    ],
+    "caliberNoQueue": [
+      {
+        "overloadMultiple": 3,
+        "overloadTokensPerMin": 180000,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 291492
+      },
+      {
+        "overloadMultiple": 2,
+        "overloadTokensPerMin": 120000,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 291492
+      },
+      {
+        "overloadMultiple": 1.75,
+        "overloadTokensPerMin": 105000,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 291492
+      },
+      {
+        "overloadMultiple": 1.5,
+        "overloadTokensPerMin": 90000,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 291492
+      },
+      {
+        "overloadMultiple": 1.25,
+        "overloadTokensPerMin": 75000,
+        "losses": 1,
+        "lossPct": 0.4,
+        "elapsedMs": 326035
+      },
+      {
+        "overloadMultiple": 1,
+        "overloadTokensPerMin": 60000,
+        "losses": 11,
+        "lossPct": 4.3,
+        "elapsedMs": 298600
+      }
+    ]
+  },
+  "components": {
+    "window": [
+      {
+        "step": 0,
+        "cwnd": 1,
+        "mode": "slow-start",
+        "note": "start"
+      },
+      {
+        "step": 1,
+        "cwnd": 1,
+        "mode": "slow-start",
+        "note": "clean sample"
+      },
+      {
+        "step": 2,
+        "cwnd": 2,
+        "mode": "slow-start",
+        "note": "clean sample"
+      },
+      {
+        "step": 3,
+        "cwnd": 4,
+        "mode": "slow-start",
+        "note": "clean sample"
+      },
+      {
+        "step": 4,
+        "cwnd": 8,
+        "mode": "slow-start",
+        "note": "clean sample"
+      },
+      {
+        "step": 5,
+        "cwnd": 16,
+        "mode": "slow-start",
+        "note": "clean sample"
+      },
+      {
+        "step": 6,
+        "cwnd": 16,
+        "mode": "slow-start",
+        "note": "clean sample"
+      },
+      {
+        "step": 7,
+        "cwnd": 16,
+        "mode": "slow-start",
+        "note": "clean sample"
+      },
+      {
+        "step": 8,
+        "cwnd": 16,
+        "mode": "slow-start",
+        "note": "clean sample"
+      },
+      {
+        "step": 9,
+        "cwnd": 16,
+        "mode": "slow-start",
+        "note": "clean sample"
+      },
+      {
+        "step": 10,
+        "cwnd": 16,
+        "mode": "slow-start",
+        "note": "clean sample"
+      },
+      {
+        "step": 11,
+        "cwnd": 16,
+        "mode": "slow-start",
+        "note": "clean sample"
+      },
+      {
+        "step": 12,
+        "cwnd": 16,
+        "mode": "slow-start",
+        "note": "clean sample"
+      },
+      {
+        "step": 13,
+        "cwnd": 8,
+        "mode": "competing",
+        "note": "congested sample"
+      },
+      {
+        "step": 14,
+        "cwnd": 7,
+        "mode": "competing",
+        "note": "congested sample"
+      },
+      {
+        "step": 15,
+        "cwnd": 6,
+        "mode": "competing",
+        "note": "congested sample"
+      },
+      {
+        "step": 16,
+        "cwnd": 5,
+        "mode": "competing",
+        "note": "congested sample"
+      },
+      {
+        "step": 17,
+        "cwnd": 4,
+        "mode": "competing",
+        "note": "congested sample"
+      },
+      {
+        "step": 18,
+        "cwnd": 3,
+        "mode": "competing",
+        "note": "congested sample"
+      },
+      {
+        "step": 19,
+        "cwnd": 2,
+        "mode": "competing",
+        "note": "congested sample"
+      },
+      {
+        "step": 20,
+        "cwnd": 1,
+        "mode": "competing",
+        "note": "congested sample"
+      },
+      {
+        "step": 21,
+        "cwnd": 1,
+        "mode": "competing",
+        "note": "congested sample"
+      },
+      {
+        "step": 22,
+        "cwnd": 1,
+        "mode": "competing",
+        "note": "congested sample"
+      },
+      {
+        "step": 23,
+        "cwnd": 1,
+        "mode": "competing",
+        "note": "congested sample"
+      },
+      {
+        "step": 24,
+        "cwnd": 1,
+        "mode": "competing",
+        "note": "congested sample"
+      },
+      {
+        "step": 25,
+        "cwnd": 1,
+        "mode": "competing",
+        "note": "loss"
+      },
+      {
+        "step": 26,
+        "cwnd": 1,
+        "mode": "competing",
+        "note": "loss"
+      },
+      {
+        "step": 27,
+        "cwnd": 1,
+        "mode": "competing",
+        "note": "loss"
+      },
+      {
+        "step": 28,
+        "cwnd": 1,
+        "mode": "competing",
+        "note": "loss"
+      },
+      {
+        "step": 29,
+        "cwnd": 1,
+        "mode": "competing",
+        "note": "loss"
+      },
+      {
+        "step": 30,
+        "cwnd": 1,
+        "mode": "competing",
+        "note": "loss"
+      },
+      {
+        "step": 31,
+        "cwnd": 2,
+        "mode": "yeah",
+        "note": "recovery"
+      },
+      {
+        "step": 32,
+        "cwnd": 2,
+        "mode": "yeah",
+        "note": "recovery"
+      },
+      {
+        "step": 33,
+        "cwnd": 3,
+        "mode": "yeah",
+        "note": "recovery"
+      },
+      {
+        "step": 34,
+        "cwnd": 3,
+        "mode": "yeah",
+        "note": "recovery"
+      },
+      {
+        "step": 35,
+        "cwnd": 3,
+        "mode": "yeah",
+        "note": "recovery"
+      },
+      {
+        "step": 36,
+        "cwnd": 4,
+        "mode": "yeah",
+        "note": "recovery"
+      },
+      {
+        "step": 37,
+        "cwnd": 4,
+        "mode": "yeah",
+        "note": "recovery"
+      },
+      {
+        "step": 38,
+        "cwnd": 4,
+        "mode": "yeah",
+        "note": "recovery"
+      },
+      {
+        "step": 39,
+        "cwnd": 4,
+        "mode": "yeah",
+        "note": "recovery"
+      },
+      {
+        "step": 40,
+        "cwnd": 5,
+        "mode": "yeah",
+        "note": "recovery"
+      }
+    ],
+    "shares": [
+      {
+        "label": "interactive only",
+        "rows": [
+          {
+            "id": "a",
+            "tin": "interactive",
+            "sustainable": 60000,
+            "burst": 20000
+          }
+        ],
+        "total": 60000,
+        "pool": 60000
+      },
+      {
+        "label": "interactive + bulk",
+        "rows": [
+          {
+            "id": "a",
+            "tin": "interactive",
+            "sustainable": 40000,
+            "burst": 13333
+          },
+          {
+            "id": "b",
+            "tin": "bulk",
+            "sustainable": 20000,
+            "burst": 6666
+          }
+        ],
+        "total": 60000,
+        "pool": 60000
+      },
+      {
+        "label": "interactive + bulk + probe",
+        "rows": [
+          {
+            "id": "a",
+            "tin": "interactive",
+            "sustainable": 37037,
+            "burst": 12345
+          },
+          {
+            "id": "b",
+            "tin": "bulk",
+            "sustainable": 18518,
+            "burst": 6172
+          },
+          {
+            "id": "c",
+            "tin": "probe",
+            "sustainable": 4444,
+            "burst": 1481
+          }
+        ],
+        "total": 59999,
+        "pool": 60000
+      }
+    ],
+    "pace": {
+      "debtOnly": [
+        {
+          "cost": 0,
+          "delayMs": 0
+        },
+        {
+          "cost": 2000,
+          "delayMs": 0
+        },
+        {
+          "cost": 4000,
+          "delayMs": 0
+        },
+        {
+          "cost": 8000,
+          "delayMs": 0
+        },
+        {
+          "cost": 16000,
+          "delayMs": 0
+        },
+        {
+          "cost": 32000,
+          "delayMs": 10000
+        },
+        {
+          "cost": 64000,
+          "delayMs": 10000
+        }
+      ],
+      "codelOnly": [
+        {
+          "rttMs": 400,
+          "delayMs": 0
+        },
+        {
+          "rttMs": 800,
+          "delayMs": 0
+        },
+        {
+          "rttMs": 1600,
+          "delayMs": 800
+        },
+        {
+          "rttMs": 3200,
+          "delayMs": 2400
+        }
+      ]
+    },
+    "renoVegas": {
+      "renoRate": [
+        {
+          "step": 0,
+          "rate": 60600
+        },
+        {
+          "step": 1,
+          "rate": 61200
+        },
+        {
+          "step": 2,
+          "rate": 61800
+        },
+        {
+          "step": 3,
+          "rate": 62400
+        },
+        {
+          "step": 4,
+          "rate": 63000
+        },
+        {
+          "step": 5,
+          "rate": 63600
+        },
+        {
+          "step": 6,
+          "rate": 64200
+        },
+        {
+          "step": 7,
+          "rate": 64800
+        },
+        {
+          "step": 8,
+          "rate": 65400
+        },
+        {
+          "step": 9,
+          "rate": 66000
+        },
+        {
+          "step": 10,
+          "rate": 66600
+        },
+        {
+          "step": 11,
+          "rate": 67200
+        },
+        {
+          "step": 12,
+          "rate": 67800
+        },
+        {
+          "step": 13,
+          "rate": 68400
+        },
+        {
+          "step": 14,
+          "rate": 34200
+        },
+        {
+          "step": 15,
+          "rate": 17100
+        },
+        {
+          "step": 16,
+          "rate": 8550
+        },
+        {
+          "step": 17,
+          "rate": 4275
+        },
+        {
+          "step": 18,
+          "rate": 4875
+        },
+        {
+          "step": 19,
+          "rate": 5475
+        },
+        {
+          "step": 20,
+          "rate": 6075
+        },
+        {
+          "step": 21,
+          "rate": 6675
+        },
+        {
+          "step": 22,
+          "rate": 7275
+        },
+        {
+          "step": 23,
+          "rate": 7875
+        },
+        {
+          "step": 24,
+          "rate": 8475
+        },
+        {
+          "step": 25,
+          "rate": 9075
+        },
+        {
+          "step": 26,
+          "rate": 9675
+        },
+        {
+          "step": 27,
+          "rate": 10275
+        },
+        {
+          "step": 28,
+          "rate": 10875
+        },
+        {
+          "step": 29,
+          "rate": 11475
+        },
+        {
+          "step": 30,
+          "rate": 12075
+        },
+        {
+          "step": 31,
+          "rate": 12675
+        },
+        {
+          "step": 32,
+          "rate": 13275
+        },
+        {
+          "step": 33,
+          "rate": 13875
+        },
+        {
+          "step": 34,
+          "rate": 14475
+        },
+        {
+          "step": 35,
+          "rate": 15075
+        },
+        {
+          "step": 36,
+          "rate": 15675
+        },
+        {
+          "step": 37,
+          "rate": 16275
+        },
+        {
+          "step": 38,
+          "rate": 16875
+        },
+        {
+          "step": 39,
+          "rate": 17475
+        }
+      ],
+      "vegasRate": [
+        {
+          "step": 0,
+          "rate": 3750,
+          "cwnd": 1
+        },
+        {
+          "step": 1,
+          "rate": 7500,
+          "cwnd": 2
+        },
+        {
+          "step": 2,
+          "rate": 15000,
+          "cwnd": 4
+        },
+        {
+          "step": 3,
+          "rate": 30000,
+          "cwnd": 8
+        },
+        {
+          "step": 4,
+          "rate": 60000,
+          "cwnd": 16
+        },
+        {
+          "step": 5,
+          "rate": 60000,
+          "cwnd": 16
+        },
+        {
+          "step": 6,
+          "rate": 60000,
+          "cwnd": 16
+        },
+        {
+          "step": 7,
+          "rate": 60000,
+          "cwnd": 16
+        },
+        {
+          "step": 8,
+          "rate": 60000,
+          "cwnd": 16
+        },
+        {
+          "step": 9,
+          "rate": 60000,
+          "cwnd": 16
+        },
+        {
+          "step": 10,
+          "rate": 15000,
+          "cwnd": 8
+        },
+        {
+          "step": 11,
+          "rate": 13125,
+          "cwnd": 7
+        },
+        {
+          "step": 12,
+          "rate": 11250,
+          "cwnd": 6
+        },
+        {
+          "step": 13,
+          "rate": 9375,
+          "cwnd": 5
+        },
+        {
+          "step": 14,
+          "rate": 7500,
+          "cwnd": 4
+        },
+        {
+          "step": 15,
+          "rate": 5625,
+          "cwnd": 3
+        },
+        {
+          "step": 16,
+          "rate": 3750,
+          "cwnd": 2
+        },
+        {
+          "step": 17,
+          "rate": 1875,
+          "cwnd": 1
+        },
+        {
+          "step": 18,
+          "rate": 1875,
+          "cwnd": 1
+        },
+        {
+          "step": 19,
+          "rate": 1875,
+          "cwnd": 1
+        },
+        {
+          "step": 20,
+          "rate": 1875,
+          "cwnd": 1
+        },
+        {
+          "step": 21,
+          "rate": 1875,
+          "cwnd": 1
+        },
+        {
+          "step": 22,
+          "rate": 7500,
+          "cwnd": 2
+        },
+        {
+          "step": 23,
+          "rate": 7500,
+          "cwnd": 2
+        },
+        {
+          "step": 24,
+          "rate": 11250,
+          "cwnd": 3
+        },
+        {
+          "step": 25,
+          "rate": 11250,
+          "cwnd": 3
+        },
+        {
+          "step": 26,
+          "rate": 11250,
+          "cwnd": 3
+        },
+        {
+          "step": 27,
+          "rate": 15000,
+          "cwnd": 4
+        },
+        {
+          "step": 28,
+          "rate": 15000,
+          "cwnd": 4
+        },
+        {
+          "step": 29,
+          "rate": 15000,
+          "cwnd": 4
+        },
+        {
+          "step": 30,
+          "rate": 15000,
+          "cwnd": 4
+        },
+        {
+          "step": 31,
+          "rate": 18750,
+          "cwnd": 5
+        },
+        {
+          "step": 32,
+          "rate": 18750,
+          "cwnd": 5
+        },
+        {
+          "step": 33,
+          "rate": 18750,
+          "cwnd": 5
+        },
+        {
+          "step": 34,
+          "rate": 18750,
+          "cwnd": 5
+        },
+        {
+          "step": 35,
+          "rate": 18750,
+          "cwnd": 5
+        },
+        {
+          "step": 36,
+          "rate": 22500,
+          "cwnd": 6
+        },
+        {
+          "step": 37,
+          "rate": 22500,
+          "cwnd": 6
+        },
+        {
+          "step": 38,
+          "rate": 22500,
+          "cwnd": 6
+        },
+        {
+          "step": 39,
+          "rate": 22500,
+          "cwnd": 6
+        }
+      ]
+    },
+    "reservation": [
+      {
+        "concurrency": 1,
+        "naive": {
+          "distinctInstants": 1,
+          "spanMs": 0
+        },
+        "queued": {
+          "distinctInstants": 1,
+          "spanMs": 0
+        }
+      },
+      {
+        "concurrency": 2,
+        "naive": {
+          "distinctInstants": 1,
+          "spanMs": 0
+        },
+        "queued": {
+          "distinctInstants": 2,
+          "spanMs": 500
+        }
+      },
+      {
+        "concurrency": 4,
+        "naive": {
+          "distinctInstants": 1,
+          "spanMs": 0
+        },
+        "queued": {
+          "distinctInstants": 4,
+          "spanMs": 1500
+        }
+      },
+      {
+        "concurrency": 8,
+        "naive": {
+          "distinctInstants": 1,
+          "spanMs": 0
+        },
+        "queued": {
+          "distinctInstants": 8,
+          "spanMs": 3500
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
+    "strict": true,
+    "noUncheckedIndexedAccess": false,
+    "declaration": true,
+    "sourceMap": true,
+    "outDir": "dist-caliber",
+    "rootDir": "src/caliber",
+    "skipLibCheck": true,
+    "verbatimModuleSyntax": true
+  },
+  "include": ["src/caliber/adapter/**/*.ts", "src/caliber/*.ts"],
+  "exclude": ["node_modules", "dist-caliber", "test"]
+}

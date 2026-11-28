@@ -1,0 +1,11 @@
+# Built artifacts that travel in the release zips are tracked on purpose.
+# Local noise never is.
+node_modules/
+.lake/
+*.olean
+*.olean.private
+*.log
+*.bak-*
+*.tmp
+.DS_Store
+Thumbs.db

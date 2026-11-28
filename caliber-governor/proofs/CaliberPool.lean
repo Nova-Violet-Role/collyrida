@@ -1,0 +1,156 @@
+import Init.Omega
+
+/-!
+Lean cover for the Caliber POOL: failover routing (src/caliber/pool.ts).
+
+The YeAH law knows how to collapse its window on a failure (`onFailover`). What
+it cannot do is decide WHERE the next request goes. That is routing, and the
+safety property is not about congestion — it is about never running out of
+places to send.
+
+Two properties matter:
+
+* `pick_mem` — the chosen endpoint is one of the pool's. Routing never invents
+  an endpoint that does not exist.
+* `pick_exists` — a non-empty pool ALWAYS yields an endpoint. A pool that
+  demotes eagerly is worse than no pool: it converts one endpoint's bad day into
+  a total outage.
+
+This file imports `Init.Omega` only. The properties are structural, and pulling
+the whole Mathlib graph for them invites the artifact-read failures that cost
+this session so much time.
+-/
+
+namespace CaliberPool
+
+/-- An endpoint's health as the pool tracks it. -/
+structure Endpoint where
+  /-- The endpoint's identity. -/
+  id : Nat
+  /-- Failures since the last success. -/
+  failures : Nat
+  /-- Whether the pool has demoted it. -/
+  demoted : Bool
+  deriving DecidableEq, Repr
+
+/-- Routing picks the endpoint with the fewest failures. Ties keep list order,
+so the choice is deterministic. -/
+def pickFrom : List Endpoint → Option Endpoint
+  | [] => none
+  | e :: rest =>
+      match pickFrom rest with
+      | none => some e
+      | some best => some (if e.failures ≤ best.failures then e else best)
+
+/-- The candidate set: non-demoted endpoints. -/
+def candidates (es : List Endpoint) : List Endpoint := es.filter (fun e => !e.demoted)
+
+/-- The pool's routing decision: healthy endpoints if any, otherwise all of them
+— because refusing to route is worse than routing to a degraded endpoint. -/
+def pick (es : List Endpoint) : Option Endpoint :=
+  if (candidates es).isEmpty then pickFrom es else pickFrom (candidates es)
+
+/-! ## Routing never invents an endpoint -/
+
+theorem pickFrom_mem : ∀ (es : List Endpoint) (e : Endpoint),
+    pickFrom es = some e → e ∈ es
+  | [], _, h => by simp [pickFrom] at h
+  | x :: rest, e, h => by
+      unfold pickFrom at h
+      split at h
+      · rename_i hnone
+        simp only [Option.some.injEq] at h
+        subst h
+        exact List.Mem.head _
+      · rename_i best hsome
+        split at h
+        · simp only [Option.some.injEq] at h
+          subst h
+          exact List.Mem.head _
+        · simp only [Option.some.injEq] at h
+          subst h
+          exact List.Mem.tail _ (pickFrom_mem rest best hsome)
+
+theorem mem_of_mem_filter {es : List Endpoint} {e : Endpoint} {p : Endpoint → Bool}
+    (h : e ∈ es.filter p) : e ∈ es := by
+  induction es with
+  | nil => simp at h
+  | cons x xs ih =>
+      by_cases hx : p x
+      · rw [List.filter_cons_of_pos hx] at h
+        cases List.mem_cons.mp h with
+        | inl he => cases he; exact List.Mem.head _
+        | inr hr => exact List.Mem.tail _ (ih hr)
+      · rw [List.filter_cons_of_neg hx] at h
+        exact List.Mem.tail _ (ih h)
+
+theorem pick_mem (es : List Endpoint) (e : Endpoint) (h : pick es = some e) : e ∈ es := by
+  unfold pick at h
+  split at h
+  · exact pickFrom_mem es e h
+  · rename_i hne
+    exact mem_of_mem_filter (pickFrom_mem _ e h)
+
+/-! ## Routing never runs out of places to send -/
+
+theorem pickFrom_exists : ∀ (es : List Endpoint), es ≠ [] → (pickFrom es).isSome
+  | [], h => by simp at h
+  | e :: rest, _ => by
+      unfold pickFrom
+      split
+      · simp
+      · simp
+
+theorem ne_nil_of_not_isEmpty {α : Type} {l : List α} (h : ¬ l.isEmpty) : l ≠ [] := by
+  intro hl
+  subst hl
+  simp at h
+
+theorem pick_exists (e : Endpoint) (es : List Endpoint) : (pick (e :: es)).isSome := by
+  unfold pick
+  split
+  · exact pickFrom_exists (e :: es) (by simp)
+  · rename_i hne
+    exact pickFrom_exists _ (ne_nil_of_not_isEmpty hne)
+
+/-- The last healthy endpoint is never demoted away: the pool still routes to it.
+This is the anti-outage guard. -/
+theorem last_healthy_survives (e : Endpoint) : (pick [e]).isSome :=
+  pick_exists e []
+
+/-! ## Demotion is bounded and recoverable -/
+
+/-- A success resets the failure count and clears the demotion. -/
+def onSuccess (e : Endpoint) : Endpoint := { e with failures := 0, demoted := false }
+
+theorem onSuccess_clears (e : Endpoint) : (onSuccess e).failures = 0 := rfl
+
+theorem onSuccess_undemotes (e : Endpoint) : (onSuccess e).demoted = false := rfl
+
+/-- A loss increments the count. -/
+def onLoss (e : Endpoint) : Endpoint := { e with failures := e.failures + 1 }
+
+theorem onLoss_increments (e : Endpoint) : (onLoss e).failures = e.failures + 1 := rfl
+
+/-- Demotion happens exactly at the threshold, never before: a single failure
+must not remove an endpoint from service. -/
+def shouldDemote (e : Endpoint) (threshold : Nat) : Bool :=
+  decide (threshold ≤ e.failures + 1)
+
+theorem no_demote_below_threshold (e : Endpoint) (threshold : Nat)
+    (h : e.failures + 1 < threshold) : shouldDemote e threshold = false := by
+  unfold shouldDemote
+  exact decide_eq_false (Nat.not_le.mpr h)
+
+theorem demote_at_threshold (e : Endpoint) (threshold : Nat)
+    (h : threshold ≤ e.failures + 1) : shouldDemote e threshold = true := by
+  unfold shouldDemote
+  exact decide_eq_true h
+
+/-- A threshold of zero demotes on the very first loss, which is why the pool's
+configuration must never be zero. Stated so the guard has a reason. -/
+theorem threshold_zero_demotes_always (e : Endpoint) : shouldDemote e 0 = true := by
+  unfold shouldDemote
+  exact decide_eq_true (Nat.zero_le _)
+
+end CaliberPool

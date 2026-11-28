@@ -1,0 +1,29 @@
+name = "lean-cover"
+version = "0.1.0"
+description = "Lean cover for the Caliber governor, the precedence core, and the recorded TypeScript debt semantics"
+keywords = ["caliber", "opencode", "precedence"]
+license = "MIT"
+
+# `defaultTargets` must sit ABOVE the first `[[...]]` header: in TOML every key
+# after a table header belongs to that table, so placing it below `[[lean_lib]]`
+# silently made it a library field and `lake build` kept printing "no targets
+# specified" — the same silent-no-verification failure this file exists to stop.
+defaultTargets = ["Cover"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.36.0"
+
+# Without a declared target `lake build` printed "Nothing to build" and the
+# theorems below were never checked by the toolchain. The roots are declared so
+# a clean build is the instrument, and a broken proof fails the build.
+#
+# Ax2, Ax3 and Axioms are deliberately NOT roots: `Axioms.lean` carries 8 errors
+# of its own, and Ax2/Ax3 pull Mathlib modules whose artifacts fail to read under
+# load. Neither is caused by the Caliber cover. Build them by name when that is
+# the subject — do NOT delete them to make a build pass (see TODO-11).
+[[lean_lib]]
+name = "Cover"
+roots = ["Caliber", "CaliberActuator", "CaliberGovernor", "CaliberAdapter", "CaliberCluster", "CaliberPool",
+  "CaliberReport", "CaliberProvider", "CaliberFlow", "Precedence"]

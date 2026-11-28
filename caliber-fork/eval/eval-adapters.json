@@ -1,0 +1,394 @@
+{
+  "generatedAt": "2026-11-28T03:23:19.354Z",
+  "endpoint": "http://127.0.0.1:8317/v1",
+  "model": "muse-spark-1.3-contributor",
+  "effort": "max",
+  "maxTokens": 2048,
+  "prompt": "Write numbered facts 1-5 about the number 7. One line each. List only.",
+  "repeats": 3,
+  "rates": [
+    12000,
+    60000,
+    240000
+  ],
+  "adapters": {
+    "openai": {
+      "runs": 3,
+      "ok": 3,
+      "failures": [],
+      "ttfbMs": 2706,
+      "ttftMs": 2706,
+      "firstContentMs": 5212,
+      "thinkMs": 2588,
+      "gapMedianMs": 44,
+      "gapP95Ms": 1791,
+      "chunks": 10,
+      "reasoningChunks": 4,
+      "contentChunks": 6,
+      "cleanTerminator": true,
+      "totalMs": 5473,
+      "deliveredTextParts": 6,
+      "deliveredReasoningParts": 0,
+      "deliveredTextLength": 208,
+      "completionTokens": null,
+      "reasoningTokens": null,
+      "gapSamples": [
+        [
+          1593,
+          34,
+          44,
+          44,
+          43,
+          45,
+          13,
+          7
+        ],
+        [
+          1791,
+          1001,
+          35,
+          44,
+          42,
+          41,
+          43,
+          54,
+          46
+        ],
+        [
+          1925,
+          662,
+          38,
+          44,
+          46,
+          44,
+          46,
+          12,
+          32
+        ]
+      ],
+      "ttfbSamples": [
+        2765,
+        2706,
+        2624
+      ],
+      "sent": {
+        "model": "muse-spark-1.3-contributor",
+        "max_tokens": 2048,
+        "reasoning_effort": "max",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Write numbered facts 1-5 about the number 7. One line each. List only."
+          }
+        ],
+        "stream": true,
+        "stream_options": {
+          "include_usage": true
+        }
+      }
+    },
+    "openai-compatible": {
+      "runs": 3,
+      "ok": 3,
+      "failures": [],
+      "ttfbMs": 2900,
+      "ttftMs": 2900,
+      "firstContentMs": 6748,
+      "thinkMs": 3527,
+      "gapMedianMs": 44,
+      "gapP95Ms": 2382,
+      "chunks": 12,
+      "reasoningChunks": 4,
+      "contentChunks": 8,
+      "cleanTerminator": true,
+      "totalMs": 6983,
+      "deliveredTextParts": 8,
+      "deliveredReasoningParts": 4,
+      "deliveredTextLength": 231,
+      "completionTokens": null,
+      "reasoningTokens": null,
+      "gapSamples": [
+        [
+          2382,
+          12,
+          30,
+          45,
+          45,
+          43,
+          46,
+          45,
+          44,
+          13,
+          59
+        ],
+        [
+          1724,
+          1803,
+          42,
+          42,
+          42,
+          43,
+          44,
+          8,
+          14
+        ],
+        [
+          1844,
+          3942,
+          31,
+          43,
+          45,
+          45,
+          44,
+          45,
+          45,
+          47,
+          13,
+          23
+        ]
+      ],
+      "ttfbSamples": [
+        2900,
+        3221,
+        2714
+      ],
+      "sent": {
+        "model": "muse-spark-1.3-contributor",
+        "max_tokens": 2048,
+        "reasoning_effort": "max",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Write numbered facts 1-5 about the number 7. One line each. List only."
+          }
+        ],
+        "stream": true
+      }
+    }
+  },
+  "caliberArms": {
+    "12000": {
+      "runs": 3,
+      "ok": 3,
+      "failures": [],
+      "ttfbMs": 7114,
+      "ttftMs": 7114,
+      "firstContentMs": 9081,
+      "thinkMs": 1967,
+      "gapMedianMs": 39,
+      "gapP95Ms": 1775,
+      "chunks": 11,
+      "reasoningChunks": 4,
+      "contentChunks": 7,
+      "cleanTerminator": true,
+      "totalMs": 9361,
+      "deliveredTextParts": 7,
+      "deliveredReasoningParts": 4,
+      "deliveredTextLength": 212,
+      "completionTokens": null,
+      "reasoningTokens": null,
+      "gapSamples": [
+        [
+          1775,
+          191,
+          26,
+          43,
+          44,
+          45,
+          42,
+          44,
+          23,
+          14
+        ],
+        [
+          1925,
+          37,
+          37,
+          37,
+          40,
+          37,
+          37,
+          38,
+          6,
+          16
+        ],
+        [
+          1431,
+          1106,
+          38,
+          40,
+          39,
+          39,
+          39,
+          39,
+          40,
+          15,
+          10
+        ]
+      ],
+      "ttfbSamples": [
+        7114,
+        6230,
+        21669
+      ],
+      "governor": {
+        "cwnd": 1,
+        "mode": "competing",
+        "lastRttMs": 19586,
+        "pacedCount": 3,
+        "lossCount": 0,
+        "flowRatePerMin": 750
+      }
+    },
+    "60000": {
+      "runs": 3,
+      "ok": 3,
+      "failures": [],
+      "ttfbMs": 3864,
+      "ttftMs": 3864,
+      "firstContentMs": 6544,
+      "thinkMs": 3066,
+      "gapMedianMs": 44,
+      "gapP95Ms": 4503,
+      "chunks": 9,
+      "reasoningChunks": 4,
+      "contentChunks": 5,
+      "cleanTerminator": true,
+      "totalMs": 7713,
+      "deliveredTextParts": 5,
+      "deliveredReasoningParts": 4,
+      "deliveredTextLength": 170,
+      "completionTokens": null,
+      "reasoningTokens": null,
+      "gapSamples": [
+        [
+          2889,
+          6494,
+          4503,
+          3167,
+          0
+        ],
+        [
+          1645,
+          1823,
+          6,
+          69,
+          8,
+          44,
+          44,
+          42,
+          76,
+          4
+        ],
+        [
+          1986,
+          678,
+          38,
+          44,
+          42,
+          45,
+          2,
+          12
+        ]
+      ],
+      "ttfbSamples": [
+        3864,
+        3952,
+        3004
+      ],
+      "governor": {
+        "cwnd": 4,
+        "mode": "slow-start",
+        "lastRttMs": 2587,
+        "pacedCount": 3,
+        "lossCount": 0,
+        "flowRatePerMin": 15000
+      }
+    },
+    "240000": {
+      "runs": 3,
+      "ok": 3,
+      "failures": [],
+      "ttfbMs": 3042,
+      "ttftMs": 3042,
+      "firstContentMs": 4732,
+      "thinkMs": 1466,
+      "gapMedianMs": 44,
+      "gapP95Ms": 1466,
+      "chunks": 10,
+      "reasoningChunks": 2,
+      "contentChunks": 6,
+      "cleanTerminator": true,
+      "totalMs": 4997,
+      "deliveredTextParts": 6,
+      "deliveredReasoningParts": 2,
+      "deliveredTextLength": 218,
+      "completionTokens": null,
+      "reasoningTokens": null,
+      "gapSamples": [
+        [
+          1466,
+          14,
+          43,
+          42,
+          42,
+          45,
+          44,
+          30,
+          5
+        ],
+        [
+          1452,
+          45,
+          46,
+          45,
+          44,
+          44,
+          12,
+          19
+        ],
+        [
+          2086,
+          358,
+          42,
+          45,
+          44,
+          45,
+          45,
+          12,
+          11
+        ]
+      ],
+      "ttfbSamples": [
+        3266,
+        3042,
+        2571
+      ],
+      "governor": {
+        "cwnd": 4,
+        "mode": "slow-start",
+        "lastRttMs": 2465,
+        "pacedCount": 3,
+        "lossCount": 0,
+        "flowRatePerMin": 60000
+      }
+    }
+  },
+  "concurrency": {
+    "requested": 3,
+    "ok": 3,
+    "ttfbMs": [
+      3796,
+      7733,
+      23334
+    ],
+    "distinctTtfb": 3,
+    "spreadsMs": 19538,
+    "allStreamed": true,
+    "chunksEach": [
+      10,
+      12,
+      11
+    ]
+  }
+}

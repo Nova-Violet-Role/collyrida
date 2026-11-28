@@ -1,0 +1,232 @@
+{
+  "generatedAt": "2026-11-28T01:20:37.684Z",
+  "endpoint": "http://127.0.0.1:8317/v1",
+  "model": "muse-spark-1.3-contributor",
+  "effort": "max",
+  "maxTokens": 2048,
+  "script": [
+    "Write numbered facts 1-3 about the number 7. One line each. List only.",
+    "continue",
+    "continue",
+    "What number was this whole list about? Answer with one digit only."
+  ],
+  "arms": {
+    "raw": {
+      "label": "raw",
+      "turns": [
+        {
+          "turn": 1,
+          "prompt": "Write numbered facts 1-3 about the number 7. One line each. List only.",
+          "status": 200,
+          "elapsedMs": 6462,
+          "finishReason": "stop",
+          "promptTokens": 28,
+          "completionTokens": 694,
+          "reasoningTokens": 619,
+          "totalTokens": 722,
+          "tokensPerSecond": 107.4,
+          "numbered": [
+            1,
+            2,
+            3
+          ],
+          "contentLength": 121
+        },
+        {
+          "turn": 2,
+          "prompt": "continue",
+          "status": 200,
+          "elapsedMs": 7486,
+          "finishReason": "stop",
+          "promptTokens": 76,
+          "completionTokens": 890,
+          "reasoningTokens": 808,
+          "totalTokens": 966,
+          "tokensPerSecond": 118.89,
+          "numbered": [
+            4,
+            5,
+            6
+          ],
+          "contentLength": 145
+        },
+        {
+          "turn": 3,
+          "prompt": "continue",
+          "status": 200,
+          "elapsedMs": 10311,
+          "finishReason": "stop",
+          "promptTokens": 124,
+          "completionTokens": 1261,
+          "reasoningTokens": 1175,
+          "totalTokens": 1385,
+          "tokensPerSecond": 122.3,
+          "numbered": [
+            7,
+            8,
+            9
+          ],
+          "contentLength": 173
+        },
+        {
+          "turn": 4,
+          "prompt": "What number was this whole list about? Answer with one digit only.",
+          "status": 200,
+          "elapsedMs": 3977,
+          "finishReason": "stop",
+          "promptTokens": 191,
+          "completionTokens": 427,
+          "reasoningTokens": 400,
+          "totalTokens": 618,
+          "tokensPerSecond": 107.37,
+          "numbered": [],
+          "contentLength": 1
+        }
+      ],
+      "totals": {
+        "promptTokens": 419,
+        "completionTokens": 3272,
+        "reasoningTokens": 3002,
+        "totalTokens": 3691,
+        "elapsedMs": 28236,
+        "tokensPerSecond": 115.88,
+        "reasoningShare": 0.917
+      },
+      "continuity": {
+        "firstTurnNumbers": [
+          1,
+          2,
+          3
+        ],
+        "continuationProducedItems": [
+          3,
+          3
+        ],
+        "continuationHadReasoning": [
+          true,
+          true
+        ],
+        "recallAnswer": "7",
+        "recallCorrect": true
+      }
+    },
+    "caliber": {
+      "label": "caliber",
+      "turns": [
+        {
+          "turn": 1,
+          "prompt": "Write numbered facts 1-3 about the number 7. One line each. List only.",
+          "status": 200,
+          "elapsedMs": 8184,
+          "finishReason": "stop",
+          "promptTokens": 28,
+          "completionTokens": 495,
+          "reasoningTokens": 442,
+          "totalTokens": 523,
+          "tokensPerSecond": 60.48,
+          "numbered": [
+            1,
+            2,
+            3
+          ],
+          "contentLength": 95
+        },
+        {
+          "turn": 2,
+          "prompt": "continue",
+          "status": 200,
+          "elapsedMs": 14861,
+          "finishReason": "stop",
+          "promptTokens": 70,
+          "completionTokens": 934,
+          "reasoningTokens": 856,
+          "totalTokens": 1004,
+          "tokensPerSecond": 62.85,
+          "numbered": [
+            4,
+            5,
+            6
+          ],
+          "contentLength": 110
+        },
+        {
+          "turn": 3,
+          "prompt": "continue",
+          "status": 200,
+          "elapsedMs": 16337,
+          "finishReason": "stop",
+          "promptTokens": 113,
+          "completionTokens": 850,
+          "reasoningTokens": 769,
+          "totalTokens": 963,
+          "tokensPerSecond": 52.03,
+          "numbered": [
+            7,
+            8,
+            9
+          ],
+          "contentLength": 123
+        },
+        {
+          "turn": 4,
+          "prompt": "What number was this whole list about? Answer with one digit only.",
+          "status": 200,
+          "elapsedMs": 14628,
+          "finishReason": "stop",
+          "promptTokens": 173,
+          "completionTokens": 722,
+          "reasoningTokens": 677,
+          "totalTokens": 895,
+          "tokensPerSecond": 49.36,
+          "numbered": [],
+          "contentLength": 1
+        }
+      ],
+      "totals": {
+        "promptTokens": 384,
+        "completionTokens": 3001,
+        "reasoningTokens": 2744,
+        "totalTokens": 3385,
+        "elapsedMs": 54010,
+        "tokensPerSecond": 55.56,
+        "reasoningShare": 0.914
+      },
+      "continuity": {
+        "firstTurnNumbers": [
+          1,
+          2,
+          3
+        ],
+        "continuationProducedItems": [
+          3,
+          3
+        ],
+        "continuationHadReasoning": [
+          true,
+          true
+        ],
+        "recallAnswer": "7",
+        "recallCorrect": true
+      }
+    }
+  },
+  "governor": {
+    "scopes": [
+      "http://127.0.0.1:8317/v1/chat/completions"
+    ],
+    "stats": {
+      "cwnd": 3,
+      "mode": "yeah",
+      "lastRttMs": 6468,
+      "pacedCount": 4,
+      "lossCount": 0,
+      "flowRatePerMin": 2250
+    }
+  },
+  "comparison": {
+    "tokenDeltaPct": -8.28,
+    "speedDeltaPct": -52.05,
+    "reasoningDeltaPct": -8.59,
+    "sameRecall": true
+  }
+}

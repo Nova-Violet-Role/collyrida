@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 620" width="980" height="620" font-family="ui-sans-serif, Segoe UI, Helvetica, Arial, sans-serif">
+<rect x="0" y="0" width="980" height="620" fill="#fbfcfd"/>
+<text x="32" y="40" font-size="21" font-weight="700" fill="#10141a">2 · Loss probability as demand rises</text>
+<text x="32" y="64" font-size="13" fill="#5b6673">same traffic, six pacing policies, one provider model</text>
+<line class="axis" x1="78" y1="544" x2="728" y2="544" stroke="#d8dee6" stroke-width="1"/>
+<text x="68" y="548" font-size="11" text-anchor="end" fill="#5b6673">0%</text>
+<line class="axis" x1="78" y1="387.70579915134374" x2="728" y2="387.70579915134374" stroke="#d8dee6" stroke-width="1"/>
+<text x="68" y="391.70579915134374" font-size="11" text-anchor="end" fill="#5b6673">25%</text>
+<line class="axis" x1="78" y1="231.41159830268742" x2="728" y2="231.41159830268742" stroke="#d8dee6" stroke-width="1"/>
+<text x="68" y="235.41159830268742" font-size="11" text-anchor="end" fill="#5b6673">50%</text>
+<line class="axis" x1="78" y1="75.11739745403116" x2="728" y2="75.11739745403116" stroke="#d8dee6" stroke-width="1"/>
+<text x="68" y="79.11739745403116" font-size="11" text-anchor="end" fill="#5b6673">75%</text>
+<text x="78" y="564" font-size="11" text-anchor="middle" fill="#5b6673">8</text>
+<text x="150.22222222222223" y="564" font-size="11" text-anchor="middle" fill="#5b6673">16</text>
+<text x="222.44444444444446" y="564" font-size="11" text-anchor="middle" fill="#5b6673">24</text>
+<text x="294.66666666666663" y="564" font-size="11" text-anchor="middle" fill="#5b6673">32</text>
+<text x="366.8888888888889" y="564" font-size="11" text-anchor="middle" fill="#5b6673">48</text>
+<text x="439.1111111111111" y="564" font-size="11" text-anchor="middle" fill="#5b6673">64</text>
+<text x="511.3333333333333" y="564" font-size="11" text-anchor="middle" fill="#5b6673">96</text>
+<text x="583.5555555555555" y="564" font-size="11" text-anchor="middle" fill="#5b6673">128</text>
+<text x="655.7777777777778" y="564" font-size="11" text-anchor="middle" fill="#5b6673">192</text>
+<text x="728" y="564" font-size="11" text-anchor="middle" fill="#5b6673">256</text>
+<line class="axis" x1="78" y1="544" x2="728" y2="544" stroke="#10141a" stroke-width="1.5"/>
+<line class="axis" x1="78" y1="102" x2="78" y2="544" stroke="#10141a" stroke-width="1.5"/>
+<text x="403" y="590" font-size="12" text-anchor="middle" fill="#10141a">requests wanted at once</text>
+<text transform="translate(22 323) rotate(-90)" font-size="12" text-anchor="middle" fill="#10141a">requests refused (%)</text>
+<polyline points="78,544 150.22222222222223,544 222.44444444444446,544 294.66666666666663,544 366.8888888888889,544 439.1111111111111,544 511.3333333333333,407.0862800565771 583.5555555555555,285.1768033946252 655.7777777777778,163.26732673267327 728,102" fill="none" stroke="#c0392b" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="511.3333333333333" cy="407.0862800565771" r="3" fill="#c0392b"/>
+<circle cx="583.5555555555555" cy="285.1768033946252" r="3" fill="#c0392b"/>
+<circle cx="655.7777777777778" cy="163.26732673267327" r="3" fill="#c0392b"/>
+<circle cx="728" cy="102" r="3" fill="#c0392b"/>
+<polyline points="78,544 150.22222222222223,544 222.44444444444446,544 294.66666666666663,544 366.8888888888889,544 439.1111111111111,544 511.3333333333333,544 583.5555555555555,544 655.7777777777778,544 728,544" fill="none" stroke="#7d5aa6" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="78,544 150.22222222222223,544 222.44444444444446,544 294.66666666666663,544 366.8888888888889,544 439.1111111111111,544 511.3333333333333,407.0862800565771 583.5555555555555,431.46817538896744 655.7777777777778,400.83451202263086 728,431.46817538896744" fill="none" stroke="#e08b1f" stroke-width="2.6" stroke-linejoin="round"/>
+<circle cx="511.3333333333333" cy="407.0862800565771" r="3" fill="#e08b1f"/>
+<circle cx="583.5555555555555" cy="431.46817538896744" r="3" fill="#e08b1f"/>
+<circle cx="655.7777777777778" cy="400.83451202263086" r="3" fill="#e08b1f"/>
+<circle cx="728" cy="431.46817538896744" r="3" fill="#e08b1f"/>
+<polyline points="78,544 150.22222222222223,544 222.44444444444446,544 294.66666666666663,544 366.8888888888889,544 439.1111111111111,544 511.3333333333333,544 583.5555555555555,544 655.7777777777778,544 728,544" fill="none" stroke="#2f6fb0" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="78,544 150.22222222222223,544 222.44444444444446,544 294.66666666666663,544 366.8888888888889,544 439.1111111111111,544 511.3333333333333,544 583.5555555555555,544 655.7777777777778,544 728,544" fill="none" stroke="#1f8a5b" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="78,544 150.22222222222223,544 222.44444444444446,544 294.66666666666663,544 366.8888888888889,544 439.1111111111111,544 511.3333333333333,544 583.5555555555555,544 655.7777777777778,544 728,544" fill="none" stroke="#5aa88a" stroke-width="2.6" stroke-linejoin="round"/>
+<line x1="752" y1="112" x2="774" y2="112" stroke="#c0392b" stroke-width="3"/><text x="782" y="116" font-size="12" fill="#10141a">raw SDK (no pacing)</text>
+<line x1="752" y1="133" x2="774" y2="133" stroke="#7d5aa6" stroke-width="3"/><text x="782" y="137" font-size="12" fill="#10141a">fixed spacing</text>
+<line x1="752" y1="154" x2="774" y2="154" stroke="#e08b1f" stroke-width="3"/><text x="782" y="158" font-size="12" fill="#10141a">Reno only (react to 429)</text>
+<line x1="752" y1="175" x2="774" y2="175" stroke="#2f6fb0" stroke-width="3"/><text x="782" y="179" font-size="12" fill="#10141a">Vegas only (react to RTT)</text>
+<line x1="752" y1="196" x2="774" y2="196" stroke="#1f8a5b" stroke-width="3"/><text x="782" y="200" font-size="12" fill="#10141a">Caliber (governor + queue)</text>
+<line x1="752" y1="217" x2="774" y2="217" stroke="#5aa88a" stroke-width="3"/><text x="782" y="221" font-size="12" fill="#10141a">governor, no queue</text>
+<text x="78" y="598" font-size="11.5" fill="#5b6673">Provider is a model: sustains 60000 tokens/min, refuses past 90000. Modelled, not observed.</text>
+</svg>
