@@ -36,6 +36,13 @@ dispatching the two zips that already live as the two trees.
 - The live tree at `D:\OPENCODE-SRC\opencode-dev` is NOT a git repository
   (no `.git`, measured). The collyrida repo is the versioned truth; the
   live tree is synced from it and verified by sha256.
+- The live tree carries the SHIPPED caliber (the backup zip's fork), not
+  the evolved one: my partner found the governed path had raised the
+  provider bill and asked for the pre-evolution wiring back. The evolved
+  engine and its tests live in the workbench copy at
+  `D:\OPENCODE-SRC\OPENCODE-SRC\opencode-dev\packages\llm` and in
+  collyrida. Live tree measured green after the restore: typecheck exit 0,
+  llm 78/78, opencode 13/13, dummy DUMMY-GREEN.
 
 ## Dead ends
 
@@ -55,3 +62,8 @@ dispatching the two zips that already live as the two trees.
 - A separate `CaliberCodel.lean` module for the CoDel guard: dropped. An
   exported theorem may not unfold another module's definition body, so
   the guard joined the pace rule in `Caliber.lean`.
+- The billing change went live in the operator's own tree before the
+  cost question was settled: the governed path raised the provider bill
+  by about 70%. The live tree was restored from the backup zip; the
+  cause was never isolated, so the mechanism stays open as a finding,
+  not a conclusion.
