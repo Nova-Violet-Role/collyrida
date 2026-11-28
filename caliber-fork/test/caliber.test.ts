@@ -98,6 +98,28 @@ describe("codel early signal", () => {
     expect(codel.paceDelayMs(3_000)).toBe(500)
     expect(codel.paceDelayMs(5_000)).toBe(2_500)
   })
+
+  test("one non-finite sample cannot silence the pacing signal", () => {
+    const codel = new CoDel(2_000)
+    codel.observe(500)
+    codel.observe(Number.NaN) // poison attempt
+    expect(codel.minRttMs).toBe(500)
+    expect(codel.paceDelayMs(10_000)).toBe(7_500)
+    codel.observe(-100) // poison attempt
+    expect(codel.minRttMs).toBe(500)
+    expect(codel.paceDelayMs(10_000)).toBe(7_500)
+    codel.observe(Number.POSITIVE_INFINITY) // not a duration
+    expect(codel.minRttMs).toBe(500)
+  })
+
+  test("a hostile pace query cannot pace or report a false baseline", () => {
+    const codel = new CoDel(2_000)
+    codel.observe(500)
+    expect(codel.paceDelayMs(Number.NaN)).toBe(0)
+    expect(codel.paceDelayMs(-100)).toBe(0)
+    expect(codel.paceDelayMs(Number.POSITIVE_INFINITY)).toBe(0)
+    expect(codel.minRttMs).toBe(500)
+  })
 })
 
 describe("yeah faithful port (canonical brain)", () => {
