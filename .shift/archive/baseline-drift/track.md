@@ -1,0 +1,5 @@
+- [done] #1 run full live caliber test matrix — llm 78 pass / 0 fail / 886 expects across 10 files exit 0; opencode 13 pass / 0 fail / 33 expects across 4 files exit 0
+- [done] #2 run lake build serial — lake build exit 0, 18272 jobs; warnings only (module hint, deprecated push_neg/if_neg/if_pos, unused vars)
+- [done] #3 run dummy-caliber toy-first — DUMMY-GREEN: naive 400/400, governed 10/400 paced 0 minFlow 3750 finalCwnd 5 mode yeah; soak 5000 window 1..16 losses 52 paces 95 flow 48750 exit 0
+- [done] #4 census live vs shipped drift — core 11/11 equal live/gov/fork; adapter: fork=lives; gov adapter differs (import paths openai/openai-compatible + provider shims); proofs 10/10 equal to lean-cover; gov tests import ../src/caliber, fork tests import ../src/caliber paths differ by design
+- [done] #5 write model alignment findings — F1 pool reportLoss demotes last endpoint (probe: healthy=[] demoted=[eu] pick=eu fallback) vs Lean last_healthy_survives (pick [e]).isSome; F2 CoDel observe(NaN|-100) poisons min → paceDelay 0 forever (probe witnessed) vs YeahLaw guard; F3 YeahLaw.onFailover unwired; F4 dummy governed paced=0

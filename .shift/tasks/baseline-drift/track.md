@@ -1,5 +1,0 @@
-- [open] #1 run full live caliber test matrix — packages/llm 8 caliber suites + metrics/provider + packages/opencode 4 caliber suites; 33/33 already green for caliber.test.ts
-- [open] #2 run lake build serial — LAKE_JOBS=1 in D:\OPENCODE-SRC\lean-cover; expected clean incl AxiomAudit per root README
-- [open] #3 run dummy-caliber toy-first — expect DUMMY-GREEN per script header; read exit code directly
-- [open] #4 census live vs shipped drift — adapter/*.ts, all test files, dist vs dist-caliber; core src already sha256-equal 11/11
-- [open] #5 write model alignment findings — pool pick first-not-out vs Lean pickFrom min-failures; pool reportLoss demotes last healthy against its comment, saved only by pick fallback; YeahLaw.onFailover unwired
