@@ -4,3 +4,9 @@
 - [open] #4 config guard cycle — validate config at construction; resolveCaliberConfig clamps to safe positive values
 - [open] #5 abort slot release design — only after rate-safety model proves cancellation cannot over-send
 - [open] #6 dist rebuild and three-tree sync — recompile dist, hash-verify core equality live/governor/fork
+- [open] #7 billed-token accounting A+F (charge usage after response; force includeUsage on compatible path) — NEXT.md:21-134: charged 52 of 604 billed (11.6x); closes the shaping meter
+- [open] #8 prune wiring C (FlowQueue.prune on growth threshold) — NEXT.md:83-92; prune exists at caliber-adapter, called nowhere
+- [open] #9 per-entry knobs E (factory caliberConfig overrides into shared singleton first-build) — NEXT.md:113-122; provider.ts:131-141; env stays the fallback default
+- [open] #10 stream-tap status G (last-sample ttfb/ttft/thinkMs/interChunk into cal status tool) — NEXT.md:138-146; operator-facing
+- [open] #11 recorded loss history H (append snapshot/lossCount over days; passive only) — NEXT.md:150-158; no induced failures on real endpoint
+- [open] #12 cluster wiring I (only on multi-process demand) — NEXT.md:162-165; Cluster.split proved, deliberately unwired

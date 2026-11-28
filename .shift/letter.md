@@ -1,31 +1,44 @@
 # Where the work stands
 
-The collyrida repo exists and has its first commit: `2987d21` on `main`, made
-with git only, holding the zip exactly as packed — `caliber-governor/` and
-`caliber-fork/` — plus `.gitattributes`, `.gitignore`, and these records.
+The collyrida repo exists on `main` with two commits, made with git only:
+`2987d21` holds the zip exactly as packed — `caliber-governor/` and
+`caliber-fork/` — and `2a8e867` archives the witnessed baseline.
 `core.autocrlf=false`; no remote yet; licence and push posture are my
 partner's to call.
 
-Measured so far:
+The baseline is witnessed green, so baseline-drift is archived: core
+`src/caliber` hash-equal 11 of 11 across live, governor, and fork; `bun
+test` in the live tree 78 llm tests across 10 files plus 13 opencode
+tests across 4 files, both exit 0; `LAKE_JOBS=1 lake build` 18272 jobs,
+exit 0, warnings only; dummy DUMMY-GREEN with the naive client at 400 of
+400 overloads and the governed one at 10 of 400.
 
-- Zip: 219 files from `caliber-governor.zip` (737255 bytes), none empty, no
-  backups, no `node_modules`. Core `src/caliber` is sha256-identical across
-  the live tree, the governor, and the fork, 11 of 11 files.
-- Live math suite `caliber.test.ts` is 33/33 green today. The bare governor
-  tree cannot run its own tests yet: `effect` and `@ai-sdk/*` are missing.
-- The zip is CRLF-heavy: 138 of 207 text files carry CR bytes. They are
-  committed as they are; the LF conversion is its own proven commit later.
-- Lean toolchain v4.36.0, declared home `D:\OPENCODE-SRC\lean-cover`. The
-  shipped proofs copy builds against it; it is not a second Mathlib.
-- One code-versus-comment defect is witnessed: `pool.ts` says the last
-  healthy endpoint is never demoted, but `reportLoss` demotes it anyway and
-  only the `pick` fallback saves routing. The pool alignment cycle is planned
-  and waiting on `baseline-drift`.
+Live configuration is audit-complete and deliberately untouched. Both
+governed entries — cpa-gui (EasyCLIProxyAPI) and refuseless — already
+run the best posture there is today: tin interactive, every knob at its
+default, no `OPENCODE_CALIBER_*` set. The knob-path is awake and shared
+(one singleton, proved by identity tests), but the meter under every
+knob is false: the governor charges the request only, 52 tokens against
+a billed 604. Tuning numbers before the accounting fix lands would
+calibrate a lying instrument, so live-config sits blocked on
+lean-evolution A on purpose.
 
-Next, in order: the baseline-drift matrix (tests, lake build, dummy), the
-CRLF commit, then the Lean evolution cycles with port-back — pool first.
+The author left a map. `caliber-probe/NEXT.md` names the evolution order
+A through I, and A is the giant: charge what the provider actually
+bills, request before the send and completion from the provider's own
+usage block after it, forcing usage on the compatible path (F). That
+cycle joins the pool alignment and CoDel hardening at the head of
+lean-evolution; the rest of the map — prune, per-entry knobs, stream
+status, passive loss history, cluster last — is now tracked as items
+7 to 12.
 
-Unverified: full adapter/test/dist drift, current `lake build` state,
-dummy green, org README voice, live provider behavior after config, push
-and GitHub runner behavior. The counts quoted in the READMEs are the
-previous author's measurements until we witness them ourselves.
+Two defects stay witnessed and named: `pool.ts` demotes its last
+endpoint while `state()` reports none healthy, and one NaN or negative
+RTT poisons the CoDel minimum and silences pacing. My empty
+caliber-status reading is an instrument finding about this host — its
+meter sits behind the CPA marker — not a verdict on the live build.
+
+Next in order: the LF conversion commit, then Lean evolution with
+port-back to all three trees. Unverified still: full dist drift, the
+org README voice, live behavior after accounting lands, and everything
+past a push that has not happened.

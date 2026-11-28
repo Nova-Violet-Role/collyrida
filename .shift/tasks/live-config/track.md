@@ -1,3 +1,3 @@
-- [open] #1 read config neighborhoods and probe logs — jsonc lines around the 2 caliber npm entries; caliber-probe logs; no secret values in records
-- [open] #2 derive per-entry tin and knobs — interactive default for human-facing entries; bulk shaping entry only where evidence supports it
-- [open] #3 apply and verify listing plus probe — models counts before/after; one toy run; caliber-status scope appears
+- [done] #1 read config neighborhoods and probe logs — cpa-gui EasyCLIProxyAPI jsonc:922,925 + refuseless jsonc:1160,1162 both tin interactive; resolveCaliberConfig defaults 60000/20000/2000/32/toolSizing false/interactiveNeverPaced true; all six OPENCODE_CALIBER_* env vars absent; NEXT.md A-I read
+- [done] #2 derive per-entry tin and knobs — keep interactive tin both entries (bulk would pace human: 38038ms vs 7802ms witnessed in fork README); knobs stay at defaults until accounting fix A lands (charge 52 vs billed 604); no env fiddling without proof of wakefulness
+- [blocked] #3 apply and verify listing plus probe — entries already optimal: tin interactive + all knobs at defaults; tuning numbers now would tune a false meter (52/604). Apply step deferred until lean-evolution A lands. Done-when amended: verify = tests + caliber-status after restart (scopes empty in this host = instrument finding, not a config verdict)
