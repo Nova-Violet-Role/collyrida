@@ -1,3 +1,0 @@
-- [open] #1 write LF normalization script — explicit UTF-8 LF writer; fail if non-CR bytes would change; dry-run lists targets
-- [open] #2 prove lossless round trip — hash before and after per file; after equals before-minus-CRs exactly
-- [open] #3 commit endings only — staged list read before commit; no other work rides along

@@ -18,8 +18,9 @@ dispatching the two zips that already live as the two trees.
   are decided by my partner; nothing is pushed until then.
 - Built `dist/` and `dist-caliber/` are tracked: the loader imports the
   compiled module and the release zips ship it as built.
-- `core.autocrlf=false`, `.gitattributes` pins LF for text; current
-  zip-extracted files are committed as they are on disk (see dead ends).
+- `core.autocrlf=false`, `.gitattributes` pins LF for text; the zip tree
+  is already LF — 0 CR bytes across 227 tracked text files, measured with
+  a dirty-file control. New writes verify per-file anyway.
 - Lean home stays `D:\OPENCODE-SRC\lean-cover` (toolchain v4.36.0, Mathlib
   there). `caliber-governor/proofs/` is the shipped copy; proof edits are
   made in lean-cover, built with `LAKE_JOBS=1`, then mirrored.
@@ -28,10 +29,11 @@ dispatching the two zips that already live as the two trees.
 
 ## Dead ends
 
-- Verbatim LF import of the zip: 138 of 207 text files are CRLF on disk.
-  Normalizing them in the first commit would have rewritten the tree
-  before any work; deferred to a proven lossless CRLF-only commit
-  (task: crlf-normalize).
+- A false reading claimed 138 of 207 zip files were CRLF. Re-measured:
+  0 CR bytes in 227 tracked text files, the counter tripping on a
+  deliberately dirtied copy, and the zip-raw extract hash-equal to the
+  committed file. The normalization task closed with nothing to convert;
+  the first reading was a blind instrument and is retired.
 - Running governor tests in the bare tree: missing `effect` and
   `@ai-sdk/*`; installing into the fresh repo is a separate decision
   until the monorepo gains a lockfile posture.

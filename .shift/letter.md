@@ -38,7 +38,13 @@ RTT poisons the CoDel minimum and silences pacing. My empty
 caliber-status reading is an instrument finding about this host — its
 meter sits behind the CPA marker — not a verdict on the live build.
 
-Next in order: the LF conversion commit, then Lean evolution with
-port-back to all three trees. Unverified still: full dist drift, the
-org README voice, live behavior after accounting lands, and everything
-past a push that has not happened.
+The CRLF scare is retired too: an early reading claimed 138 of 207 files
+carried CR bytes. Re-measured with a counter tripped on a deliberately
+dirtied file, all 227 tracked text files hold 0 CR bytes, and the zip-raw
+extract hashes equal to the committed tree. The normalization task closed
+with nothing to convert, which unblocks Lean evolution's clean diffs.
+
+Next in order: Lean evolution with port-back to all three trees — pool
+alignment first, then CoDel, then the billed-token accounting. Unverified
+still: full dist drift, the org README voice, live behavior after
+accounting lands, and everything past a push that has not happened.
