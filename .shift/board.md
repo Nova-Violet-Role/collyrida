@@ -12,20 +12,20 @@ dispatching the two zips that already live as the two trees.
 ## Decisions
 
 - One repo, two trees, same engine. Core `src/caliber` files are
-  byte-identical across live tree, governor and fork (sha256 witnessed);
-  a port-back lands in all three and the hash equality is re-checked.
-- Git only, never `gh`, for repo work. Remote, licence and push posture
-  are decided by my partner; nothing is pushed until then.
+  byte-identical across the repository's fork tree and the governor
+  (sha256 witnessed); a port-back lands in both and the equality is
+  re-checked by `caliber-live-sync.test.ts`.
+- Git only, never `gh`. No remote yet; licence and push posture are my
+  partner's to call.
 - Built `dist/` and `dist-caliber/` are tracked: the loader imports the
   compiled module and the release zips ship it as built.
 - `core.autocrlf=false`, `.gitattributes` pins LF for text; the zip tree
   is already LF — 0 CR bytes across 227 tracked text files, measured with
-  a dirty-file control. New writes verify per-file anyway.
+  a dirty-file control.
 - Lean home stays `D:\OPENCODE-SRC\lean-cover` (toolchain v4.36.0, Mathlib
-  there). `caliber-governor/proofs/` is the shipped copy; proof edits are
-  made in lean-cover, built with `LAKE_JOBS=1`, then mirrored.
-- The switch for the governor is config presence, never an env var
-  (`service.ts:40-52`). Numeric knobs read live from env at use time.
+  there). `caliber-governor/proofs/` is the shipped mirror, verified by
+  hash; it is NEVER a build site — building there started a second
+  Mathlib download (718 MB) and crashed the shell.
 - Every cover file is a MODULE: `module` first, `public import Mathlib`,
   `public` on the declarations. Without it the axiom audit cannot read the
   theorems from another file; with it, an exported theorem may not unfold
@@ -33,16 +33,21 @@ dispatching the two zips that already live as the two trees.
 - A subject lives in ONE module: the CoDel guard sits beside the CoDel
   pace rule in `Caliber.lean` because a cross-module body cannot be
   unfolded.
+- **The main provider's build is frozen.** `packages/llm/dist-caliber/`
+  is byte-equal to the pristine ancestor (45 files, 0 differing, measured).
+  `packages/llm/caliber-freeze.json` records the sha256 of every file and
+  `test/caliber-freeze.test.ts` fails if any of them changes. Updating the
+  main provider is a deliberate act: rebuild it and rewrite the manifest
+  in the same commit.
+- **The collyrida work has its own home in the live tree**:
+  `packages/llm/src/collyrida/` compiles to `packages/llm/dist-collyrida/`
+  by `packages/llm/tsconfig.collyrida.json`. The cpa-gui entry points
+  there; Refuseless still points at `dist-caliber/` and is untouched.
 - The live tree at `D:\OPENCODE-SRC\opencode-dev` is NOT a git repository
   (no `.git`, measured). The collyrida repo is the versioned truth; the
   live tree is synced from it and verified by sha256.
-- The live tree carries the SHIPPED caliber (the backup zip's fork), not
-  the evolved one: my partner found the governed path had raised the
-  provider bill and asked for the pre-evolution wiring back. The evolved
-  engine and its tests live in the workbench copy at
-  `D:\OPENCODE-SRC\OPENCODE-SRC\opencode-dev\packages\llm` and in
-  collyrida. Live tree measured green after the restore: typecheck exit 0,
-  llm 78/78, opencode 13/13, dummy DUMMY-GREEN.
+- The switch for the governor is config presence, never an env var
+  (`service.ts:40-52`). Numeric knobs read live from env at use time.
 
 ## Dead ends
 
@@ -62,8 +67,10 @@ dispatching the two zips that already live as the two trees.
 - A separate `CaliberCodel.lean` module for the CoDel guard: dropped. An
   exported theorem may not unfold another module's definition body, so
   the guard joined the pace rule in `Caliber.lean`.
-- The billing change went live in the operator's own tree before the
-  cost question was settled: the governed path raised the provider bill
-  by about 70%. The live tree was restored from the backup zip; the
-  cause was never isolated, so the mechanism stays open as a finding,
-  not a conclusion.
+- A `node_modules` junction inside the collyrida repo: removed. The
+  loader resolves the provider's dependencies from the package that
+  holds it, so the collyrida build compiles inside the live package
+  instead.
+- A workbench copy at `D:\OPENCODE-SRC\OPENCODE-SRC\opencode-dev\...`:
+  it existed briefly and is gone; the evolved engine now lives in the
+  repository and in `packages/llm/src/collyrida/`.

@@ -23,6 +23,7 @@ const zeroedStats = {
   pacedCount: 0,
   lossCount: 0,
   flowRatePerMin: 0,
+  chargedTokens: 0,
 }
 
 describe("the caliber switch", () => {

@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
+    "strict": true,
+    "noUncheckedIndexedAccess": false,
+    "declaration": true,
+    "sourceMap": true,
+    "outDir": "dist-collyrida",
+    "rootDir": "src/collyrida",
+    "skipLibCheck": true,
+    "verbatimModuleSyntax": true
+  },
+  "include": ["src/collyrida/adapter/**/*.ts", "src/collyrida/*.ts"],
+  "exclude": ["node_modules", "dist-caliber", "dist-collyrida", "test"]
+}

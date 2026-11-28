@@ -1,0 +1,207 @@
+import { CoDel } from "./codel";
+import { fairShare } from "./cake";
+import { YeahLaw } from "./yeah";
+const MAX_PACE_MS = 10_000;
+/** How long a quiet flow keeps its share before the others reclaim it. */
+const FLOW_TTL_MS = 60_000;
+/**
+ * Per-scope governor: one YeAH law + one CoDel early-signal tracker per
+ * scope (a scope is a provider endpoint). The law's window scales the flow
+ * through a token bucket per flow (a flow is a session); the bucket drains at
+ * the flow's fair share of the window's rate and refills with its share of
+ * the burst allowance. CoDel paces before the provider queue overflows.
+ * Pure, synchronous, unit-testable — the Effect service wraps it.
+ *
+ * Fair share is the CAKE half: concurrent flows split the rate by tin weight
+ * (interactive 100, bulk 50, probe 12), so a compaction burst cannot starve
+ * the human turn. A flow that goes quiet for FLOW_TTL_MS gives its share
+ * back. Nothing here writes a token cap; it only delays.
+ *
+ * The bucket is charged what the provider bills, in two steps: the request
+ * estimate before the send (the pace must happen before the bytes) and the
+ * provider's own bill after the response. A turn therefore ends charged what
+ * it was billed, not what the request looked like.
+ */
+export class Governor {
+    cfg;
+    now;
+    entries = new Map();
+    buckets = new Map();
+    flows = new Map();
+    constructor(cfg, now = Date.now) {
+        this.cfg = cfg;
+        this.now = now;
+    }
+    entry(scope) {
+        let e = this.entries.get(scope);
+        if (!e) {
+            e = {
+                law: new YeahLaw(),
+                codel: new CoDel(this.cfg.targetLatencyMs, this.cfg.codelIntervalSamples),
+                lastRttMs: 0,
+                pacedCount: 0,
+                lossCount: 0,
+                chargedTokens: 0,
+            };
+            this.entries.set(scope, e);
+        }
+        return e;
+    }
+    touchFlow(scope, flow, tin) {
+        let flows = this.flows.get(scope);
+        if (!flows) {
+            flows = new Map();
+            this.flows.set(scope, flows);
+        }
+        const existing = flows.get(flow);
+        // The pending charge survives the touch: it is the estimate of a turn that
+        // is still in flight, and the next call on the same flow is not a new turn.
+        const state = {
+            tin,
+            lastSeenMs: this.now(),
+            pendingTokens: existing?.pendingTokens,
+        };
+        flows.set(flow, state);
+        return state;
+    }
+    /** Live flows for a scope; flows quiet past the TTL are forgotten. */
+    activeFlows(scope) {
+        const flows = this.flows.get(scope);
+        if (!flows)
+            return [];
+        const now = this.now();
+        const active = [];
+        for (const entry of flows) {
+            if (now - entry[1].lastSeenMs <= FLOW_TTL_MS)
+                active.push(entry);
+            else
+                flows.delete(entry[0]);
+        }
+        return active;
+    }
+    /**
+     * This flow's share of the sustainable rate and the burst allowance. The flow
+     * is included explicitly rather than relied on from the active set: a share
+     * map that happened to miss it used to fall back to the WHOLE pool, which is
+     * the most permissive answer a safety path can give. Including it makes the
+     * weight total always contain the flow, so its share is never the pool by
+     * accident. Proved: CaliberGovernor.share_sum_le_pool.
+     */
+    shareOf(scope, flow, tin) {
+        const flows = this.activeFlows(scope).map(([id, state]) => ({ id, tin: state.tin }));
+        if (!flows.some((f) => f.id === flow))
+            flows.push({ id: flow, tin });
+        const share = fairShare(flows, this.cfg).get(flow);
+        return share ?? { sustainable: 0, burst: 0 };
+    }
+    bucket(scope, flow, burst) {
+        const key = `${scope}\u0000${flow}`;
+        let bucket = this.buckets.get(key);
+        if (!bucket) {
+            bucket = { tokens: burst, lastRefillMs: this.now() };
+            this.buckets.set(key, bucket);
+        }
+        return bucket;
+    }
+    /**
+     * Charge a flow's bucket and report the resulting deficit.
+     *
+     * The bucket refills at the flow's share of the window's rate, capped at the
+     * burst allowance, and the charge may take it below zero — that negative
+     * balance IS the backpressure. The debt is floored at what the pace cap can
+     * repay, so a burst cannot hold the flow at the cap forever.
+     * Proved: CaliberGovernor.settle_ge_floor, CaliberGovernor.deficit_le_cap.
+     */
+    drain(scope, flow, share, costTokens) {
+        const e = this.entry(scope);
+        // A share that floors to zero tokens per minute leaves the bucket unable to
+        // refill and the deficit rule silent, so the flow would send without limit.
+        // One token per minute is the floor: slow, still capped by MAX_PACE_MS, and
+        // never zero. Proved in lean-cover/CaliberActuator.lean (effectiveRate_pos).
+        const rate = Math.max(1, e.law.rateFor(share.sustainable)) / 60_000;
+        const bucket = this.bucket(scope, flow, share.burst);
+        const now = this.now();
+        bucket.tokens = Math.min(share.burst, bucket.tokens + Math.max(0, now - bucket.lastRefillMs) * rate);
+        bucket.lastRefillMs = now;
+        const debtFloor = -MAX_PACE_MS * rate;
+        bucket.tokens = Math.max(debtFloor, bucket.tokens - Math.max(0, costTokens));
+        return bucket.tokens < 0 && rate > 0 ? Math.floor(-bucket.tokens / rate) : 0;
+    }
+    /**
+     * Delay this send. `costTokens` is the request's estimated size: it drains
+     * the flow's bucket whether or not the tin is paced, because the provider
+     * bills the request either way. The delay is the larger of the CoDel early
+     * signal and the bucket deficit, capped so a deep deficit never sleeps for
+     * long.
+     */
+    paceDelayMs(scope, tin, costTokens = 0, flow = "") {
+        const e = this.entry(scope);
+        const state = this.touchFlow(scope, flow, tin);
+        const share = this.shareOf(scope, flow, tin);
+        const cost = Math.max(0, costTokens);
+        const deficit = this.drain(scope, flow, share, cost);
+        e.chargedTokens += cost;
+        state.pendingTokens = (state.pendingTokens ?? 0) + cost;
+        if (tin === "interactive" && this.cfg.interactiveNeverPaced)
+            return 0;
+        const codel = e.lastRttMs > 0 ? e.codel.paceDelayMs(e.lastRttMs) : 0;
+        const delay = Math.min(MAX_PACE_MS, Math.max(codel, deficit));
+        if (delay > 0)
+            e.pacedCount += 1;
+        return delay;
+    }
+    /**
+     * Settle a turn against the provider's bill.
+     *
+     * The request estimate went in before the send; the bill comes back after
+     * the response. The flow is charged the REST of the bill, so the turn ends
+     * charged exactly what the provider billed. A settlement that arrives twice
+     * finds nothing pending and charges nothing.
+     * Proved: CaliberGovernor.turn_charge_is_billed, CaliberGovernor.owed_none_zero.
+     */
+    settle(scope, flow, billedTokens) {
+        const e = this.entries.get(scope);
+        const state = this.flows.get(scope)?.get(flow);
+        if (!e || !state || state.pendingTokens === undefined)
+            return;
+        const owed = Math.max(0, billedTokens - state.pendingTokens);
+        state.pendingTokens = undefined;
+        if (owed <= 0)
+            return;
+        const share = this.shareOf(scope, flow, state.tin);
+        this.drain(scope, flow, share, owed);
+        e.chargedTokens += owed;
+    }
+    observe(scope, rttMs) {
+        const e = this.entry(scope);
+        e.lastRttMs = rttMs;
+        e.codel.observe(rttMs);
+        e.law.onSample(rttMs);
+    }
+    onLoss(scope, kind) {
+        const e = this.entry(scope);
+        e.lossCount += 1;
+        e.law.onLoss(kind);
+    }
+    windowOf(scope) {
+        return this.entry(scope).law.cwnd;
+    }
+    stats(scope) {
+        const e = this.entries.get(scope);
+        if (!e)
+            return undefined;
+        return {
+            cwnd: e.law.cwnd,
+            mode: e.law.mode,
+            lastRttMs: e.lastRttMs,
+            pacedCount: e.pacedCount,
+            lossCount: e.lossCount,
+            flowRatePerMin: e.law.rateFor(this.cfg.sustainableTokensPerMin),
+            chargedTokens: e.chargedTokens,
+        };
+    }
+    scopes() {
+        return [...this.entries.keys()];
+    }
+}
+//# sourceMappingURL=governor.js.map

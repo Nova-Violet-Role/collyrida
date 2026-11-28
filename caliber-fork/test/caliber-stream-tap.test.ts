@@ -15,6 +15,7 @@ import { Caliber } from "../src/caliber/service"
 
 const idle = Caliber.Service.of({
   paceDelayMs: () => Effect.succeed(0),
+  settle: () => Effect.void,
   observe: () => Effect.void,
   onLoss: () => Effect.void,
   windowOf: () => Effect.succeed(16),

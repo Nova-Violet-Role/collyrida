@@ -67,17 +67,12 @@ const disabledStats = {
     pacedCount: 0,
     lossCount: 0,
     flowRatePerMin: 0,
-    chargedTokens: 0,
 };
 const makeService = (cfg, enabledOverride) => {
     const governor = new Governor(cfg);
     const enabled = () => enabledOverride ?? true;
     return Service.of({
         paceDelayMs: (scope, tin, costTokens = 0, flow = "") => Effect.sync(() => (enabled() ? governor.paceDelayMs(scope, tin, costTokens, flow) : 0)),
-        settle: (scope, flow, billedTokens) => Effect.sync(() => {
-            if (enabled())
-                governor.settle(scope, flow, billedTokens);
-        }),
         observe: (scope, rttMs) => Effect.sync(() => {
             if (enabled())
                 governor.observe(scope, rttMs);

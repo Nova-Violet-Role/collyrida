@@ -15,20 +15,7 @@ export class CoDel {
         this.targetMs = targetMs;
         this.windowSamples = windowSamples;
     }
-    /**
-     * A reading the pace rule can use: a finite, strictly positive duration.
-     *
-     * `Math.min` is not defensive — one `NaN` poisons the whole window and one
-     * negative reading drags the baseline below zero — and both silence the
-     * pacing signal for as long as the window holds them. Refusing them here
-     * keeps the last good baseline instead of losing the measurement.
-     */
-    static usable(rttMs) {
-        return Number.isFinite(rttMs) && rttMs > 0;
-    }
     observe(rttMs) {
-        if (!CoDel.usable(rttMs))
-            return;
         this.samples.push(rttMs);
         if (this.samples.length > this.windowSamples)
             this.samples.shift();
@@ -38,8 +25,6 @@ export class CoDel {
         return Number.isFinite(this.min) ? this.min : 0;
     }
     paceDelayMs(rttMs) {
-        if (!CoDel.usable(rttMs))
-            return 0;
         const base = this.minRttMs;
         if (base <= 0)
             return 0;
