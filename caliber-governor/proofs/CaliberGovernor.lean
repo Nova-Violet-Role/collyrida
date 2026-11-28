@@ -278,4 +278,61 @@ public theorem owed_nonneg (pending : Pending) (billed : Nat) : 0 ≤ owed pendi
   unfold owed
   split <;> omega
 
+/-! ## Reading the provider's report
+
+The provider's count arrives in the shape its SDK hands over. The AI SDK v5
+counts `inputTokens.total` and `outputTokens.total`; the v4 SDK counts
+`promptTokens` and `completionTokens`; both carry the wire block's own total
+under `raw`. The TypeScript reads them in that order, so the model reads them
+in that order. -/
+
+/-- A provider's token report: the two halves it counted, and the wire
+block's own total when it sent one. -/
+public structure Usage where
+  /-- Tokens the provider counted for the request. -/
+  inputTokens : Nat
+  /-- Tokens the provider counted for the completion. -/
+  outputTokens : Nat
+  /-- The wire block's own total, when the provider sent one. -/
+  rawTotal : Option Nat
+  deriving DecidableEq
+
+/-- What the provider billed: the wire total when it sent one, otherwise the
+two halves it counted. -/
+public def billedOf (usage : Usage) : Nat :=
+  match usage.rawTotal with
+  | some total => total
+  | none => usage.inputTokens + usage.outputTokens
+
+/-- Without a wire total, the bill is the two halves. -/
+public theorem billedOf_halves (input output : Nat) :
+    billedOf { inputTokens := input, outputTokens := output, rawTotal := none } = input + output := by
+  simp [billedOf]
+
+/-- With a wire total, the wire total is the bill. -/
+public theorem billedOf_raw (input output total : Nat) :
+    billedOf { inputTokens := input, outputTokens := output, rawTotal := some total } = total := by
+  simp [billedOf]
+
+/-- A report is well formed when its wire total, if it sent one, covers the
+request half. The provider's total is the sum of its halves, so this holds
+for every honest provider. -/
+public def Usage.wellFormed (usage : Usage) : Prop :=
+  match usage.rawTotal with
+  | none => True
+  | some total => usage.inputTokens ≤ total
+
+/-- The bill covers the request half: a settlement never charges less than
+the request already charged, so a flow is never credited. -/
+public theorem billed_ge_input (usage : Usage) (hw : usage.wellFormed) :
+    usage.inputTokens ≤ billedOf usage := by
+  cases usage with
+  | mk input output raw =>
+      cases raw with
+      | none => simp [billedOf]
+      | some total =>
+          simp [Usage.wellFormed] at hw
+          simp [billedOf]
+          omega
+
 end CaliberGovernor

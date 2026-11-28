@@ -1,0 +1,34 @@
+{
+  "billed": 604,
+  "elapsedMs": 728,
+  "sdkUsage": {
+    "inputTokens": {
+      "total": 28,
+      "noCache": 28,
+      "cacheRead": 0
+    },
+    "outputTokens": {
+      "total": 576,
+      "text": 576,
+      "reasoning": 0
+    },
+    "raw": {
+      "prompt_tokens": 28,
+      "completion_tokens": 576,
+      "total_tokens": 604
+    }
+  },
+  "scopes": {
+    "caliber://model": {
+      "chargedTokens": 604,
+      "pacedCount": 1,
+      "lastRttMs": 391
+    },
+    "http://127.0.0.1:62970/v1/chat/completions": {
+      "chargedTokens": 24,
+      "pacedCount": 1,
+      "lastRttMs": 3
+    }
+  },
+  "totalCharged": 628
+}

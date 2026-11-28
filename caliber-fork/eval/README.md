@@ -138,6 +138,48 @@ against a provider with a slow queue.
 
 ---
 
+# 8. The governor is charged what the provider bills
+
+`eval-billing.json` is the answer to the question the whole shaping layer
+stands on: is the meter the governor paces by the real one?
+
+Measured against a local provider model that answers with a known usage block
+(`prompt_tokens 28`, `completion_tokens 576`, `total_tokens 604`):
+
+| scope | charged before | charged now |
+|---|---|---|
+| `caliber://model` (the model's own bill) | 21 | **604** |
+| the endpoint scope (the bytes on the wire) | 24 | 24 |
+| **total charged** | **45** | **628** |
+
+Before, the turn was charged 45 tokens against a bill of 604 — the governor
+was pacing a pipe it believed was nearly empty, thirteen times under the
+truth. The request estimate (the body length in characters, four to a token)
+is a proxy for the PROMPT; the provider bills the completion too, and for a
+reasoning model the completion is most of the turn.
+
+Now the model scope is charged the provider's own count, exactly: the
+settlement tops the estimate up to the bill, and a settlement that arrives
+twice lands on the bill once. The endpoint scope keeps its transport-level
+estimate, which is a duplicate of the prompt half — 24 tokens of 604, 4% — so
+the total sits just above the bill rather than far below it.
+
+Reproduce:
+
+```bash
+cd packages/llm
+bun script/caliber-eval-billing.mjs     # -> the two scopes and their charges
+bun script/caliber-eval-stream-shape.mjs # -> where a streaming call reports its count
+```
+
+**The fallback, stated.** A provider that reports no count at all leaves the
+request estimate standing, and the gap returns. The adapter asks for the
+count (`includeUsage`, which the request body shows as
+`stream_options.include_usage`), but a gateway that ignores the request
+cannot be measured against. That is a provider-side fact, not a knob.
+
+---
+
 # The continuity script
 
 Four turns, identical script, both paths:
