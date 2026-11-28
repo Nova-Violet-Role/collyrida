@@ -1,0 +1,6 @@
+- [open] #1 pool alignment cycle — Lean demoteGuard model + TS guard at reportLoss; test flips state().healthy to keep last endpoint
+- [open] #2 codel hardening cycle — reject non-finite and non-positive RTT observations; Lean min invariants
+- [open] #3 stride scheduler proof or removal — decide from real usage evidence; prove share bounds or delete with proof of no call sites
+- [open] #4 config guard cycle — validate config at construction; resolveCaliberConfig clamps to safe positive values
+- [open] #5 abort slot release design — only after rate-safety model proves cancellation cannot over-send
+- [open] #6 dist rebuild and three-tree sync — recompile dist, hash-verify core equality live/governor/fork

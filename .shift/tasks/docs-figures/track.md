@@ -1,0 +1,4 @@
+- [open] #1 clone org READMEs via git — API listing is data only; clone --depth 1 per repo, read each README whole
+- [open] #2 build Nova and Violet Lean citation — quantum algebra shape: dual asymptotes, invariant proved, zero sorry
+- [open] #3 write citation sections — Midas Bank dual framing; copyright care: allusion and paraphrase only
+- [open] #4 rerender and verify figures — ct collector + render + verify; SVG XML parse and byte counts

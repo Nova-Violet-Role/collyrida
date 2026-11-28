@@ -1,0 +1,3 @@
+- [open] #1 read config neighborhoods and probe logs — jsonc lines around the 2 caliber npm entries; caliber-probe logs; no secret values in records
+- [open] #2 derive per-entry tin and knobs — interactive default for human-facing entries; bulk shaping entry only where evidence supports it
+- [open] #3 apply and verify listing plus probe — models counts before/after; one toy run; caliber-status scope appears

@@ -1,0 +1,3 @@
+- [open] #1 author dispatch workflow — workflow_dispatch builds, leaks no untrusted input into shell, uploads two artifacts
+- [open] #2 package locally and verify zips — tar/Compress equivalents; list contents; byte and hash counts
+- [open] #3 document first-run checklist — remote name, branch protection, release tagging — git CLI steps, partner decides venue
