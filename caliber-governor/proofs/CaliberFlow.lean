@@ -1,4 +1,5 @@
-import Mathlib
+module
+public import Mathlib
 
 /-!
 Lean cover for the Caliber adapter's COMPOSED spacing guarantee.
@@ -27,28 +28,28 @@ whether it is positive. `spacing_needs_both` states the whole obligation.
 namespace CaliberFlow
 
 /-- A departure schedule: where the `i`-th of `k` requests actually leaves. -/
-def queued (d i : Nat) : Nat := i * d
+public def queued (d i : Nat) : Nat := i * d
 
 /-- Callers that each sleep the same delay and never reserve: they all leave at
     that delay, whatever `k` is. This is the `setTimeout` path. -/
-def slept (_d _k _i : Nat) : Nat := _d
+public def slept (_d _k _i : Nat) : Nat := _d
 
 /-- With a reservation, `k` requests leave at `k` distinct instants. -/
-theorem reserved_spacing (k d : Nat) : queued d k = k * d := rfl
+public theorem reserved_spacing (k d : Nat) : queued d k = k * d := by simp [queued]
 
 /-- A zero pace gives no spacing at all, however many requests reserve. The
     reservation is present and useless. -/
-theorem zero_pace_no_spacing (k : Nat) : queued 0 k = 0 := by
+public theorem zero_pace_no_spacing (k : Nat) : queued 0 k = 0 := by
   simp [queued]
 
 /-- Sleeping without reserving gives no spacing either: every caller leaves at
     the same instant, so the gap between the first and the last is zero. -/
-theorem slept_no_reservation (k d : Nat) : slept d k (k - 1) - slept d k 0 = 0 := by
+public theorem slept_no_reservation (k d : Nat) : slept d k (k - 1) - slept d k 0 = 0 := by
   simp [slept]
 
 /-- The composed obligation. Spacing is strictly positive exactly when the pace
     is positive AND the caller reserves. Either omission collapses it to zero. -/
-theorem spacing_needs_both (k d : Nat) (hk : 1 < k) (hd : 0 < d) :
+public theorem spacing_needs_both (k d : Nat) (hk : 1 < k) (hd : 0 < d) :
     queued d k - queued d 0 > 0 ∧ queued 0 k - queued 0 0 = 0 ∧
       slept d k (k - 1) - slept d k 0 = 0 := by
   refine ⟨?_, ?_, ?_⟩

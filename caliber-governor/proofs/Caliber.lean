@@ -1,4 +1,5 @@
-import Mathlib
+module
+public import Mathlib
 
 /-!
 Lean cover for the Caliber governor's window law (packages/llm/src/caliber/yeah.ts)
@@ -19,38 +20,38 @@ noncomputable section
 namespace Caliber
 
 /-- CoDel pace cap in milliseconds (codel.ts: `Math.min(10_000, …)`). -/
-def CODEL_CAP : ℝ := 10000
+public def CODEL_CAP : ℝ := 10000
 
 -- Slow start, fast sample: double, capped at 16.
-def slowStartFast (cwnd : ℝ) : ℝ := min (cwnd * 2) 16
+public def slowStartFast (cwnd : ℝ) : ℝ := min (cwnd * 2) 16
 
 -- Slow start, first competition: halve (integer floor), floored at 1.
-def slowStartCongested (cwnd : ℝ) : ℝ := max (⌊cwnd / 2⌋ : ℝ) 1
+public def slowStartCongested (cwnd : ℝ) : ℝ := max (⌊cwnd / 2⌋ : ℝ) 1
 
 -- Fast path growth: +1, capped at 16.
-def fastGrow (cwnd : ℝ) : ℝ := min (cwnd + 1) 16
+public def fastGrow (cwnd : ℝ) : ℝ := min (cwnd + 1) 16
 
 -- Precautionary shed before loss: subtract min(q, cwnd / 8), floored at 1.
 -- The real ideal of the branch; the integer behaviour (`cwnd >> 3`, which is
 -- zero for every window below 8) is proven in CaliberActuator.shed_zero_below_eight.
-def shed (cwnd q : ℝ) : ℝ := max (cwnd - min q (cwnd / 8)) 1
+public def shed (cwnd q : ℝ) : ℝ := max (cwnd - min q (cwnd / 8)) 1
 
 -- Loss with proven contention: full halve (integer floor), floored at 1.
-def lossFull (cwnd : ℝ) : ℝ := max (⌊cwnd / 2⌋ : ℝ) 1
+public def lossFull (cwnd : ℝ) : ℝ := max (⌊cwnd / 2⌋ : ℝ) 1
 
 -- Gentle loss: clamp the floored backlog between lo = max(cwnd/2, 1) and
 -- hi = max(cwnd, 1).
-def lossGentle (cwnd qPackets : ℝ) : ℝ :=
+public def lossGentle (cwnd qPackets : ℝ) : ℝ :=
   max (min (⌊qPackets⌋ : ℝ) (max cwnd 1)) (max (cwnd / 2) 1)
 
-theorem window_bound_slow_start_fast {cwnd : ℝ} (h : 1 ≤ cwnd ∧ cwnd ≤ 16) :
+public theorem window_bound_slow_start_fast {cwnd : ℝ} (h : 1 ≤ cwnd ∧ cwnd ≤ 16) :
     1 ≤ slowStartFast cwnd ∧ slowStartFast cwnd ≤ 16 := by
   unfold slowStartFast
   constructor
   · exact le_min (by nlinarith [h.1]) (by norm_num)
   · exact min_le_right _ _
 
-theorem window_bound_slow_start_congested {cwnd : ℝ} (h : 1 ≤ cwnd ∧ cwnd ≤ 16) :
+public theorem window_bound_slow_start_congested {cwnd : ℝ} (h : 1 ≤ cwnd ∧ cwnd ≤ 16) :
     1 ≤ slowStartCongested cwnd ∧ slowStartCongested cwnd ≤ 16 := by
   unfold slowStartCongested
   constructor
@@ -59,14 +60,14 @@ theorem window_bound_slow_start_congested {cwnd : ℝ} (h : 1 ≤ cwnd ∧ cwnd 
     have hhalf : cwnd / 2 ≤ cwnd := by nlinarith [h.1]
     exact max_le (le_trans (le_trans hf hhalf) h.2) (by norm_num)
 
-theorem window_bound_fast_grow {cwnd : ℝ} (h : 1 ≤ cwnd ∧ cwnd ≤ 16) :
+public theorem window_bound_fast_grow {cwnd : ℝ} (h : 1 ≤ cwnd ∧ cwnd ≤ 16) :
     1 ≤ fastGrow cwnd ∧ fastGrow cwnd ≤ 16 := by
   unfold fastGrow
   constructor
   · exact le_min (by linarith) (by norm_num)
   · exact min_le_right _ _
 
-theorem window_bound_shed {cwnd q : ℝ} (h : 1 ≤ cwnd ∧ cwnd ≤ 16) (hq : 0 ≤ q) :
+public theorem window_bound_shed {cwnd q : ℝ} (h : 1 ≤ cwnd ∧ cwnd ≤ 16) (hq : 0 ≤ q) :
     1 ≤ shed cwnd q ∧ shed cwnd q ≤ 16 := by
   unfold shed
   constructor
@@ -75,7 +76,7 @@ theorem window_bound_shed {cwnd q : ℝ} (h : 1 ≤ cwnd ∧ cwnd ≤ 16) (hq : 
     have hsub : cwnd - min q (cwnd / 8) ≤ cwnd := by linarith
     exact max_le (le_trans hsub h.2) (by norm_num)
 
-theorem window_bound_loss_full {cwnd : ℝ} (h : 1 ≤ cwnd ∧ cwnd ≤ 16) :
+public theorem window_bound_loss_full {cwnd : ℝ} (h : 1 ≤ cwnd ∧ cwnd ≤ 16) :
     1 ≤ lossFull cwnd ∧ lossFull cwnd ≤ 16 := by
   unfold lossFull
   constructor
@@ -84,7 +85,7 @@ theorem window_bound_loss_full {cwnd : ℝ} (h : 1 ≤ cwnd ∧ cwnd ≤ 16) :
     have hhalf : cwnd / 2 ≤ cwnd := by nlinarith [h.1]
     exact max_le (le_trans (le_trans hf hhalf) h.2) (by norm_num)
 
-theorem window_bound_loss_gentle {cwnd qPackets : ℝ} (h : 1 ≤ cwnd ∧ cwnd ≤ 16) :
+public theorem window_bound_loss_gentle {cwnd qPackets : ℝ} (h : 1 ≤ cwnd ∧ cwnd ≤ 16) :
     1 ≤ lossGentle cwnd qPackets ∧ lossGentle cwnd qPackets ≤ 16 := by
   unfold lossGentle
   have hhi_le : max cwnd 1 ≤ 16 := max_le h.2 (by norm_num)
@@ -98,7 +99,7 @@ theorem window_bound_loss_gentle {cwnd qPackets : ℝ} (h : 1 ≤ cwnd ∧ cwnd 
 
 -- The window never exceeds 16 and never drops below 1 from any valid state,
 -- regardless of which branch the real measurements select.
-theorem window_bound_all {cwnd q qPackets : ℝ} (h : 1 ≤ cwnd ∧ cwnd ≤ 16) (hq : 0 ≤ q) :
+public theorem window_bound_all {cwnd q qPackets : ℝ} (h : 1 ≤ cwnd ∧ cwnd ≤ 16) (hq : 0 ≤ q) :
     (1 ≤ slowStartFast cwnd ∧ slowStartFast cwnd ≤ 16) ∧
     (1 ≤ slowStartCongested cwnd ∧ slowStartCongested cwnd ≤ 16) ∧
     (1 ≤ fastGrow cwnd ∧ fastGrow cwnd ≤ 16) ∧
@@ -112,10 +113,10 @@ theorem window_bound_all {cwnd q qPackets : ℝ} (h : 1 ≤ cwnd ∧ cwnd ≤ 16
 -- CoDel pace rule (codel.ts): pace = min(10000, floor(excess)) when excess > 0,
 -- else 0. The pace is non-negative, capped at 10000, and zero exactly when the
 -- excess is below 1.
-def codelPace (base target rtt : ℝ) : ℝ :=
+public def codelPace (base target rtt : ℝ) : ℝ :=
   if rtt - base - target ≤ 0 then 0 else min CODEL_CAP (⌊rtt - base - target⌋ : ℝ)
 
-theorem codel_pace_nonneg (base target rtt : ℝ) : 0 ≤ codelPace base target rtt := by
+public theorem codel_pace_nonneg (base target rtt : ℝ) : 0 ≤ codelPace base target rtt := by
   unfold codelPace
   split
   · norm_num
@@ -125,24 +126,24 @@ theorem codel_pace_nonneg (base target rtt : ℝ) : 0 ≤ codelPace base target 
     have hfloor : 0 ≤ (⌊rtt - base - target⌋ : ℝ) := by exact_mod_cast hz
     exact le_min (by norm_num [CODEL_CAP]) hfloor
 
-theorem codel_pace_cap (base target rtt : ℝ) : codelPace base target rtt ≤ CODEL_CAP := by
+public theorem codel_pace_cap (base target rtt : ℝ) : codelPace base target rtt ≤ CODEL_CAP := by
   unfold codelPace
   split
   · norm_num [CODEL_CAP]
   · exact min_le_left _ _
 
-theorem codel_pace_eq_zero_of_le (base target rtt : ℝ) (h : rtt - base - target ≤ 0) :
+public theorem codel_pace_eq_zero_of_le (base target rtt : ℝ) (h : rtt - base - target ≤ 0) :
     codelPace base target rtt = 0 := by
   unfold codelPace
   simp [h]
 
-theorem codel_pace_eq_zero_of_lt_one (base target rtt : ℝ) (hpos : 0 < rtt - base - target)
+public theorem codel_pace_eq_zero_of_lt_one (base target rtt : ℝ) (hpos : 0 < rtt - base - target)
     (hlt : rtt - base - target < 1) : codelPace base target rtt = 0 := by
   unfold codelPace
   have hnot : ¬ (rtt - base - target ≤ 0) := not_le_of_gt hpos
   simp only [hnot, ↓reduceIte]
   have hzint : ⌊rtt - base - target⌋ ≤ 0 := by
-    have hlt1 : ⌊rtt - base - target⌋ < 1 := (Int.floor_lt (z := 1)).2 hlt
+    have hlt1 : ⌊rtt - base - target⌋ < (1 : ℤ) := Int.floor_lt.mpr (by exact_mod_cast hlt)
     omega
   have hfloor_le : (⌊rtt - base - target⌋ : ℝ) ≤ 0 := by exact_mod_cast hzint
   have hmin_le : min CODEL_CAP (⌊rtt - base - target⌋ : ℝ) ≤ 0 := le_trans (min_le_right _ _) hfloor_le
@@ -150,7 +151,7 @@ theorem codel_pace_eq_zero_of_lt_one (base target rtt : ℝ) (hpos : 0 < rtt - b
     le_min (by norm_num [CODEL_CAP]) (by exact_mod_cast (Int.floor_nonneg.mpr (le_of_lt hpos)))
   linarith
 
-theorem codel_pace_ne_zero_of_ge_one (base target rtt : ℝ) (h : 1 ≤ rtt - base - target) :
+public theorem codel_pace_ne_zero_of_ge_one (base target rtt : ℝ) (h : 1 ≤ rtt - base - target) :
     codelPace base target rtt ≠ 0 := by
   unfold codelPace
   split
@@ -165,7 +166,7 @@ theorem codel_pace_ne_zero_of_ge_one (base target rtt : ℝ) (h : 1 ≤ rtt - ba
       lt_min (by norm_num [CODEL_CAP]) hfloor_pos
     linarith
 
-theorem codel_pace_zero_iff_lt_one (base target rtt : ℝ) :
+public theorem codel_pace_zero_iff_lt_one (base target rtt : ℝ) :
     codelPace base target rtt = 0 ↔ rtt - base - target < 1 := by
   constructor
   · intro hz

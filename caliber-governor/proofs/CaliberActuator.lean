@@ -1,4 +1,5 @@
-import Mathlib
+module
+public import Mathlib
 
 /-!
 Lean cover for the Caliber actuator as wired (packages/llm/src/caliber/):
@@ -24,37 +25,37 @@ Two findings are stated as theorems rather than prose:
 namespace CaliberActuator
 
 /-- The window ceiling (types.ts: `YEAH.MAX_WINDOW`). -/
-def MAX_WINDOW : Nat := 16
+public def MAX_WINDOW : Nat := 16
 
 /-- The pace ceiling in milliseconds (governor.ts: `MAX_PACE_MS`). -/
-def MAX_PACE_MS : Nat := 10000
+public def MAX_PACE_MS : Nat := 10000
 
 /-- The precautionary-shed shift (types.ts: `YEAH.EPSILON_SHIFT`). -/
-def EPSILON_SHIFT : Nat := 3
+public def EPSILON_SHIFT : Nat := 3
 
 /-- `2 ^ EPSILON_SHIFT`, the divisor the shift implements. -/
-def SHED_DIV : Nat := 2 ^ EPSILON_SHIFT
+public def SHED_DIV : Nat := 2 ^ EPSILON_SHIFT
 
-theorem shed_div_eq_eight : SHED_DIV = 8 := by decide
+public theorem shed_div_eq_eight : SHED_DIV = 8 := by decide
 
 /-! ## The window scales the share (yeah.ts `rateFor`) -/
 
 /-- `rateFor`: the window multiplies the fair share, floored. -/
-def rateFor (share cwnd : Nat) : Nat := share * cwnd / MAX_WINDOW
+public def rateFor (share cwnd : Nat) : Nat := share * cwnd / MAX_WINDOW
 
 /-- No window ever asks for more than the whole share. -/
-theorem rateFor_le (share cwnd : Nat) (h : cwnd ≤ MAX_WINDOW) : rateFor share cwnd ≤ share := by
+public theorem rateFor_le (share cwnd : Nat) (h : cwnd ≤ MAX_WINDOW) : rateFor share cwnd ≤ share := by
   unfold rateFor MAX_WINDOW
   calc share * cwnd / 16 ≤ share * 16 / 16 := Nat.div_le_div_right (Nat.mul_le_mul_left share h)
     _ = share := Nat.mul_div_cancel _ (by norm_num)
 
 /-- The open window takes the whole share, and not more. -/
-theorem rateFor_full (share : Nat) : rateFor share MAX_WINDOW = share := by
+public theorem rateFor_full (share : Nat) : rateFor share MAX_WINDOW = share := by
   unfold rateFor MAX_WINDOW
   exact Nat.mul_div_cancel _ (by norm_num)
 
 /-- The rate vanishes exactly when the scaled share is under one token. -/
-theorem rateFor_eq_zero_iff (share cwnd : Nat) :
+public theorem rateFor_eq_zero_iff (share cwnd : Nat) :
     rateFor share cwnd = 0 ↔ share * cwnd < MAX_WINDOW := by
   unfold rateFor MAX_WINDOW
   constructor
@@ -67,7 +68,7 @@ theorem rateFor_eq_zero_iff (share cwnd : Nat) :
     exact Nat.div_eq_of_lt h
 
 /-- The rate is positive as soon as the scaled share reaches one window unit. -/
-theorem rateFor_pos (share cwnd : Nat) (h : MAX_WINDOW ≤ share * cwnd) : 0 < rateFor share cwnd := by
+public theorem rateFor_pos (share cwnd : Nat) (h : MAX_WINDOW ≤ share * cwnd) : 0 < rateFor share cwnd := by
   unfold rateFor MAX_WINDOW
   exact Nat.div_pos h (by norm_num)
 
@@ -80,14 +81,14 @@ the rate handed to the deficit rule at one token per minute, which makes the
 guard always true rather than sometimes false. -/
 
 /-- The rate actually handed to the deficit rule: never zero. -/
-def effectiveRate (share cwnd : Nat) : Nat := max 1 (rateFor share cwnd)
+public def effectiveRate (share cwnd : Nat) : Nat := max 1 (rateFor share cwnd)
 
 /-- The fixed rate is always positive, so the deficit rule always applies. -/
-theorem effectiveRate_pos (share cwnd : Nat) : 0 < effectiveRate share cwnd :=
+public theorem effectiveRate_pos (share cwnd : Nat) : 0 < effectiveRate share cwnd :=
   lt_of_lt_of_le (by norm_num) (le_max_left _ _)
 
 /-- The fix never inflates a healthy rate: it is the identity above one. -/
-theorem effectiveRate_eq_of_pos (share cwnd : Nat) (h : 0 < rateFor share cwnd) :
+public theorem effectiveRate_eq_of_pos (share cwnd : Nat) (h : 0 < rateFor share cwnd) :
     effectiveRate share cwnd = rateFor share cwnd := by
   unfold effectiveRate
   exact Nat.max_eq_right (by omega)
@@ -95,32 +96,32 @@ theorem effectiveRate_eq_of_pos (share cwnd : Nat) (h : 0 < rateFor share cwnd) 
 /-! ## The precautionary shed (yeah.ts `shed`) -/
 
 /-- `shed`: `min(q / GAMMA, cwnd >> EPSILON_SHIFT)` with `GAMMA = 1`. -/
-def shed (q cwnd : Nat) : Nat := min q (cwnd / SHED_DIV)
+public def shed (q cwnd : Nat) : Nat := min q (cwnd / SHED_DIV)
 
 /-- Below 8 the shed is zero: the branch spends a congestion signal and removes
 nothing. This is the porting artifact the window compression created. -/
-theorem shed_zero_below_eight (q cwnd : Nat) (h : cwnd < 8) : shed q cwnd = 0 := by
+public theorem shed_zero_below_eight (q cwnd : Nat) (h : cwnd < 8) : shed q cwnd = 0 := by
   unfold shed
   rw [shed_div_eq_eight, Nat.div_eq_of_lt h]
   exact Nat.min_eq_right (Nat.zero_le q)
 
 /-- From 8 up the shed is the floor of `cwnd / 8`, as the reference intends. -/
-theorem shed_eq_of_le (q cwnd : Nat) (h : cwnd / 8 ≤ q) : shed q cwnd = cwnd / 8 := by
+public theorem shed_eq_of_le (q cwnd : Nat) (h : cwnd / 8 ≤ q) : shed q cwnd = cwnd / 8 := by
   unfold shed
   rw [shed_div_eq_eight]
   exact Nat.min_eq_right h
 
 /-- The repaired shed: at least one window unit, so the branch always bites. -/
-def shedFixed (q cwnd : Nat) : Nat := max 1 (shed q cwnd)
+public def shedFixed (q cwnd : Nat) : Nat := max 1 (shed q cwnd)
 
 /-- The repair removes at least one unit at every window, which is what makes a
 congested sample cost something below the divisor. -/
-theorem shed_fixed_pos (q cwnd : Nat) : 0 < shedFixed q cwnd :=
+public theorem shed_fixed_pos (q cwnd : Nat) : 0 < shedFixed q cwnd :=
   lt_of_lt_of_le (by norm_num) (le_max_left _ _)
 
 /-- The repair is faithful where the shift already bites: above the divisor it
 sheds exactly `cwnd / 8`, never more. -/
-theorem shed_fixed_eq_of_le (q cwnd : Nat) (h : cwnd / 8 ≤ q) (h2 : 1 ≤ cwnd / 8) :
+public theorem shed_fixed_eq_of_le (q cwnd : Nat) (h : cwnd / 8 ≤ q) (h2 : 1 ≤ cwnd / 8) :
     shedFixed q cwnd = cwnd / 8 := by
   unfold shedFixed
   rw [shed_eq_of_le q cwnd h]
@@ -128,7 +129,7 @@ theorem shed_fixed_eq_of_le (q cwnd : Nat) (h : cwnd / 8 ≤ q) (h2 : 1 ≤ cwnd
 
 /-- At the open window the repaired shed removes two units, matching the
 reference ratio (16/8) rather than the single unit the raw shift gives. -/
-theorem shed_fixed_at_open (q : Nat) (hq : 2 ≤ q) : shedFixed q 16 = 2 := by
+public theorem shed_fixed_at_open (q : Nat) (hq : 2 ≤ q) : shedFixed q 16 = 2 := by
   unfold shedFixed shed
   rw [shed_div_eq_eight]
   have h : min q 2 = 2 := Nat.min_eq_right hq
@@ -138,17 +139,17 @@ theorem shed_fixed_at_open (q : Nat) (hq : 2 ≤ q) : shedFixed q 16 = 2 := by
 /-! ## The pace delay (governor.ts `paceDelayMs`) -/
 
 /-- `deficitOf`: how long the drained tokens take to refill, floored. -/
-def deficitOf (deficitTokens rate : Nat) : Nat :=
+public def deficitOf (deficitTokens rate : Nat) : Nat :=
   if rate = 0 then 0 else deficitTokens / rate
 
 /-- A zero rate reports no deficit at any depth — the hole, stated. -/
-theorem deficitOf_zero_rate (d : Nat) : deficitOf d 0 = 0 := by
+public theorem deficitOf_zero_rate (d : Nat) : deficitOf d 0 = 0 := by
   unfold deficitOf
   simp
 
 /-- With a positive rate the deficit is zero exactly when the debt is under one
 token-time, which is the honest analogue of the CoDel zero rule. -/
-theorem deficitOf_zero_iff (d rate : Nat) (h : 0 < rate) :
+public theorem deficitOf_zero_iff (d rate : Nat) (h : 0 < rate) :
     deficitOf d rate = 0 ↔ d < rate := by
   unfold deficitOf
   rw [if_neg (by omega)]
@@ -162,40 +163,40 @@ theorem deficitOf_zero_iff (d rate : Nat) (h : 0 < rate) :
     exact Nat.div_eq_of_lt hlt
 
 /-- `paceDelay`: the larger of the CoDel signal and the bucket deficit, capped. -/
-def paceDelay (codel deficit : Nat) : Nat := min MAX_PACE_MS (max codel deficit)
+public def paceDelay (codel deficit : Nat) : Nat := min MAX_PACE_MS (max codel deficit)
 
 /-- No pace ever exceeds the cap. -/
-theorem paceDelay_le_cap (codel deficit : Nat) : paceDelay codel deficit ≤ MAX_PACE_MS :=
+public theorem paceDelay_le_cap (codel deficit : Nat) : paceDelay codel deficit ≤ MAX_PACE_MS :=
   Nat.min_le_left _ _
 
 /-- A clean CoDel and an empty debt pace nothing. -/
-theorem paceDelay_zero (codel deficit : Nat) (h1 : codel = 0) (h2 : deficit = 0) :
+public theorem paceDelay_zero (codel deficit : Nat) (h1 : codel = 0) (h2 : deficit = 0) :
     paceDelay codel deficit = 0 := by
   unfold paceDelay
   rw [h1, h2, Nat.max_zero]
   exact Nat.min_eq_right (Nat.zero_le MAX_PACE_MS)
 
 /-- The interactive exemption: an interactive send is charged but never delayed. -/
-def paceDelayTin (exempt : Bool) (codel deficit : Nat) : Nat :=
+public def paceDelayTin (exempt : Bool) (codel deficit : Nat) : Nat :=
   if exempt then 0 else paceDelay codel deficit
 
 /-- An exempt send never waits, whatever the codel and the debt say. -/
-theorem interactive_never_paces (codel deficit : Nat) : paceDelayTin true codel deficit = 0 := rfl
+public theorem interactive_never_paces (codel deficit : Nat) : paceDelayTin true codel deficit = 0 := by simp [paceDelayTin]
 
 /-! ## Fair share (cake.ts `fairShare`) -/
 
 /-- `fairShare`: the pool split by weight, floored. -/
-def fairShare (pool weight total : Nat) : Nat := pool * weight / total
+public def fairShare (pool weight total : Nat) : Nat := pool * weight / total
 
 /-- No flow is ever handed more than the whole pool. -/
-theorem fairShare_le_pool (pool weight total : Nat) (ht : 0 < total) (h : weight ≤ total) :
+public theorem fairShare_le_pool (pool weight total : Nat) (ht : 0 < total) (h : weight ≤ total) :
     fairShare pool weight total ≤ pool := by
   unfold fairShare
   calc pool * weight / total ≤ pool * total / total := Nat.div_le_div_right (Nat.mul_le_mul_left pool h)
     _ = pool := Nat.mul_div_cancel pool ht
 
 /-- A lone flow takes the whole pool, and not more. -/
-theorem fairShare_single (pool total : Nat) (ht : 0 < total) :
+public theorem fairShare_single (pool total : Nat) (ht : 0 < total) :
     fairShare pool total total = pool := by
   unfold fairShare
   exact Nat.mul_div_cancel pool ht

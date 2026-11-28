@@ -1,11 +1,12 @@
-import Caliber
-import CaliberActuator
-import CaliberGovernor
-import CaliberAdapter
-import CaliberCluster
-import CaliberPool
-import CaliberReport
-import CaliberProvider
+module
+public import Caliber
+public import CaliberActuator
+public import CaliberGovernor
+public import CaliberAdapter
+public import CaliberCluster
+public import CaliberPool
+public import CaliberReport
+public import CaliberProvider
 
 #print axioms CaliberGovernor.deficit_le_cap
 #print axioms CaliberGovernor.settle_deficit_le_cap

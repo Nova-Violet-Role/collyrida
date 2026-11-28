@@ -1,4 +1,5 @@
-import Mathlib
+module
+public import Mathlib
 
 /-!
 Lean cover for the Caliber CLUSTER layer: one global budget over N endpoints
@@ -27,42 +28,42 @@ slices never sum past the ceiling.
 namespace CaliberCluster
 
 /-- The pace ceiling in milliseconds (governor.ts: `MAX_PACE_MS`). -/
-def MAX_PACE_MS : Nat := 10000
+public def MAX_PACE_MS : Nat := 10000
 
 /-! ## The root bucket, shared by every scope -/
 
 /-- Refill the root, capped at its burst. -/
-def refill (tokens : Int) (elapsed rate burst : Nat) : Int :=
+public def refill (tokens : Int) (elapsed rate burst : Nat) : Int :=
   min (burst : Int) (tokens + (elapsed * rate : Nat))
 
 /-- Charge the root. Every scope calls this, so the debt is shared. -/
-def charge (tokens : Int) (cost : Nat) : Int := tokens - (cost : Int)
+public def charge (tokens : Int) (cost : Nat) : Int := tokens - (cost : Int)
 
 /-- The root's debt floor, the same derivation as the per-flow floor. -/
-def debtFloor (rate : Nat) : Int := -((MAX_PACE_MS * rate : Nat) : Int)
+public def debtFloor (rate : Nat) : Int := -((MAX_PACE_MS * rate : Nat) : Int)
 
 /-- Settle the root after one send from any scope. -/
-def settle (tokens : Int) (elapsed rate burst cost : Nat) : Int :=
+public def settle (tokens : Int) (elapsed rate burst cost : Nat) : Int :=
   max (debtFloor rate) (charge (refill tokens elapsed rate burst) cost)
 
 /-- Charging the root only ever lowers it: no scope can increase the shared
 budget by sending. This is why the ceiling cannot be evaded. -/
-theorem charge_mono (tokens : Int) (cost : Nat) : charge tokens cost ≤ tokens := by
+public theorem charge_mono (tokens : Int) (cost : Nat) : charge tokens cost ≤ tokens := by
   unfold charge
   omega
 
 /-- Every settle keeps the root above the floor, so the invariant survives any
 number of scopes charging it. -/
-theorem settle_ge_floor (tokens : Int) (elapsed rate burst cost : Nat) :
+public theorem settle_ge_floor (tokens : Int) (elapsed rate burst cost : Nat) :
     debtFloor rate ≤ settle tokens elapsed rate burst cost :=
   le_max_left _ _
 
 /-- The root's deficit, derived exactly as the per-flow deficit is. -/
-def deficitOf (tokens : Int) (rate : Nat) : Nat :=
+public def deficitOf (tokens : Int) (rate : Nat) : Nat :=
   if rate = 0 then 0 else Int.toNat (-tokens) / rate
 
 /-- A floored root reports a deficit at most the cap. -/
-theorem deficit_le_cap (tokens : Int) (rate : Nat) (hrate : 0 < rate)
+public theorem deficit_le_cap (tokens : Int) (rate : Nat) (hrate : 0 < rate)
     (hfloor : debtFloor rate ≤ tokens) : deficitOf tokens rate ≤ MAX_PACE_MS := by
   unfold deficitOf debtFloor at *
   rw [if_neg (by omega : ¬ rate = 0)]
@@ -74,7 +75,7 @@ theorem deficit_le_cap (tokens : Int) (rate : Nat) (hrate : 0 < rate)
     _ = MAX_PACE_MS := Nat.mul_div_cancel _ hrate
 
 /-- A settled root always reports a capped deficit. -/
-theorem settle_deficit_le_cap (tokens : Int) (elapsed rate burst cost : Nat) (hrate : 0 < rate) :
+public theorem settle_deficit_le_cap (tokens : Int) (elapsed rate burst cost : Nat) (hrate : 0 < rate) :
     deficitOf (settle tokens elapsed rate burst cost) rate ≤ MAX_PACE_MS :=
   deficit_le_cap _ _ hrate (settle_ge_floor _ _ _ _ _)
 
@@ -82,27 +83,27 @@ theorem settle_deficit_le_cap (tokens : Int) (elapsed rate burst cost : Nat) (hr
 
 /-- The delay a scope must observe: its own deficit AND the root's, capped. The
 `max` is the enforcement — a scope cannot leave while the root says wait. -/
-def clusterDelay (scopeDeficit rootDeficit : Nat) : Nat :=
+public def clusterDelay (scopeDeficit rootDeficit : Nat) : Nat :=
   min MAX_PACE_MS (max scopeDeficit rootDeficit)
 
 /-- The cluster delay never exceeds the cap. -/
-theorem cluster_delay_le (scopeDeficit rootDeficit : Nat) :
+public theorem cluster_delay_le (scopeDeficit rootDeficit : Nat) :
     clusterDelay scopeDeficit rootDeficit ≤ MAX_PACE_MS :=
   Nat.min_le_left _ _
 
 /-- The root's verdict is never dropped: the delay is at least the root's
 deficit, up to the cap. This is the property that makes the ceiling real. -/
-theorem cluster_delay_ge_root (scopeDeficit rootDeficit : Nat) (h : rootDeficit ≤ MAX_PACE_MS) :
+public theorem cluster_delay_ge_root (scopeDeficit rootDeficit : Nat) (h : rootDeficit ≤ MAX_PACE_MS) :
     rootDeficit ≤ clusterDelay scopeDeficit rootDeficit :=
   le_min h (le_max_right _ _)
 
 /-- And the scope's own deficit is never dropped either. -/
-theorem cluster_delay_ge_scope (scopeDeficit rootDeficit : Nat) (h : scopeDeficit ≤ MAX_PACE_MS) :
+public theorem cluster_delay_ge_scope (scopeDeficit rootDeficit : Nat) (h : scopeDeficit ≤ MAX_PACE_MS) :
     scopeDeficit ≤ clusterDelay scopeDeficit rootDeficit :=
   le_min h (le_max_left _ _)
 
 /-- Two clean signals pace nothing. -/
-theorem cluster_delay_zero (s r : Nat) (h1 : s = 0) (h2 : r = 0) : clusterDelay s r = 0 := by
+public theorem cluster_delay_zero (s r : Nat) (h1 : s = 0) (h2 : r = 0) : clusterDelay s r = 0 := by
   unfold clusterDelay
   rw [h1, h2, Nat.max_zero]
   exact Nat.min_eq_right (Nat.zero_le MAX_PACE_MS)
@@ -110,10 +111,10 @@ theorem cluster_delay_zero (s r : Nat) (h1 : s = 0) (h2 : r = 0) : clusterDelay 
 /-! ## The static split, for many processes -/
 
 /-- A scope's slice of the global budget. -/
-def split (global weight total : Nat) : Nat := global * weight / total
+public def split (global weight total : Nat) : Nat := global * weight / total
 
 /-- Integer division distributes over addition from below. -/
-theorem div_add_div_le (a b d : Nat) (hd : 0 < d) : a / d + b / d ≤ (a + b) / d := by
+public theorem div_add_div_le (a b d : Nat) (hd : 0 < d) : a / d + b / d ≤ (a + b) / d := by
   have h : (a / d + b / d) * d ≤ a + b := by
     rw [Nat.add_mul]
     exact Nat.add_le_add (Nat.div_mul_le_self a d) (Nat.div_mul_le_self b d)
@@ -122,7 +123,7 @@ theorem div_add_div_le (a b d : Nat) (hd : 0 < d) : a / d + b / d ≤ (a + b) / 
 
 /-- Generalized: the slices of a weight list sum to at most the global budget
 scaled by that list's own weight, over the total. -/
-theorem sum_split_le_div (global total : Nat) (htotal : 0 < total) :
+public theorem sum_split_le_div (global total : Nat) (htotal : 0 < total) :
     ∀ ws : List Nat,
       (ws.map (fun w => split global w total)).sum ≤ (global * ws.sum) / total := by
   intro ws
@@ -141,7 +142,7 @@ theorem sum_split_le_div (global total : Nat) (htotal : 0 < total) :
 /-- The partition law one level up: when the weights sum to the total, the scope
 slices sum to at most the global ceiling. N endpoints do not buy N times the
 budget. -/
-theorem split_sum_le_global (global total : Nat) (htotal : 0 < total) (ws : List Nat)
+public theorem split_sum_le_global (global total : Nat) (htotal : 0 < total) (ws : List Nat)
     (h : ws.sum = total) :
     (ws.map (fun w => split global w total)).sum ≤ global := by
   have hle := sum_split_le_div global total htotal ws
@@ -149,12 +150,12 @@ theorem split_sum_le_global (global total : Nat) (htotal : 0 < total) (ws : List
   exact hle
 
 /-- A lone scope takes the whole budget and no more. -/
-theorem split_single (global total : Nat) (htotal : 0 < total) : split global total total = global := by
+public theorem split_single (global total : Nat) (htotal : 0 < total) : split global total total = global := by
   unfold split
   exact Nat.mul_div_cancel global htotal
 
 /-- A slice never exceeds the whole. -/
-theorem split_le_global (global weight total : Nat) (htotal : 0 < total) (h : weight ≤ total) :
+public theorem split_le_global (global weight total : Nat) (htotal : 0 < total) (h : weight ≤ total) :
     split global weight total ≤ global := by
   unfold split
   calc global * weight / total ≤ global * total / total := Nat.div_le_div_right (Nat.mul_le_mul_left global h)

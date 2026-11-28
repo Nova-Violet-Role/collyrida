@@ -1,4 +1,5 @@
-import Mathlib
+module
+public import Mathlib
 
 noncomputable section
 
@@ -26,7 +27,7 @@ this session so much time.
 namespace CaliberPool
 
 /-- An endpoint's health as the pool tracks it. -/
-structure Endpoint where
+public structure Endpoint where
   /-- The endpoint's identity. -/
   id : Nat
   /-- Failures since the last success. -/
@@ -37,7 +38,7 @@ structure Endpoint where
 
 /-- Routing picks the endpoint with the fewest failures. Ties keep list order,
 so the choice is deterministic. -/
-def pickFrom : List Endpoint → Option Endpoint
+public def pickFrom : List Endpoint → Option Endpoint
   | [] => none
   | e :: rest =>
       match pickFrom rest with
@@ -45,16 +46,16 @@ def pickFrom : List Endpoint → Option Endpoint
       | some best => some (if e.failures ≤ best.failures then e else best)
 
 /-- The candidate set: non-demoted endpoints. -/
-def candidates (es : List Endpoint) : List Endpoint := es.filter (fun e => !e.demoted)
+public def candidates (es : List Endpoint) : List Endpoint := es.filter (fun e => !e.demoted)
 
 /-- The pool's routing decision: healthy endpoints if any, otherwise all of them
 — because refusing to route is worse than routing to a degraded endpoint. -/
-def pick (es : List Endpoint) : Option Endpoint :=
+public def pick (es : List Endpoint) : Option Endpoint :=
   if (candidates es).isEmpty then pickFrom es else pickFrom (candidates es)
 
 /-! ## Routing never invents an endpoint -/
 
-theorem pickFrom_mem : ∀ (es : List Endpoint) (e : Endpoint),
+public theorem pickFrom_mem : ∀ (es : List Endpoint) (e : Endpoint),
     pickFrom es = some e → e ∈ es
   | [], _, h => by simp [pickFrom] at h
   | x :: rest, e, h => by
@@ -73,7 +74,7 @@ theorem pickFrom_mem : ∀ (es : List Endpoint) (e : Endpoint),
           subst h
           exact List.Mem.tail _ (pickFrom_mem rest best hsome)
 
-theorem mem_of_mem_filter {es : List Endpoint} {e : Endpoint} {p : Endpoint → Bool}
+public theorem mem_of_mem_filter {es : List Endpoint} {e : Endpoint} {p : Endpoint → Bool}
     (h : e ∈ es.filter p) : e ∈ es := by
   induction es with
   | nil => simp at h
@@ -86,7 +87,7 @@ theorem mem_of_mem_filter {es : List Endpoint} {e : Endpoint} {p : Endpoint → 
       · rw [List.filter_cons_of_neg hx] at h
         exact List.Mem.tail _ (ih h)
 
-theorem pick_mem (es : List Endpoint) (e : Endpoint) (h : pick es = some e) : e ∈ es := by
+public theorem pick_mem (es : List Endpoint) (e : Endpoint) (h : pick es = some e) : e ∈ es := by
   unfold pick at h
   split at h
   · exact pickFrom_mem es e h
@@ -95,7 +96,7 @@ theorem pick_mem (es : List Endpoint) (e : Endpoint) (h : pick es = some e) : e 
 
 /-! ## Routing never runs out of places to send -/
 
-theorem pickFrom_exists : ∀ (es : List Endpoint), es ≠ [] → (pickFrom es).isSome
+public theorem pickFrom_exists : ∀ (es : List Endpoint), es ≠ [] → (pickFrom es).isSome
   | [], h => by simp at h
   | e :: rest, _ => by
       unfold pickFrom
@@ -103,12 +104,12 @@ theorem pickFrom_exists : ∀ (es : List Endpoint), es ≠ [] → (pickFrom es).
       · simp
       · simp
 
-theorem ne_nil_of_not_isEmpty {α : Type} {l : List α} (h : ¬ l.isEmpty) : l ≠ [] := by
+public theorem ne_nil_of_not_isEmpty {α : Type} {l : List α} (h : ¬ l.isEmpty) : l ≠ [] := by
   intro hl
   subst hl
   simp at h
 
-theorem pick_exists (e : Endpoint) (es : List Endpoint) : (pick (e :: es)).isSome := by
+public theorem pick_exists (e : Endpoint) (es : List Endpoint) : (pick (e :: es)).isSome := by
   unfold pick
   split
   · exact pickFrom_exists (e :: es) (by simp)
@@ -117,41 +118,41 @@ theorem pick_exists (e : Endpoint) (es : List Endpoint) : (pick (e :: es)).isSom
 
 /-- The last healthy endpoint is never demoted away: the pool still routes to it.
 This is the anti-outage guard. -/
-theorem last_healthy_survives (e : Endpoint) : (pick [e]).isSome :=
+public theorem last_healthy_survives (e : Endpoint) : (pick [e]).isSome :=
   pick_exists e []
 
 /-! ## Demotion is bounded and recoverable -/
 
 /-- A success resets the failure count and clears the demotion. -/
-def onSuccess (e : Endpoint) : Endpoint := { e with failures := 0, demoted := false }
+public def onSuccess (e : Endpoint) : Endpoint := { e with failures := 0, demoted := false }
 
-theorem onSuccess_clears (e : Endpoint) : (onSuccess e).failures = 0 := rfl
+public theorem onSuccess_clears (e : Endpoint) : (onSuccess e).failures = 0 := by simp [onSuccess]
 
-theorem onSuccess_undemotes (e : Endpoint) : (onSuccess e).demoted = false := rfl
+public theorem onSuccess_undemotes (e : Endpoint) : (onSuccess e).demoted = false := by simp [onSuccess]
 
 /-- A loss increments the count. -/
-def onLoss (e : Endpoint) : Endpoint := { e with failures := e.failures + 1 }
+public def onLoss (e : Endpoint) : Endpoint := { e with failures := e.failures + 1 }
 
-theorem onLoss_increments (e : Endpoint) : (onLoss e).failures = e.failures + 1 := rfl
+public theorem onLoss_increments (e : Endpoint) : (onLoss e).failures = e.failures + 1 := by simp [onLoss]
 
 /-- Demotion happens exactly at the threshold, never before: a single failure
 must not remove an endpoint from service. -/
-def shouldDemote (e : Endpoint) (threshold : Nat) : Bool :=
+public def shouldDemote (e : Endpoint) (threshold : Nat) : Bool :=
   decide (threshold ≤ e.failures + 1)
 
-theorem no_demote_below_threshold (e : Endpoint) (threshold : Nat)
+public theorem no_demote_below_threshold (e : Endpoint) (threshold : Nat)
     (h : e.failures + 1 < threshold) : shouldDemote e threshold = false := by
   unfold shouldDemote
   exact decide_eq_false (Nat.not_le.mpr h)
 
-theorem demote_at_threshold (e : Endpoint) (threshold : Nat)
+public theorem demote_at_threshold (e : Endpoint) (threshold : Nat)
     (h : threshold ≤ e.failures + 1) : shouldDemote e threshold = true := by
   unfold shouldDemote
   exact decide_eq_true h
 
 /-- A threshold of zero demotes on the very first loss, which is why the pool's
 configuration must never be zero. Stated so the guard has a reason. -/
-theorem threshold_zero_demotes_always (e : Endpoint) : shouldDemote e 0 = true := by
+public theorem threshold_zero_demotes_always (e : Endpoint) : shouldDemote e 0 = true := by
   unfold shouldDemote
   exact decide_eq_true (Nat.zero_le _)
 
@@ -170,21 +171,21 @@ cooldown-aware healthy set; the model has no clock, so "healthy" here is
 
 /-- The endpoints still in service. In this clock-free model that is exactly
 the candidate set `pick` already uses. -/
-abbrev healthy (es : List Endpoint) : List Endpoint := candidates es
+public abbrev healthy (es : List Endpoint) : List Endpoint := candidates es
 
 /-- Can the failing endpoint be demoted? Only when the threshold is reached
 and at least one other endpoint stays healthy. `min 1` is the same clamp the
 TypeScript constructor applies (`Math.max(1, failuresToDemote)`), so a zero
 threshold can never reach `threshold_zero_demotes_always` in production. -/
-def demoteGuard (healthyCount failures threshold : Nat) : Bool :=
+public def demoteGuard (healthyCount failures threshold : Nat) : Bool :=
   decide (2 ≤ healthyCount ∧ Nat.max 1 threshold ≤ failures + 1)
 
-theorem guard_never_last (healthyCount failures threshold : Nat)
+public theorem guard_never_last (healthyCount failures threshold : Nat)
     (h : healthyCount ≤ 1) : demoteGuard healthyCount failures threshold = false := by
   unfold demoteGuard
   exact decide_eq_false (by omega)
 
-theorem guard_allows (healthyCount failures threshold : Nat)
+public theorem guard_allows (healthyCount failures threshold : Nat)
     (hcount : 2 ≤ healthyCount) (hreach : Nat.max 1 threshold ≤ failures + 1) :
     demoteGuard healthyCount failures threshold = true := by
   unfold demoteGuard
@@ -193,7 +194,7 @@ theorem guard_allows (healthyCount failures threshold : Nat)
 /-- Applying one loss: the failure count rises either way; the demotion is
 written only when the guard allows it. An endpoint already demoted keeps its
 demotion — the guard refuses new demotions, it never undemotes. -/
-def applyLoss (es : List Endpoint) (threshold : Nat) (e : Endpoint) : Endpoint :=
+public def applyLoss (es : List Endpoint) (threshold : Nat) (e : Endpoint) : Endpoint :=
   { e with
     failures := e.failures + 1
     demoted := e.demoted || demoteGuard (healthy es).length e.failures threshold }
@@ -201,7 +202,7 @@ def applyLoss (es : List Endpoint) (threshold : Nat) (e : Endpoint) : Endpoint :
 /-- The shipped bug as a one-line function, kept so the counterexample keeps
 executing: on the last healthy endpoint the old ternary forced the demotion
 the guard exists to refuse. -/
-def applyLossBuggy (healthyCount failures threshold : Nat) (demoted : Bool) : Bool :=
+public def applyLossBuggy (healthyCount failures threshold : Nat) (demoted : Bool) : Bool :=
   let reached := decide (threshold ≤ failures + 1)
   let wouldEmpty := reached && decide (healthyCount ≤ 1)
   if wouldEmpty then true else demoted || reached
@@ -214,19 +215,19 @@ example : demoteGuard 1 0 1 = false := rfl
 
 /-- The failure count always rises, demotion or not — the observation
 `state()` reports is kept honest even when the demotion is refused. -/
-theorem applyLoss_counts (es : List Endpoint) (threshold : Nat) (e : Endpoint) :
-    (applyLoss es threshold e).failures = e.failures + 1 := rfl
+public theorem applyLoss_counts (es : List Endpoint) (threshold : Nat) (e : Endpoint) :
+    (applyLoss es threshold e).failures = e.failures + 1 := by simp [applyLoss]
 
 /-- The guard never undemotes: a demoted endpoint stays demoted through any
 later failure until a success clears it. -/
-theorem applyLoss_keeps_demoted (es : List Endpoint) (threshold : Nat) (e : Endpoint)
+public theorem applyLoss_keeps_demoted (es : List Endpoint) (threshold : Nat) (e : Endpoint)
     (h : e.demoted = true) : (applyLoss es threshold e).demoted = true := by
   unfold applyLoss
   simp [h]
 
 /-- One loss can remove at most one healthy endpoint — the failing one.
 Stated on the count the TypeScript guard reads. -/
-theorem guard_demotes_at_most_one (healthyCount failures threshold : Nat) :
+public theorem guard_demotes_at_most_one (healthyCount failures threshold : Nat) :
     healthyCount - (if demoteGuard healthyCount failures threshold then 1 else 0)
       ≥ healthyCount - 1 := by
   by_cases h : demoteGuard healthyCount failures threshold <;> simp [h] <;> omega
@@ -234,7 +235,7 @@ theorem guard_demotes_at_most_one (healthyCount failures threshold : Nat) :
 /-- The fixed law: a non-empty pool never loses its last healthy endpoint to
 one loss. Either the guard refuses and everyone stays, or it allows and at
 least two were healthy, so at least one remains. -/
-theorem guard_fixed_never_empties (healthyCount failures threshold : Nat)
+public theorem guard_fixed_never_empties (healthyCount failures threshold : Nat)
     (h : 1 ≤ healthyCount) :
     1 ≤ healthyCount - (if demoteGuard healthyCount failures threshold then 1 else 0) := by
   by_cases hg : demoteGuard healthyCount failures threshold
