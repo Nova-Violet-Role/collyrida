@@ -153,4 +153,95 @@ theorem threshold_zero_demotes_always (e : Endpoint) : shouldDemote e 0 = true :
   unfold shouldDemote
   exact decide_eq_true (Nat.zero_le _)
 
+/-! ## The last healthy endpoint is never demoted
+
+`pool.ts` v0.0.0 computed `wouldEmpty` and then demoted exactly then — the
+guard that was meant to refuse the demotion forced it. On a one-endpoint pool
+at its threshold the endpoint ends `demoted = true` and `state().healthy` is
+empty; only `pick`'s whole-pool fallback keeps traffic moving. `demoteGuard`
+below is the guard the comment promised, and `guard_fixed_never_empties` is
+the property `last_healthy_survives` actually wanted. The guard is stated on
+the healthy count, which is the number the TypeScript computes from its
+cooldown-aware healthy set; the model has no clock, so "healthy" here is
+`demoted = false`, and the cooldown return is proved by test, not here.
+-/
+
+/-- The endpoints still in service. In this clock-free model that is exactly
+the candidate set `pick` already uses. -/
+abbrev healthy (es : List Endpoint) : List Endpoint := candidates es
+
+/-- Can the failing endpoint be demoted? Only when the threshold is reached
+and at least one other endpoint stays healthy. `min 1` is the same clamp the
+TypeScript constructor applies (`Math.max(1, failuresToDemote)`), so a zero
+threshold can never reach `threshold_zero_demotes_always` in production. -/
+def demoteGuard (healthyCount failures threshold : Nat) : Bool :=
+  decide (2 ≤ healthyCount ∧ Nat.max 1 threshold ≤ failures + 1)
+
+theorem guard_never_last (healthyCount failures threshold : Nat)
+    (h : healthyCount ≤ 1) : demoteGuard healthyCount failures threshold = false := by
+  unfold demoteGuard
+  exact decide_eq_false (by omega)
+
+theorem guard_allows (healthyCount failures threshold : Nat)
+    (hcount : 2 ≤ healthyCount) (hreach : Nat.max 1 threshold ≤ failures + 1) :
+    demoteGuard healthyCount failures threshold = true := by
+  unfold demoteGuard
+  exact decide_eq_true ⟨hcount, hreach⟩
+
+/-- Applying one loss: the failure count rises either way; the demotion is
+written only when the guard allows it. An endpoint already demoted keeps its
+demotion — the guard refuses new demotions, it never undemotes. -/
+def applyLoss (es : List Endpoint) (threshold : Nat) (e : Endpoint) : Endpoint :=
+  { e with
+    failures := e.failures + 1
+    demoted := e.demoted || demoteGuard (healthy es).length e.failures threshold }
+
+/-- The shipped bug as a one-line function, kept so the counterexample keeps
+executing: on the last healthy endpoint the old ternary forced the demotion
+the guard exists to refuse. -/
+def applyLossBuggy (healthyCount failures threshold : Nat) (demoted : Bool) : Bool :=
+  let reached := decide (threshold ≤ failures + 1)
+  let wouldEmpty := reached && decide (healthyCount ≤ 1)
+  if wouldEmpty then true else demoted || reached
+
+/-- One endpoint, threshold reached: the shipped form demotes it. -/
+example : applyLossBuggy 1 0 1 false = true := rfl
+
+/-- The fixed guard refuses exactly there. -/
+example : demoteGuard 1 0 1 = false := rfl
+
+/-- The failure count always rises, demotion or not — the observation
+`state()` reports is kept honest even when the demotion is refused. -/
+theorem applyLoss_counts (es : List Endpoint) (threshold : Nat) (e : Endpoint) :
+    (applyLoss es threshold e).failures = e.failures + 1 := rfl
+
+/-- The guard never undemotes: a demoted endpoint stays demoted through any
+later failure until a success clears it. -/
+theorem applyLoss_keeps_demoted (es : List Endpoint) (threshold : Nat) (e : Endpoint)
+    (h : e.demoted = true) : (applyLoss es threshold e).demoted = true := by
+  unfold applyLoss
+  simp [h]
+
+/-- One loss can remove at most one healthy endpoint — the failing one.
+Stated on the count the TypeScript guard reads. -/
+theorem guard_demotes_at_most_one (healthyCount failures threshold : Nat) :
+    healthyCount - (if demoteGuard healthyCount failures threshold then 1 else 0)
+      ≥ healthyCount - 1 := by
+  by_cases h : demoteGuard healthyCount failures threshold <;> simp [h] <;> omega
+
+/-- The fixed law: a non-empty pool never loses its last healthy endpoint to
+one loss. Either the guard refuses and everyone stays, or it allows and at
+least two were healthy, so at least one remains. -/
+theorem guard_fixed_never_empties (healthyCount failures threshold : Nat)
+    (h : 1 ≤ healthyCount) :
+    1 ≤ healthyCount - (if demoteGuard healthyCount failures threshold then 1 else 0) := by
+  by_cases hg : demoteGuard healthyCount failures threshold
+  · have h2 : 2 ≤ healthyCount := by
+      unfold demoteGuard at hg
+      exact (of_decide_eq_true hg).1
+    simp [hg]
+    omega
+  · simp [hg]
+    omega
+
 end CaliberPool

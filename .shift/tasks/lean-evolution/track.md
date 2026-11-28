@@ -1,4 +1,4 @@
-- [open] #1 pool alignment cycle — Lean demoteGuard model + TS guard at reportLoss; test flips state().healthy to keep last endpoint
+- [done] #1 pool alignment cycle — RED 8 pass 1 fail (healthy [] vs [eu]) -> MODEL+COUNTER: applyLossBuggy 1 0 1 false = true, demoteGuard 1 0 1 = false -> PROVE: lake build CaliberPool exit 0, axioms [propext, Quot.sound] -> PORT-BACK: live pool.ts:101 diff, hash 907bd953 across live/gov/fork, Lean d51a957a lean-cover=proofs -> GREEN: pool 9/9 (incl new cooldown-regression); YELLOW: llm 78/78, opencode 13/13, dummy GREEN (governed 10/400), full lake 18272 jobs exit 0
 - [open] #2 codel hardening cycle — reject non-finite and non-positive RTT observations; Lean min invariants
 - [open] #3 stride scheduler proof or removal — decide from real usage evidence; prove share bounds or delete with proof of no call sites
 - [open] #4 config guard cycle — validate config at construction; resolveCaliberConfig clamps to safe positive values

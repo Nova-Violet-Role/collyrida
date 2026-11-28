@@ -17,11 +17,32 @@ describe("pool: failover routing", () => {
 
   test("the last healthy endpoint is never demoted away", () => {
     // Demoting the only remaining endpoint would leave nowhere to send, so the
-    // pool keeps it and reports the problem instead of refusing service.
+    // pool keeps it in service and lets the failure count report the problem.
     const pool = new EndpointPool(["https://eu"], { failuresToDemote: 1 })
     pool.reportLoss("https://eu")
     expect(pool.pick()).toBe("https://eu")
+    expect(pool.state().healthy).toContain("https://eu")
+    expect(pool.state().demoted).not.toContain("https://eu")
+  })
+
+  test("a failure on an already-out endpoint keeps its demotion (cooldown order)", () => {
+    let now = 0
+    const pool = new EndpointPool(["https://eu", "https://us"], {
+      failuresToDemote: 1,
+      cooldownMs: 1_000,
+      now: () => now,
+    })
+    pool.reportLoss("https://eu")
     expect(pool.state().demoted).toContain("https://eu")
+    now += 500
+    pool.reportLoss("https://eu")
+    expect(pool.state().demoted).toContain("https://eu")
+    now += 500
+    // 1000 ms after the FIRST demotion, 500 ms after the second report: if the
+    // second report refreshed the demotion stamp, eu is still out here.
+    expect(pool.pick()).toBe("https://us")
+    now += 501
+    expect(pool.pick()).toBe("https://eu")
   })
 
   test("success clears the failure count", () => {

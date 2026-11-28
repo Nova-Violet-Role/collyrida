@@ -105,11 +105,16 @@ export class EndpointPool {
     const reached = failures >= this.failuresToDemote
     const healthy = this.healthyIds()
     const wouldEmpty = reached && healthy.length <= 1 && healthy.includes(id)
+    // The demotion is refused when it would empty the healthy set: the failure
+    // count still rises, so `state()` reports the problem, but the endpoint
+    // stays in service. v0.0.0 forced the demotion exactly here, leaving
+    // `state().healthy` empty and `pick` standing only on its fallback.
+    // Proved: CaliberPool.guard_fixed_never_empties (proofs/CaliberPool.lean).
     this.health.set(id, {
       ...h,
       failures,
-      demoted: wouldEmpty ? true : reached,
-      demotedAtMs: wouldEmpty || reached ? this.now() : h.demotedAtMs,
+      demoted: wouldEmpty ? h.demoted : reached,
+      demotedAtMs: reached ? this.now() : h.demotedAtMs,
     })
   }
 
