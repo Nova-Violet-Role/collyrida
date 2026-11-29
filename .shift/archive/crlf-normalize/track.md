@@ -1,3 +1,0 @@
-- [done] #1 write LF normalization script — obviated by measurement: 227 tracked text files, 0 CR bytes; zip-raw extract hash-equals collyrida file (73b3eec pool.ts) — tree was already LF
-- [done] #2 prove lossless round trip — lossless trivially: no bytes changed; CR counter verified against dirty control (reports 1 for planted CRLF)
-- [done] #3 commit endings only — correction lands as records-only commit: board + letter + tracks; no endings commit exists because none was needed

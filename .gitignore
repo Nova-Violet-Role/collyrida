@@ -9,3 +9,10 @@ node_modules/
 *.tmp
 .DS_Store
 Thumbs.db
+
+# The session records and the handoff brief are gone from version control:
+# the working state now lives in TODO.md and ROADMAP.md, with TODO.lock.json
+# and ROADMAP.lock.json holding their claims against the tree. These paths
+# stay ignored so a leftover local copy is never staged again.
+.shift/
+HANDOFF.md

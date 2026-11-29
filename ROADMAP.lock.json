@@ -1,0 +1,84 @@
+{
+  "$comment": [
+    "The lock on ROADMAP.md. The plan claims things about the tree and about",
+    "the proof site; this states those claims so they can be checked instead of",
+    "believed. `node check-lock.mjs ROADMAP.lock.json` runs every check and",
+    "compares every count.",
+    "",
+    "The TODO.md lock is TODO.lock.json. The two lock different claims.",
+    "",
+    "This lock also carries the checks that must STAY true — the exports map",
+    "resolving, both suites green, the proof site building, the axiom receipt",
+    "clean. Those are the project's standing guarantees; if one of them breaks,",
+    "the plan is wrong before the work is."
+  ],
+  "paths": {
+    "README.md": true,
+    "ROADMAP.md": true,
+    "TODO.md": true,
+    "initial-prompt.md": true,
+    "Caliber-User-SDK": true,
+    "Caliber-Provider-SDK": true,
+    "Caliber-Provider-SDK/proofs/Caliber.lean": true,
+    "Caliber-Provider-SDK/proofs/CaliberActuator.lean": true,
+    "Caliber-Provider-SDK/proofs/CaliberGovernor.lean": true,
+    "Caliber-Provider-SDK/proofs/CaliberAdapter.lean": true,
+    "Caliber-Provider-SDK/proofs/CaliberCluster.lean": true,
+    "Caliber-Provider-SDK/proofs/CaliberPool.lean": true,
+    "Caliber-Provider-SDK/proofs/CaliberReport.lean": true,
+    "Caliber-Provider-SDK/proofs/CaliberProvider.lean": true,
+    "Caliber-Provider-SDK/proofs/CaliberFlow.lean": true,
+    "Caliber-Provider-SDK/proofs/AxiomAudit.lean": true,
+    "Caliber-Provider-SDK/proofs/METHOD.md": true,
+    "Caliber-Provider-SDK/proofs/lakefile.toml": true,
+    "Caliber-Provider-SDK/proofs/lean-toolchain": true,
+    "Caliber-Provider-SDK/proofs/.lake": false,
+    "docs": false,
+    "profiles": false,
+    ".github/workflows/release.yml": false,
+    "LICENSE-AGPL-3.0": false,
+    "LICENSE-EUPL-1.2": false,
+    "LICENSING.md": false
+  },
+  "counts": {
+    "the proof site's cover files": { "kind": "files-in-ext", "path": "../lean-cover", "extension": ".lean", "count": 18 },
+    "the repo's proof mirror files": { "kind": "files-in-ext", "path": "Caliber-Provider-SDK/proofs", "extension": ".lean", "count": 11 },
+    "the provider driver's suites": { "kind": "suites-in", "path": "Caliber-Provider-SDK/test", "count": 11 },
+    "the user driver's suites": { "kind": "suites-in", "path": "Caliber-User-SDK/test", "count": 9 },
+    "the user driver's figures as svg": { "kind": "files-in-ext", "path": "Caliber-User-SDK/eval/svg", "extension": ".svg", "count": 12 }
+  },
+  "checks": [
+    {
+      "label": "the provider driver imports through its own exports map",
+      "command": ["bun", "demo/caliber-exports-probe.mjs"],
+      "cwd": "Caliber-Provider-SDK",
+      "expect": "EXPORTS-OK"
+    },
+    {
+      "label": "the provider driver's suites are green",
+      "command": ["bun", "test"],
+      "cwd": "Caliber-Provider-SDK",
+      "expect": "0 fail"
+    },
+    {
+      "label": "the live tree's suites are green, with the sync and freeze controls",
+      "command": ["bun", "test", "test/caliber*.test.ts"],
+      "cwd": "../opencode-dev/packages/llm",
+      "expect": "0 fail"
+    },
+    {
+      "label": "the proof site builds",
+      "command": ["lake", "build"],
+      "cwd": "../lean-cover",
+      "expect": "Build completed successfully",
+      "timeoutMs": 1800000
+    },
+    {
+      "label": "the axiom receipt is clean",
+      "command": ["lake", "env", "lean", "AxiomAudit.lean"],
+      "cwd": "../lean-cover",
+      "expect": "depends on axioms: [propext",
+      "timeoutMs": 900000
+    }
+  ]
+}

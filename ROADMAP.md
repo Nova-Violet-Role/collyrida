@@ -963,3 +963,47 @@ build and must not move while a session runs through it. Work lands on
 **Instrument note, learned the hard way this session:** `ls` returned empty on
 three directories that `glob` showed fully populated. Every "this directory is
 empty" conclusion must be taken with `glob '**/*'`, never with `ls` alone.
+
+---
+
+## The lock on this plan
+
+`ROADMAP.lock.json` states what this plan claims about the tree and about the
+proof site, and `scripts/check-lock.mjs` checks every claim:
+
+```bash
+node scripts/check-lock.mjs ROADMAP.lock.json
+```
+
+**Paths** that must exist — both trees, every proof file in the mirror, and the
+mirror's own `.lake` that must *not* exist — **counts** that must match what is
+counted now (the proof site's Lean files, the mirror's, the suites on each
+side, the figures as SVG), and **commands** whose output must contain a known
+string: the provider driver's exports probe printing `EXPORTS-OK`, both suites
+green, the live tree's sync and freeze controls, **the proof site building**
+and **the axiom receipt being clean**.
+
+The last two are the standing guarantees: they are true of the *project* and
+not only of this document, so they are checked here rather than trusted.
+
+Exit 0 means every claim still holds. Exit 1 names each one that does not.
+
+**This plan is a snapshot of an earlier tree.** It called the provider tree a
+shell when it had a body, called the user tree's `eval/svg/` empty when it held
+twelve SVGs, and counted 35 audited theorems where the receipt has 33. The lock
+is what stops that from happening again: when a lane changes the tree, the
+lock fails and this plan is corrected.
+
+The working list's lock is `TODO.lock.json`, checked the same way. The two lock
+different claims — this one locks the plan, that one locks the list.
+
+**The checker can fail.** Flip one claim on a copy and watch it fail on that
+claim alone:
+
+```bash
+node -e 'const fs=require("fs");const j=JSON.parse(fs.readFileSync("ROADMAP.lock.json","utf8"));j.root=process.cwd();j.paths["README.md"]=false;fs.writeFileSync("ROADMAP.lock.broken.json",JSON.stringify(j,null,2))'
+node scripts/check-lock.mjs ROADMAP.lock.broken.json   # expect: FAIL path README.md
+```
+
+A copy may name its own root, so a broken copy can be pointed at the real
+tree and still fail on exactly the claim that was broken.

@@ -1,0 +1,83 @@
+{
+  "$comment": [
+    "The lock on TODO.md. Every claim the working list makes about the tree",
+    "is stated here, and `node check-lock.mjs TODO.lock.json` checks each one",
+    "against the tree. When a lane changes the tree, this fails and TODO.md is",
+    "corrected — instead of the list quietly drifting from what is there.",
+    "",
+    "Counts measured 2026-11-29. Every number here came from a command run in",
+    "that session; the checker is what keeps them true afterwards.",
+    "",
+    "The ROADMAP.md lock is ROADMAP.lock.json. The two lock different claims:",
+    "this one locks the working list, that one locks the plan."
+  ],
+  "paths": {
+    "Caliber-User-SDK": true,
+    "Caliber-Provider-SDK": true,
+    "Caliber-User-SDK/src/caliber": true,
+    "Caliber-User-SDK/src/caliber/adapter": true,
+    "Caliber-User-SDK/test": true,
+    "Caliber-User-SDK/eval": true,
+    "Caliber-User-SDK/eval/png": true,
+    "Caliber-User-SDK/eval/svg": true,
+    "Caliber-User-SDK/dist-caliber": true,
+    "Caliber-User-SDK/dist-collyrida": true,
+    "Caliber-User-SDK/caliber-freeze.json": true,
+    "Caliber-Provider-SDK/src/caliber": true,
+    "Caliber-Provider-SDK/adapter": true,
+    "Caliber-Provider-SDK/test": true,
+    "Caliber-Provider-SDK/demo": true,
+    "Caliber-Provider-SDK/dist": true,
+    "Caliber-Provider-SDK/dist/src/caliber": true,
+    "Caliber-Provider-SDK/dist/adapter": true,
+    "Caliber-Provider-SDK/proofs": true,
+    "Caliber-Provider-SDK/package.json": true,
+    "Caliber-Provider-SDK/tsconfig.build.json": true,
+    "Caliber-Provider-SDK/demo/caliber-exports-probe.mjs": true,
+    "Caliber-Provider-SDK/bun.lock": true,
+    "profiles": false,
+    "docs": false,
+    "LICENSE-AGPL-3.0": false,
+    "LICENSE-EUPL-1.2": false,
+    "LICENSING.md": false,
+    ".github/workflows/release.yml": false,
+    "Caliber-User-SDK/package.json": false,
+    "Caliber-Provider-SDK/eval": false,
+    "caliber-fork": false,
+    "caliber-governor": false
+  },
+  "counts": {
+    "user-side engine modules": { "kind": "files-in-ext", "path": "Caliber-User-SDK/src/caliber", "extension": ".ts", "count": 11 },
+    "user-side adapter bindings": { "kind": "files-in-ext", "path": "Caliber-User-SDK/src/caliber/adapter", "extension": ".ts", "count": 4 },
+    "user-side suites": { "kind": "suites-in", "path": "Caliber-User-SDK/test", "count": 9 },
+    "user-side evaluation scripts": { "kind": "files-in-ext", "path": "Caliber-User-SDK/eval", "extension": ".mjs", "count": 8 },
+    "user-side measurement files": { "kind": "files-in-ext", "path": "Caliber-User-SDK/eval", "extension": ".json", "count": 5 },
+    "user-side figures as png": { "kind": "files-in-ext", "path": "Caliber-User-SDK/eval/png", "extension": ".png", "count": 12 },
+    "user-side figures as svg": { "kind": "files-in-ext", "path": "Caliber-User-SDK/eval/svg", "extension": ".svg", "count": 12 },
+    "provider-side engine modules": { "kind": "files-in-ext", "path": "Caliber-Provider-SDK/src/caliber", "extension": ".ts", "count": 11 },
+    "provider-side adapter bindings": { "kind": "files-in-ext", "path": "Caliber-Provider-SDK/adapter", "extension": ".ts", "count": 6 },
+    "provider-side suites": { "kind": "suites-in", "path": "Caliber-Provider-SDK/test", "count": 11 },
+    "provider-side demos": { "kind": "files-in-ext", "path": "Caliber-Provider-SDK/demo", "extension": ".mjs", "count": 3 },
+    "provider-side proof files": { "kind": "files-in-ext", "path": "Caliber-Provider-SDK/proofs", "extension": ".lean", "count": 11 }
+  },
+  "checks": [
+    {
+      "label": "the provider driver imports through its own exports map",
+      "command": ["bun", "demo/caliber-exports-probe.mjs"],
+      "cwd": "Caliber-Provider-SDK",
+      "expect": "EXPORTS-OK"
+    },
+    {
+      "label": "the provider driver's suites are green",
+      "command": ["bun", "test"],
+      "cwd": "Caliber-Provider-SDK",
+      "expect": "0 fail"
+    },
+    {
+      "label": "the live tree's suites are green, with the sync and freeze controls",
+      "command": ["bun", "test", "test/caliber*.test.ts"],
+      "cwd": "../opencode-dev/packages/llm",
+      "expect": "0 fail"
+    }
+  ]
+}

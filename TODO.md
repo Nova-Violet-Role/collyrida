@@ -355,3 +355,42 @@ file sits in the tree without a recorded reason.
 - **UTF-8, LF, no BOM, no control bytes.** Verify after every write.
 - **Nothing is pushed and nothing is enabled on GitHub** without an explicit go
   in the moment.
+
+---
+
+## The lock on this list
+
+`TODO.lock.json` states what this list claims about the tree, and
+`scripts/check-lock.mjs` checks every claim:
+
+```bash
+node scripts/check-lock.mjs TODO.lock.json
+```
+
+It checks three kinds of claim: **paths** that must exist (and paths that must
+not), **counts** that must match what is counted now (suites per side, engine
+modules, figures as PNG and as SVG, proof files), and **commands** whose output
+must contain a known string (the exports probe printing `EXPORTS-OK`, both
+suites green, the live tree's sync and freeze controls).
+
+Exit 0 means every claim still holds. Exit 1 names each one that does not.
+
+**When a lane changes the tree, the lock fails and this list is corrected** —
+instead of the list quietly drifting from what is there. That is the whole
+point of the lock: a working list that lies about the tree is worse than no
+list, because it sends the next session after work that is already done.
+
+The plan's own lock is `ROADMAP.lock.json`, checked the same way, and it also
+carries the standing guarantees — the proof site builds, the axiom receipt is
+clean — because those are true of the *project* and not only of the list.
+
+**The checker can fail.** Before trusting a green result, flip one claim on a
+copy and watch it fail on that claim alone:
+
+```bash
+node -e 'const fs=require("fs");const j=JSON.parse(fs.readFileSync("TODO.lock.json","utf8"));j.root=process.cwd();j.paths["Caliber-User-SDK"]=false;fs.writeFileSync("TODO.lock.broken.json",JSON.stringify(j,null,2))'
+node scripts/check-lock.mjs TODO.lock.broken.json   # expect: FAIL path Caliber-User-SDK
+```
+
+A copy may name its own root, so a broken copy can be pointed at the real
+tree and still fail on exactly the claim that was broken.
