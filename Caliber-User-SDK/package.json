@@ -1,0 +1,34 @@
+{
+  "name": "caliber-user-sdk",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The user driver of Collyrida: a client library that paces the user's own outgoing requests. A faithful YeAH + CAKE + CoDel port with the AI SDK adapter seam and the measurement that says what it delivers.",
+  "scripts": {
+    "test": "bun test",
+    "build:collyrida": "tsgo -p tsconfig.collyrida.json",
+    "build:caliber": "tsgo -p tsconfig.caliber.json",
+    "eval": "bun eval/caliber-eval-adapters.mjs"
+  },
+  "dependencies": {
+    "effect": "4.0.0-beta.83"
+  },
+  "peerDependencies": {
+    "@ai-sdk/openai": "*",
+    "@ai-sdk/openai-compatible": "*"
+  },
+  "peerDependenciesMeta": {
+    "@ai-sdk/openai": {
+      "optional": true
+    },
+    "@ai-sdk/openai-compatible": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@ai-sdk/openai": "3.0.88",
+    "@ai-sdk/openai-compatible": "2.0.41",
+    "@types/node": "24.12.2",
+    "@typescript/native-preview": "*"
+  }
+}

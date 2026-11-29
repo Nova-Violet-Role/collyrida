@@ -47,7 +47,9 @@
     "build": "tsgo -p tsconfig.build.json",
     "test": "bun test",
     "demo": "bun demo/dummy-caliber.mjs",
-    "bench": "bun demo/bench-head-to-head.mjs"
+    "bench": "bun demo/bench-head-to-head.mjs",
+    "probe:exports": "bun demo/caliber-exports-probe.mjs",
+    "probe:outside": "bun demo/outside-probe.mjs ."
   },
   "peerDependencies": {
     "@ai-sdk/openai": "*",

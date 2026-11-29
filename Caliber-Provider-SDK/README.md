@@ -524,12 +524,29 @@ exports map and prints `EXPORTS-OK` — not by reading the map and assuming:
 bun demo/caliber-exports-probe.mjs
 ```
 
+**And verified from outside**, which is the stronger claim: a probe that
+installs the package into a clean consumer and imports every entry by
+**package name**, so the package's own `exports` field decides what resolves:
+
+```bash
+bun demo/outside-probe.mjs .
+# OUTSIDE-PROBE-OK
+```
+
+A package whose files all load can still be unimportable, because the map is
+what a consumer's resolver reads. That probe reads the map the way a consumer
+does — by name — so it proves the map, not the files.
+
 **One dependency, and it is a beta.** The engine is built on Effect 4, and the
 package pins `effect@4.0.0-beta.83` — the same build the opencode tree runs, so
 both ends of the pipe share one Effect. Effect 3 cannot run this engine: it has
 no `Context.Service`, which is what the service tag is built from, and every
 entry point throws on load under it. If you vendor this into a stack that must
 stay on Effect 3, the service layer is the part that has to move.
+
+The axis between the two drivers — what this one decides, what the user's
+decides, and the nesting rule that joins them — is stated once, in
+[`docs/the-two-drivers.md`](../docs/the-two-drivers.md).
 
 ## Measured caveats
 

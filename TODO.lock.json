@@ -36,12 +36,12 @@
     "Caliber-Provider-SDK/demo/caliber-exports-probe.mjs": true,
     "Caliber-Provider-SDK/bun.lock": true,
     "profiles": false,
-    "docs": false,
+    "docs/the-two-drivers.md": true,
     "LICENSE-AGPL-3.0": false,
     "LICENSE-EUPL-1.2": false,
     "LICENSING.md": false,
     ".github/workflows/release.yml": false,
-    "Caliber-User-SDK/package.json": false,
+    "Caliber-User-SDK/package.json": true,
     "Caliber-Provider-SDK/eval": false,
     "caliber-fork": false,
     "caliber-governor": false
@@ -57,7 +57,7 @@
     "provider-side engine modules": { "kind": "files-in-ext", "path": "Caliber-Provider-SDK/src/caliber", "extension": ".ts", "count": 11 },
     "provider-side adapter bindings": { "kind": "files-in-ext", "path": "Caliber-Provider-SDK/adapter", "extension": ".ts", "count": 6 },
     "provider-side suites": { "kind": "suites-in", "path": "Caliber-Provider-SDK/test", "count": 11 },
-    "provider-side demos": { "kind": "files-in-ext", "path": "Caliber-Provider-SDK/demo", "extension": ".mjs", "count": 3 },
+    "provider-side demos": { "kind": "files-in-ext", "path": "Caliber-Provider-SDK/demo", "extension": ".mjs", "count": 4 },
     "provider-side proof files": { "kind": "files-in-ext", "path": "Caliber-Provider-SDK/proofs", "extension": ".lean", "count": 11 }
   },
   "checks": [
@@ -66,6 +66,18 @@
       "command": ["bun", "demo/caliber-exports-probe.mjs"],
       "cwd": "Caliber-Provider-SDK",
       "expect": "EXPORTS-OK"
+    },
+    {
+      "label": "the provider driver imports by package name, from a clean consumer",
+      "command": ["bun", "demo/outside-probe.mjs", "."],
+      "cwd": "Caliber-Provider-SDK",
+      "expect": "OUTSIDE-PROBE-OK"
+    },
+    {
+      "label": "the user driver's suites are green, in the tree itself",
+      "command": ["bun", "test"],
+      "cwd": "Caliber-User-SDK",
+      "expect": "0 fail"
     },
     {
       "label": "the provider driver's suites are green",

@@ -46,6 +46,10 @@ Underneath: the seam, the factory, two bindings, one tsconfig, the compiled
 output the provider loader imports — and the evaluation that says what it
 delivers.
 
+The axis between the two drivers — what this one decides, what the provider's
+decides, and the nesting rule that joins them — is stated once, in
+[`docs/the-two-drivers.md`](../docs/the-two-drivers.md).
+
 ## The loader contract
 
 `packages/opencode/src/provider/provider.ts` does exactly this:
