@@ -85,14 +85,16 @@
     "caliber-freeze",
     "caliber-live-sync",
     "caliber-presets",
-    "caliber-profiles"
+    "caliber-profiles",
+    "caliber-surface"
   ],
   "repoCheckReasons": {
     "caliber-build-complete": "reads the provider driver's dist as well as this one, so it is false inside a copy that ships only this driver",
     "caliber-freeze": "reads dist-caliber, the old era build, which is excluded from this artifact",
     "caliber-live-sync": "compares this tree against the live testing room at an absolute path on the development machine",
     "caliber-presets": "validates the presets against the linked build's .d.ts at an absolute path on the development machine, which is the authority for what the engine accepts",
-    "caliber-profiles": "reads the repository's profiles/ directory, which sits above both drivers and does not travel with either"
+    "caliber-profiles": "reads the repository's profiles/ directory, which sits above both drivers and does not travel with either",
+    "caliber-surface": "validates the declared surface against the linked build's .d.ts at an absolute path on the development machine"
   },
   "defaults": {
     "sustainableTokensPerMin": 60000,
@@ -274,5 +276,80 @@
         "maxWindow": 16
       }
     }
-  ]
+  ],
+  "surface": {
+    "control": [
+      "CoDel",
+      "Welford",
+      "FlowQueue",
+      "observeStream"
+    ],
+    "money": [
+      "fairShare",
+      "shareOf",
+      "weightOf",
+      "depthOf",
+      "servedFlows",
+      "StrideScheduler",
+      "TIN_WEIGHT",
+      "TIN_MAX_DEPTH"
+    ],
+    "congestion": [
+      "YeahLaw",
+      "YEAH"
+    ],
+    "plumbing": [
+      "Governor",
+      "Cluster",
+      "EndpointPool",
+      "snapshot",
+      "renderPrometheus",
+      "Service",
+      "layer",
+      "layerWith",
+      "defaultLayer",
+      "caliberService",
+      "resetCaliberService",
+      "resolveCaliberConfig",
+      "createCaliber",
+      "createCaliberProvider",
+      "createCaliberCompatibleProvider",
+      "withCaliber",
+      "governedModel",
+      "governedModelFor",
+      "caliberFetch",
+      "nestEnvelope",
+      "patienceOf",
+      "TIN_HEADER",
+      "FLOW_HEADER",
+      "MODEL_SCOPE",
+      "RETRYABLE_STATUS",
+      "DEFAULT_CALIBER_CONFIG",
+      "TUNING_DERIVATION"
+    ],
+    "options": {
+      "CaliberOptions": [
+        "tin",
+        "flow",
+        "classify"
+      ],
+      "CaliberProviderOptions": [
+        "tin",
+        "flow",
+        "classify",
+        "name",
+        "upstream",
+        "onStream",
+        "collect",
+        "envelope"
+      ],
+      "CaliberEnvelope": [
+        "budgetTokensPerMin",
+        "burstAllowanceTokens",
+        "patienceMs",
+        "deferWhenCapped",
+        "weights"
+      ]
+    }
+  }
 }

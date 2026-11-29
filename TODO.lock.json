@@ -53,14 +53,14 @@
   "counts": {
     "user-side engine modules": { "kind": "files-in-ext", "path": "Caliber-User-SDK/src/caliber", "extension": ".ts", "count": 13 },
     "user-side adapter bindings": { "kind": "files-in-ext", "path": "Caliber-User-SDK/src/caliber/adapter", "extension": ".ts", "count": 4 },
-    "user-side suites": { "kind": "suites-in", "path": "Caliber-User-SDK/test", "count": 24 },
+    "user-side suites": { "kind": "suites-in", "path": "Caliber-User-SDK/test", "count": 25 },
     "user-side evaluation scripts": { "kind": "files-in-ext", "path": "Caliber-User-SDK/eval", "extension": ".mjs", "count": 16 },
     "user-side measurement files": { "kind": "files-in-ext", "path": "Caliber-User-SDK/eval", "extension": ".json", "count": 5 },
     "user-side figures as png": { "kind": "files-in-ext", "path": "Caliber-User-SDK/eval/png", "extension": ".png", "count": 12 },
     "user-side figures as svg": { "kind": "files-in-ext", "path": "Caliber-User-SDK/eval/svg", "extension": ".svg", "count": 12 },
     "provider-side engine modules": { "kind": "files-in-ext", "path": "Caliber-Provider-SDK/src/caliber", "extension": ".ts", "count": 13 },
     "provider-side adapter bindings": { "kind": "files-in-ext", "path": "Caliber-Provider-SDK/adapter", "extension": ".ts", "count": 6 },
-    "provider-side suites": { "kind": "suites-in", "path": "Caliber-Provider-SDK/test", "count": 12 },
+    "provider-side suites": { "kind": "suites-in", "path": "Caliber-Provider-SDK/test", "count": 14 },
     "provider-side demos": { "kind": "files-in-ext", "path": "Caliber-Provider-SDK/demo", "extension": ".mjs", "count": 4 },
     "provider-side proof files": { "kind": "files-in-ext", "path": "Caliber-Provider-SDK/proofs", "extension": ".lean", "count": 20 }
   },

@@ -72,6 +72,8 @@
     "metrics",
     "pool",
     "provider",
+    "provider-raw",
+    "provider-surface",
     "report"
   ],
   "repoChecks": [
@@ -85,6 +87,7 @@
     "burstAllowanceTokens": 20000,
     "targetLatencyMs": 2000,
     "codelSigmaMultiple": 3,
+    "maxWindow": 16,
     "toolSizing": false,
     "interactiveNeverPaced": true,
     "window": "these six values are the window: the edges a user steers inside, not settings"
@@ -92,5 +95,96 @@
   "notes": [
     "The engine set is identical to the user profile's by design. The two drivers are one SDK; a difference here would make them two products that happen to look alike.",
     "proofs/ is a mirror of the proof site and is never a build site. A .lake under it means someone built the copy, which is how a copy starts disagreeing with its source."
-  ]
+  ],
+  "surface": {
+    "control": [
+      "CoDel",
+      "Welford",
+      "FlowQueue",
+      "observeStream"
+    ],
+    "money": [
+      "fairShare",
+      "shareOf",
+      "weightOf",
+      "depthOf",
+      "servedFlows",
+      "StrideScheduler",
+      "TIN_WEIGHT",
+      "TIN_MAX_DEPTH"
+    ],
+    "congestion": [
+      "YeahLaw",
+      "YEAH"
+    ],
+    "plumbing": [
+      "Governor",
+      "Cluster",
+      "EndpointPool",
+      "snapshot",
+      "renderPrometheus",
+      "Service",
+      "layer",
+      "layerWith",
+      "defaultLayer",
+      "caliberService",
+      "resetCaliberService",
+      "resolveCaliberConfig",
+      "createCaliber",
+      "createCaliberProvider",
+      "createCaliberCompatibleProvider",
+      "withCaliber",
+      "governedModel",
+      "governedModelFor",
+      "caliberFetch",
+      "caliberProvider",
+      "caliberCompatibleProvider",
+      "governedProvider",
+      "governedCompatibleProvider",
+      "nestEnvelope",
+      "patienceOf",
+      "TIN_HEADER",
+      "FLOW_HEADER",
+      "MODEL_SCOPE",
+      "RETRYABLE_STATUS",
+      "DEFAULT_CALIBER_CONFIG",
+      "TUNING_DERIVATION"
+    ],
+    "options": {
+      "CaliberOptions": [
+        "tin",
+        "flow",
+        "classify"
+      ],
+      "CaliberProviderOptions": [
+        "tin",
+        "flow",
+        "classify",
+        "name",
+        "upstream",
+        "onStream",
+        "collect",
+        "envelope"
+      ],
+      "CaliberEnvelope": [
+        "budgetTokensPerMin",
+        "burstAllowanceTokens",
+        "patienceMs",
+        "deferWhenCapped",
+        "weights"
+      ]
+    }
+  },
+  "raw": {
+    "apiKey": "The credential the upstream SDK authenticates with. Caliber never reads it and never logs it; it is forwarded as given.",
+    "baseURL": "Where the upstream SDK sends its requests. A provider points this at its own gateway or at an aggregator.",
+    "headers": "Extra request headers the upstream SDK attaches. Used for routing, tenancy or an organisation id.",
+    "defaultHeaders": "Headers the upstream SDK applies to every request it builds, before any per-call override.",
+    "defaultQuery": "Query parameters appended to every request URL, which some gateways require for routing or billing.",
+    "organization": "The organisation id some providers require on every request for billing attribution.",
+    "project": "The project id some providers require, which scopes usage reporting and rate limits.",
+    "model": "The model id the provider's own default resolves to when a caller does not name one.",
+    "compatibility": "The compatibility mode flag some upstream factories read to choose a wire dialect.",
+    "fetch": "The caller's own fetch. It is forwarded but COMPOSED, not passed through: the governed fetch is installed and the caller's runs above it, so the two are one function and not the caller's original."
+  }
 }
