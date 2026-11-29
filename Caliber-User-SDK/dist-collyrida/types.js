@@ -36,8 +36,34 @@ export const DEFAULT_CALIBER_CONFIG = {
     sustainableTokensPerMin: 60_000,
     burstAllowanceTokens: 20_000,
     targetLatencyMs: 2_000,
-    codelIntervalSamples: 32,
+    codelSigmaMultiple: 3,
     toolSizing: false,
     interactiveNeverPaced: true,
+};
+export const TUNING_DERIVATION = {
+    sustainableTokensPerMin: {
+        source: "measured",
+        note: "eval/README.md §3-4: the measured turn is 604 tokens (eval-billing.json); 60 000 tpm sustains one such turn per ~0.6 s and held time-to-first-byte to 3 864 ms while cost stayed within the model's own variance ($0.0001180 against unpaced $0.0001364). Proved floor: CaliberActuator.effectiveRate_pos.",
+    },
+    burstAllowanceTokens: {
+        source: "measured",
+        note: "eval/README.md: one third of the 60 000 tpm budget, about 33 measured 604-token turns (20 000 / 604) of headroom before pacing engages. Proved ceiling: CaliberGovernor.bucket_le_burst, the bucket never holds more than the burst.",
+    },
+    targetLatencyMs: {
+        source: "proved",
+        note: "A cap, not a target: the target is clamp(3 * jitter, 50, this). CaliberWelford.variance_nonneg proves the spread is always real; test/caliber-codel-target.test.ts measures a clean link at 50 ms and a noisy one wider, never past the cap.",
+    },
+    codelSigmaMultiple: {
+        source: "proved",
+        note: "How many sigmas of measured spread count as queueing: 3, the rule test/caliber-codel-target.test.ts proves, backed by CaliberWelford.m2_nonneg. This field was mis-wired as the old 32-sample interval, so production ran 32 sigmas while the test proved 3.",
+    },
+    toolSizing: {
+        source: "unmeasured",
+        note: "No measurement exists anywhere in the tree (only the config plumbing and service.ts sizingEnabled). It stays false precisely because nothing measured it; turning it on would be a guess.",
+    },
+    interactiveNeverPaced: {
+        source: "proved",
+        note: "CaliberActuator.interactive_never_paces: an exempt send never waits, whatever the codel and the debt say.",
+    },
 };
 //# sourceMappingURL=types.js.map

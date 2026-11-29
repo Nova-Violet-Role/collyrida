@@ -4,15 +4,16 @@
     "module": "ESNext",
     "moduleResolution": "bundler",
     "lib": ["ESNext", "DOM", "DOM.Iterable"],
+    "types": ["node"],
     "strict": true,
     "noUncheckedIndexedAccess": false,
     "declaration": true,
     "sourceMap": true,
     "outDir": "dist-collyrida",
-    "rootDir": "src/collyrida",
+    "rootDir": "src/caliber",
     "skipLibCheck": true,
     "verbatimModuleSyntax": true
   },
-  "include": ["src/collyrida/adapter/**/*.ts", "src/collyrida/*.ts"],
+  "include": ["src/caliber/adapter/**/*.ts", "src/caliber/*.ts"],
   "exclude": ["node_modules", "dist-caliber", "dist-collyrida", "test"]
 }

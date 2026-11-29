@@ -267,6 +267,24 @@ noisy one.
 **Closes when:** both zips build from one tree by profile, each unpacks clean,
 each carries byte counts and sha256.
 
+**One blocker cleared 2026-11-29.** The user tree could not build at all: its
+`tsconfig.collyrida.json` declared `rootDir: "src/collyrida"` and included
+`src/collyrida/**`, while the repository holds `src/caliber` — so
+`build:collyrida` failed on a missing root before compiling anything, and the
+shipped build in `dist-collyrida` was **11 modules against the source's 13**:
+`welford.js` and `envelope.js` were absent, and with them the derived CoDel
+target and the user's envelope. The config now names `src/caliber`, and
+`types: ["node"]` was added — the same declaration the provider's
+`tsconfig.build.json` already carried — because the engine reads `process.env`.
+Measured after: `bunx tsgo -p tsconfig.collyrida.json` exit 0 with no
+diagnostics, 13 modules in the build, `codelSigmaMultiple` and `nestEnvelope`
+present in the built output. The rebuilt `.js` is **byte-identical to the live
+testing room** (`opencode-dev/packages/llm/dist-collyrida`, all 17 files); only
+source maps and three `.d.ts` differ, and those differ solely in `| undefined`
+on optional parameters and one alias expansion, so the runtime a user meets is
+the one measured there. Still standing from this lane: the repository has no
+freeze-manifest writer, so its lock can only be copied from the live tree.
+
 ---
 
 ## Lane 7 — Measure both sides, draw both sides

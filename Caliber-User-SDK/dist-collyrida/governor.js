@@ -1,5 +1,6 @@
 import { CoDel } from "./codel";
 import { fairShare } from "./cake";
+import { patienceOf, nestEnvelope } from "./envelope";
 import { YeahLaw } from "./yeah";
 const MAX_PACE_MS = 10_000;
 /** How long a quiet flow keeps its share before the others reclaim it. */
@@ -28,16 +29,32 @@ export class Governor {
     entries = new Map();
     buckets = new Map();
     flows = new Map();
-    constructor(cfg, now = Date.now) {
+    /** The fence, nested with the user's own envelope. An envelope can only
+     * tighten: `nest_le_fence` and `nest_of_user_exceeds` in
+     * `lean-cover/CaliberEnvelope.lean`. */
+    effective;
+    /** The user's patience nested inside the hard cap, so it can only shorten a
+     * wait. `patience_never_increases`, same file. */
+    patienceMs;
+    /** The user's own class weights, when declared. `CaliberWeights` proves the
+     * clamped weight is never negative and a zero total yields a zero share. */
+    weights;
+    /** The other half of patience: a capped send is not sent at all. */
+    deferWhenCapped = false;
+    constructor(cfg, now = Date.now, envelope) {
         this.cfg = cfg;
         this.now = now;
+        this.effective = nestEnvelope(cfg, envelope);
+        this.patienceMs = patienceOf(envelope, MAX_PACE_MS);
+        this.weights = envelope?.weights;
+        this.deferWhenCapped = envelope?.deferWhenCapped === true;
     }
     entry(scope) {
         let e = this.entries.get(scope);
         if (!e) {
             e = {
                 law: new YeahLaw(),
-                codel: new CoDel(this.cfg.targetLatencyMs, this.cfg.codelIntervalSamples),
+                codel: new CoDel(this.cfg.targetLatencyMs, this.cfg.codelSigmaMultiple),
                 lastRttMs: 0,
                 pacedCount: 0,
                 lossCount: 0,
@@ -91,7 +108,7 @@ export class Governor {
         const flows = this.activeFlows(scope).map(([id, state]) => ({ id, tin: state.tin }));
         if (!flows.some((f) => f.id === flow))
             flows.push({ id: flow, tin });
-        const share = fairShare(flows, this.cfg).get(flow);
+        const share = fairShare(flows, this.effective, this.weights).get(flow);
         return share ?? { sustainable: 0, burst: 0 };
     }
     bucket(scope, flow, burst) {
@@ -123,6 +140,11 @@ export class Governor {
         const now = this.now();
         bucket.tokens = Math.min(share.burst, bucket.tokens + Math.max(0, now - bucket.lastRefillMs) * rate);
         bucket.lastRefillMs = now;
+        // The bucket's structural floor, exactly as `CaliberGovernor.debtFloor`
+        // proves it: the debt is floored at what the HARD cap can repay, not at what
+        // the user's patience allows. Patience caps the WAIT; it must not silently
+        // change how deep the bucket may go, or the proof would stop describing the
+        // code and deferral could never fire.
         const debtFloor = -MAX_PACE_MS * rate;
         bucket.tokens = Math.max(debtFloor, bucket.tokens - Math.max(0, costTokens));
         return bucket.tokens < 0 && rate > 0 ? Math.floor(-bucket.tokens / rate) : 0;
@@ -135,6 +157,21 @@ export class Governor {
      * long.
      */
     paceDelayMs(scope, tin, costTokens = 0, flow = "") {
+        return this.pace(scope, tin, costTokens, flow).cappedMs;
+    }
+    /**
+     * Delay this send, and say whether it should go out at all.
+     *
+     * The uncapped delay is what the bucket and CoDel ask for; patience caps it.
+     * Deferral is the other half of patience: when the uncapped delay exceeds
+     * patience AND the user asked for deferral, the send does not happen.
+     *
+     * The law is narrow on purpose — deferral only ever removes a send that was
+     * ALREADY being capped, so it cannot touch a send that fits inside patience.
+     * Proved in `lean-cover/CaliberDefer.lean`: `defer_preserves_fitting`,
+     * `deferred_implies_capped`, `sent_delay_le_patience`, `defer_never_lengthens`.
+     */
+    pace(scope, tin, costTokens = 0, flow = "") {
         const e = this.entry(scope);
         const state = this.touchFlow(scope, flow, tin);
         const share = this.shareOf(scope, flow, tin);
@@ -142,13 +179,16 @@ export class Governor {
         const deficit = this.drain(scope, flow, share, cost);
         e.chargedTokens += cost;
         state.pendingTokens = (state.pendingTokens ?? 0) + cost;
-        if (tin === "interactive" && this.cfg.interactiveNeverPaced)
-            return 0;
+        if (tin === "interactive" && this.cfg.interactiveNeverPaced) {
+            return { delayMs: 0, cappedMs: 0, deferred: false };
+        }
         const codel = e.lastRttMs > 0 ? e.codel.paceDelayMs(e.lastRttMs) : 0;
-        const delay = Math.min(MAX_PACE_MS, Math.max(codel, deficit));
-        if (delay > 0)
+        const uncapped = Math.max(codel, deficit);
+        const cappedMs = Math.min(this.patienceMs, uncapped);
+        const deferred = this.deferWhenCapped && uncapped > this.patienceMs;
+        if (cappedMs > 0)
             e.pacedCount += 1;
-        return delay;
+        return { delayMs: deferred ? 0 : cappedMs, cappedMs, deferred };
     }
     /**
      * Settle a turn against the provider's bill.
@@ -196,7 +236,7 @@ export class Governor {
             lastRttMs: e.lastRttMs,
             pacedCount: e.pacedCount,
             lossCount: e.lossCount,
-            flowRatePerMin: e.law.rateFor(this.cfg.sustainableTokensPerMin),
+            flowRatePerMin: e.law.rateFor(this.effective.sustainableTokensPerMin),
             chargedTokens: e.chargedTokens,
         };
     }

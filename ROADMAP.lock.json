@@ -49,7 +49,7 @@
     "the proof site's cover files": { "kind": "files-in-ext", "path": "../lean-cover", "extension": ".lean", "count": 30 },
     "the repo's proof mirror files": { "kind": "files-in-ext", "path": "Caliber-Provider-SDK/proofs", "extension": ".lean", "count": 20 },
     "the provider driver's suites": { "kind": "suites-in", "path": "Caliber-Provider-SDK/test", "count": 12 },
-    "the user driver's suites": { "kind": "suites-in", "path": "Caliber-User-SDK/test", "count": 20 },
+    "the user driver's suites": { "kind": "suites-in", "path": "Caliber-User-SDK/test", "count": 21 },
     "the user driver's figures as svg": { "kind": "files-in-ext", "path": "Caliber-User-SDK/eval/svg", "extension": ".svg", "count": 12 }
   },
   "checks": [
