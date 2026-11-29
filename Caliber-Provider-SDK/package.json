@@ -1,0 +1,73 @@
+{
+  "name": "caliber-provider-sdk",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The provider driver of Collyrida: a server library that bounds every token arriving through a provider. A faithful YeAH + CAKE + CoDel port with a fleet ceiling, failover routing and a scrapeable report.",
+  "types": "./dist/src/caliber/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/src/caliber/index.d.ts",
+      "import": "./dist/src/caliber/index.js"
+    },
+    "./adapter": {
+      "types": "./dist/adapter/caliber-adapter.d.ts",
+      "import": "./dist/adapter/caliber-adapter.js"
+    },
+    "./adapter/openai": {
+      "types": "./dist/adapter/openai.d.ts",
+      "import": "./dist/adapter/openai.js"
+    },
+    "./adapter/openai-compatible": {
+      "types": "./dist/adapter/openai-compatible.d.ts",
+      "import": "./dist/adapter/openai-compatible.js"
+    },
+    "./adapter/provider": {
+      "types": "./dist/adapter/provider.d.ts",
+      "import": "./dist/adapter/provider.js"
+    },
+    "./adapter/provider-openai": {
+      "types": "./dist/adapter/provider-openai.d.ts",
+      "import": "./dist/adapter/provider-openai.js"
+    },
+    "./adapter/provider-openai-compatible": {
+      "types": "./dist/adapter/provider-openai-compatible.d.ts",
+      "import": "./dist/adapter/provider-openai-compatible.js"
+    }
+  },
+  "files": [
+    "dist",
+    "src",
+    "adapter",
+    "proofs",
+    "demo",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsgo -p tsconfig.build.json",
+    "test": "bun test",
+    "demo": "bun demo/dummy-caliber.mjs",
+    "bench": "bun demo/bench-head-to-head.mjs"
+  },
+  "peerDependencies": {
+    "@ai-sdk/openai": "*",
+    "@ai-sdk/openai-compatible": "*"
+  },
+  "peerDependenciesMeta": {
+    "@ai-sdk/openai": {
+      "optional": true
+    },
+    "@ai-sdk/openai-compatible": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "effect": "4.0.0-beta.83"
+  },
+  "devDependencies": {
+    "@ai-sdk/openai": "3.0.88",
+    "@ai-sdk/openai-compatible": "2.0.41",
+    "@types/node": "24.12.2",
+    "@typescript/native-preview": "*"
+  }
+}
