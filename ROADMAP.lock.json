@@ -16,6 +16,7 @@
     "README.md": true,
     "ROADMAP.md": true,
     "TODO.md": true,
+    "RECAP.md": true,
     "initial-prompt.md": true,
     "Caliber-User-SDK": true,
     "Caliber-Provider-SDK": true,

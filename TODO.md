@@ -7,10 +7,19 @@ Legend: `[ ]` open · `[~]` in progress · `[x]` done · `[!]` blocked
 
 ---
 
-## Resume here — 2026-11-29 handover
+## Resume here — 2026-11-30 handover
 
 **Take `[3.3]` next.** It is the first item that is neither done nor blocked on the
-partner. `[3.2]` closed 2026-11-29; the tuning block exists with derived values.
+partner, and it is the one the money claim rests on. The instrument is fixed and
+proved; the run has never happened. It needs `127.0.0.1:8317` listening —
+measured down at handover.
+
+**Everything else that closed on 2026-11-30:** `[6.1]`–`[6.3]` (both profiles as
+data, both artifacts built and unpacked with their own suites green), `[10.1]`
+(the receipt now covers 129 theorems), and three items that were not on this list
+and are now done — twelve presets across three families, both profiles' declared
+surfaces, and the provider's raw channel. They are recorded in `ROADMAP.md` under
+*The user's three families, and the twelve presets*.
 
 **Do not trust this list over the tree.** The two locks are the authority:
 
@@ -214,6 +223,50 @@ and one operation is missing outright: the user's own envelope.
 
 - [x] **`[4.4]` One fragment at a time**, Lean4-agile lights each.
       Smallest integer core first.
+
+---
+
+## Lane 4's continuation — twelve presets, four per family
+
+A surface is not a controller. `[4.1]`–`[4.4]` gave the user every operation; they
+still had to wire 41 exports by hand. This is what a user picks up instead.
+
+- [x] **`[4.5]` Four presets per family, named for the axis.** Control (speed):
+  `speed-immediate` / `speed-brisk` / `speed-steady` / `speed-patient`. Money
+  (flow): `cost-major-low` / `cost-low` / `cost-mid` / `cost-normal`. Congestion
+  (shape): `shape-tight` / `shape-narrow` / `shape-balanced` / `shape-full`.
+  Every config and envelope key is validated against the real types read from the
+  linked build, so a preset cannot name a field the engine does not have.
+  Measured on the real `Governor`, each family moving only its own axis:
+  control maxDelay `0 → 147 → 3000 → 10000 ms`; money spent
+  `3 624 → 8 456 → 72 480 → 324 480`; congestion peakCwnd `2 → 4 → 8 → 16`
+  with refusals `0 → 21`. Probe: `eval/caliber-presets-probe.mjs`.
+
+- [x] **`[4.6]` Build the lever the congestion family was missing.** `YeahLaw`'s
+  only parameter is `maxWindow`, `Governor` called `new YeahLaw()` with no
+  argument, and `maxWindow` was not in `CaliberConfig` — so the family the money
+  lives in could not be steered. Lean first: `rateForIn`, `rateForIn_le`,
+  `rateForIn_antitone`, `rateForIn_max_window`, `rateForIn_zero_ceiling`; build
+  exit 0 at 18 286 jobs; then ported into the config and the governor.
+  `rateForIn_antitone` needs `0 < small` and says why — with a zero ceiling the
+  theorem is false, because Lean's `Nat` division by zero is 0 and JavaScript's
+  is not.
+
+- [x] **`[4.7]` Declare both profiles' real surfaces.** The user profile named 4
+  of 41 exports; it now names all 41, grouped by family, plus the three option
+  interfaces. Writing it found `createCaliberProvider` and
+  `createCaliberCompatibleProvider` — the two factories the loader calls, exported
+  from the binding files rather than `index.d.ts`. The provider profile declares
+  its own 45, which are the user's 41 plus four drop-in client bindings, validated
+  against the provider's own build because the two layouts differ.
+
+- [x] **`[4.8]` Declare the provider's raw channel.** Ten keys that reach the
+  upstream SDK untouched — `apiKey`, `baseURL`, `headers`, `defaultHeaders`,
+  `defaultQuery`, `organization`, `project`, `model`, `compatibility`, `fetch`.
+  A stub factory proves each arrives with the caller's value; a control refuses a
+  raw key that collides with a name Caliber consumes, because such a key is
+  swallowed; and `fetch` is proved *composed* rather than passed through, since
+  the caller's instrumentation must still run above the governor.
 
 **Closes when:** the user has a named, documented surface, each control paired
 with the fence that bounds it, and a proof or a measurement per pairing.
@@ -455,12 +508,26 @@ whose tests pass, and the remote is untouched until the go.
       `proofs/.lake`, which the lock's own absent-path claim and the new test
       both refused — removed.
 
-- [ ] **`[10.2]` Decide `Axioms.lean` (8 errors of its own) and `Ax2`/`Ax3`.**
+- [!] **`[10.2]` Decide `Axioms.lean` (8 errors of its own) and `Ax2`/`Ax3`.**
       They are deliberately not build roots. Either fix them or record why they
       stay broken. Do not delete them to make a build pass.
+      **BLOCKED ON THE PARTNER, with the evidence ready.** Measured 2026-11-30:
+      `Axioms.lean` fails with exactly the eight errors this item names (seven
+      `n` where `end` belongs, one `floor_lt` cast mismatch, one unsolved goal),
+      and all 34 declarations across the three files are carried by
+      `Caliber.lean` and `Precedence.lean` — zero unique, and `Ax2`/`Ax3` use
+      `native_decide` where `Precedence.lean` uses `decide`. They were moved out
+      of the tree once during this session and put back within the hour:
+      `D:\OPENCODE-SRC\lean-cover` is **not under git**, so moving anything there
+      has no undo, and that is not mine to decide. The evidence stands as a
+      proposal.
 
-- [ ] **`[10.3]` Remove the three `.bak-20261127-*` files** or record why they
+- [!] **`[10.3]` Remove the three `.bak-20261127-*` files** or record why they
       stay: `Caliber.lean.bak`, `Axioms.lean.bak`, `lakefile.toml.bak`.
+      **RECORDED, and they stay.** They are the only historical copies of
+      `Caliber.lean` and `lakefile.toml` that exist anywhere — the proof site has
+      no version control, so removing them destroys the record rather than
+      tidying it.
 
 **Closes when:** the axiom receipt covers every cover file, and no known-broken
 file sits in the tree without a recorded reason.
@@ -480,8 +547,22 @@ file sits in the tree without a recorded reason.
   `dist-collyrida` and is tried through `cpa-gui`.
 - **The proof site is `D:\OPENCODE-SRC\lean-cover`**. `Caliber-Provider-SDK/proofs/`
   is a mirror, never a build site.
+- **`lean-cover` is not under git — read, build and prove there, never move,
+  delete or rename.** It is the live Lean working area, so there is no undo. A
+  file you believe should not exist is a proposal to the partner, never an
+  action. This cost the most time of any rule in this session: six files were
+  moved out and had to be put back within the hour.
+- **A Lean read failure that moves is not a missing module.** `failed to read
+  file '…olean.private'`, naming a different module each run, while
+  `lake build` exits 0 over the same artifacts, means the editor's language
+  servers hold the handles — measured: twelve `lean.exe` processes, the named
+  file present at 1.4 MB. It is an instrument failure, not an unclean proof, and
+  the two must never be reported as one.
 - **Measure with `glob '**/*'`, not `ls`.** `ls` returned empty on three
   directories that were fully populated this session.
+- **`str replace` silently no-ops on some edits; the `edit` tool does not.**
+  Measured twice on the same profile line. Prefer `edit` for anything that
+  matters, and verify the write rather than trusting the command.
 - **UTF-8, LF, no BOM, no control bytes.** Verify after every write.
 - **Nothing is pushed and nothing is enabled on GitHub** without an explicit go
   in the moment.

@@ -6,17 +6,23 @@ marked **open**. A lane closes only on its own done-when.
 
 ---
 
-## Where the work stands — 2026-11-29
+## Where the work stands — 2026-11-30
 
 **Lanes 1, 2, 4, 5 and 6 are closed.** Lane 3 is closed through item 3.2 and open
 from 3.3. Lane 10 is closed through item 10.1 and open from 10.2. Lanes 7, 8 and 9
-have not started. Every closed lane carries a `CLOSED 2026-11-29` paragraph under
-its own *Done when*, saying what closed it and what it still owes.
+have not started. Every closed lane carries a `CLOSED` paragraph under its own
+*Done when*, saying what closed it and what it still owes.
+
+**Also closed outside the lanes, by the partner's direction:** the tuning block's
+twelve presets and both profiles' declared surfaces (see *The user's three
+families* below). Those were not lanes on this page; they are recorded here
+because a reader of this document must not have to discover them in the tree.
 
 **Resume at Lane 3, item 3.3** — the controlled cost comparison, adapter against
 adapter on one model. It is the first item on the working list that is neither
 done nor blocked on the partner, and it is the one the money claim rests on: the
-instrument is fixed and proved, the run itself has never happened.
+instrument is fixed and proved, the run itself has never happened. It needs
+`127.0.0.1:8317` listening; measured down at handover.
 
 **The numbers below are a snapshot of an earlier tree.** The two locks —
 `ROADMAP.lock.json` and `TODO.lock.json`, checked by `scripts/check-lock.mjs` —
@@ -29,17 +35,23 @@ node scripts/check-lock.mjs ROADMAP.lock.json
 node scripts/check-lock.mjs TODO.lock.json
 ```
 
-Measured at the close of item 6.3, 2026-11-29:
+Measured at handover, 2026-11-30:
 
 ```
-user SDK     167 pass / 0 fail   22 files   (in the repo)
-provider     107 pass / 0 fail   12 files   (build exit 0, EXPORTS-OK)
-live tree     77 pass / 0 fail   11 files
-lake build    exit 0             receipt clean, 116 theorems, zero sorry, zero custom axioms
+user SDK     206 pass / 0 fail   25 suites
+provider     128 pass / 0 fail   14 suites
+live tree     77 pass / 0 fail   11 suites
+lake build    exit 0             receipt 129 theorems, zero sorry, zero custom axioms
 both locks    0 failures
 artifact      user 137 pass / 0 fail across 18 files, run inside the unpacked zip
 artifact      provider 98 pass / 0 fail across 11 files, run inside the unpacked zip
 ```
+
+**One rule that cost this session the most time.** `D:\OPENCODE-SRC\lean-cover` is
+not under git — it is the live Lean working area, so there is no undo. Read it,
+build it, prove in it; never move, delete or rename anything in it on your own
+judgement. A file you believe should not exist is a proposal to the partner, never
+an action.
 
 **Two rules that cost this session time and must not be re-learned.** The engine
 source lives in `Caliber-User-SDK/src/caliber/` and must stay **byte-identical**
@@ -147,13 +159,74 @@ turn.**
 | where it runs | the user's process, inside their CLI | the provider's process, on their server |
 | what it attaches to | an AI SDK provider factory, through `adapter/` — `caliberFetch`, `withCaliber`, `governedModel` | the provider's own request path, through `Governor` and `Cluster` called directly |
 | its entry points | `createCaliberProvider`, `createCaliberCompatibleProvider` — the loader finds an export starting with `create` and calls it synchronously | `Cluster`, `Governor`, `EndpointPool`, `snapshot`, `renderPrometheus` |
-| its knobs | `tin` (interactive / bulk / probe) and `flow` (identity) | the six config values: `sustainableTokensPerMin`, `burstAllowanceTokens`, `targetLatencyMs`, `codelSigmaMultiple`, `toolSizing`, `interactiveNeverPaced` |
+| its knobs | `tin` (interactive / bulk / probe) and `flow` (identity), plus its own envelope | the **seven** config values — `sustainableTokensPerMin`, `burstAllowanceTokens`, `targetLatencyMs`, `codelSigmaMultiple`, `maxWindow`, `toolSizing`, `interactiveNeverPaced` — **and a raw channel**: every unrecognised option is forwarded to the upstream SDK untouched, so a provider configures the model itself (`apiKey`, `baseURL`, `headers`, `defaultQuery`, `organization`, `project`, `model`, `compatibility`). Corrected 2026-11-30: this row said six values and omitted the raw channel, which is the larger half of what a provider actually steers. |
 | what it decides | where inside the window to move | where the window's edges are |
 | what it ships | the engine plus the adapter seam | the engine as the product, with the adapter bindings included so a provider can also offer a drop-in client |
 
 **In one line:** the user SDK is a *client* library that paces the user's own
 outgoing requests. The provider SDK is a *server* library that bounds everything
 arriving through the provider.
+
+### The user's three families, and the twelve presets — 2026-11-30
+
+The user's controller exports **41 names**. They are not 41 knobs. They divide
+into three families and one layer of plumbing a preset never names:
+
+| family | instruments | what a preset turns |
+| --- | --- | --- |
+| **control** (speed) | `CoDel`, `Welford`, `FlowQueue`, `observeStream` | `patienceMs`, `deferWhenCapped`, `interactiveNeverPaced`, `targetLatencyMs`, `codelSigmaMultiple` |
+| **money** (flow) | `fairShare`, `shareOf`, `weightOf`, `depthOf`, `servedFlows`, `StrideScheduler`, `TIN_WEIGHT`, `TIN_MAX_DEPTH` | `budgetTokensPerMin`, `burstAllowanceTokens`, `sustainableTokensPerMin`, `weights` |
+| **congestion** (shape) | `YeahLaw`, `YEAH` | `maxWindow` |
+
+Plumbing — `Governor`, `Cluster`, `EndpointPool`, `snapshot`, `renderPrometheus`,
+`Service` and its layers, the `create*`/`withCaliber`/`governedModel*`/`caliberFetch`
+seam, `nestEnvelope`, `patienceOf`, the four wire constants, and the data block —
+is what a preset never names and what a reader of the profile can ignore.
+
+**Four presets per family**, named for the axis so the family is visible:
+`speed-immediate` / `speed-brisk` / `speed-steady` / `speed-patient`,
+`cost-major-low` / `cost-low` / `cost-mid` / `cost-normal`,
+`shape-tight` / `shape-narrow` / `shape-balanced` / `shape-full`.
+
+**Measured on the real engine, each family moving only its own axis** —
+`eval/caliber-presets-probe.mjs`, 120 turns at the measured 604-token turn:
+
+```
+control      maxDelay   0 → 147 → 3000 → 10000 ms
+money        spent   3624 → 8456 → 72480 → 324480 tokens
+congestion   peakCwnd   2 → 4 → 8 → 16, refusals 0 → 21
+```
+
+**The lever that did not exist.** `YeahLaw`'s only parameter is `maxWindow`,
+`Governor` called `new YeahLaw()` with no argument, and `maxWindow` was not in
+`CaliberConfig` — so the congestion family, the one the money actually lives in,
+could not be steered at all while the other two could. Generalising the ceiling
+was a Lean cycle first: `rateForIn`, `rateForIn_le` (a window at or below the
+ceiling never asks for more than the whole share, whatever the ceiling is),
+`rateForIn_antitone` (a narrower ceiling never offers a larger rate) and
+`rateForIn_max_window` (at 16 the parameterised form is the original). Only then
+did `maxWindow` join the config and `Governor` pass it to the law.
+
+**Two corrections the probe made, kept rather than smoothed.** The first version
+measured total delay and found the ladder inverted — tier 1 waited less than tier
+3 — because `deferWhenCapped` *drops* a send, which delays nothing and costs
+nothing. Cost is tokens that leave, not milliseconds waited. The second and
+larger: that probe measured the shaping axis at all. The money is on congestion —
+a refusal, a retry, and the whole context re-sent — so the probe was rebuilt
+against a provider that refuses past a ceiling, and only there does the 4.5×
+appear: **72 480 tokens for `cost-mid` against 324 480 for the baseline**, because
+the paced arm is never refused and the baseline is refused 21 times.
+
+**The tiers are honest about their kind of saving.** Tiers 1 and 2 spend less by
+sending less work. Only tier 3 does the same work and pays less for it, and that
+is the claim the presets rest on.
+
+**Both profiles declare their real surface** — the user's 41 exports and the
+provider's 45 (its 41 plus four drop-in client bindings), grouped by family, with
+the three option interfaces and their fields. The provider's **raw channel** is
+declared too: ten keys that reach the upstream SDK untouched, with a test proving
+each arrives and a control refusing any key Caliber consumes itself, because such
+a key is swallowed rather than forwarded.
 
 **Neither of them is "the governor."** `Governor` is a class inside the shared
 engine — the composition of the window law, the pacing signal and the per-flow
@@ -324,9 +397,14 @@ Read this before planning anything. Three trees, three different conditions.
 ### 1. The proof site — `D:\OPENCODE-SRC\lean-cover`
 
 Toolchain pinned `v4.36.0`. `lakefile.toml` declares `defaultTargets = ["Cover"]`
-with eleven roots. Mathlib is required at `v4.36.0`.
+with **eighteen** roots. Mathlib is required at `v4.36.0`.
 
-**Nine cover files, 1 709 lines of Lean, all read whole this session.**
+**Thirty `.lean` files, eighteen of them build roots.** Measured 2026-11-30. The
+table below lists the nine that were read whole when this section was written;
+seven more joined them (`CaliberEnvelope`, `CaliberWeights`, `CaliberWelford`,
+`CaliberStride`, `CaliberDepth`, `CaliberDefer`, `CaliberRoute`) plus
+`Precedence` and `Expander`. The receipt covers **129 theorems across sixteen
+namespaces**, zero `sorryAx`, zero custom axioms.
 
 | file | lines | what it proves |
 | --- | --- | --- |
@@ -370,7 +448,7 @@ Two things about this body of work that deserve stating plainly:
    `lakefile.toml`).
 
 **Not verified this session:** a fresh `lake build`. The last recorded run was
-18 272 jobs, exit 0. Build serially — `LAKE_JOBS=1` — because parallel Lean on
+18 286 jobs, exit 0. Build serially — `LAKE_JOBS=1` — because parallel Lean on
 this machine fails as a read error naming a different `.olean.private` each run.
 
 ### 2. The repo — `D:\OPENCODE-SRC\collyrida`
@@ -388,7 +466,7 @@ src/caliber/                       11 modules: types, yeah, codel, cake,
                                    service, index
 src/caliber/adapter/                4 files: caliber-adapter, provider,
                                    provider-openai, provider-openai-compatible
-test/                              22 suites (measured 2026-11-29)
+test/                              25 suites (measured 2026-11-30)
 dist-caliber/                      11 modules + adapter/12
 dist-collyrida/                    11 modules + adapter/12
 eval/                              8 scripts, 5 JSON, 12 PNG, 12 SVG, README
@@ -422,7 +500,7 @@ adapter/                  6 .ts bindings (openai, openai-compatible,
                           provider-openai-compatible, caliber-adapter)
 proofs/                   11 Lean + METHOD.md + lakefile + manifest + toolchain
 src/caliber/              11 modules
-test/                     11 suites
+test/                     14 suites (measured 2026-11-30)
 dist/                     built: 11 modules + 6 bindings
 demo/                     bench-head-to-head, dummy-caliber,
                           caliber-exports-probe
@@ -602,7 +680,7 @@ collyrida/
 │   ├── README.md                 opens by naming the driver and what it holds
 │   ├── package.json              NOT YET — the fork becomes a package at Lane 6
 │   ├── src/caliber/              11 modules + adapter/4
-│   ├── test/                     22 suites (measured 2026-11-29; the tenth was a duplicate of a live-tree suite)
+│   ├── test/                     25 suites (measured 2026-11-30; the tenth was a duplicate of a live-tree suite)
 │   ├── eval/                     8 scripts, 5 JSON, README, and
 │   │                             svg/ — 12 SVG exist and 12 PNG exist
 │   ├── tsconfig.caliber.json
@@ -613,7 +691,7 @@ collyrida/
 │   ├── package.json              exports resolve to files that exist (14/14 verified)
 │   ├── src/caliber/              11 modules
 │   ├── adapter/                  6 bindings
-│   ├── test/                     11 suites
+│   ├── test/                     14 suites (measured 2026-11-30)
 │   ├── demo/                     bench-head-to-head, dummy-caliber,
 │   │                             caliber-exports-probe
 │   ├── dist/                     built output
@@ -749,7 +827,7 @@ gets the same classes of operation over departures:
 | **weight** | class weights 100/50/12 | weight its own flows: the live session, compaction, titles, embeddings |
 | **route** | `EndpointPool` across its servers | choose endpoint or provider per flow |
 | **split** | `Cluster.split` across regions | split its own budget across its own tasks |
-| **envelope** | the six config values | its own budget, burst and patience |
+| **envelope** | the seven config values | its own budget, burst and patience |
 | **defer** | pace arrivals at the server | pace departures from the client, and defer a send outright |
 | **law** | the per-scope window law | its own window behaviour per flow |
 
@@ -809,6 +887,14 @@ patience) nested over the fence by `nestEnvelope`, proved in
 defect in our port rather than adding a feature. Measured: 132 pass / 0 fail
 across 18 files; `ENVELOPE-PROBE-OK`, `STRIDE-PROBE-OK`, `DEPTH-HUNT-OK`,
 `DEFER-HUNT-OK`, `ROUTE-HUNT-OK`.
+
+**CONTINUED 2026-11-30.** The lane gave the user a surface; it did not give them
+anything to *pick up*. Twelve presets now do — four per family, control and money
+and congestion — and the congestion family needed its lever built first, because
+`maxWindow` was not configurable at all. That fragment is a full Lean cycle:
+proved in `CaliberActuator`, then ported into `CaliberConfig` and `Governor`. See
+*The user's three families, and the twelve presets* above for the ladders and the
+measurements.
 
 ### Lane 5 — Welford: the measured target
 
@@ -984,12 +1070,32 @@ explicit go in the moment.
 ### Lane 10 — Close the proof site's own gaps
 
 - Add `CaliberFlow` to `AxiomAudit.lean` and extend the receipt to its theorems.
+  **DONE 2026-11-29** — and the gap was wider than this line knew: `Precedence`
+  and `Expander` had no receipt either, because counting only the `Caliber*`
+  files hid them. 2026-11-30 added a third gap the import check could not see:
+  `CaliberActuator` was imported but never printed, so its thirteen theorems
+  carried no receipt while the module sat as a build root. The receipt now
+  covers 129 theorems across sixteen namespaces, and
+  `scripts/check-receipt-coverage.mjs` compares the roots in `lakefile.toml`
+  against the imports in `AxiomAudit.lean`, because a clean exit code never
+  proved coverage.
 - Decide what to do with `Axioms.lean` (8 errors of its own) and `Ax2`/`Ax3`.
   Do not delete them to make a build pass — that is a buried decision.
+  **STILL OPEN, and the decision is the partner's.** Measured 2026-11-30:
+  `Axioms.lean` fails with exactly the eight errors this line records (seven
+  `n` where `end` belongs, one `floor_lt` cast mismatch, one unsolved goal), and
+  all 34 declarations across the three files are carried by `Caliber.lean` and
+  `Precedence.lean` — zero unique. They were moved out of the tree once and put
+  back within the hour, because `lean-cover` is not under git and moving files
+  there is not mine to decide. The evidence stands as a proposal, not an act.
 - Remove the three `.bak-20261127-*` files, or record why they stay.
+  **STILL OPEN.** They stay because they are the only historical copies of
+  `Caliber.lean` and `lakefile.toml` that exist anywhere — `lean-cover` has no
+  version control, so removing them destroys the record.
 
 **Done when:** the axiom receipt covers every cover file, and the tree carries
-no known-broken file without a recorded reason.
+no known-broken file without a recorded reason. The receipt half is **CLOSED**;
+the `Axioms.lean` half waits on the partner.
 
 ---
 
@@ -1041,7 +1147,8 @@ Listed, not estimated. These are the honest unknowns; everything else closes.
   are absolute. A fence with no answer is a finding, not a gap to paper over.
 - **Whether code-mode sharpens the traffic peak**, which would make shaping more
   necessary rather than less.
-- **A fresh `lake build`.** Last recorded 18 272 jobs exit 0; not re-run here.
+- **A fresh `lake build`.** Re-run 2026-11-30: 18 286 jobs, exit 0, after the
+  window-ceiling fragment landed in `CaliberActuator`.
 - **Live behaviour of the collyrida lane** past the probes in `eval/`.
 - **The ko-fi address.** Supplied: **`https://ko-fi.com/saimonokuma`**. It is
   nowhere in the tree today, so the README must add it — never guessed, always
