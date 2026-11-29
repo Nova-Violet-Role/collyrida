@@ -61,6 +61,25 @@
     "**/node_modules",
     "**/.lake"
   ],
+  "ships": [
+    "adapter",
+    "caliber",
+    "caliber-billing",
+    "caliber-switch",
+    "caliber-wire",
+    "cluster",
+    "enforcement",
+    "metrics",
+    "pool",
+    "provider",
+    "report"
+  ],
+  "repoChecks": [
+    "proofs-mirror"
+  ],
+  "repoCheckReasons": {
+    "proofs-mirror": "compares proofs/ against the proof site at an absolute path on the development machine; the site is not in the repo and does not travel with this artifact"
+  },
   "defaults": {
     "sustainableTokensPerMin": 60000,
     "burstAllowanceTokens": 20000,

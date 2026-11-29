@@ -45,7 +45,8 @@
     "LICENSE-EUPL-1.2": false,
     "LICENSING.md": false,
     "scripts/check-lock.mjs": true,
-    "scripts/check-receipt-coverage.mjs": true
+    "scripts/check-receipt-coverage.mjs": true,
+    "scripts/pack-profile.mjs": true
   },
   "counts": {
     "the proof site's cover files": { "kind": "files-in-ext", "path": "../lean-cover", "extension": ".lean", "count": 30 },

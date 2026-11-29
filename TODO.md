@@ -274,17 +274,40 @@ noisy one.
       Rebuilt, and `caliber-build-complete.test.ts` now checks the provider build
       too, not only the user's.
 
-- [ ] **`[6.2]` Decide the product names here, not earlier.**
+- [x] **`[6.2]` Decide the product names here, not earlier.**
       The directory names `Caliber-Provider-SDK` / `Caliber-User-SDK` are the agent's,
       inherited from the old mechanism axis. This is the lane where they become
       products.
+      **DONE 2026-11-29.** The names are `caliber-user-sdk` and
+      `caliber-provider-sdk`, declared in the profiles as `name` and `artifact`
+      and already carried by each `package.json`. They name the **driver**, not a
+      mechanism: neither says "governor", because `Governor` is a class inside the
+      shared engine and calling a side by it re-imports the old axis. The
+      directory names and the package names now agree.
 
-- [ ] **`[6.3]` Package both locally** and verify each zip unpacks to a tree
+- [x] **`[6.3]` Package both locally** and verify each zip unpacks to a tree
       whose tests pass. Record sha256 and byte counts after the write, never
       from the packer's exit alone.
+      **DONE 2026-11-29.** `scripts/pack-profile.mjs` reads a profile and writes
+      the artifact, so the split stays data rather than a second build script
+      that can drift from the first. Measured after the write:
+      `caliber-user-sdk.zip` **84 files, 551 556 bytes, sha256 ed01f1f6…a033e**;
+      `caliber-provider-sdk.zip` **65 files, 140 747 bytes, sha256 bdc4b4a0…d59b41**.
+      Each `.json` record sits beside its zip. Neither carries a `node_modules`,
+      a `.lake`, or the excluded old era build.
+      **Unpacked and run, which is the part that matters:** the first attempt
+      gave the user artifact **143 pass / 19 fail** — every failure from a suite
+      that reaches outside the driver. That is a real distinction, not a bug: a
+      repo check holds for the repository and is false inside a shipped copy.
+      The profiles now declare `ships` and `repoChecks` with a reason per check,
+      the packer drops them by name and says so (`PACK-SCOPE dropped 4 …`), and
+      the result is **user 137 pass / 0 fail across 18 files** and
+      **provider 98 pass / 0 fail across 11 files**, run inside the unpacked
+      trees. The repository still runs every suite: user 167 / 0 across 22,
+      provider 107 / 0 across 12.
 
 **Closes when:** both zips build from one tree by profile, each unpacks clean,
-each carries byte counts and sha256.
+each carries byte counts and sha256. **CLOSED 2026-11-29.**
 
 **One blocker cleared 2026-11-29.** The user tree could not build at all: its
 `tsconfig.collyrida.json` declared `rootDir: "src/collyrida"` and included

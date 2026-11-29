@@ -59,6 +59,38 @@
     "**/.lake",
     "Caliber-User-SDK/dist-caliber"
   ],
+  "ships": [
+    "caliber",
+    "caliber-billing",
+    "caliber-codel-target",
+    "caliber-defer",
+    "caliber-depth",
+    "caliber-envelope",
+    "caliber-eval-build",
+    "caliber-factory-tap",
+    "caliber-provider-compose",
+    "caliber-route",
+    "caliber-single-bill",
+    "caliber-stream-tap",
+    "caliber-stride",
+    "caliber-switch",
+    "caliber-tuning",
+    "caliber-weights",
+    "caliber-welford",
+    "caliber-wire"
+  ],
+  "repoChecks": [
+    "caliber-build-complete",
+    "caliber-freeze",
+    "caliber-live-sync",
+    "caliber-profiles"
+  ],
+  "repoCheckReasons": {
+    "caliber-build-complete": "reads the provider driver's dist as well as this one, so it is false inside a copy that ships only this driver",
+    "caliber-freeze": "reads dist-caliber, the old era build, which is excluded from this artifact",
+    "caliber-live-sync": "compares this tree against the live testing room at an absolute path on the development machine",
+    "caliber-profiles": "reads the repository's profiles/ directory, which sits above both drivers and does not travel with either"
+  },
   "defaults": {
     "sustainableTokensPerMin": 60000,
     "burstAllowanceTokens": 20000,

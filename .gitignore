@@ -10,6 +10,11 @@ node_modules/
 .DS_Store
 Thumbs.db
 
+# Packaged artifacts are derived from the tree by `scripts/pack-profile.mjs`.
+# They are regenerable by a printed command, so the zip is never the source of
+# truth: the profile is. Its sha256 and byte count are recorded beside it.
+artifacts/
+
 # The session records and the handoff brief are gone from version control:
 # the working state now lives in TODO.md and ROADMAP.md, with TODO.lock.json
 # and ROADMAP.lock.json holding their claims against the tree. These paths

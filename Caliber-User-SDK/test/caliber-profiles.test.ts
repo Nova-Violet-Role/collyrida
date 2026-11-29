@@ -130,3 +130,62 @@ describe("the check can fail", () => {
     expect(missing).toEqual(["no/such/path/anywhere"])
   })
 })
+
+// Scope is a property of a test, not of its path.
+//
+// Measured: unpacking the user artifact and running its own suite gave 143 pass
+// and 19 fail. Every failure came from a suite that reaches outside the driver —
+// one reads the frozen build, one the provider tree, one the repo's profiles, one
+// an absolute path to this machine's live tree. Those are repo checks: they hold
+// for the repository and are false inside a shipped copy, so shipping them ships
+// a broken suite.
+//
+// The profile therefore declares which suites ship. The repository still runs
+// every one; the artifact runs only the ones that hold inside it.
+
+const testFiles = (dir: string): string[] =>
+  existsSync(dir)
+    ? readdirSync(dir)
+        .filter((n) => n.endsWith(".test.ts"))
+        .map((n) => n.replace(/\.test\.ts$/, ""))
+        .sort()
+    : []
+
+describe("a profile declares which of its suites ship", () => {
+  for (const [label, path, sdkDir] of [
+    ["user", USER, "Caliber-User-SDK"],
+    ["provider", PROVIDER, "Caliber-Provider-SDK"],
+  ] as const) {
+    test(`${label}: every suite in the tree is either shipped or named a repo check`, () => {
+      const p = load(path)
+      const shipped = [...(p.ships ?? [])].sort()
+      const repoOnly = [...(p.repoChecks ?? [])].sort()
+      const inTree = testFiles(join(REPO, sdkDir, "test"))
+
+      // No suite may be forgotten: the two declared lists together must cover
+      // the tree exactly, with no overlap.
+      expect([...shipped, ...repoOnly].sort()).toEqual(inTree)
+      expect(shipped.filter((s: string) => repoOnly.includes(s))).toEqual([])
+    })
+
+    test(`${label}: a repo check names why it cannot ship`, () => {
+      const p = load(path)
+      const reasons = p.repoCheckReasons ?? {}
+      const unexplained = (p.repoChecks ?? []).filter((s: string) => !reasons[s])
+      expect(unexplained).toEqual([])
+    })
+  }
+
+  test("the artifact contains only the suites the profile ships", () => {
+    const p = load(USER)
+    const shipped = new Set((p.ships ?? []).map((s: string) => `${s}.test.ts`))
+    const declared = (p.includes ?? []).filter((i: string) => i.includes("/test"))
+    // The test directory is included wholesale, so the packer must narrow it to
+    // the shipped suites; the profile states which ones those are.
+    expect(declared.length).toBeGreaterThan(0)
+    expect(shipped.size).toBeGreaterThan(0)
+    expect(shipped.has("caliber-freeze.test.ts")).toBe(false)
+    expect(shipped.has("caliber-profiles.test.ts")).toBe(false)
+  })
+})
+
