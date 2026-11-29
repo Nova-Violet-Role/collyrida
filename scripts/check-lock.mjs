@@ -119,11 +119,43 @@ for (const check of lock.checks ?? []) {
   // Both streams: bun writes its test report to stderr.
   const output = `${result.stdout ?? ""}${result.stderr ?? ""}`
   const code = result.status ?? 1
+
+  // An instrument that could not read its subject is not the same finding as a
+  // subject that failed. Lean's loose-file path fails on this machine as
+  // `failed to read file '…olean.private'`, naming a DIFFERENT module each run,
+  // while `lake build` exits 0 over the same artifacts — measured: 12 concurrent
+  // `lean.exe` language servers hold the handles, the named file exists at
+  // 1.4 MB, and the module name moved between three runs.
+  //
+  // Reporting that as "the axiom receipt is clean: FAIL" is a false accusation:
+  // it says the proofs are unclean when nothing was read. It is reported by its
+  // own name, and it still fails the lock, because the claim is unverified.
+  const unreadable = check.instrumentFailure && output.includes(check.instrumentFailure) && !output.includes(check.expect)
+  if (unreadable) {
+    failures.push(
+      `check ${check.label}: INSTRUMENT FAILED — the tool could not read its artifacts (${check.instrumentFailure}). ` +
+        `The claim is unverified, not disproved. ${output.trim().split("\n").slice(-2).join(" | ")}`,
+    )
+    continue
+  }
+
   if (code !== 0 && !check.allowNonZero) {
     failures.push(`check ${check.label}: exited ${code} — ${output.trim().split("\n").slice(-3).join(" | ")}`)
   }
   if (!output.includes(check.expect)) {
     failures.push(`check ${check.label}: output did not contain ${JSON.stringify(check.expect)} — ran ${bin} ${args.join(" ")}`)
+  }
+
+  // An expectation a bad output also satisfies is not a check. Measured: the
+  // receipt's expectation was the prefix `depends on axioms: [propext`, which a
+  // line reading `[propext, sorryAx]` satisfies — so a receipt carrying a sorry
+  // passed the gate that exists to refuse it. A forbidden list makes the claim
+  // falsifiable: any axiom outside the accepted base fails the lock by name.
+  for (const forbidden of check.forbidden ?? []) {
+    if (output.includes(forbidden)) {
+      const line = output.split("\n").find((l) => l.includes(forbidden)) ?? ""
+      failures.push(`check ${check.label}: output contained the forbidden axiom ${JSON.stringify(forbidden)} — ${line.trim()}`)
+    }
   }
 }
 

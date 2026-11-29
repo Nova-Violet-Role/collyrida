@@ -8,14 +8,15 @@ marked **open**. A lane closes only on its own done-when.
 
 ## Where the work stands — 2026-11-29
 
-**Lanes 1, 2, 4 and 5 are closed.** Lane 3 is closed through item 3.2 and open
-from 3.3. Lanes 6 to 10 have not started. Every closed lane carries a
-`CLOSED 2026-11-29` paragraph under its own *Done when*, saying what closed it and
-what it still owes.
+**Lanes 1, 2, 4, 5 and 6 are closed.** Lane 3 is closed through item 3.2 and open
+from 3.3. Lane 10 is closed through item 10.1 and open from 10.2. Lanes 7, 8 and 9
+have not started. Every closed lane carries a `CLOSED 2026-11-29` paragraph under
+its own *Done when*, saying what closed it and what it still owes.
 
 **Resume at Lane 3, item 3.3** — the controlled cost comparison, adapter against
 adapter on one model. It is the first item on the working list that is neither
-done nor blocked on the partner.
+done nor blocked on the partner, and it is the one the money claim rests on: the
+instrument is fixed and proved, the run itself has never happened.
 
 **The numbers below are a snapshot of an earlier tree.** The two locks —
 `ROADMAP.lock.json` and `TODO.lock.json`, checked by `scripts/check-lock.mjs` —
@@ -28,14 +29,16 @@ node scripts/check-lock.mjs ROADMAP.lock.json
 node scripts/check-lock.mjs TODO.lock.json
 ```
 
-Measured at the close of item 3.2, 2026-11-29:
+Measured at the close of item 6.3, 2026-11-29:
 
 ```
-user SDK     138 pass / 0 fail   19 files
-provider      98 pass / 0 fail   11 files  (build exit 0, EXPORTS-OK)
+user SDK     167 pass / 0 fail   22 files   (in the repo)
+provider     107 pass / 0 fail   12 files   (build exit 0, EXPORTS-OK)
 live tree     77 pass / 0 fail   11 files
-lake build    exit 0             receipt clean, zero sorry, zero custom axioms
+lake build    exit 0             receipt clean, 116 theorems, zero sorry, zero custom axioms
 both locks    0 failures
+artifact      user 137 pass / 0 fail across 18 files, run inside the unpacked zip
+artifact      provider 98 pass / 0 fail across 11 files, run inside the unpacked zip
 ```
 
 **Two rules that cost this session time and must not be re-learned.** The engine
@@ -350,9 +353,15 @@ Two things about this body of work that deserve stating plainly:
 
 **Three defects in the proof site itself, all measured:**
 
-1.  `AxiomAudit.lean` imports eight modules and audits 35 theorems. **It does not
-   import `CaliberFlow`**, so the newest cover file's theorems have no axiom
-   receipt.
+1.  `AxiomAudit.lean` imported eight modules and audited 35 theorems, and did not
+   import `CaliberFlow` — so the newest cover file's theorems had no axiom
+   receipt. **CLOSED 2026-11-29:** the audit now imports all 18 build roots and
+   receipts **116 theorems across 16 namespaces**, and the gap was wider than
+   this line knew — `Precedence` (13 theorems) and `Expander` (7) had no receipt
+   either, because counting only the `Caliber*` files hid them.
+   `scripts/check-receipt-coverage.mjs` now compares the roots in
+   `lakefile.toml` against the imports in `AxiomAudit.lean`, because the lock's
+   own check passed while whole modules were missing.
 1.  `lakefile.toml:22-25` records that `Axioms.lean` carries **8 errors of its
    own** and that `Ax2`/`Ax3` pull Mathlib modules whose artifacts fail to read
    under load. They are deliberately not roots. `Axioms.lean` sits in the tree
@@ -379,7 +388,7 @@ src/caliber/                       11 modules: types, yeah, codel, cake,
                                    service, index
 src/caliber/adapter/                4 files: caliber-adapter, provider,
                                    provider-openai, provider-openai-compatible
-test/                              19 suites (measured 2026-11-29)
+test/                              22 suites (measured 2026-11-29)
 dist-caliber/                      11 modules + adapter/12
 dist-collyrida/                    11 modules + adapter/12
 eval/                              8 scripts, 5 JSON, 12 PNG, 12 SVG, README
@@ -593,7 +602,7 @@ collyrida/
 │   ├── README.md                 opens by naming the driver and what it holds
 │   ├── package.json              NOT YET — the fork becomes a package at Lane 6
 │   ├── src/caliber/              11 modules + adapter/4
-│   ├── test/                     19 suites (measured 2026-11-29; the tenth was a duplicate of a live-tree suite)
+│   ├── test/                     22 suites (measured 2026-11-29; the tenth was a duplicate of a live-tree suite)
 │   ├── eval/                     8 scripts, 5 JSON, README, and
 │   │                             svg/ — 12 SVG exist and 12 PNG exist
 │   ├── tsconfig.caliber.json
@@ -858,6 +867,23 @@ This is where the product names get decided — not before.
 
 **Done when:** both zips build from one tree by profile, each unpacks to a tree
 whose tests pass, and each carries byte counts and sha256.
+
+**CLOSED 2026-11-29.** `profiles/caliber-user-sdk.profile.json` and
+`profiles/caliber-provider-sdk.profile.json` declare each driver as data: the
+engine modules it carries, its build config and command, its output directory,
+its entry points, its includes, its defaults, and which of its suites ship.
+`test/caliber-profiles.test.ts` holds the axis — both profiles name the same 13
+engine modules, that list equals the tree, and no driver claims a file under the
+other's directory. `scripts/pack-profile.mjs` builds an artifact from a profile,
+so the split stays data rather than a second build script that can drift.
+Measured: `caliber-user-sdk.zip` 84 files / 551 556 B, `caliber-provider-sdk.zip`
+65 files / 140 747 B, each with its sha256 recorded beside it. Unpacked and run:
+**user 137 pass / 0 fail across 18 files, provider 98 pass / 0 fail across 11**.
+That number was 143/19 before the profiles declared scope: every failure came
+from a suite that reaches outside the driver — the old era build, the other
+driver, the repo's profiles, or an absolute path on this machine. Those are repo
+checks, they are false inside a shipped copy, and the packer now drops them by
+name and prints what it dropped.
 
 ### Lane 7 — Measure both sides, draw both sides
 

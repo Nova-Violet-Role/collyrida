@@ -86,6 +86,8 @@
       "command": ["lake", "env", "lean", "AxiomAudit.lean"],
       "cwd": "../lean-cover",
       "expect": "depends on axioms: [propext",
+      "instrumentFailure": "failed to read file",
+      "forbidden": ["sorryAx", "Lean.ofReduceBool", "Lean.trustCompiler"],
       "timeoutMs": 900000
     },
     {
