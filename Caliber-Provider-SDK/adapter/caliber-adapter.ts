@@ -347,12 +347,20 @@ export function observeStream(
  *
  * `onStream` turns on the measurement tap. It is opt-in and costs nothing when
  * absent: without it the body is handed back exactly as it arrived.
+ *
+ * `chargeTokens` says whether this seam owns the turn's tokens. It does when it
+ * is the only seam attached. It does not when `governedModel` wraps the same
+ * turn: this seam sees the endpoint but never the provider's bill, while the
+ * model seam sees the bill and never the endpoint, so the two are different
+ * axes — this one owns latency, that one owns spend. Charging here as well
+ * would put one turn's tokens in two scopes, and the cluster root bounds their
+ * sum.
  */
 export function caliberFetch(
   fetchImpl: typeof fetch,
   caliber: Caliber.Interface,
   queue: FlowQueue = new FlowQueue(),
-  options?: { onStream?: (sample: StreamSample) => void; collect?: boolean },
+  options?: { onStream?: (sample: StreamSample) => void; collect?: boolean; chargeTokens?: boolean },
 ): typeof fetch {
   return (async (input, init) => {
     const scope = scopeOf(input)
@@ -361,7 +369,8 @@ export function caliberFetch(
     const flow = headers.get(FLOW_HEADER) ?? "default"
     headers.delete(TIN_HEADER)
     headers.delete(FLOW_HEADER)
-    const cost = typeof init?.body === "string" ? Math.ceil(init.body.length / 4) : 0
+    const estimate = typeof init?.body === "string" ? Math.ceil(init.body.length / 4) : 0
+    const cost = options?.chargeTokens === false ? 0 : estimate
     const requestedAt = Date.now()
     const pace = await Effect.runPromise(caliber.paceDelayMs(scope, tin, cost, flow))
     // The delay is claimed, not merely slept: the queue makes it a departure

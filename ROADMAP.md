@@ -6,6 +6,49 @@ marked **open**. A lane closes only on its own done-when.
 
 ---
 
+## Where the work stands — 2026-11-29
+
+**Lanes 1, 2, 4 and 5 are closed.** Lane 3 is closed through item 3.2 and open
+from 3.3. Lanes 6 to 10 have not started. Every closed lane carries a
+`CLOSED 2026-11-29` paragraph under its own *Done when*, saying what closed it and
+what it still owes.
+
+**Resume at Lane 3, item 3.3** — the controlled cost comparison, adapter against
+adapter on one model. It is the first item on the working list that is neither
+done nor blocked on the partner.
+
+**The numbers below are a snapshot of an earlier tree.** The two locks —
+`ROADMAP.lock.json` and `TODO.lock.json`, checked by `scripts/check-lock.mjs` —
+are what keep this document honest: when a lane changes the tree the lock fails,
+and the document is corrected rather than quietly drifting. Run both before
+trusting anything in this file:
+
+```bash
+node scripts/check-lock.mjs ROADMAP.lock.json
+node scripts/check-lock.mjs TODO.lock.json
+```
+
+Measured at the close of item 3.2, 2026-11-29:
+
+```
+user SDK     138 pass / 0 fail   19 files
+provider      98 pass / 0 fail   11 files  (build exit 0, EXPORTS-OK)
+live tree     77 pass / 0 fail   11 files
+lake build    exit 0             receipt clean, zero sorry, zero custom axioms
+both locks    0 failures
+```
+
+**Two rules that cost this session time and must not be re-learned.** The engine
+source lives in `Caliber-User-SDK/src/caliber/` and must stay **byte-identical**
+across `Caliber-Provider-SDK/src/caliber/` and
+`opencode-dev/packages/llm/src/collyrida/`; the sync control fails if it does not.
+And `opencode-dev/packages/llm/dist-caliber/` is **never rebuilt** — it carries
+the connection this work runs on. There is no filesystem lock on it; only the
+freeze manifest and its test stand between a rebuild and a dropped connection.
+
+
+---
+
 ## What collyrida is
 
 Collyrida is one SDK with two drivers.
@@ -44,7 +87,7 @@ it:**
 | **CAKE fair share** | `cake.ts:19-31` | splits rate and burst by tin weight 100/50/12 |
 | **SFQ stride scheduler** | `cake.ts:39-61` | pass values and virtual time; smallest pass served next |
 | **CoDel** | `codel.ts:9-49` | minimum-sojourn pacing with the ingest guard |
-| **Welford — ABSENT** | nowhere | running mean **and variance** in O(1); the code has neither |
+| **Welford** | `welford.ts` | running mean **and variance** in O(1); present since 2026-11-29 |
 | **Token bucket + debt floor** | `governor.ts:144-163` | the backpressure, floored at what the cap can repay |
 | **FlowQueue** | `adapter/caliber-adapter.ts` | claims a departure slot before sleeping, so pacing becomes spacing |
 | **Cluster root bucket** | `cluster.ts` | one ceiling over many endpoints |
@@ -55,30 +98,39 @@ it:**
 **`governor.ts:1-3` imports all three laws into one class** — `CoDel`, `fairShare`
 and `YeahLaw`. That class is the engine. Both SDKs use it.
 
-### The one algorithm that is missing: Welford
+### The third shaper: Welford — present since 2026-11-29
 
-The shaper family is **cake, codel, Welford**. Two of the three are in the code.
-Welford is not — zero hits across 247 files in the llm package, 177 in the repo,
-and every Lean cover.
+The shaper family is **cake, codel, Welford**. All three are now in the code.
 
-What the engine tracks today:
+**CLOSED 2026-11-29.** When this section was written, Welford was absent — zero
+hits across 247 files in the llm package, 177 in the repo, and every Lean cover.
+It is now `welford.ts`, proved in `lean-cover/CaliberWelford.lean` and ported. The
+sequence is the reference's, exactly: `n++; delta = x − mean; mean += delta / n;
+delta2 = x − mean; m2 += delta·delta2`, with the **sample** deviation
+`sqrt(m2 / (n − 1))` reported only once `n >= 2`.
 
-- `codel.ts:10` keeps a `samples: number[]` capped at 32 and recomputes
+What the engine tracked before that day:
+
+- `codel.ts` kept a `samples: number[]` capped at 32 and recomputed
   `Math.min(...this.samples)` on **every** observe — O(n) memory and O(n) time
   for a statistic that needs only a minimum.
 - `yeah.ts:89` smooths the RTT base with EWMA at α = 0.125 — the **mean only**.
 
-So the engine knows the RTT mean and the RTT minimum. It does **not** know the
+So the engine knew the RTT mean and the RTT minimum. It did **not** know the
 **variance or the jitter** — and variance is what distinguishes a real queue
 building from one noisy sample.
 
-**Consequence, and it is the important one:** `targetLatencyMs` is the only number
-in the whole engine still typed by hand — a fixed 2000 ms for every provider —
-when it could be derived from the measured spread. Welford is the instrument that
-derives it.
+**The consequence this section predicted, and what happened to it:**
+`targetLatencyMs` was the only number in the whole engine typed by hand — a fixed
+2000 ms for every provider. It is now derived: three sigmas of the measured
+spread, floored at 50 ms, capped by the configured value. A clean link derives
+50 ms; a noisy one derives wider. Measured in `test/caliber-codel-target.test.ts`.
 
-**This is a lane, not a footnote.** Welford gives O(1) running statistics, a
-stable baseline, and a measured target latency instead of a guessed one.
+**One thing this section got wrong, recorded rather than smoothed:** it said the
+CoDel array could be replaced outright. Welford computes no minimum, so the array
+went but the baseline could not — it became a leaky true-minimum, the pattern
+`yeah.ts:88` already used. A model that is honest about its own limit is worth
+more than one that reads clean.
 
 **So the algorithms are NOT divided between the sides.** There is no
 "congestion side" and no "shaping side". A user's adapter runs YeAH *and* CAKE
@@ -92,7 +144,7 @@ turn.**
 | where it runs | the user's process, inside their CLI | the provider's process, on their server |
 | what it attaches to | an AI SDK provider factory, through `adapter/` — `caliberFetch`, `withCaliber`, `governedModel` | the provider's own request path, through `Governor` and `Cluster` called directly |
 | its entry points | `createCaliberProvider`, `createCaliberCompatibleProvider` — the loader finds an export starting with `create` and calls it synchronously | `Cluster`, `Governor`, `EndpointPool`, `snapshot`, `renderPrometheus` |
-| its knobs | `tin` (interactive / bulk / probe) and `flow` (identity) | the six config values: `sustainableTokensPerMin`, `burstAllowanceTokens`, `targetLatencyMs`, `codelIntervalSamples`, `toolSizing`, `interactiveNeverPaced` |
+| its knobs | `tin` (interactive / bulk / probe) and `flow` (identity) | the six config values: `sustainableTokensPerMin`, `burstAllowanceTokens`, `targetLatencyMs`, `codelSigmaMultiple`, `toolSizing`, `interactiveNeverPaced` |
 | what it decides | where inside the window to move | where the window's edges are |
 | what it ships | the engine plus the adapter seam | the engine as the product, with the adapter bindings included so a provider can also offer a drop-in client |
 
@@ -316,7 +368,7 @@ this machine fails as a read error naming a different `.olean.private` each run.
 
 Git, branch `main`, 14 commits, no remote. Two directories.
 
-**`Caliber-User-SDK/` — the user driver.** 15 TypeScript sources, 9 test suites,
+**`Caliber-User-SDK/` — the user driver.** 17 TypeScript sources, 18 test suites,
 two built trees, the whole evaluation.
 
 ```
@@ -327,7 +379,7 @@ src/caliber/                       11 modules: types, yeah, codel, cake,
                                    service, index
 src/caliber/adapter/                4 files: caliber-adapter, provider,
                                    provider-openai, provider-openai-compatible
-test/                              9 suites
+test/                              19 suites (measured 2026-11-29)
 dist-caliber/                      11 modules + adapter/12
 dist-collyrida/                    11 modules + adapter/12
 eval/                              8 scripts, 5 JSON, 12 PNG, 12 SVG, README
@@ -458,10 +510,14 @@ are untouched.
 Default model `cpa-gui/muse-spark-1.3-contributor` (line 336) — the dummy, on the
 collyrida lane.
 
-**No tuning block exists anywhere.** A scan for `sustainable|burst|targetLatency|codel|toolSizing|interactiveNeverPaced`
-returns only two unrelated `"enabled": true`. Both entries are `interactive`, and
-`interactiveNeverPaced: true` is the default. By `CaliberActuator.interactive_never_paces`,
-**the pacing path charges and never delays on either lane.**
+**A tuning block now exists** — `TUNING_DERIVATION` in `types.ts`, added by item
+3.2, one derivation per config field. Before it, a scan for
+`sustainable|burst|targetLatency|codel|toolSizing|interactiveNeverPaced` returned
+only two unrelated `"enabled": true`, and both entries were `interactive` with
+`interactiveNeverPaced: true`, so by `CaliberActuator.interactive_never_paces`
+**the pacing path charged and never delayed on either lane.** The block is what
+makes the shaping testable; the lanes themselves still run the default values
+until a later item sets them.
 
 **Why the lanes are split, and it is not lane discipline:** the agent was
 rebuilding the adapter under a live session, overwriting caliber in real time
@@ -537,7 +593,7 @@ collyrida/
 │   ├── README.md                 opens by naming the driver and what it holds
 │   ├── package.json              NOT YET — the fork becomes a package at Lane 6
 │   ├── src/caliber/              11 modules + adapter/4
-│   ├── test/                     9 suites (the tenth was a duplicate of a live-tree suite)
+│   ├── test/                     19 suites (measured 2026-11-29; the tenth was a duplicate of a live-tree suite)
 │   ├── eval/                     8 scripts, 5 JSON, README, and
 │   │                             svg/ — 12 SVG exist and 12 PNG exist
 │   ├── tsconfig.caliber.json
@@ -621,6 +677,13 @@ driver is allowed to do. Keep every measured number; replace the framing.
 **Done when:** neither README can be read as the whole product, and neither
 describes its own side as plumbing.
 
+**CLOSED 2026-11-29.** `docs/the-two-drivers.md` (169 lines) and both READMEs were
+written anew, never restored — the partner deleted the old pair because they said
+opposite things. Drift control on all three: zero occurrences of "the governor"
+as a side, zero of "plumbing", zero of "just the wiring", zero of "integration
+side". Both locks exit 0. Still owed from this lane: `docs/the-window.md` and
+`docs/the-wheel.md`, which the tree listing names and which do not exist yet.
+
 ### Lane 3 — Settle the live lane's cost
 
 Three separable causes. Do not merge them.
@@ -630,9 +693,18 @@ Three separable causes. Do not merge them.
    territory: the settlement theorems already exist, the defect is that two
    scopes both charge.
 1.  **No tuning block.** Both entries are `interactive` with
-   `interactiveNeverPaced`, so the pacing path charges and never delays. It
-   cannot demonstrate shaping in that state. A tuning block must exist with each
-   value derived from a measurement.
+    `interactiveNeverPaced`, so the pacing path charges and never delays. It
+    cannot demonstrate shaping in that state. A tuning block must exist with each
+    value derived from a measurement.
+
+    **CLOSED 2026-11-29.** The block is `TUNING_DERIVATION` in `types.ts`, one
+    derivation per field (measured, proved or unmeasured), and
+    `test/caliber-tuning.test.ts` refuses a field without one. The check found a
+    real defect: `codelIntervalSamples` (32, the old sample-array size) was still
+    passed as CoDel's `sigmaMultiple`, so production ran 32 sigmas while the CoDel
+    test proved 3 — measured at governor 0 ms against a 3-sigma CoDel's 93 ms. The
+    field is now `codelSigmaMultiple`, default 3, wired correctly and mirrored
+    across all three trees.
 1.  **The unexplained 120–180%.** Measured absent: no baked prompt in any source
    or build. The leading open candidate is that the two lanes run different
    models. This needs a controlled comparison — same model, same endpoint, one
@@ -719,6 +791,16 @@ built.
 automatic operations gains a declaration for when the default is not what the
 user wants — with a proof or a measurement per operation.
 
+**CLOSED 2026-11-29.** The envelope is `CaliberEnvelope` (budget, burst,
+patience) nested over the fence by `nestEnvelope`, proved in
+`lean-cover/CaliberEnvelope.lean`. All five operations are declarable: weight
+(`CaliberWeights` into `fairShare`), split (`StrideScheduler`, now called), law
+(`TIN_MAX_DEPTH`, now read), defer (`deferWhenCapped`), route
+(`EndpointPool.pick(preferred)`). Three of the five fragments exposed a real
+defect in our port rather than adding a feature. Measured: 132 pass / 0 fail
+across 18 files; `ENVELOPE-PROBE-OK`, `STRIDE-PROBE-OK`, `DEPTH-HUNT-OK`,
+`DEFER-HUNT-OK`, `ROUTE-HUNT-OK`.
+
 ### Lane 5 — Welford: the measured target
 
 **The one shaper that is missing.** The family is cake, codel, Welford. Two are
@@ -756,6 +838,14 @@ arithmetic is clean:
 **Done when:** Welford's recurrence is proved in `lean-cover`, ported into
 `codel.ts` or a new `welford.ts`, the CoDel target is derived rather than typed,
 and the suite proves the derived target on a clean link and a noisy one.
+
+**CLOSED 2026-11-29.** Proved in `lean-cover/CaliberWelford.lean` (`m2_mono`,
+`m2_nonneg`, `fold_m2_nonneg`, `variance_nonneg`), ported to `welford.ts`, and
+`codel.ts` now derives `targetLatencyMs` as three sigmas of measured spread.
+`test/caliber-codel-target.test.ts` proves it on a clean link (50 ms) and a noisy
+one (wider). The variance is the **sample** form `m2/(n−1)`, not the `m2/n` this
+section originally named — the reference implementation `WelfordAccumulator.cs`
+pins the sample form, and the reference wins.
 
 ### Lane 6 — Two profiles, as data
 

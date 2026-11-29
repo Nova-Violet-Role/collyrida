@@ -26,9 +26,12 @@ import { join, relative, sep } from "node:path"
 // The file runs in two homes — the live package and the repository's fork
 // tree — so the roots are resolved by what exists, not by where the file sits.
 
+// The manifest lives INSIDE the tree it locks, so it travels with its subject:
+// copy the build and the lock goes with it, and no package-level file can
+// appear to govern a tree it does not name.
 const FROZEN = "dist-caliber"
 const COLLYRIDA = "dist-collyrida"
-const MANIFEST = "caliber-freeze.json"
+const MANIFEST = join(FROZEN, "caliber-freeze.json")
 
 interface FreezeManifest {
   readonly reason: string
@@ -74,7 +77,11 @@ describe("the main provider's build is frozen", () => {
 
   test("the frozen build carries no file the manifest does not name", () => {
     const frozen = manifest()
-    const present = walk(FROZEN).map((f) => relative(FROZEN, f).split(sep).join("/"))
+    // The manifest sits inside the tree it locks, so it inventories everything
+    // except itself: a file cannot carry its own hash.
+    const present = walk(FROZEN)
+      .map((f) => relative(FROZEN, f).split(sep).join("/"))
+      .filter((f) => f !== "caliber-freeze.json")
     const extra = present.filter((f) => !(f in frozen.files))
     expect(extra).toEqual([])
   })

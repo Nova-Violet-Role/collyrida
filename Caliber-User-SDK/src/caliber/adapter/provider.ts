@@ -3,7 +3,7 @@ import { Caliber } from "../service"
 import { DEFAULT_CALIBER_CONFIG } from "../types"
 import { caliberFetch, governedModel, FlowQueue, TIN_HEADER, FLOW_HEADER } from "./caliber-adapter"
 import type { CaliberOptions, StreamSample } from "./caliber-adapter"
-import type { Tin } from "../types"
+import type { CaliberEnvelope, Tin } from "../types"
 
 /** The subset of an AI SDK provider this factory reads and wraps. */
 export interface GovernableProvider {
@@ -43,6 +43,14 @@ export interface CaliberProviderOptions extends CaliberOptions {
    * against what the application received.
    */
   readonly collect?: boolean
+  /**
+   * The user's own envelope: their own budget, burst and patience, nested
+   * inside the provider's window. An envelope can only tighten — a value above
+   * the window changes nothing.
+   *
+   * Proved in `lean-cover/CaliberEnvelope.lean`.
+   */
+  readonly envelope?: CaliberEnvelope
   /** Anything else is passed to the upstream factory untouched. */
   readonly [key: string]: unknown
 }
@@ -64,13 +72,13 @@ export interface CaliberProviderOptions extends CaliberOptions {
  * to the provider, and the governor sits between it and the wire.
  */
 export function createCaliber(options: CaliberProviderOptions): GovernableProvider {
-  const { name, upstream, tin, flow, classify, onStream, collect, ...rest } = options
+  const { name, upstream, tin, flow, classify, onStream, collect, envelope, ...rest } = options
   if (!upstream) {
     throw new Error("createCaliber: an `upstream` factory (or module namespace) is required")
   }
 
   const factory = resolveFactory(upstream)
-  const service = caliberService()
+  const service = caliberService(envelope)
   const queue = new FlowQueue()
   // Compose under the caller's transport, never replace it. The loader installs
   // its own fetch before it calls a provider factory — that is where the chunk,
@@ -81,7 +89,7 @@ export function createCaliber(options: CaliberProviderOptions): GovernableProvid
     typeof callerFetch === "function" ? (callerFetch as typeof fetch) : globalThis.fetch,
     service,
     queue,
-    onStream ? { onStream, collect } : undefined,
+    onStream ? { onStream, collect, chargeTokens: false } : { chargeTokens: false },
   )
   const defaults = { tin: (tin ?? "interactive") as Tin, flow: flow ?? name }
 
@@ -99,6 +107,12 @@ export function createCaliber(options: CaliberProviderOptions): GovernableProvid
 
   // Wrap each model factory so a provider that replaces its own fetch (the
   // ai-gateway family) is still governed. Getters stay live through the proxy.
+  //
+  // `chargeTokens: false` because this function attaches BOTH seams to every
+  // turn, and the turn's tokens belong to exactly one scope. The fetch seam
+  // keeps the endpoint's window, round-trip and CoDel; the model seam holds the
+  // spend, because the provider's bill arrives only with the model result.
+  // Charging at both put one turn in two scopes, and `Cluster` bounds their sum.
   const modelKeys = new Set(["languageModel", "embeddingModel", "imageModel", "chat", "responses", "completion"])
   return new Proxy(provider, {
     get(target, prop, receiver) {
@@ -130,7 +144,32 @@ function resolveFactory(upstream: UpstreamFactory | Record<string, unknown>): Up
  */
 let service: Caliber.Interface | undefined
 
-export function caliberService(): Caliber.Interface {
+/**
+ * The governor service for this provider.
+ *
+ * A provider that declares an envelope gets its OWN service, because two
+ * providers with different envelopes must not share one governor — a shared
+ * service would silently apply the first provider's envelope to the second.
+ * Cached by envelope signature so repeated lookups cost nothing.
+ */
+const enveloped = new Map<string, Caliber.Interface>()
+
+export function caliberService(envelope?: CaliberEnvelope): Caliber.Interface {
+  if (envelope) {
+    const key = JSON.stringify([
+      envelope.budgetTokensPerMin,
+      envelope.burstAllowanceTokens,
+      envelope.patienceMs,
+      envelope.weights,
+    ])
+    const cached = enveloped.get(key)
+    if (cached) return cached
+    const built = Effect.runSync(
+      Effect.provide(Caliber.Service, Caliber.layerWith({ ...Caliber.resolveCaliberConfig() }, envelope)),
+    )
+    enveloped.set(key, built)
+    return built
+  }
   if (service) return service
   // Live-read the knobs, then pass them as overrides. `layerWith` would otherwise
   // fall back to Effect's `Config`, which snapshots the environment at the first
@@ -144,6 +183,7 @@ export function caliberService(): Caliber.Interface {
 /** Reset the cached service. Tests only. */
 export function resetCaliberService(): void {
   service = undefined
+  enveloped.clear()
 }
 
 // The seam itself, re-exported here so a consumer that reaches this module for

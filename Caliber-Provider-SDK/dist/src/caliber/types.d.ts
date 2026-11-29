@@ -25,6 +25,27 @@ export declare const YEAH: {
  * weights 100/50/12.
  */
 export declare const TIN_WEIGHT: Record<Tin, number>;
+/**
+ * The user's own class weights, replacing the default 100 / 50 / 12.
+ *
+ * A missing field keeps the default. A declared weight is clamped at zero: a
+ * negative declaration is a zero declaration, never a negative budget.
+ *
+ * Proved in `lean-cover/CaliberWeights.lean`: `clamp_nonneg`, `clamp_negative`,
+ * `zero_total_no_share`, `declared_shares_le_pool`.
+ */
+export type CaliberWeights = Partial<Record<Tin, number>>;
+/**
+ * The user's own class depths: how many flows a class may serve at once.
+ *
+ * A flow beyond its class's depth is shed — no share, no burst — which the rate
+ * floor turns into a hard defer rather than a stall. The oldest flows keep their
+ * share, so a fresh burst cannot evict the session it was meant to leave alone.
+ *
+ * Proved in `lean-cover/CaliberDepth.lean`: `serve_le_depth`, `serve_zero`,
+ * `depthFloor_negative`, `served_shares_le_pool`.
+ */
+export type CaliberDepths = Partial<Record<Tin, number>>;
 export declare const TIN_MAX_DEPTH: Record<Tin, number>;
 export interface CaliberStats {
     readonly cwnd: number;
@@ -33,8 +54,11 @@ export interface CaliberStats {
     readonly pacedCount: number;
     readonly lossCount: number;
     readonly flowRatePerMin: number;
-    /** Tokens this scope has been charged: the request estimate, plus the
-     * provider's own bill once the turn settles. */
+    /** Tokens this scope has been charged for the turns it owns: the request
+     * estimate at pace time, then the rest of the provider's own bill at
+     * settlement, so a settled turn is charged the bill exactly once. One turn
+     * belongs to one scope; a second scope holding a copy would spend the
+     * cluster's shared budget twice. */
     readonly chargedTokens: number;
 }
 export interface CaliberConfig {
@@ -46,4 +70,31 @@ export interface CaliberConfig {
     readonly interactiveNeverPaced: boolean;
 }
 export declare const DEFAULT_CALIBER_CONFIG: CaliberConfig;
+/**
+ * The user's own envelope: a second, tighter set of the same kinds of bound the
+ * provider sets. The engine takes the smaller of the two, so an envelope can
+ * only tighten — never loosen — the fence it is nested inside.
+ *
+ * Absent fields inherit the fence unchanged. This is the one operation that was
+ * missing from the user's surface: without it the user lives entirely inside the
+ * provider's arithmetic.
+ *
+ * Proved in `lean-cover/CaliberEnvelope.lean`.
+ */
+export interface CaliberEnvelope {
+    /** The user's own ceiling on spend per minute, nested inside the fence's. */
+    readonly budgetTokensPerMin?: number;
+    /** The user's own ceiling on a single burst, nested inside the fence's. */
+    readonly burstAllowanceTokens?: number;
+    /** The longest the user will wait for a departure slot, nested inside the
+     * engine's hard pace cap. Patience can only shorten a wait. */
+    readonly patienceMs?: number;
+    /** The other half of patience: when a send would have been capped, do not
+     * send it at all. Deferral only ever removes a send that was ALREADY being
+     * capped, so turning it on cannot change a send that fits inside patience.
+     * Proved in `lean-cover/CaliberDefer.lean`. */
+    readonly deferWhenCapped?: boolean;
+    /** The user's own class weights, replacing the default 100 / 50 / 12. */
+    readonly weights?: CaliberWeights;
+}
 //# sourceMappingURL=types.d.ts.map

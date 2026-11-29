@@ -49,11 +49,21 @@ export declare class EndpointPool {
     private isOut;
     private healthyIds;
     /**
-     * Pick the endpoint to send to: the healthy one with the fewest failures.
+     * Pick the endpoint to send to, honouring the caller's preference when it can.
+     *
+     * `preferred` is the user's choice of which endpoint carries this flow. It is a
+     * TIE-BREAK inside the healthy set, never an override of demotion: the user
+     * chooses which of their working endpoints carries a flow, and the pool keeps
+     * deciding what is working. A preference for a demoted endpoint, or for one the
+     * pool does not hold, is ignored rather than refused — the pool's law is
+     * "always yield a place to send", and a typo must not break it.
+     *
      * Falls back to the whole pool when every endpoint is demoted, because
      * refusing to route is worse than routing to a degraded endpoint.
+     * Proved: `CaliberRoute.route_mem`, `route_honours_healthy`,
+     * `route_ignores_demoted`, `route_exists`.
      */
-    pick(): string | undefined;
+    pick(preferred?: string): string | undefined;
     /** A success clears the endpoint's failure count and returns it to service. */
     reportSuccess(id: string): void;
     /**

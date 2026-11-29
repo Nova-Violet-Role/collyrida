@@ -36,7 +36,7 @@ function runNaive() {
 
 function runGoverned() {
   const law = new YeahLaw()
-  const codel = new CoDel(CONFIG.targetLatencyMs, CONFIG.codelIntervalSamples)
+  const codel = new CoDel(CONFIG.targetLatencyMs, CONFIG.codelSigmaMultiple)
   const share = fairShare([{ id: "session", tin: "interactive" }], CONFIG).get("session").sustainable
   let overloads = 0
   let minFlow = Infinity

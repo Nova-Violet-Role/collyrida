@@ -21,8 +21,8 @@
     "Caliber-User-SDK/eval/png": true,
     "Caliber-User-SDK/eval/svg": true,
     "Caliber-User-SDK/dist-caliber": true,
+    "Caliber-User-SDK/dist-caliber/caliber-freeze.json": true,
     "Caliber-User-SDK/dist-collyrida": true,
-    "Caliber-User-SDK/caliber-freeze.json": true,
     "Caliber-Provider-SDK/src/caliber": true,
     "Caliber-Provider-SDK/adapter": true,
     "Caliber-Provider-SDK/test": true,
@@ -37,6 +37,10 @@
     "Caliber-Provider-SDK/bun.lock": true,
     "profiles": false,
     "docs/the-two-drivers.md": true,
+    "docs/the-window.md": false,
+    "docs/the-wheel.md": false,
+    "Caliber-Provider-SDK/README.md": true,
+    "Caliber-User-SDK/README.md": true,
     "LICENSE-AGPL-3.0": false,
     "LICENSE-EUPL-1.2": false,
     "LICENSING.md": false,
@@ -47,18 +51,18 @@
     "caliber-governor": false
   },
   "counts": {
-    "user-side engine modules": { "kind": "files-in-ext", "path": "Caliber-User-SDK/src/caliber", "extension": ".ts", "count": 11 },
+    "user-side engine modules": { "kind": "files-in-ext", "path": "Caliber-User-SDK/src/caliber", "extension": ".ts", "count": 13 },
     "user-side adapter bindings": { "kind": "files-in-ext", "path": "Caliber-User-SDK/src/caliber/adapter", "extension": ".ts", "count": 4 },
-    "user-side suites": { "kind": "suites-in", "path": "Caliber-User-SDK/test", "count": 9 },
-    "user-side evaluation scripts": { "kind": "files-in-ext", "path": "Caliber-User-SDK/eval", "extension": ".mjs", "count": 8 },
+    "user-side suites": { "kind": "suites-in", "path": "Caliber-User-SDK/test", "count": 19 },
+    "user-side evaluation scripts": { "kind": "files-in-ext", "path": "Caliber-User-SDK/eval", "extension": ".mjs", "count": 14 },
     "user-side measurement files": { "kind": "files-in-ext", "path": "Caliber-User-SDK/eval", "extension": ".json", "count": 5 },
     "user-side figures as png": { "kind": "files-in-ext", "path": "Caliber-User-SDK/eval/png", "extension": ".png", "count": 12 },
     "user-side figures as svg": { "kind": "files-in-ext", "path": "Caliber-User-SDK/eval/svg", "extension": ".svg", "count": 12 },
-    "provider-side engine modules": { "kind": "files-in-ext", "path": "Caliber-Provider-SDK/src/caliber", "extension": ".ts", "count": 11 },
+    "provider-side engine modules": { "kind": "files-in-ext", "path": "Caliber-Provider-SDK/src/caliber", "extension": ".ts", "count": 13 },
     "provider-side adapter bindings": { "kind": "files-in-ext", "path": "Caliber-Provider-SDK/adapter", "extension": ".ts", "count": 6 },
     "provider-side suites": { "kind": "suites-in", "path": "Caliber-Provider-SDK/test", "count": 11 },
     "provider-side demos": { "kind": "files-in-ext", "path": "Caliber-Provider-SDK/demo", "extension": ".mjs", "count": 4 },
-    "provider-side proof files": { "kind": "files-in-ext", "path": "Caliber-Provider-SDK/proofs", "extension": ".lean", "count": 11 }
+    "provider-side proof files": { "kind": "files-in-ext", "path": "Caliber-Provider-SDK/proofs", "extension": ".lean", "count": 18 }
   },
   "checks": [
     {
@@ -72,6 +76,42 @@
       "command": ["bun", "demo/outside-probe.mjs", "."],
       "cwd": "Caliber-Provider-SDK",
       "expect": "OUTSIDE-PROBE-OK"
+    },
+    {
+      "label": "a declared envelope tightens, and one above the fence changes nothing",
+      "command": ["bun", "eval/caliber-envelope-probe.mjs"],
+      "cwd": "Caliber-User-SDK",
+      "expect": "ENVELOPE-PROBE-OK"
+    },
+    {
+      "label": "a preference never overrides a demotion and never leaves the pool",
+      "command": ["bun", "eval/caliber-route-hunt.mjs"],
+      "cwd": "Caliber-User-SDK",
+      "expect": "ROUTE-HUNT-OK"
+    },
+    {
+      "label": "deferral removes only sends that were already capped",
+      "command": ["bun", "eval/caliber-defer-hunt.mjs"],
+      "cwd": "Caliber-User-SDK",
+      "expect": "DEFER-HUNT-OK"
+    },
+    {
+      "label": "a class serves no more flows than its depth, oldest first",
+      "command": ["bun", "eval/caliber-depth-hunt.mjs"],
+      "cwd": "Caliber-User-SDK",
+      "expect": "DEPTH-HUNT-OK"
+    },
+    {
+      "label": "the stride scheduler rebases an idle class and honours declared weights",
+      "command": ["bun", "eval/caliber-stride-probe.mjs"],
+      "cwd": "Caliber-User-SDK",
+      "expect": "STRIDE-PROBE-OK"
+    },
+    {
+      "label": "declared weights change the split, and an all-zero weight stays finite",
+      "command": ["bun", "eval/caliber-weights-probe.mjs"],
+      "cwd": "Caliber-User-SDK",
+      "expect": "WEIGHTS-PROBE-OK"
     },
     {
       "label": "the user driver's suites are green, in the tree itself",

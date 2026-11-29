@@ -31,7 +31,7 @@ export function createCaliber(options) {
     // header and SSE timeouts live — so a governor built on `globalThis.fetch`
     // would silently remove every timeout the loader applied.
     const callerFetch = rest.fetch;
-    const governed = caliberFetch(typeof callerFetch === "function" ? callerFetch : globalThis.fetch, service, queue, onStream ? { onStream, collect } : undefined);
+    const governed = caliberFetch(typeof callerFetch === "function" ? callerFetch : globalThis.fetch, service, queue, onStream ? { onStream, collect, chargeTokens: false } : { chargeTokens: false });
     const defaults = { tin: (tin ?? "interactive"), flow: flow ?? name };
     // Stamp the tin and flow so the governor knows the traffic class without the
     // caller having to. A caller's own values win.

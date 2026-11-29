@@ -9,7 +9,7 @@ const cfg = {
   sustainableTokensPerMin: 60_000,
   burstAllowanceTokens: 10_000,
   targetLatencyMs: 2_000,
-  codelIntervalSamples: 32,
+  codelSigmaMultiple: 3,
   toolSizing: false,
   interactiveNeverPaced: true,
 }

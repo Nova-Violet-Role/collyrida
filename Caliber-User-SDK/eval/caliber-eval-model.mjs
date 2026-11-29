@@ -91,7 +91,7 @@ const arms = {
 
   vegas: (clock, provider) => {
     const law = new YeahLaw()
-    const codel = new CoDel(CFG.targetLatencyMs, CFG.codelIntervalSamples)
+    const codel = new CoDel(CFG.targetLatencyMs, CFG.codelSigmaMultiple)
     let lastRtt = 0
     return async () => {
       const rate = Math.max(1, law.rateFor(SUSTAINABLE)) / 60_000
@@ -257,7 +257,7 @@ const renoVegas = () => {
   const vegasRate = []
   let reno = SUSTAINABLE
   const law = new YeahLaw()
-  const codel = new CoDel(CFG.targetLatencyMs, CFG.codelIntervalSamples)
+  const codel = new CoDel(CFG.targetLatencyMs, CFG.codelSigmaMultiple)
   for (let step = 0; step < steps; step++) {
     const congested = step >= 10 && step < 22
     const lossy = step >= 14 && step < 18

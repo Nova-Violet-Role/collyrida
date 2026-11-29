@@ -33,6 +33,29 @@ export const TIN_WEIGHT: Record<Tin, number> = {
   probe: 12,
 }
 
+/**
+ * The user's own class weights, replacing the default 100 / 50 / 12.
+ *
+ * A missing field keeps the default. A declared weight is clamped at zero: a
+ * negative declaration is a zero declaration, never a negative budget.
+ *
+ * Proved in `lean-cover/CaliberWeights.lean`: `clamp_nonneg`, `clamp_negative`,
+ * `zero_total_no_share`, `declared_shares_le_pool`.
+ */
+export type CaliberWeights = Partial<Record<Tin, number>>
+
+/**
+ * The user's own class depths: how many flows a class may serve at once.
+ *
+ * A flow beyond its class's depth is shed — no share, no burst — which the rate
+ * floor turns into a hard defer rather than a stall. The oldest flows keep their
+ * share, so a fresh burst cannot evict the session it was meant to leave alone.
+ *
+ * Proved in `lean-cover/CaliberDepth.lean`: `serve_le_depth`, `serve_zero`,
+ * `depthFloor_negative`, `served_shares_le_pool`.
+ */
+export type CaliberDepths = Partial<Record<Tin, number>>
+
 export const TIN_MAX_DEPTH: Record<Tin, number> = {
   interactive: 4,
   bulk: 8,
@@ -46,8 +69,11 @@ export interface CaliberStats {
   readonly pacedCount: number
   readonly lossCount: number
   readonly flowRatePerMin: number
-  /** Tokens this scope has been charged: the request estimate, plus the
-   * provider's own bill once the turn settles. */
+  /** Tokens this scope has been charged for the turns it owns: the request
+   * estimate at pace time, then the rest of the provider's own bill at
+   * settlement, so a settled turn is charged the bill exactly once. One turn
+   * belongs to one scope; a second scope holding a copy would spend the
+   * cluster's shared budget twice. */
   readonly chargedTokens: number
 }
 
@@ -55,7 +81,7 @@ export interface CaliberConfig {
   readonly sustainableTokensPerMin: number
   readonly burstAllowanceTokens: number
   readonly targetLatencyMs: number
-  readonly codelIntervalSamples: number
+  readonly codelSigmaMultiple: number
   readonly toolSizing: boolean
   readonly interactiveNeverPaced: boolean
 }
@@ -64,7 +90,79 @@ export const DEFAULT_CALIBER_CONFIG: CaliberConfig = {
   sustainableTokensPerMin: 60_000,
   burstAllowanceTokens: 20_000,
   targetLatencyMs: 2_000,
-  codelIntervalSamples: 32,
+  codelSigmaMultiple: 3,
   toolSizing: false,
   interactiveNeverPaced: true,
+}
+
+/**
+ * The tuning block: every configurable value with the derivation that earns it.
+ *
+ * A value with no derivation is a guess wearing a config file, so
+ * `test/caliber-tuning.test.ts` refuses a block where any field lacks one, where
+ * a derivation cites no source, or where an `unmeasured` value is not sitting at
+ * its conservative default.
+ *
+ * `measured` names a file that produced the number; `proved` names a theorem in
+ * `lean-cover/`; `unmeasured` means no measurement exists and the value stays at
+ * the default that assumes the least.
+ */
+export interface TuningDerivation {
+  readonly source: "measured" | "proved" | "unmeasured"
+  readonly note: string
+}
+
+export const TUNING_DERIVATION: Record<keyof CaliberConfig, TuningDerivation> = {
+  sustainableTokensPerMin: {
+    source: "measured",
+    note: "eval/README.md §3-4: the measured turn is 604 tokens (eval-billing.json); 60 000 tpm sustains one such turn per ~0.6 s and held time-to-first-byte to 3 864 ms while cost stayed within the model's own variance ($0.0001180 against unpaced $0.0001364). Proved floor: CaliberActuator.effectiveRate_pos.",
+  },
+  burstAllowanceTokens: {
+    source: "measured",
+    note: "eval/README.md: one third of the 60 000 tpm budget, about 33 measured 604-token turns (20 000 / 604) of headroom before pacing engages. Proved ceiling: CaliberGovernor.bucket_le_burst, the bucket never holds more than the burst.",
+  },
+  targetLatencyMs: {
+    source: "proved",
+    note: "A cap, not a target: the target is clamp(3 * jitter, 50, this). CaliberWelford.variance_nonneg proves the spread is always real; test/caliber-codel-target.test.ts measures a clean link at 50 ms and a noisy one wider, never past the cap.",
+  },
+  codelSigmaMultiple: {
+    source: "proved",
+    note: "How many sigmas of measured spread count as queueing: 3, the rule test/caliber-codel-target.test.ts proves, backed by CaliberWelford.m2_nonneg. This field was mis-wired as the old 32-sample interval, so production ran 32 sigmas while the test proved 3.",
+  },
+  toolSizing: {
+    source: "unmeasured",
+    note: "No measurement exists anywhere in the tree (only the config plumbing and service.ts sizingEnabled). It stays false precisely because nothing measured it; turning it on would be a guess.",
+  },
+  interactiveNeverPaced: {
+    source: "proved",
+    note: "CaliberActuator.interactive_never_paces: an exempt send never waits, whatever the codel and the debt say.",
+  },
+}
+
+/**
+ * The user's own envelope: a second, tighter set of the same kinds of bound the
+ * provider sets. The engine takes the smaller of the two, so an envelope can
+ * only tighten — never loosen — the fence it is nested inside.
+ *
+ * Absent fields inherit the fence unchanged. This is the one operation that was
+ * missing from the user's surface: without it the user lives entirely inside the
+ * provider's arithmetic.
+ *
+ * Proved in `lean-cover/CaliberEnvelope.lean`.
+ */
+export interface CaliberEnvelope {
+  /** The user's own ceiling on spend per minute, nested inside the fence's. */
+  readonly budgetTokensPerMin?: number
+  /** The user's own ceiling on a single burst, nested inside the fence's. */
+  readonly burstAllowanceTokens?: number
+  /** The longest the user will wait for a departure slot, nested inside the
+   * engine's hard pace cap. Patience can only shorten a wait. */
+  readonly patienceMs?: number
+  /** The other half of patience: when a send would have been capped, do not
+   * send it at all. Deferral only ever removes a send that was ALREADY being
+   * capped, so turning it on cannot change a send that fits inside patience.
+   * Proved in `lean-cover/CaliberDefer.lean`. */
+  readonly deferWhenCapped?: boolean
+  /** The user's own class weights, replacing the default 100 / 50 / 12. */
+  readonly weights?: CaliberWeights
 }

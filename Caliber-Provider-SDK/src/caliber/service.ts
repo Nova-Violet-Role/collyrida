@@ -1,6 +1,6 @@
 import { Config, Context, Effect, Layer } from "effect"
 import { Governor } from "./governor"
-import type { CaliberConfig, CaliberStats, LossSignal, Tin } from "./types"
+import type { CaliberConfig, CaliberEnvelope, CaliberStats, LossSignal, Tin } from "./types"
 import { DEFAULT_CALIBER_CONFIG } from "./types"
 
 export interface Interface {
@@ -27,8 +27,8 @@ const caliberConfig = Config.all({
   targetLatencyMs: Config.number("OPENCODE_CALIBER_TARGET_LATENCY_MS").pipe(
     Config.withDefault(DEFAULT_CALIBER_CONFIG.targetLatencyMs),
   ),
-  codelIntervalSamples: Config.number("OPENCODE_CALIBER_CODEL_SAMPLES").pipe(
-    Config.withDefault(DEFAULT_CALIBER_CONFIG.codelIntervalSamples),
+  codelSigmaMultiple: Config.number("OPENCODE_CALIBER_CODEL_SIGMA").pipe(
+    Config.withDefault(DEFAULT_CALIBER_CONFIG.codelSigmaMultiple),
   ),
   toolSizing: Config.boolean("OPENCODE_CALIBER_TOOL_SIZING").pipe(
     Config.withDefault(DEFAULT_CALIBER_CONFIG.toolSizing),
@@ -84,7 +84,7 @@ export function resolveCaliberConfig(env: NodeJS.ProcessEnv = process.env): Part
     ),
     burstAllowanceTokens: num("OPENCODE_CALIBER_BURST", DEFAULT_CALIBER_CONFIG.burstAllowanceTokens),
     targetLatencyMs: num("OPENCODE_CALIBER_TARGET_LATENCY_MS", DEFAULT_CALIBER_CONFIG.targetLatencyMs),
-    codelIntervalSamples: num("OPENCODE_CALIBER_CODEL_SAMPLES", DEFAULT_CALIBER_CONFIG.codelIntervalSamples),
+    codelSigmaMultiple: num("OPENCODE_CALIBER_CODEL_SIGMA", DEFAULT_CALIBER_CONFIG.codelSigmaMultiple),
     toolSizing: bool("OPENCODE_CALIBER_TOOL_SIZING", DEFAULT_CALIBER_CONFIG.toolSizing),
     interactiveNeverPaced: bool(
       "OPENCODE_CALIBER_INTERACTIVE_NEVER_PACED",
@@ -103,8 +103,8 @@ const disabledStats: CaliberStats = {
   chargedTokens: 0,
 }
 
-const makeService = (cfg: CaliberConfig, enabledOverride?: boolean) => {
-  const governor = new Governor(cfg)
+const makeService = (cfg: CaliberConfig, enabledOverride?: boolean, envelope?: CaliberEnvelope) => {
+  const governor = new Governor(cfg, Date.now, envelope)
   const enabled = () => enabledOverride ?? true
   return Service.of({
     paceDelayMs: (scope, tin, costTokens = 0, flow = "") =>
@@ -134,11 +134,11 @@ export const layer = Layer.effect(Service, Effect.gen(function* () {
   return makeService({ ...DEFAULT_CALIBER_CONFIG, ...cfg })
 }))
 
-export const layerWith = (overrides: Partial<CaliberConfig> & { enabled?: boolean } = {}) =>
+export const layerWith = (overrides: Partial<CaliberConfig> & { enabled?: boolean } = {}, envelope?: CaliberEnvelope) =>
   Layer.effect(Service, Effect.gen(function* () {
     const cfg = yield* caliberConfig.pipe(Effect.orDie)
     const { enabled, ...rest } = overrides
-    return makeService({ ...DEFAULT_CALIBER_CONFIG, ...cfg, ...rest }, enabled)
+    return makeService({ ...DEFAULT_CALIBER_CONFIG, ...cfg, ...rest }, enabled, envelope)
   }))
 
 export const defaultLayer = layer

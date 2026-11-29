@@ -157,10 +157,19 @@ export declare function observeStream(response: Response, onSample: (sample: Str
  *
  * `onStream` turns on the measurement tap. It is opt-in and costs nothing when
  * absent: without it the body is handed back exactly as it arrived.
+ *
+ * `chargeTokens` says whether this seam owns the turn's tokens. It does when it
+ * is the only seam attached. It does not when `governedModel` wraps the same
+ * turn: this seam sees the endpoint but never the provider's bill, while the
+ * model seam sees the bill and never the endpoint, so the two are different
+ * axes — this one owns latency, that one owns spend. Charging here as well
+ * would put one turn's tokens in two scopes, and the cluster root bounds their
+ * sum.
  */
 export declare function caliberFetch(fetchImpl: typeof fetch, caliber: Caliber.Interface, queue?: FlowQueue, options?: {
     onStream?: (sample: StreamSample) => void;
     collect?: boolean;
+    chargeTokens?: boolean;
 }): typeof fetch;
 /**
  * The subset of a model this seam touches. Structural on purpose: no AI SDK

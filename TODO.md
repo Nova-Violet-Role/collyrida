@@ -7,9 +7,31 @@ Legend: `[ ]` open · `[~]` in progress · `[x]` done · `[!]` blocked
 
 ---
 
+## Resume here — 2026-11-29 handover
+
+**Take `[3.3]` next.** It is the first item that is neither done nor blocked on the
+partner. `[3.2]` closed 2026-11-29; the tuning block exists with derived values.
+
+**Do not trust this list over the tree.** The two locks are the authority:
+
+```bash
+node scripts/check-lock.mjs TODO.lock.json
+node scripts/check-lock.mjs ROADMAP.lock.json
+```
+
+Both must exit 0 before any work starts. If one fails, the tree moved and the list
+is wrong — fix the list, not the tree.
+
+**One rule that is not a lock and must not be broken:**
+`opencode-dev/packages/llm/dist-caliber/` is never rebuilt. It carries the live
+connection. Nothing on the filesystem refuses a write there; only
+`dist-caliber/caliber-freeze.json` and its test catch it afterwards.
+
+---
+
 ## 0. Before anything moves
 
-- [ ] **`[0.1]` Confirm the proof site still builds.**
+- [x] **`[0.1]` Confirm the proof site still builds.**
       `cd D:\OPENCODE-SRC\lean-cover; $env.LAKE_JOBS="1"; lake build`
       Expect exit 0. Last recorded run: 18 272 jobs.
       If it fails naming a different `.olean` each run, that is the known
@@ -24,7 +46,7 @@ Legend: `[ ]` open · `[~]` in progress · `[x]` done · `[!]` blocked
 - [ ] **`[0.3]` Run the fork's own suites.**
       `cd D:\OPENCODE-SRC\opencode-dev\packages\llm`
       `bun test test/caliber*.test.ts`
-      Record pass/fail counts. The repo copy carries 10 suites; the live tree is
+      Record pass/fail counts. The repo copy carries 19 suites; the live tree is
       the one that runs.
 
 ---
@@ -81,19 +103,19 @@ The two SDKs share the whole engine. What differs is the seam each attaches to
 and which knobs each holds. `Governor` is a class inside the shared engine, not
 a name for the provider side — that confusion is what drifted the last agent.
 
-- [ ] **`[2.1]` Rewrite the provider SDK's README** (`Caliber-Provider-SDK/`) to open
+- [x] **`[2.1]` Rewrite the provider SDK's README** (`Caliber-Provider-SDK/`) to open
       as the provider SDK: a server library that bounds everything arriving
       through the provider. Its six config values are the window — state them as
       the window, not as settings. Keep every measured number and the `Measured
       caveats` section verbatim.
 
-- [ ] **`[2.2]` Rewrite the user SDK's README** (`Caliber-User-SDK/`) to open as the
+- [x] **`[2.2]` Rewrite the user SDK's README** (`Caliber-User-SDK/`) to open as the
       user SDK: a client library that paces the user's own outgoing requests.
       Delete `:8` — *"Nothing here is new policy. It is the wiring."* Replace it
       with what the user actually holds. Keep the loader contract, the eval
       table, and the "what is NOT verified" section.
 
-- [ ] **`[2.3]` Write `docs/the-two-drivers.md`** — the axis in one page: one
+- [x] **`[2.3]` Write `docs/the-two-drivers.md`** — the axis in one page: one
       shared engine, two seams, the fence and the wheel, why neither half sells
       alone. Include the seam/knob table so the distinction is stated once.
 
@@ -106,7 +128,7 @@ describes its own side as plumbing, and neither calls its side "the governor".
 
 Three separable causes. Do not merge them.
 
-- [ ] **`[3.1]` Stop the double charge.**
+- [x] **`[3.1]` Stop the double charge.**
       `adapter/caliber-adapter.ts:366` charges the endpoint scope the request
       estimate; `:502` charges `MODEL_SCOPE` the same prompt half; `:458`/`:485`
       settle `MODEL_SCOPE` with the bill. Measured: 604 + 24 = 628 against a
@@ -115,12 +137,21 @@ Three separable causes. Do not merge them.
       counting the prompt half. Red first: a test asserting one governed turn
       charges exactly the provider's bill.
 
-- [ ] **`[3.2]` Add a tuning block with derived values.**
+- [x] **`[3.2]` Add a tuning block with derived values.**
       No tuning block exists anywhere; both entries are `interactive` with
       `interactiveNeverPaced`, so the pacing path charges and never delays. Each
       value must come from a measurement or a proved bound:
       `sustainableTokensPerMin`, `burstAllowanceTokens`, `targetLatencyMs`,
-      `codelIntervalSamples`, `toolSizing`, `interactiveNeverPaced`.
+      `codelSigmaMultiple`, `toolSizing`, `interactiveNeverPaced`.
+      **CLOSED 2026-11-29.** The block is `TUNING_DERIVATION` in `types.ts`, one
+      derivation per field (measured, proved or unmeasured), and
+      `test/caliber-tuning.test.ts` refuses a field without one. The check found a
+      real defect: `codelIntervalSamples` (32, the old sample-array size) was
+      still passed as CoDel's `sigmaMultiple`, so production ran 32 sigmas while
+      the CoDel test proved 3 — measured at governor 0 ms against a 3-sigma
+      CoDel's 93 ms. The field is now `codelSigmaMultiple`, default 3, wired
+      correctly and mirrored across all three trees; user 138/0, provider 98/0,
+      live 77/0, both locks 0 failures.
 
 - [ ] **`[3.3]` Run the controlled cost comparison.**
       Same model, same endpoint, same prompt; one arm per adapter.
@@ -155,21 +186,21 @@ pace → queue slot, and the window law runs per flow unprompted. Five of the si
 distribution operations are already automatic. What is partial is the **voice**,
 and one operation is missing outright: the user's own envelope.
 
-- [ ] **`[4.1]` Confirm or correct the mirror.** Full table in `ROADMAP.md`
+- [x] **`[4.1]` Confirm or correct the mirror.** Full table in `ROADMAP.md`
       Lane 4. The only asymmetry is nesting: the provider's total bounds the sum,
       the user distributes inside it. Confirm or correct before writing code.
 
-- [ ] **`[4.2]` Build the user's own envelope** — budget, burst, patience. This
+- [x] **`[4.2]` Build the user's own envelope** — budget, burst, patience. This
       is the one operation that does not exist, and the one that stops the user
       being a guest in the provider's arithmetic.
 
-- [ ] **`[4.3]` Make the five automatic operations declarable** where the default
+- [x] **`[4.3]` Make the five automatic operations declarable** where the default
       is not what the user wants: weight, route, split, defer, law.
       `StrideScheduler` (`cake.ts:39-61`, built and never called) and
       `TIN_MAX_DEPTH` (`types.ts:36-40`, declared and never read) are the two
       refinements already sitting in the tree — use them before inventing.
 
-- [ ] **`[4.4]` One fragment at a time**, Lean4-agile lights each.
+- [x] **`[4.4]` One fragment at a time**, Lean4-agile lights each.
       Smallest integer core first.
 
 **Closes when:** the user has a named, documented surface, each control paired
@@ -183,19 +214,19 @@ The shaper family is **cake, codel, Welford**. Two are in the code; Welford is i
 neither the code nor the documents. Zero hits across 247 package files, 177 repo
 files, every Lean cover.
 
-- [ ] **`[5.1]` RED** — a failing test: a stream of RTT samples yields a variance
+- [x] **`[5.1]` RED** — a failing test: a stream of RTT samples yields a variance
       matching a two-pass computation within a stated tolerance, and one huge
       outlier does not move the mean beyond a stated bound.
 
-- [ ] **`[5.2]` MODEL** — Welford's recurrence in Lean: `n`, `mean`, `m2`.
+- [x] **`[5.2]` MODEL** — Welford's recurrence in Lean: `n`, `mean`, `m2`.
       `delta = x − mean`; `mean' = mean + delta/n'`; `m2' = m2 + delta·(x − mean')`.
       State `m2 ≥ 0` and `variance = m2/n`.
 
-- [ ] **`[5.3]` COUNTER** — hunt the naive sum-of-squares failure. Precision loss
+- [x] **`[5.3]` COUNTER** — hunt the naive sum-of-squares failure. Precision loss
       on large values is the whole reason Welford exists; show it as a theorem
       about the naive form rather than asserting it.
 
-- [ ] **`[5.4]` PROVE + PORT-BACK** — replace the CoDel sample array
+- [x] **`[5.4]` PROVE + PORT-BACK** — replace the CoDel sample array
       (`codel.ts:10`, 32 samples, `Math.min` on every observe) with the running
       statistics; derive `targetLatencyMs` from the measured spread instead of
       the typed 2000 ms; show the diff.

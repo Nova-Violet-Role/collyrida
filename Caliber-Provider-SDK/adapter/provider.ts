@@ -81,7 +81,7 @@ export function createCaliber(options: CaliberProviderOptions): GovernableProvid
     typeof callerFetch === "function" ? (callerFetch as typeof fetch) : globalThis.fetch,
     service,
     queue,
-    onStream ? { onStream, collect } : undefined,
+    onStream ? { onStream, collect, chargeTokens: false } : { chargeTokens: false },
   )
   const defaults = { tin: (tin ?? "interactive") as Tin, flow: flow ?? name }
 

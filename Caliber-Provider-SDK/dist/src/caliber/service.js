@@ -69,8 +69,8 @@ const disabledStats = {
     flowRatePerMin: 0,
     chargedTokens: 0,
 };
-const makeService = (cfg, enabledOverride) => {
-    const governor = new Governor(cfg);
+const makeService = (cfg, enabledOverride, envelope) => {
+    const governor = new Governor(cfg, Date.now, envelope);
     const enabled = () => enabledOverride ?? true;
     return Service.of({
         paceDelayMs: (scope, tin, costTokens = 0, flow = "") => Effect.sync(() => (enabled() ? governor.paceDelayMs(scope, tin, costTokens, flow) : 0)),
@@ -97,10 +97,10 @@ export const layer = Layer.effect(Service, Effect.gen(function* () {
     const cfg = yield* caliberConfig.pipe(Effect.orDie);
     return makeService({ ...DEFAULT_CALIBER_CONFIG, ...cfg });
 }));
-export const layerWith = (overrides = {}) => Layer.effect(Service, Effect.gen(function* () {
+export const layerWith = (overrides = {}, envelope) => Layer.effect(Service, Effect.gen(function* () {
     const cfg = yield* caliberConfig.pipe(Effect.orDie);
     const { enabled, ...rest } = overrides;
-    return makeService({ ...DEFAULT_CALIBER_CONFIG, ...cfg, ...rest }, enabled);
+    return makeService({ ...DEFAULT_CALIBER_CONFIG, ...cfg, ...rest }, enabled, envelope);
 }));
 export const defaultLayer = layer;
 export * as Caliber from "./service";

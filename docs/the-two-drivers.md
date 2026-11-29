@@ -1,148 +1,205 @@
 # The two drivers
 
-Collyrida is **one SDK with two drivers**. Same engine, same numbers, same
-proofs. What differs is who holds the wheel.
+Collyrida is one SDK with two drivers, shipped from one source tree.
 
-- The **user driver** (`Caliber-User-SDK/`) is what a user holds, from inside
-  their CLI. It decides where inside the window to move.
-- The **provider driver** (`Caliber-Provider-SDK/`) is the same SDK, driven from
-  the provider's end. It sets the window the user steers inside: the bounds, the
-  maximum, the minimum.
+- **The Adapter driver** is what a user holds, from inside their own command
+  line. It gives them control over how their own token flow is steered: how wide
+  the sending window opens, when the bytes leave, how their bill behaves.
+- **The Provider driver** is the same SDK driven from the provider's end. It
+  sets the window the user is allowed to steer inside: the bounds, the maximum,
+  the minimum, and the conditions under which the user may not move at all.
 
-**This page states the axis once.** Every other document points here rather
-than restating it, so no two documents can disagree about it.
+Same engine, same numbers, same proofs. What differs is who holds the wheel.
 
-## One engine, and both sides carry all of it
+Neither is a product standing alone. A user with no controller is at the mercy
+of the provider's queue. A provider with no window is at the mercy of a user who
+can reshape the model. Each half exists because the other is strong, and that
+mutual necessity is the thing being shipped.
 
-The engine is eleven modules. **Both SDKs contain every one of them**, and
-every algorithm — the congestion law, the fair share, the CoDel signal, the
-fleet ceiling, the failover routing, the report and the scrape.
+---
 
-There is no "congestion side" and no "shaping side". A user's adapter runs
-YeAH *and* CAKE *and* CoDel. A provider's SDK runs the same YeAH, the same
-CAKE, the same CoDel. `Governor` is a class inside the shared engine — the
-composition of the window law, the pacing signal and the per-flow bucket — and
-both SDKs use it. Calling either side "the governor" re-imports the old
-mechanism axis, and that confusion is what this page exists to prevent.
+## The engine is shared, and that is measurable
 
-## The seam, and the knobs
+Both SDKs contain every algorithm. Neither side holds a private half.
 
-| | the user driver | the provider driver |
+This is not a claim about intent, it is a check that runs. Measured
+2026-11-29: all eleven engine modules are byte-identical between
+`Caliber-User-SDK/src/caliber/` and `Caliber-Provider-SDK/src/caliber/` — the
+same sha256 for the same file, eleven of eleven, none differing.
+
+| mechanism | file | what it decides |
 |---|---|---|
-| where it runs | the user's process, inside their CLI | the provider's process, on their server |
-| what it attaches to | an AI SDK provider factory, through `adapter/` — `caliberFetch`, `withCaliber`, `governedModel` | the provider's own request path, through `Governor` and `Cluster` called directly |
-| its entry points | `createCaliberProvider`, `createCaliberCompatibleProvider` — the loader finds an export starting with `create` and calls it synchronously | `Cluster`, `Governor`, `EndpointPool`, `snapshot`, `renderPrometheus` |
-| its knobs | `tin` (traffic class: interactive / bulk / probe) and `flow` (identity) | the six config values: `sustainableTokensPerMin`, `burstAllowanceTokens`, `targetLatencyMs`, `codelIntervalSamples`, `toolSizing`, `interactiveNeverPaced` |
+| YeAH | `yeah.ts` | how wide the sending window is, 1 to 16 |
+| Slow start | `yeah.ts` | doubles on a free sample, halves on first competition |
+| Vegas | `yeah.ts` | on loss, clamps the window to the measured backlog |
+| Reno | `yeah.ts` | full halve after `renoCount` passes `RHO` = 16 |
+| Scalable TCP | `yeah.ts` | additive increase on the fast path |
+| Round-trip floor | `yeah.ts` | true-minimum floor drifting ×1.02 to re-learn |
+| Round-trip smoothing | `yeah.ts` | EWMA at alpha 0.125 |
+| Backlog estimate | `yeah.ts` | `q = delay × (cwnd / rtt)` against `qThreshold` |
+| CAKE fair share | `cake.ts` | splits rate and burst by class weight 100 / 50 / 12 |
+| SFQ stride scheduler | `cake.ts` | pass values and virtual time |
+| Welford | `welford.ts` | running mean and variance in constant memory |
+| CoDel | `codel.ts` | minimum-sojourn pacing with the ingest guard |
+| Token bucket and debt floor | `governor.ts` | the backpressure, floored at what the pace cap can repay |
+| Flow queue | `adapter/caliber-adapter.ts` | claims a departure slot before sleeping |
+| Cluster root bucket | `cluster.ts` | one ceiling over many endpoints |
+| Static split | `cluster.ts` | coordination-free slices across processes |
+| Endpoint pool | `pool.ts` | failover routing with the demote guard |
+| Report and scrape | `report.ts`, `metrics.ts` | the view and the metric text |
+
+`governor.ts` imports `CoDel`, `fairShare` and `YeahLaw` into one class. That
+class is the engine. Both drivers use it.
+
+**`Governor` is not the name of the provider side.** It is a class inside the
+shared engine, and calling either driver "the governor" re-imports a distinction
+that is not the design. The same holds for `Cluster`: a fleet feature a provider
+usually wants, not a definition of what makes the provider side the provider
+side.
+
+---
+
+## What actually differs
+
+Two things, and only two: the seam the engine attaches to, and which knobs each
+driver may turn.
+
+| | the Adapter driver | the Provider driver |
+|---|---|---|
+| where it runs | the user's process, inside their command line | the provider's process, on their server |
+| what it attaches to | an AI SDK provider factory: `createCaliberProvider`, `createCaliberCompatibleProvider`, `caliberFetch`, `governedModel` | the request path directly: `Cluster`, `Governor`, `EndpointPool`, `snapshot`, `renderPrometheus` |
 | what it decides | where inside the window to move | where the window's edges are |
-| what it ships | the engine plus the adapter seam | the engine as the product, with the adapter bindings included so a provider can also offer a drop-in client |
+| what it may change | traffic class, flow identity, endpoint, burst, deferral | the six window values |
+| what it must not change | the window's edges | the distribution inside the window |
 
-**In one line:** the user driver is a *client* library that paces the user's
-own outgoing requests. The provider driver is a *server* library that bounds
-everything arriving through the provider.
+The engine is one instrument. The seam decides which end of the pipe it is
+pointed at.
 
-## The nesting rule — the only asymmetry
+---
 
-The provider's total bounds the sum. The user's distribution happens **inside**
-it.
+## The wheel and the fence
 
-A user who sets a larger total than the provider allows gains nothing.
-Inside the total, the user's freedom is complete — a distribution, not a
-tightened copy.
+The user holds the wheel; the provider sets the fence. Stated as code:
 
-That is what "both tables hold the keys" means concretely: the same operations,
-on both sides, over the same tokens, from opposite ends.
+**The wheel** — `tin` declares a traffic class, `flow` declares an identity, and
+those two words cascade through the whole chain: weight, share, rate, bucket
+drain, deficit, pace, departure slot. Five operations then act for the user
+whether or not they think about them:
 
-## The six operations, and who holds them
+| operation | how it acts unprompted |
+|---|---|
+| weight | `tin` selects the class; `fairShare` applies 100 / 50 / 12 to it |
+| route | `EndpointPool` demotes a failing endpoint and re-routes |
+| split | `fairShare` divides the rate across the user's active flows by weight |
+| defer | the bucket deficit paces, the flow queue claims the slot, `interactive` exempts |
+| law | the per-scope window law opens, sheds, halves and recovers, per flow |
 
-The provider controls a **distribution**: how the budget splits across traffic
-classes (`cake.ts:19-31`, weights 100/50/12), across endpoints (`pool.ts`),
-across regions and processes (`cluster.ts`), plus the envelope itself
-(`types.ts:54-61`) and the per-scope law.
+**The fence** — six values, each an edge rather than a setting:
 
-The user controls the same tokens from the other end of the same pipe, and gets
-the same classes of operation over departures.
-
-| the operation | the provider's side | the user's side |
+| value | the edge it sets | default |
 |---|---|---|
-| **weight** | class weights 100/50/12 | weight its own flows: the live session, compaction, titles, embeddings |
-| **route** | `EndpointPool` across its servers | choose endpoint or provider per flow |
-| **split** | `Cluster.split` across regions | split its own budget across its own tasks |
-| **envelope** | the six config values | its own budget, burst and patience |
-| **defer** | pace arrivals at the server | pace departures from the client, and defer a send outright |
-| **law** | the per-scope window law | its own window behaviour per flow |
+| `sustainableTokensPerMin` | the rate a scope may spend | 60 000 |
+| `burstAllowanceTokens` | how much may arrive at once | 20 000 |
+| `targetLatencyMs` | the excess over the measured floor that counts as queueing | 2 000 |
+| `codelIntervalSamples` | how many readings the floor and the spread are measured over | 32 |
+| `toolSizing` | whether tool results are sized | false |
+| `interactiveNeverPaced` | the human-turn exemption | true |
 
-**Five of the six already act for the user, unprompted.** `tin` declares a
-class and `fairShare` applies 100/50/12 to it; `EndpointPool` demotes a failing
-endpoint and re-routes without being asked; the fair share divides the budget
-across the user's active flows; the bucket deficit paces and `FlowQueue` claims
-the departure slot before sleeping; and the per-scope window opens, sheds, halves
-and recovers, per flow and per scope. One two-word declaration cascades the
-whole chain: weight, share, rate, bucket drain, deficit, pace, queue slot.
+**The nesting rule, and it is the only asymmetry:** the provider's total bounds
+the sum, and the user's distribution happens inside it. A user who sets a larger
+total than the provider allows gains nothing. Inside the total, the user's
+freedom is complete — a distribution, not a tightened copy of the provider's
+numbers.
 
-What is partial is the **voice** — the ability to *declare* what those five
-should do rather than accept the default. See `docs/the-wheel.md`.
+**The user's own envelope** is how that nesting becomes something a user can
+declare rather than something done to them. Three bounds, each nested inside its
+counterpart in the fence:
 
-## Why both sides exist
+| the user declares | nested inside | what it does |
+|---|---|---|
+| `budgetTokensPerMin` | `sustainableTokensPerMin` | the user's own ceiling on spend |
+| `burstAllowanceTokens` | `burstAllowanceTokens` | the user's own ceiling on a burst |
+| `patienceMs` | the engine's 10 000 ms hard cap | the longest the user will wait |
 
-A user with no controller is at the mercy of the provider's queue. A provider
-with no window is at the mercy of a user who can reshape the model. Each half
-exists because the other is strong.
+An envelope can only tighten, and that is proved rather than promised:
 
-Neutrality is not a moral position, it is the revenue model: take a side and
-half the market has no reason to buy. So we never decide how fast is right — we
-hand both sides the same instrument and let them settle it.
+| theorem | what it says |
+|---|---|
+| `nest_le_fence` | the nested bound never exceeds the fence |
+| `nest_of_user_exceeds` | an envelope above the fence is ignored entirely |
+| `nest_nest` | two envelopes in sequence are the tighter one, never their sum |
+| `envelope_shares_le_fence` | the partition law reused at the nested pool, still bounded by the fence |
+| `patience_never_increases` | a declared patience can only shorten a wait |
 
-**The money is not in the tokens that work, it is in the tokens that fail.** A
-paced request never builds the provider's queue, so it is never refused, so
-there is nothing to retry. A retry re-sends the whole context, the largest
-single cost in a long session. A steady stream keeps the prompt cache warm, so
-the re-sent prefix bills at the cached rate.
+This is the one place the two drivers are not symmetric, and it is by design: the
+fence is absolute, and the envelope is the user's own hand inside it. A user
+cannot gain at the provider's back, and a provider cannot spend the user's
+patience for them.
 
-## The frame: the Midas Bank
+---
 
-The easter egg is the argument, not decoration on top of it.
+## Why neither half sells alone
 
-*「C」 — The Money of Soul and Possibility Control* (2011, eleven episodes, Kenji
-Nakamura, Tatsunoko). Kimimaro Yoga is drawn into the **Financial District**,
-where the currency is **Midas Money**, issued by the **Midas Bank**. Every
-entrant has an **Asset** that embodies their future. Deals are fought for money,
-but the real stake is the future: lose enough and a person becomes hollow —
-alive, with nothing ahead.
+**Without a user-side controller** the user is a guest in the provider's
+arithmetic. Every decision about their own traffic is made for them: which
+request waits, which class it runs at, how much of their budget is spent now.
+Their only instrument is to retry after a refusal, which is always one failure
+behind and re-sends the whole context.
 
-**The currency is collateralised by the future of people who never signed.** A
-country's possibility is spent, and the spending appears on no ledger its
-citizens can read. The name is exact: **Midas** — everything turns to gold and
-the gold is worthless because nothing else is left. The Bank is named for the
-curse, not the gift.
+**Without a provider-side window** the provider is at the mercy of a user who
+can reshape the model. A thousand clients each believing they may spend the full
+rate is the `N × budget` error one level up from the flow queue. When the queue
+forms, the refusal that comes back is a failed turn, a retry, and a context
+re-sent — and the cost lands on whoever's context was largest, which is the last
+thing a user should be punished for.
 
-| the show | the product |
-| --- | --- |
-| Midas Bank / Financial District | the provider and its SDK |
-| Midas Money | tokens |
-| the Asset — one's possibility | the user's context and remaining capacity |
-| a Deal | one request |
-| losing a Deal and paying anyway | a 429, a retry, the whole context re-sent |
-| a future spent by people who never signed | a bill for a queue the user never chose |
-| an Entrepreneur with no Asset of their own | a user with no controller |
+**Together** they settle the argument by instrument rather than by rhetoric.
+Today only one side holds a knob: a provider inserts features, features cost
+tokens, and the user has nothing to answer with. Collyrida hands both sides the
+same instrument and lets them settle it. That is the neutrality — not a posture,
+the design. Neither side can be annihilated, because both can move.
 
-The thesis and the product are the same sentence: **the one who cannot see the
-ledger pays with something they cannot see.**
+The two drivers hold their controllers sideways: the same instrument, the same
+numbers, from opposite ends of one pipe. Neither can gain at the other's back,
+because neither has an operation the other lacks.
 
-Neutrality survives the frame intact, and that is why it is the right frame.
-**The Midas Bank is not a villain. It is a bank.** It issues the currency and is
-entitled to its window. Mikuni is not a hero either — he wants to control the
-District, not free anyone from it. The show's position is that the system is
-the system, and the only real question is whether you hold a controller inside
-it. That is our position exactly, and it is why we ship both halves.
+---
 
-## Where the proofs are
+## What is measured, and what is not
 
-One set of proofs, for one engine, at `D:\OPENCODE-SRC\lean-cover` — mirrored,
-hash-verified, in `Caliber-Provider-SDK/proofs/`. The mirror is never a build
-site.
+Read this before quoting anything above.
 
-Every theorem's axiom base is `propext`, `Classical.choice`, `Quot.sound` or
-empty. No `sorry`, no custom axioms. The receipt is `AxiomAudit.lean`.
+**Measured on 2026-11-29, in this repository:**
 
-The proofs cover the engine, not the runtime. They say nothing about timer
-accuracy, event-loop starvation, or what a provider does with the connection.
+- The eleven engine modules are hash-identical between the two SDKs — twelve
+  now, with `envelope.ts`, still hash-identical file for file.
+- The Adapter driver's suites: 82 passing, 0 failing, across 11 files.
+- The Provider driver's suites: 98 passing, 0 failing, across 11 files, with its
+  build exiting clean and its exports probe printing `EXPORTS-OK`.
+- The live tree's suites: 77 passing, 0 failing, across 11 files.
+- One governed turn is charged exactly what the provider billed: 604 tokens
+  against a bill of 604. Before the accounting repair it was 622.
+- A declared envelope tightens and one above the fence does not: through the
+  public factory, on a stub server billing 604, the flow rate moved 3 750 → 937
+  for a 15 000 budget and stayed 3 750 for a 9 000 000 one, with every arm still
+  charged exactly 604 (`eval/caliber-envelope-probe.mjs`).
+- The proof site builds under Lean 4.36.0 with Lake 5.0.0, and its axiom receipt
+  names only `propext` and `Quot.sound` — no `sorry`, no custom axiom.
+
+**Recorded elsewhere in the tree, not re-measured here:** the evaluation figures
+in `Caliber-User-SDK/eval/README.md` — the whole thinking chain lost by one
+upstream SDK in 0 of 6 runs and carried whole in 6 of 6 by the compatible path,
+answer text byte-identical in 36 of 36 runs, zero SDK overhead from first delta
+to first part, and time-to-first-byte moving from 3 042 to 7 114 ms as the rate
+drops while the inter-chunk gap holds at 39 to 44 ms. Those are the user driver's
+own measurements and they stand in that file with their commands.
+
+**Not measured anywhere yet:** a whole session with growing context, and any
+provider-side figure at all. The single-turn saving is measured; the session
+multiplier is not, and no document here prints one.
+
+**Not built yet:** the five automatic operations are not declarable. Weight,
+route, split, defer and law act for the user by default, and the user cannot yet
+say what they should do when the default is wrong. That is Lane 4, item 4.3, and
+it is the difference between a controller that works and a controller that can
+be told what to want.
