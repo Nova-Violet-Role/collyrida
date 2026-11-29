@@ -60,9 +60,9 @@
     "user-side figures as svg": { "kind": "files-in-ext", "path": "Caliber-User-SDK/eval/svg", "extension": ".svg", "count": 12 },
     "provider-side engine modules": { "kind": "files-in-ext", "path": "Caliber-Provider-SDK/src/caliber", "extension": ".ts", "count": 13 },
     "provider-side adapter bindings": { "kind": "files-in-ext", "path": "Caliber-Provider-SDK/adapter", "extension": ".ts", "count": 6 },
-    "provider-side suites": { "kind": "suites-in", "path": "Caliber-Provider-SDK/test", "count": 11 },
+    "provider-side suites": { "kind": "suites-in", "path": "Caliber-Provider-SDK/test", "count": 12 },
     "provider-side demos": { "kind": "files-in-ext", "path": "Caliber-Provider-SDK/demo", "extension": ".mjs", "count": 4 },
-    "provider-side proof files": { "kind": "files-in-ext", "path": "Caliber-Provider-SDK/proofs", "extension": ".lean", "count": 18 }
+    "provider-side proof files": { "kind": "files-in-ext", "path": "Caliber-Provider-SDK/proofs", "extension": ".lean", "count": 20 }
   },
   "checks": [
     {

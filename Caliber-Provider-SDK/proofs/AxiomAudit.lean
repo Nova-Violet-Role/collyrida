@@ -7,6 +7,16 @@ public import CaliberCluster
 public import CaliberPool
 public import CaliberReport
 public import CaliberProvider
+public import CaliberEnvelope
+public import CaliberWeights
+public import CaliberWelford
+public import CaliberStride
+public import CaliberDepth
+public import CaliberDefer
+public import CaliberRoute
+public import CaliberFlow
+public import Precedence
+public import Expander
 
 #print axioms CaliberGovernor.deficit_le_cap
 #print axioms CaliberGovernor.settle_deficit_le_cap
@@ -41,3 +51,95 @@ public import CaliberProvider
 #print axioms CaliberProvider.pickFactory_prefix
 #print axioms CaliberProvider.no_prefix_no_factory
 #print axioms CaliberProvider.explicit_wins
+#print axioms CaliberEnvelope.nest_le_fence
+#print axioms CaliberEnvelope.nest_of_user_exceeds
+#print axioms CaliberEnvelope.nest_idem
+#print axioms CaliberEnvelope.nest_nest
+#print axioms CaliberEnvelope.envelope_shares_le_fence
+#print axioms CaliberEnvelope.cappedPace_le_cap
+#print axioms CaliberEnvelope.patience_never_increases
+#print axioms CaliberEnvelope.patience_of_user_exceeds
+
+#print axioms CaliberWeights.clamp_nonneg
+#print axioms CaliberWeights.clamp_negative
+#print axioms CaliberWeights.zero_total_no_share
+#print axioms CaliberWeights.shareOf_eq_share
+#print axioms CaliberWeights.declared_shares_le_pool
+#print axioms CaliberWeights.all_zero_shares_zero
+#print axioms CaliberWeights.shareOf_le_pool
+
+#print axioms CaliberWelford.delta2_eq
+#print axioms CaliberWelford.m2_growth
+#print axioms CaliberWelford.count_den_ne
+#print axioms CaliberWelford.m2_mono
+#print axioms CaliberWelford.m2_nonneg
+#print axioms CaliberWelford.fold_m2_nonneg
+#print axioms CaliberWelford.variance_nonneg
+#print axioms CaliberWelford.constant_delta_zero
+
+#print axioms CaliberStride.rebase_ge_vtime
+#print axioms CaliberStride.rebase_lifts_stale
+#print axioms CaliberStride.rebase_leaves_ahead
+#print axioms CaliberStride.catchup_owes
+#print axioms CaliberStride.catchup_needs
+#print axioms CaliberStride.rebase_no_burst
+#print axioms CaliberStride.weightFloor_pos
+#print axioms CaliberStride.stride_pos
+#print axioms CaliberStride.stride_antitone
+#print axioms CaliberStride.weightFloor_identity
+
+#print axioms CaliberDepth.serve_le_depth
+#print axioms CaliberDepth.serve_le_available
+#print axioms CaliberDepth.serve_zero
+#print axioms CaliberDepth.serve_identity_below
+#print axioms CaliberDepth.serve_identity_above
+#print axioms CaliberDepth.serve_mono
+#print axioms CaliberDepth.depthFloor_negative
+#print axioms CaliberDepth.take_sum_le
+#print axioms CaliberDepth.served_shares_le_pool
+
+#print axioms CaliberDefer.defer_iff
+#print axioms CaliberDefer.not_deferred_le
+#print axioms CaliberDefer.deferred_implies_capped
+#print axioms CaliberDefer.defer_preserves_fitting
+#print axioms CaliberDefer.deferred_sends_nothing
+#print axioms CaliberDefer.sent_delay_le_patience
+#print axioms CaliberDefer.sent_never_at_cap
+#print axioms CaliberDefer.defer_never_lengthens
+
+#print axioms CaliberRoute.head?_mem
+#print axioms CaliberRoute.head?_isSome
+#print axioms CaliberRoute.candidates_mem
+#print axioms CaliberRoute.route_honours_healthy
+#print axioms CaliberRoute.route_ignores_demoted
+#print axioms CaliberRoute.route_no_pref
+#print axioms CaliberRoute.route_mem
+#print axioms CaliberRoute.route_exists
+#print axioms CaliberRoute.route_honoured_mem
+
+#print axioms CaliberFlow.reserved_spacing
+#print axioms CaliberFlow.zero_pace_no_spacing
+#print axioms CaliberFlow.slept_no_reservation
+#print axioms CaliberFlow.spacing_needs_both
+
+#print axioms Precedence.partner_gt_operator
+#print axioms Precedence.operator_gt_user
+#print axioms Precedence.partner_gt_user
+#print axioms Precedence.rank_injective
+#print axioms Precedence.distinct_weights_not_tied
+#print axioms Precedence.live_user_is_partner
+#print axioms Precedence.synthetic_partner_tag_is_partner
+#print axioms Precedence.synthetic_untagged_unweighted
+#print axioms Precedence.live_other_is_user
+#print axioms Precedence.classify_deterministic
+#print axioms Precedence.canonical_partner_tag
+#print axioms Precedence.canonical_operator_tag
+#print axioms Precedence.canonical_user_tag
+
+#print axioms Expander.displayLimit_identity
+#print axioms Expander.displayLimit_ge
+#print axioms Expander.remaining_ge
+#print axioms Expander.percent_le
+#print axioms Expander.display_is_measurement
+#print axioms Expander.remaining_eq_zero_iff
+#print axioms Expander.hint_display

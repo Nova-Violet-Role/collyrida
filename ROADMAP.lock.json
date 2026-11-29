@@ -41,12 +41,14 @@
     ".github/workflows/release.yml": false,
     "LICENSE-AGPL-3.0": false,
     "LICENSE-EUPL-1.2": false,
-    "LICENSING.md": false
+    "LICENSING.md": false,
+    "scripts/check-lock.mjs": true,
+    "scripts/check-receipt-coverage.mjs": true
   },
   "counts": {
     "the proof site's cover files": { "kind": "files-in-ext", "path": "../lean-cover", "extension": ".lean", "count": 30 },
-    "the repo's proof mirror files": { "kind": "files-in-ext", "path": "Caliber-Provider-SDK/proofs", "extension": ".lean", "count": 18 },
-    "the provider driver's suites": { "kind": "suites-in", "path": "Caliber-Provider-SDK/test", "count": 11 },
+    "the repo's proof mirror files": { "kind": "files-in-ext", "path": "Caliber-Provider-SDK/proofs", "extension": ".lean", "count": 20 },
+    "the provider driver's suites": { "kind": "suites-in", "path": "Caliber-Provider-SDK/test", "count": 12 },
     "the user driver's suites": { "kind": "suites-in", "path": "Caliber-User-SDK/test", "count": 20 },
     "the user driver's figures as svg": { "kind": "files-in-ext", "path": "Caliber-User-SDK/eval/svg", "extension": ".svg", "count": 12 }
   },
@@ -82,6 +84,11 @@
       "cwd": "../lean-cover",
       "expect": "depends on axioms: [propext",
       "timeoutMs": 900000
+    },
+    {
+      "label": "the axiom receipt covers every build root, not only the ones someone imported",
+      "command": ["node", "scripts/check-receipt-coverage.mjs"],
+      "expect": "RECEIPT-COVERAGE-OK"
     }
   ]
 }

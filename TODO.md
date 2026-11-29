@@ -364,9 +364,36 @@ whose tests pass, and the remote is untouched until the go.
 
 ## Lane 10 — Close the proof site's own gaps
 
-- [ ] **`[10.1]` Add `CaliberFlow` to `AxiomAudit.lean`.** It imports eight
+- [x] **`[10.1]` Add `CaliberFlow` to `AxiomAudit.lean`.** It imports eight
       modules and audits 35 theorems; `CaliberFlow.lean` is a build root with no
       receipt. Extend to `spacing_needs_both` and its neighbours.
+      **DONE 2026-11-29.** The gap was wider than this item knew: counting only
+      the `Caliber*` files hid two more roots with no receipt — `Precedence`
+      (13 theorems) and `Expander` (7), including `remaining_ge`, the safety
+      property that a model is never told it has less room than it has. The
+      receipt now covers **116 theorems across 16 namespaces**: 54 `[propext]`,
+      23 `[propext, Quot.sound]`, 18 `[propext, Classical.choice, Quot.sound]`,
+      21 `decide`-closed with no axioms, zero `sorryAx`, zero errors;
+      `lake build` exit 0 at 18 286 jobs. The lock's own check could not catch
+      this — it looks for the substring `depends on axioms: [propext`, which
+      passes when a whole module is missing — so
+      `scripts/check-receipt-coverage.mjs` now compares the `Cover` roots in
+      `lakefile.toml` against the imports in `AxiomAudit.lean` and is wired into
+      `ROADMAP.lock.json`. Its control fails on a fixture: `UNCOVERED
+      CaliberFlow`, `ORPHAN NotARoot`.
+      The mirror had silently drifted too, and nothing checked it: the roadmap
+      called `proofs/` "hash-verified" while no test compared it.
+      `CaliberGovernor.lean` was missing `@[expose]` on `share` — the Lean 4.36
+      fix from the brief — and `AxiomAudit.lean` still imported eight modules.
+      `test/proofs-mirror.test.ts` now compares every mirrored file byte for
+      byte against the site, forbids a `.lake` in the mirror, and refuses a
+      mirror whose audit imports a module it does not carry (9 tests, control
+      included). Two consequences found while doing it: the mirror was rooted
+      and audited for `Precedence` without carrying it, so `Precedence.lean` and
+      `Expander.lean` were added and the mirror lakefile roots corrected; and
+      the editor's language server had built a **second Mathlib** into
+      `proofs/.lake`, which the lock's own absent-path claim and the new test
+      both refused — removed.
 
 - [ ] **`[10.2]` Decide `Axioms.lean` (8 errors of its own) and `Ax2`/`Ax3`.**
       They are deliberately not build roots. Either fix them or record why they

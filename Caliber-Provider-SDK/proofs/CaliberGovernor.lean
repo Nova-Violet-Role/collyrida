@@ -127,7 +127,7 @@ pool. The claim that concurrent flows SPLIT the rate rather than multiply it is 
 different theorem: the shares must sum to at most the pool. -/
 
 /-- Each flow's share. -/
-public def share (pool weight total : Nat) : Nat := pool * weight / total
+@[expose] public def share (pool weight total : Nat) : Nat := pool * weight / total
 
 /-- Integer division distributes over addition from below. -/
 public theorem div_add_div_le (a b d : Nat) (hd : 0 < d) : a / d + b / d ≤ (a + b) / d := by
