@@ -1,28 +1,48 @@
-# Caliber — two deliverables, one engine
+# Collyrida — one engine, two drivers
 
 This archive carries **two separate things**. They share the same engine and the
 same proofs, but they are not the same artifact and must not be confused.
 
 ```
-caliber-governor/     PROVIDER CALIBER — the standalone SDK
-caliber-fork/         FORK CALIBER     — the opencode-src integration
+Caliber-Provider-SDK/   the provider driver — the SDK a provider ships
+Caliber-User-SDK/       the user driver     — the client library a user holds
 ```
 
-## Provider Caliber — `caliber-governor/`
+The engine is shared, and **both drivers carry all of it** — every algorithm.
+What differs is the seam the engine attaches to, and which knobs each side may
+turn.
+
+| | the user driver | the provider driver |
+|---|---|---|
+| where it runs | in the user's process, inside their CLI | on the provider's server |
+| what it attaches to | an AI SDK provider factory, through `adapter/` | the provider's own request path, through `Governor` and `Cluster` |
+| its knobs | `tin` (traffic class) and `flow` (identity) | six config values: the window's edges |
+| what it decides | where inside the window to move | where the window's edges are |
+
+**The provider's total bounds the sum; the user's distribution happens inside
+it.** A user who sets a larger total than the provider allows gains nothing.
+Inside the total, the distribution is the user's — over the same tokens, from
+the other end of the same pipe. That symmetry is the product.
+
+Neither side is "the governor". `Governor` is a class inside the shared engine:
+the composition of the window law, the pacing signal and the per-flow bucket.
+Both drivers use it.
+
+## The provider driver — `Caliber-Provider-SDK/`
 
 The product a provider ships. A self-contained package: congestion control and
 traffic shaping for LLM token flow, with a faithful YeAH + CAKE + CoDel port, a
 fleet ceiling, failover routing, a scrapeable report, compiled output with
-types, and nine Lean proof files.
+types, and eleven Lean proof files.
 
 It knows nothing about opencode. It can be consumed by any TypeScript project.
 
 - **Use it** when you are the provider, or you are building an SDK on top.
-- **Entry point:** `caliber-governor/README.md`
-- **Proofs:** `caliber-governor/proofs/` (nine files, `METHOD.md` explains how)
-- **Build:** `caliber-governor/dist/` is already built; sources are beside it.
+- **Entry point:** `Caliber-Provider-SDK/README.md`
+- **Proofs:** `Caliber-Provider-SDK/proofs/` (eleven files, `METHOD.md` explains how)
+- **Build:** `Caliber-Provider-SDK/dist/` is already built; sources are beside it.
 
-## Fork Caliber — `caliber-fork/`
+## The user driver — `Caliber-User-SDK/`
 
 The integration that makes **opencode-src** use the engine as the adapter for the
 SDKs it already hosts: the seam, the factory, two bindings, one tsconfig, the
@@ -35,8 +55,8 @@ called with one object, not awaited — and the fork's import paths differ from 
 package's. Those two facts are the whole reason this is a separate tree.
 
 - **Use it** when you are wiring Caliber into opencode-src.
-- **Entry point:** `caliber-fork/README.md` (carries the jsonc snippet)
-- **Evaluation:** `caliber-fork/eval/` (scripts, JSON, twelve figures)
+- **Entry point:** `Caliber-User-SDK/README.md` (carries the jsonc snippet)
+- **Evaluation:** `Caliber-User-SDK/eval/` (scripts, JSON, twelve figures)
 
 ## Why they are separated
 
@@ -46,8 +66,8 @@ without rewriting those paths is a real build failure, and it is why the fork
 tree mirrors the live layout exactly.
 
 Keeping them apart also means the package stays shippable on its own: nothing in
-`caliber-governor/` depends on opencode, and nothing in `caliber-fork/` is
-required to use it.
+`Caliber-Provider-SDK/` depends on opencode, and nothing in `Caliber-User-SDK/`
+is required to use it.
 
 ## What the evaluation established
 
@@ -75,11 +95,11 @@ Three findings, and only three:
    the bytes: inter-chunk gaps stayed flat while time-to-first-byte moved from
    3 042 ms to 7 114 ms as the configured rate was set lower.
 
-Full detail and all twelve figures: `caliber-fork/eval/README.md`.
+Full detail and all twelve figures: `Caliber-User-SDK/eval/README.md`.
 
 ## What is proved
 
-Nine Lean files, every theorem's axiom base `propext` / `Classical.choice` /
+Eleven Lean files, every theorem's axiom base `propext` / `Classical.choice` /
 `Quot.sound` or empty — no `sorry`, no custom axioms.
 
 | file | what it covers |
@@ -92,6 +112,7 @@ Nine Lean files, every theorem's axiom base `propext` / `Classical.choice` /
 | `CaliberPool.lean` | failover: never invents an endpoint, never demotes the last healthy |
 | `CaliberReport.lean` | the view: never invents a scope, absence is not zero |
 | `CaliberProvider.lean` | the loader contract: `create*` prefix, order decides, explicit wins |
+| `CaliberFlow.lean` | spacing needs both a pace and a reservation |
 | `AxiomAudit.lean` | the receipt — prints the axiom base per theorem |
 
 Build with `LAKE_JOBS=1` on Windows: parallel Lean fails here as a read error
@@ -99,13 +120,13 @@ naming a different `.olean.private` on each run.
 
 ## What each side does NOT claim
 
-**Provider Caliber** does not claim to be tested against a real provider over a
+**The provider driver** does not claim to be tested against a real provider over a
 real network under load. The head-to-head compares governed versus ungoverned
 transport against a simulated provider with a realistic failure mode; both raw
 SDKs are ungoverned transport, so the comparison is fair, but it is not a load
 test.
 
-**Fork Caliber** claims what the evaluation measured: the text arrives intact on
+**The user driver** claims what the evaluation measured: the text arrives intact on
 every arm, the thinking chain arrives whole on the compatible path and is lost on
 the `openai` path, the SDK overhead is nil, and the shaping cost lands on the
 request rather than on the bytes. It does not claim a load test, it does not
