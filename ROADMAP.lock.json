@@ -37,7 +37,9 @@
     "docs/the-two-drivers.md": true,
     "docs/the-window.md": false,
     "docs/the-wheel.md": false,
-    "profiles": false,
+    "profiles": true,
+    "profiles/caliber-user-sdk.profile.json": true,
+    "profiles/caliber-provider-sdk.profile.json": true,
     ".github/workflows/release.yml": false,
     "LICENSE-AGPL-3.0": false,
     "LICENSE-EUPL-1.2": false,
@@ -49,7 +51,7 @@
     "the proof site's cover files": { "kind": "files-in-ext", "path": "../lean-cover", "extension": ".lean", "count": 30 },
     "the repo's proof mirror files": { "kind": "files-in-ext", "path": "Caliber-Provider-SDK/proofs", "extension": ".lean", "count": 20 },
     "the provider driver's suites": { "kind": "suites-in", "path": "Caliber-Provider-SDK/test", "count": 12 },
-    "the user driver's suites": { "kind": "suites-in", "path": "Caliber-User-SDK/test", "count": 21 },
+    "the user driver's suites": { "kind": "suites-in", "path": "Caliber-User-SDK/test", "count": 22 },
     "the user driver's figures as svg": { "kind": "files-in-ext", "path": "Caliber-User-SDK/eval/svg", "extension": ".svg", "count": 12 }
   },
   "checks": [

@@ -1,0 +1,75 @@
+{
+  "$comment": [
+    "The user driver, declared as data.",
+    "",
+    "One source tree, two artifacts. The split is this file, not a code fork: the",
+    "moment the two drivers hold different engine modules they stop being one SDK",
+    "with two drivers. `Caliber-User-SDK/test/caliber-profiles.test.ts` holds that",
+    "line by comparing this file's engine set against the provider's and against",
+    "the tree.",
+    "",
+    "Every path here was measured from the tree, not remembered."
+  ],
+  "name": "caliber-user-sdk",
+  "driver": "user",
+  "artifact": "caliber-user-sdk",
+  "what": "A client library that paces the user's own outgoing requests from inside their CLI: it opens, sheds, halves, recovers, paces, serialises, defers and re-routes on the user's behalf, and lets the user declare a budget, a burst, a patience and class weights of their own inside the provider's window.",
+  "engine": {
+    "source": "Caliber-User-SDK/src/caliber",
+    "modules": [
+      "cake",
+      "cluster",
+      "codel",
+      "envelope",
+      "governor",
+      "index",
+      "metrics",
+      "pool",
+      "report",
+      "service",
+      "types",
+      "welford",
+      "yeah"
+    ]
+  },
+  "build": {
+    "config": "Caliber-User-SDK/tsconfig.collyrida.json",
+    "command": "bunx tsgo -p tsconfig.collyrida.json",
+    "cwd": "Caliber-User-SDK",
+    "outDir": "Caliber-User-SDK/dist-collyrida"
+  },
+  "entryPoints": {
+    "createCaliberProvider": "Caliber-User-SDK/src/caliber/adapter/provider.ts",
+    "createCaliberCompatibleProvider": "Caliber-User-SDK/src/caliber/adapter/provider-openai-compatible.ts",
+    "createCaliberOpenaiProvider": "Caliber-User-SDK/src/caliber/adapter/provider-openai.ts",
+    "caliberFetch": "Caliber-User-SDK/src/caliber/adapter/caliber-adapter.ts"
+  },
+  "includes": [
+    "Caliber-User-SDK/src/caliber",
+    "Caliber-User-SDK/src/caliber/adapter",
+    "Caliber-User-SDK/test",
+    "Caliber-User-SDK/eval",
+    "Caliber-User-SDK/tsconfig.collyrida.json",
+    "Caliber-User-SDK/package.json",
+    "Caliber-User-SDK/README.md",
+    "docs/the-two-drivers.md"
+  ],
+  "excludes": [
+    "**/node_modules",
+    "**/.lake",
+    "Caliber-User-SDK/dist-caliber"
+  ],
+  "defaults": {
+    "sustainableTokensPerMin": 60000,
+    "burstAllowanceTokens": 20000,
+    "targetLatencyMs": 2000,
+    "codelSigmaMultiple": 3,
+    "toolSizing": false,
+    "interactiveNeverPaced": true,
+    "envelope": "unset: the user inherits the provider's window until it declares its own budget, burst or patience"
+  },
+  "notes": [
+    "The build config names src/caliber. It named src/collyrida until 2026-11-29, a root the tree does not hold, so the build could not run and dist-collyrida had gone stale.",
+    "dist-caliber is the old era. It is excluded here and is never rebuilt; the user driver ships dist-collyrida."
+  ]
+}

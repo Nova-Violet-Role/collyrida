@@ -54,7 +54,7 @@ export class Governor {
         if (!e) {
             e = {
                 law: new YeahLaw(),
-                codel: new CoDel(this.cfg.targetLatencyMs, this.cfg.codelIntervalSamples),
+                codel: new CoDel(this.cfg.targetLatencyMs, this.cfg.codelSigmaMultiple),
                 lastRttMs: 0,
                 pacedCount: 0,
                 lossCount: 0,

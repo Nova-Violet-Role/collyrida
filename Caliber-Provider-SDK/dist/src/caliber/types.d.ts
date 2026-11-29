@@ -65,11 +65,28 @@ export interface CaliberConfig {
     readonly sustainableTokensPerMin: number;
     readonly burstAllowanceTokens: number;
     readonly targetLatencyMs: number;
-    readonly codelIntervalSamples: number;
+    readonly codelSigmaMultiple: number;
     readonly toolSizing: boolean;
     readonly interactiveNeverPaced: boolean;
 }
 export declare const DEFAULT_CALIBER_CONFIG: CaliberConfig;
+/**
+ * The tuning block: every configurable value with the derivation that earns it.
+ *
+ * A value with no derivation is a guess wearing a config file, so
+ * `test/caliber-tuning.test.ts` refuses a block where any field lacks one, where
+ * a derivation cites no source, or where an `unmeasured` value is not sitting at
+ * its conservative default.
+ *
+ * `measured` names a file that produced the number; `proved` names a theorem in
+ * `lean-cover/`; `unmeasured` means no measurement exists and the value stays at
+ * the default that assumes the least.
+ */
+export interface TuningDerivation {
+    readonly source: "measured" | "proved" | "unmeasured";
+    readonly note: string;
+}
+export declare const TUNING_DERIVATION: Record<keyof CaliberConfig, TuningDerivation>;
 /**
  * The user's own envelope: a second, tighter set of the same kinds of bound the
  * provider sets. The engine takes the smaller of the two, so an envelope can

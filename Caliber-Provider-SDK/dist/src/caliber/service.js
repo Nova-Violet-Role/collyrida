@@ -7,7 +7,7 @@ const caliberConfig = Config.all({
     sustainableTokensPerMin: Config.number("OPENCODE_CALIBER_SUSTAINABLE_TPM").pipe(Config.withDefault(DEFAULT_CALIBER_CONFIG.sustainableTokensPerMin)),
     burstAllowanceTokens: Config.number("OPENCODE_CALIBER_BURST").pipe(Config.withDefault(DEFAULT_CALIBER_CONFIG.burstAllowanceTokens)),
     targetLatencyMs: Config.number("OPENCODE_CALIBER_TARGET_LATENCY_MS").pipe(Config.withDefault(DEFAULT_CALIBER_CONFIG.targetLatencyMs)),
-    codelIntervalSamples: Config.number("OPENCODE_CALIBER_CODEL_SAMPLES").pipe(Config.withDefault(DEFAULT_CALIBER_CONFIG.codelIntervalSamples)),
+    codelSigmaMultiple: Config.number("OPENCODE_CALIBER_CODEL_SIGMA").pipe(Config.withDefault(DEFAULT_CALIBER_CONFIG.codelSigmaMultiple)),
     toolSizing: Config.boolean("OPENCODE_CALIBER_TOOL_SIZING").pipe(Config.withDefault(DEFAULT_CALIBER_CONFIG.toolSizing)),
     interactiveNeverPaced: Config.boolean("OPENCODE_CALIBER_INTERACTIVE_NEVER_PACED").pipe(Config.withDefault(DEFAULT_CALIBER_CONFIG.interactiveNeverPaced)),
 });
@@ -55,7 +55,7 @@ export function resolveCaliberConfig(env = process.env) {
         sustainableTokensPerMin: num("OPENCODE_CALIBER_SUSTAINABLE_TPM", DEFAULT_CALIBER_CONFIG.sustainableTokensPerMin),
         burstAllowanceTokens: num("OPENCODE_CALIBER_BURST", DEFAULT_CALIBER_CONFIG.burstAllowanceTokens),
         targetLatencyMs: num("OPENCODE_CALIBER_TARGET_LATENCY_MS", DEFAULT_CALIBER_CONFIG.targetLatencyMs),
-        codelIntervalSamples: num("OPENCODE_CALIBER_CODEL_SAMPLES", DEFAULT_CALIBER_CONFIG.codelIntervalSamples),
+        codelSigmaMultiple: num("OPENCODE_CALIBER_CODEL_SIGMA", DEFAULT_CALIBER_CONFIG.codelSigmaMultiple),
         toolSizing: bool("OPENCODE_CALIBER_TOOL_SIZING", DEFAULT_CALIBER_CONFIG.toolSizing),
         interactiveNeverPaced: bool("OPENCODE_CALIBER_INTERACTIVE_NEVER_PACED", DEFAULT_CALIBER_CONFIG.interactiveNeverPaced),
     };

@@ -35,7 +35,7 @@
     "Caliber-Provider-SDK/tsconfig.build.json": true,
     "Caliber-Provider-SDK/demo/caliber-exports-probe.mjs": true,
     "Caliber-Provider-SDK/bun.lock": true,
-    "profiles": false,
+    "profiles": true,
     "docs/the-two-drivers.md": true,
     "docs/the-window.md": false,
     "docs/the-wheel.md": false,
@@ -53,7 +53,7 @@
   "counts": {
     "user-side engine modules": { "kind": "files-in-ext", "path": "Caliber-User-SDK/src/caliber", "extension": ".ts", "count": 13 },
     "user-side adapter bindings": { "kind": "files-in-ext", "path": "Caliber-User-SDK/src/caliber/adapter", "extension": ".ts", "count": 4 },
-    "user-side suites": { "kind": "suites-in", "path": "Caliber-User-SDK/test", "count": 21 },
+    "user-side suites": { "kind": "suites-in", "path": "Caliber-User-SDK/test", "count": 22 },
     "user-side evaluation scripts": { "kind": "files-in-ext", "path": "Caliber-User-SDK/eval", "extension": ".mjs", "count": 15 },
     "user-side measurement files": { "kind": "files-in-ext", "path": "Caliber-User-SDK/eval", "extension": ".json", "count": 5 },
     "user-side figures as png": { "kind": "files-in-ext", "path": "Caliber-User-SDK/eval/png", "extension": ".png", "count": 12 },

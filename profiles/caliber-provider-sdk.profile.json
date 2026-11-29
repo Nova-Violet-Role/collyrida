@@ -1,0 +1,77 @@
+{
+  "$comment": [
+    "The provider driver, declared as data.",
+    "",
+    "Same engine modules as the user profile, byte-identical by the sync control.",
+    "What differs is the surface: this driver ships the engine as the product, with",
+    "six adapter bindings so a provider can also offer a drop-in client, and its",
+    "proof mirror.",
+    "",
+    "Every path here was measured from the tree, not remembered."
+  ],
+  "name": "caliber-provider-sdk",
+  "driver": "provider",
+  "artifact": "caliber-provider-sdk",
+  "what": "A server library that bounds every token arriving through a provider: the window its users steer inside, a fleet ceiling across endpoints, failover routing with a demote guard, and a scrapeable report an operator can trust.",
+  "engine": {
+    "source": "Caliber-Provider-SDK/src/caliber",
+    "modules": [
+      "cake",
+      "cluster",
+      "codel",
+      "envelope",
+      "governor",
+      "index",
+      "metrics",
+      "pool",
+      "report",
+      "service",
+      "types",
+      "welford",
+      "yeah"
+    ]
+  },
+  "build": {
+    "config": "Caliber-Provider-SDK/tsconfig.build.json",
+    "command": "bunx tsgo -p tsconfig.build.json",
+    "cwd": "Caliber-Provider-SDK",
+    "outDir": "Caliber-Provider-SDK/dist"
+  },
+  "entryPoints": {
+    ".": "Caliber-Provider-SDK/dist/src/caliber/index.js",
+    "./adapter": "Caliber-Provider-SDK/dist/adapter/caliber-adapter.js",
+    "./adapter/openai": "Caliber-Provider-SDK/dist/adapter/openai.js",
+    "./adapter/openai-compatible": "Caliber-Provider-SDK/dist/adapter/openai-compatible.js",
+    "./adapter/provider": "Caliber-Provider-SDK/dist/adapter/provider.js",
+    "./adapter/provider-openai": "Caliber-Provider-SDK/dist/adapter/provider-openai.js",
+    "./adapter/provider-openai-compatible": "Caliber-Provider-SDK/dist/adapter/provider-openai-compatible.js"
+  },
+  "includes": [
+    "Caliber-Provider-SDK/src/caliber",
+    "Caliber-Provider-SDK/src/caliber/adapter",
+    "Caliber-Provider-SDK/adapter",
+    "Caliber-Provider-SDK/test",
+    "Caliber-Provider-SDK/demo",
+    "Caliber-Provider-SDK/proofs",
+    "Caliber-Provider-SDK/tsconfig.build.json",
+    "Caliber-Provider-SDK/package.json",
+    "Caliber-Provider-SDK/README.md"
+  ],
+  "excludes": [
+    "**/node_modules",
+    "**/.lake"
+  ],
+  "defaults": {
+    "sustainableTokensPerMin": 60000,
+    "burstAllowanceTokens": 20000,
+    "targetLatencyMs": 2000,
+    "codelSigmaMultiple": 3,
+    "toolSizing": false,
+    "interactiveNeverPaced": true,
+    "window": "these six values are the window: the edges a user steers inside, not settings"
+  },
+  "notes": [
+    "The engine set is identical to the user profile's by design. The two drivers are one SDK; a difference here would make them two products that happen to look alike.",
+    "proofs/ is a mirror of the proof site and is never a build site. A .lake under it means someone built the copy, which is how a copy starts disagreeing with its source."
+  ]
+}

@@ -251,9 +251,28 @@ noisy one.
 
 ## Lane 6 — Two profiles, as data
 
-- [ ] **`[6.1]` Write `profiles/caliber-user-sdk.profile.json` and
+- [x] **`[6.1]` Write `profiles/caliber-user-sdk.profile.json` and
       `profiles/caliber-provider-sdk.profile.json`** — entry points, defaults,
       included files. Data, not code forks.
+      **DONE 2026-11-29.** Each profile declares its driver, what that driver may
+      do, the engine modules it carries, its build config and command, its output
+      directory, its entry points, its includes and excludes, and the defaults it
+      starts from. `Caliber-User-SDK/test/caliber-profiles.test.ts` (11 tests)
+      holds the axis as data: both profiles name the **same 13 engine modules**,
+      that list equals what the tree actually holds, every declared path exists,
+      no driver claims a file under the other's directory, and the two build
+      configs and output directories genuinely differ — a profile that described
+      one artifact twice would fail. Proved it can fail by mutating the user
+      profile with a bogus path and a `ghostModule`: three assertions fired on
+      exactly those two additions, then the file was restored and verified
+      identical by `cmp`. Both declared build commands were run: user `tsgo -p
+      tsconfig.collyrida.json` exit 0, provider `tsgo -p tsconfig.build.json`
+      exit 0.
+      Running the provider build exposed a second stale build: its `dist` still
+      passed `codelIntervalSamples` while the source had moved to
+      `codelSigmaMultiple`, so a consumer of that build got the 32-sigma engine.
+      Rebuilt, and `caliber-build-complete.test.ts` now checks the provider build
+      too, not only the user's.
 
 - [ ] **`[6.2]` Decide the product names here, not earlier.**
       The directory names `Caliber-Provider-SDK` / `Caliber-User-SDK` are the agent's,

@@ -20,8 +20,18 @@ import { join } from "node:path"
 // This is the check that turns "the build exists" into "the build is the source".
 
 const SDK = join(import.meta.dir, "..")
+const REPO = join(SDK, "..")
 const SRC = join(SDK, "src", "caliber")
 const BUILD_UNDER_TEST = join(SDK, "dist-collyrida")
+
+// The provider driver builds into `dist/src/caliber`, so it needs its own pair of
+// paths. It is checked here rather than in its own suite because the defect is
+// the same defect: measured 2026-11-29, its `dist` was stale too — the built
+// `governor.js` still passed `codelIntervalSamples` while the source had moved
+// to `codelSigmaMultiple`, so a consumer of that build got the 32-sigma engine.
+const PROVIDER = join(REPO, "Caliber-Provider-SDK")
+const PROVIDER_SRC = join(PROVIDER, "src", "caliber")
+const PROVIDER_BUILD = join(PROVIDER, "dist", "src", "caliber")
 
 const modules = (dir: string, ext: string): string[] =>
   existsSync(dir) ? readdirSync(dir).filter((n) => n.endsWith(ext)).sort() : []
@@ -32,6 +42,12 @@ describe("the build under test carries the source it ships", () => {
   test("every engine module in the source has a built counterpart", () => {
     const built = new Set(modules(BUILD_UNDER_TEST, ".js").map((n) => n.replace(/\.js$/, "")))
     expect(sourceModules().filter((name) => !built.has(name))).toEqual([])
+  })
+
+  test("the provider driver's build carries its source too", () => {
+    const built = new Set(modules(PROVIDER_BUILD, ".js").map((n) => n.replace(/\.js$/, "")))
+    const source = modules(PROVIDER_SRC, ".ts").map((n) => n.replace(/\.ts$/, ""))
+    expect(source.filter((name) => !built.has(name))).toEqual([])
   })
 
   test("every adapter in the source has a built counterpart", () => {
@@ -53,6 +69,15 @@ describe("the build under test carries the source it ships", () => {
     expect(read("governor.js")).toContain("codelSigmaMultiple")
     expect(read("types.js")).toContain("codelSigmaMultiple")
     expect(read("adapter/caliber-adapter.js")).toContain("chargeTokens")
+  })
+
+  test("the provider driver's build carries the same fixes", () => {
+    const read = (name: string): string => {
+      const path = join(PROVIDER_BUILD, name)
+      return existsSync(path) ? readFileSync(path, "utf8") : ""
+    }
+    expect(read("governor.js")).toContain("codelSigmaMultiple")
+    expect(read("types.js")).toContain("codelSigmaMultiple")
   })
 
   test("the check can fail", () => {
