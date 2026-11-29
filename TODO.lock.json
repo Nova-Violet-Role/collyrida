@@ -53,8 +53,8 @@
   "counts": {
     "user-side engine modules": { "kind": "files-in-ext", "path": "Caliber-User-SDK/src/caliber", "extension": ".ts", "count": 13 },
     "user-side adapter bindings": { "kind": "files-in-ext", "path": "Caliber-User-SDK/src/caliber/adapter", "extension": ".ts", "count": 4 },
-    "user-side suites": { "kind": "suites-in", "path": "Caliber-User-SDK/test", "count": 19 },
-    "user-side evaluation scripts": { "kind": "files-in-ext", "path": "Caliber-User-SDK/eval", "extension": ".mjs", "count": 14 },
+    "user-side suites": { "kind": "suites-in", "path": "Caliber-User-SDK/test", "count": 20 },
+    "user-side evaluation scripts": { "kind": "files-in-ext", "path": "Caliber-User-SDK/eval", "extension": ".mjs", "count": 15 },
     "user-side measurement files": { "kind": "files-in-ext", "path": "Caliber-User-SDK/eval", "extension": ".json", "count": 5 },
     "user-side figures as png": { "kind": "files-in-ext", "path": "Caliber-User-SDK/eval/png", "extension": ".png", "count": 12 },
     "user-side figures as svg": { "kind": "files-in-ext", "path": "Caliber-User-SDK/eval/svg", "extension": ".svg", "count": 12 },

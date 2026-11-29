@@ -153,10 +153,22 @@ Three separable causes. Do not merge them.
       correctly and mirrored across all three trees; user 138/0, provider 98/0,
       live 77/0, both locks 0 failures.
 
-- [ ] **`[3.3]` Run the controlled cost comparison.**
+- [~] **`[3.3]` Run the controlled cost comparison.**
       Same model, same endpoint, same prompt; one arm per adapter.
       This is the only way to test the 120–180% claim. Record the provider's
       reported bill for each arm, not a local counter.
+      **IN PROGRESS 2026-11-29.** The instrument was measuring the wrong engine.
+      `caliber-eval-adapters.mjs` — the comparison itself — bound `dist-caliber`,
+      the frozen lane, which by definition can never show a fix: it carries no
+      billing settlement, no envelope and no derived CoDel target, measured
+      `current=false gaps=3` against the live `dist-collyrida`'s `current=true
+      gaps=0`. The build is now named, checked before anything is measured, and
+      refused by name when stale (`eval/caliber-eval-build.mjs`, 7 tests, and a
+      guard that fires: `CALIBER_EVAL_BUILD=dist-caliber` refuses with all three
+      gaps listed). A dead arm is now recorded instead of taking the whole run
+      down. **The live arm is still blocked**: `127.0.0.1:8317` is not listening
+      and no `cpa`/`cliproxyapi` is on PATH. Run when the proxy is up:
+      `CALIBER_EVAL_KEY=<key> bun script/caliber-eval-adapters.mjs`.
 
 - [ ] **`[3.4]` Measure the session-level saving — the claim the README leads
       with.** A single turn is measured: 240 000 tpm cost $0.0001148 against

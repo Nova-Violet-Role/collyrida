@@ -35,8 +35,15 @@ const PROMPT = "Write numbered facts 1-5 about the number 7. One line each. List
 
 const openaiModule = await import("@ai-sdk/openai")
 const compatibleModule = await import("@ai-sdk/openai-compatible")
-const { caliberFetch, FlowQueue, observeStream } = await import("../dist-caliber/adapter/caliber-adapter.js")
-const { caliberService, resetCaliberService } = await import("../dist-caliber/adapter/provider.js")
+// The build is named and checked before anything is measured. This script used
+// to bind `dist-caliber`, the lane that must never move — so it could not
+// observe a fix, and a figure from it described an engine we do not ship.
+// `caliber-eval-build.mjs` refuses such a build by name instead.
+const { resolveEvalBuild, requireCurrent } = await import("./caliber-eval-build.mjs")
+const build = requireCurrent(resolveEvalBuild(import.meta.dir))
+const BUILD = build.build
+const { caliberFetch, FlowQueue, observeStream } = await import(`${BUILD}/adapter/caliber-adapter.js`)
+const { caliberService, resetCaliberService } = await import(`${BUILD}/adapter/provider.js`)
 const { Effect } = await import("effect")
 
 const factoryOf = (module, label) => {
@@ -226,7 +233,7 @@ for (const rate of RATES) {
   const runs = []
   for (let i = 0; i < REPEATS; i++) {
     const before = samples.length
-    const { createCaliberCompatibleProvider } = await import("../dist-caliber/adapter/provider-openai-compatible.js")
+    const { createCaliberCompatibleProvider } = await import(`${BUILD}/adapter/provider-openai-compatible.js`)
     // The tap is an option of the factory, because the factory builds the fetch
     // its traffic actually uses; a wrapper created outside is bypassed.
     const provider = createCaliberCompatibleProvider({
@@ -263,7 +270,7 @@ const concurrencyGoverned = caliberFetch(fetch, concurrencyService, concurrencyQ
   onStream: (sample) => concurrencySamples.push(sample),
 })
 const { createCaliberCompatibleProvider: createForConcurrency } = await import(
-  "../dist-caliber/adapter/provider-openai-compatible.js"
+  `${BUILD}/adapter/provider-openai-compatible.js`
 )
 const concurrencyProvider = createForConcurrency({
   name: "probe",
@@ -276,9 +283,19 @@ const concurrencyProvider = createForConcurrency({
 // Each call must read ITS OWN sample. Reading `samples[before]` from a closure
 // captures one index for every concurrent call, so all three report the same
 // object — which looks like "they left together" no matter what happened.
+// A failed arm is recorded, never thrown: one dead call must not take the whole
+// run with it, or a flaky endpoint costs every measurement taken beside it.
+const failedRun = (error) => ({
+  status: 0,
+  error: String(error?.message ?? error),
+  sample: null,
+  delivered: {},
+  usage: null,
+})
+
 const concurrent = await Promise.all(
   Array.from({ length: CONCURRENCY }, (_, slot) =>
-    streamOnce(concurrencyProvider.languageModel(MODEL), () => concurrencySamples[slot] ?? null),
+    streamOnce(concurrencyProvider.languageModel(MODEL), () => concurrencySamples[slot] ?? null).catch(failedRun),
   ),
 )
 const concurrencyResult = {
@@ -296,6 +313,10 @@ const concurrencyResult = {
 
 const report = {
   generatedAt: new Date().toISOString(),
+  // Which engine produced these numbers. A figure that cannot say this cannot be
+  // checked against the engine it claims to describe.
+  build: BUILD,
+  buildCurrent: build.current,
   endpoint: BASE_URL,
   model: MODEL,
   effort: EFFORT,
@@ -315,6 +336,8 @@ const line = (label, s) =>
   `${label.padEnd(22)} ok=${s.ok}/${s.runs} ttfb=${String(s.ttfbMs).padStart(5)} ttft=${String(s.ttftMs).padStart(5)} content=${String(s.firstContentMs).padStart(5)} think=${String(s.thinkMs).padStart(5)} gap50=${String(s.gapMedianMs).padStart(4)} gap95=${String(s.gapP95Ms).padStart(4)} chunks=${String(s.chunks).padStart(3)} rsn=${String(s.reasoningChunks).padStart(3)} txt=${String(s.contentChunks).padStart(3)} done=${s.cleanTerminator} parts=${s.deliveredTextParts}/${s.deliveredReasoningParts}`
 
 console.log(`EVAL-ADAPTERS-OK ${out}`)
+console.log(`engine under test: ${BUILD} (current=${build.current})`)
+console.log(`model: ${MODEL} at effort ${EFFORT} — one model, every arm, so a difference between arms is the adapter's`)
 console.log("")
 for (const [name, summary] of Object.entries(adapters)) console.log(line(name, summary))
 for (const [rate, summary] of Object.entries(caliberArms)) console.log(line(`caliber ${rate}`, summary))
