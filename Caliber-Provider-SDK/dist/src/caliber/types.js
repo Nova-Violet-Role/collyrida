@@ -37,6 +37,7 @@ export const DEFAULT_CALIBER_CONFIG = {
     burstAllowanceTokens: 20_000,
     targetLatencyMs: 2_000,
     codelSigmaMultiple: 3,
+    maxWindow: 16,
     toolSizing: false,
     interactiveNeverPaced: true,
 };
@@ -56,6 +57,10 @@ export const TUNING_DERIVATION = {
     codelSigmaMultiple: {
         source: "proved",
         note: "How many sigmas of measured spread count as queueing: 3, the rule test/caliber-codel-target.test.ts proves, backed by CaliberWelford.m2_nonneg. This field was mis-wired as the old 32-sample interval, so production ran 32 sigmas while the test proved 3.",
+    },
+    maxWindow: {
+        source: "proved",
+        note: "The congestion family's lever: how far the window law may open. 16 is the reference's ceiling (YEAH.MAX_WINDOW). CaliberActuator.rateForIn_le proves a window at or below the ceiling never asks for more than the whole share, and rateForIn_antitone proves a narrower ceiling never offers a larger rate — so a preset can narrow it safely.",
     },
     toolSizing: {
         source: "unmeasured",

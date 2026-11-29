@@ -2,25 +2,34 @@ import { describe, expect, test } from "bun:test"
 import { existsSync, readFileSync } from "node:fs"
 import { join } from "node:path"
 
-// The presets a user picks from: four cost tiers.
+// Twelve presets: four for each of the three families a user steers.
 //
-// The user's controller holds all 41 exports; a preset is the short list of
-// decisions that turn that machinery into a bill. Four tiers, from the most
-// restrained to the engine's own default. A lower tier declares a smaller budget
-// and accepts a longer wait, so the burn rate falls — that is the whole trade.
+// The controller holds all 41 exports, but they are not 41 knobs. They divide
+// into three families and four layers of plumbing:
 //
-// Every preset is validated against the real types rather than typed from
-// memory: every envelope key must exist on `CaliberEnvelope` and every config
-// key on `CaliberConfig`, read from the built declarations in the linked tree,
-// because that build is what runs.
+//   control (speed)      CoDel, Welford, FlowQueue, observeStream
+//   money (flow)         fairShare, shareOf, weightOf, depthOf, servedFlows, StrideScheduler
+//   congestion (shape)   YeahLaw, YEAH
+//
+//   plumbing, which a preset never names: Governor (the composition), Cluster /
+//   EndpointPool / snapshot / renderPrometheus (fleet), Service / layer* (service),
+//   createCaliber / withCaliber / governedModel* / caliberFetch (seam), the four
+//   wire constants, and the data block.
+//
+// So a preset selects from three families only, and each family gets four
+// settings from the most restrained to the most permissive. Every key is checked
+// against the real types read from the linked build, because that build runs.
 
 const REPO = join(import.meta.dir, "..", "..")
 const PROFILE = join(REPO, "profiles", "caliber-user-sdk.profile.json")
 const LINKED = process.env.CALIBER_LINKED_BUILD ?? "D:/OPENCODE-SRC/opencode-dev/packages/llm/dist-collyrida"
 
+type Family = "control" | "money" | "congestion"
+
 interface Preset {
   readonly name: string
-  readonly tier: number
+  readonly family: Family
+  readonly rank: number
   readonly what: string
   readonly tin: string
   readonly config?: Record<string, unknown>
@@ -29,119 +38,143 @@ interface Preset {
 }
 
 const profile = (): { presets?: Preset[] } => JSON.parse(readFileSync(PROFILE, "utf8"))
+const presets = (): Preset[] => profile().presets ?? []
+const inFamily = (f: Family): Preset[] => presets().filter((p) => p.family === f).sort((a, b) => a.rank - b.rank)
 
 const fieldsOf = (file: string, iface: string): string[] => {
   const text = readFileSync(join(LINKED, file), "utf8")
   const start = text.indexOf(`interface ${iface}`)
   if (start === -1) throw new Error(`${iface} not found in ${file}`)
   const body = text.slice(start)
-  const end = body.indexOf("\n}")
-  return [...body.slice(0, end).matchAll(/^\s+readonly (\w+)\??:/gm)].map((m) => m[1]!)
+  return [...body.slice(0, body.indexOf("\n}")).matchAll(/^\s+readonly (\w+)\??:/gm)].map((m) => m[1]!)
 }
 
-const CALIBER_CONFIG = fieldsOf("types.d.ts", "CaliberConfig")
-const CALIBER_ENVELOPE = fieldsOf("types.d.ts", "CaliberEnvelope")
+const CONFIG_FIELDS = fieldsOf("types.d.ts", "CaliberConfig")
+const ENVELOPE_FIELDS = fieldsOf("types.d.ts", "CaliberEnvelope")
 
-const COST_TIERS = ["major-low-cost", "low-cost", "mid-cost", "normal-cost"]
+const EXPECTED: Record<Family, string[]> = {
+  control: ["speed-immediate", "speed-brisk", "speed-steady", "speed-patient"],
+  money: ["cost-major-low", "cost-low", "cost-mid", "cost-normal"],
+  congestion: ["shape-tight", "shape-narrow", "shape-balanced", "shape-full"],
+}
 
-describe("the user profile offers four cost tiers", () => {
-  test("exactly four presets exist", () => {
-    expect((profile().presets ?? []).length).toBe(4)
+describe("twelve presets, four per family", () => {
+  test("exactly twelve exist", () => {
+    expect(presets().length).toBe(12)
   })
 
-  test("the four tiers are the cost ladder, in order", () => {
-    const presets = [...(profile().presets ?? [])].sort((a, b) => a.tier - b.tier)
-    expect(presets.map((p) => p.name)).toEqual(COST_TIERS)
-  })
+  for (const family of ["control", "money", "congestion"] as Family[]) {
+    test(`${family}: exactly four, named in order`, () => {
+      expect(inFamily(family).map((p) => p.name)).toEqual(EXPECTED[family])
+    })
 
-  test("tiers are 1..4 and unique", () => {
-    const tiers = (profile().presets ?? []).map((p) => p.tier)
-    expect([...tiers].sort()).toEqual([1, 2, 3, 4])
-  })
-
-  test("every preset names what the user is trading away", () => {
-    for (const preset of profile().presets ?? []) {
-      expect(preset.what.length).toBeGreaterThan(40)
-      expect(["interactive", "bulk", "probe"]).toContain(preset.tin)
-    }
-  })
-})
-
-describe("a lower tier declares a smaller budget, which is what makes it cheaper", () => {
-  const byTier = () => new Map((profile().presets ?? []).map((p) => [p.name, p]))
-  const budgetOf = (name: string): number | undefined => {
-    const p = byTier().get(name)
-    return p?.envelope?.budgetTokensPerMin as number | undefined
+    test(`${family}: ranks are 1..4`, () => {
+      expect(inFamily(family).map((p) => p.rank)).toEqual([1, 2, 3, 4])
+    })
   }
 
-  test("major-low-cost holds the smallest budget", () => {
-    const major = budgetOf("major-low-cost")
-    expect(major).toBeDefined()
-    expect(major!).toBeLessThan(budgetOf("low-cost")!)
-    expect(major!).toBeLessThan(budgetOf("mid-cost")!)
+  test("preset names are unique across families", () => {
+    const names = presets().map((p) => p.name)
+    expect(new Set(names).size).toBe(names.length)
   })
 
-  test("the budgets rise with the tier", () => {
-    expect(budgetOf("low-cost")!).toBeLessThan(budgetOf("mid-cost")!)
-  })
-
-  test("normal-cost declares nothing, so it is the engine's own default", () => {
-    // The baseline arm item 3.3 compares against. An envelope here would make
-    // the control a second shaped arm and the comparison meaningless.
-    const normal = byTier().get("normal-cost")!
-    expect(normal.envelope).toBeUndefined()
+  test("every preset says what the user trades away", () => {
+    for (const p of presets()) expect(p.what.length).toBeGreaterThan(40)
   })
 })
 
-describe("the paced tiers actually accept a wait, or shaping is inert", () => {
-  const byName = () => new Map((profile().presets ?? []).map((p) => [p.name, p]))
+describe("the control family turns the speed ladder", () => {
+  test("the lowest rank never waits, by the engine's own exemption", () => {
+    expect(inFamily("control")[0]!.config?.interactiveNeverPaced).toBe(true)
+  })
+
+  test("patience rises with the rank, up to the hard cap", () => {
+    const patience = inFamily("control")
+      .slice(1)
+      .map((p) => p.envelope?.patienceMs as number)
+    expect(patience.length).toBe(3)
+    expect(patience[0]!).toBeLessThan(patience[1]!)
+    expect(patience[1]!).toBeLessThan(patience[2]!)
+    // MAX_PACE_MS is 10 000; patience can only shorten a wait, never extend it.
+    expect(patience[2]!).toBeLessThanOrEqual(10000)
+  })
+
+  test("the two shortest waits drop a capped send, the longer ones delay it", () => {
+    const [immediate, brisk, steady, patient] = inFamily("control")
+    expect(immediate!.envelope?.deferWhenCapped).toBeUndefined()
+    expect(brisk!.envelope?.deferWhenCapped).toBe(true)
+    expect(steady!.envelope?.deferWhenCapped).toBe(false)
+    expect(patient!.envelope?.deferWhenCapped).toBe(false)
+  })
+})
+
+describe("the money family turns the cost ladder", () => {
+  const budget = (i: number) => inFamily("money")[i]!.envelope?.budgetTokensPerMin as number | undefined
+
+  test("the budgets rise with the rank", () => {
+    expect(budget(0)!).toBeLessThan(budget(1)!)
+    expect(budget(1)!).toBeLessThan(budget(2)!)
+  })
+
+  test("the top tier declares nothing, so it is the engine's own default", () => {
+    expect(inFamily("money")[3]!.envelope).toBeUndefined()
+  })
 
   test("the three cheaper tiers turn the interactive exemption off", () => {
-    // By CaliberActuator.interactive_never_paces an exempt interactive send is
-    // never delayed, so a cost tier that left the exemption on would pace
-    // nothing at all and cost exactly what the baseline costs.
-    for (const name of ["major-low-cost", "low-cost", "mid-cost"]) {
-      expect(byName().get(name)!.config?.interactiveNeverPaced).toBe(false)
+    for (const p of inFamily("money").slice(0, 3)) {
+      expect(p.config?.interactiveNeverPaced).toBe(false)
     }
   })
+})
 
-  test("normal-cost keeps the exemption, because it is the default experience", () => {
-    expect(byName().get("normal-cost")!.config?.interactiveNeverPaced).toBe(true)
+describe("the congestion family turns the window ladder", () => {
+  test("maxWindow rises with the rank, ending at the reference ceiling", () => {
+    const windows = inFamily("congestion").map((p) => p.config?.maxWindow as number)
+    expect(windows.length).toBe(4)
+    expect(windows[0]!).toBeLessThan(windows[1]!)
+    expect(windows[1]!).toBeLessThan(windows[2]!)
+    expect(windows[2]!).toBeLessThan(windows[3]!)
+    expect(windows[3]!).toBe(16)
   })
 
-  test("the cheaper tiers defer rather than send late", () => {
-    expect(byName().get("major-low-cost")!.envelope?.deferWhenCapped).toBe(true)
-    expect(byName().get("low-cost")!.envelope?.deferWhenCapped).toBe(true)
+  test("no preset asks for a window above the reference ceiling", () => {
+    for (const p of inFamily("congestion")) {
+      expect(p.config?.maxWindow as number).toBeLessThanOrEqual(16)
+    }
   })
 })
 
 describe("every key a preset names is a real field", () => {
   test("config keys exist on CaliberConfig", () => {
-    const real = new Set(CALIBER_CONFIG)
+    const real = new Set(CONFIG_FIELDS)
     const wrong: string[] = []
-    for (const preset of profile().presets ?? []) {
-      for (const key of Object.keys(preset.config ?? {})) if (!real.has(key)) wrong.push(`${preset.name}.${key}`)
+    for (const p of presets()) {
+      for (const key of Object.keys(p.config ?? {})) if (!real.has(key)) wrong.push(`${p.name}.${key}`)
     }
     expect(wrong).toEqual([])
   })
 
   test("envelope keys exist on CaliberEnvelope", () => {
-    const real = new Set(CALIBER_ENVELOPE)
+    const real = new Set(ENVELOPE_FIELDS)
     const wrong: string[] = []
-    for (const preset of profile().presets ?? []) {
-      for (const key of Object.keys(preset.envelope ?? {})) if (!real.has(key)) wrong.push(`${preset.name}.${key}`)
+    for (const p of presets()) {
+      for (const key of Object.keys(p.envelope ?? {})) if (!real.has(key)) wrong.push(`${p.name}.${key}`)
     }
     expect(wrong).toEqual([])
+  })
+
+  test("maxWindow is a real CaliberConfig field, because the congestion family turns it", () => {
+    expect(CONFIG_FIELDS).toContain("maxWindow")
   })
 })
 
 describe("the check can fail", () => {
   test("an invented config key is caught", () => {
-    expect(new Set(CALIBER_CONFIG).has("aFieldThatDoesNotExist")).toBe(false)
+    expect(new Set(CONFIG_FIELDS).has("aFieldThatDoesNotExist")).toBe(false)
   })
 
   test("an invented envelope key is caught", () => {
-    expect(new Set(CALIBER_ENVELOPE).has("patienceSeconds")).toBe(false)
+    expect(new Set(ENVELOPE_FIELDS).has("patienceSeconds")).toBe(false)
   })
 
   test("the linked build is the authority, and it exists", () => {

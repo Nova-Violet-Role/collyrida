@@ -83,7 +83,7 @@ export class Governor {
     let e = this.entries.get(scope)
     if (!e) {
       e = {
-        law: new YeahLaw(),
+        law: new YeahLaw(this.cfg.maxWindow),
         codel: new CoDel(this.cfg.targetLatencyMs, this.cfg.codelSigmaMultiple),
         lastRttMs: 0,
         pacedCount: 0,

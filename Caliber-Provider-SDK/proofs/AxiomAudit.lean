@@ -143,3 +143,22 @@ public import Expander
 #print axioms Expander.display_is_measurement
 #print axioms Expander.remaining_eq_zero_iff
 #print axioms Expander.hint_display
+
+-- CaliberActuator was imported but never printed, so its theorems carried no
+-- receipt: measured 2026-11-30, zero `CaliberActuator.` lines in this file while
+-- the module was a build root. The import check could not see it, because the
+-- import was present. These are the load-bearing ones plus the window-ceiling
+-- fragment that lets a congestion preset turn the knob.
+#print axioms CaliberActuator.rateFor_le
+#print axioms CaliberActuator.rateFor_full
+#print axioms CaliberActuator.rateFor_pos
+#print axioms CaliberActuator.effectiveRate_pos
+#print axioms CaliberActuator.shed_zero_below_eight
+#print axioms CaliberActuator.deficitOf_zero_rate
+#print axioms CaliberActuator.paceDelay_le_cap
+#print axioms CaliberActuator.interactive_never_paces
+#print axioms CaliberActuator.fairShare_le_pool
+#print axioms CaliberActuator.rateForIn_le
+#print axioms CaliberActuator.rateForIn_max_window
+#print axioms CaliberActuator.rateForIn_antitone
+#print axioms CaliberActuator.rateForIn_zero_ceiling

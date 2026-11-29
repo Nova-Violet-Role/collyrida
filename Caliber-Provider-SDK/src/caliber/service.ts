@@ -30,6 +30,9 @@ const caliberConfig = Config.all({
   codelSigmaMultiple: Config.number("OPENCODE_CALIBER_CODEL_SIGMA").pipe(
     Config.withDefault(DEFAULT_CALIBER_CONFIG.codelSigmaMultiple),
   ),
+  maxWindow: Config.number("OPENCODE_CALIBER_MAX_WINDOW").pipe(
+    Config.withDefault(DEFAULT_CALIBER_CONFIG.maxWindow),
+  ),
   toolSizing: Config.boolean("OPENCODE_CALIBER_TOOL_SIZING").pipe(
     Config.withDefault(DEFAULT_CALIBER_CONFIG.toolSizing),
   ),
@@ -85,6 +88,7 @@ export function resolveCaliberConfig(env: NodeJS.ProcessEnv = process.env): Part
     burstAllowanceTokens: num("OPENCODE_CALIBER_BURST", DEFAULT_CALIBER_CONFIG.burstAllowanceTokens),
     targetLatencyMs: num("OPENCODE_CALIBER_TARGET_LATENCY_MS", DEFAULT_CALIBER_CONFIG.targetLatencyMs),
     codelSigmaMultiple: num("OPENCODE_CALIBER_CODEL_SIGMA", DEFAULT_CALIBER_CONFIG.codelSigmaMultiple),
+    maxWindow: num("OPENCODE_CALIBER_MAX_WINDOW", DEFAULT_CALIBER_CONFIG.maxWindow),
     toolSizing: bool("OPENCODE_CALIBER_TOOL_SIZING", DEFAULT_CALIBER_CONFIG.toolSizing),
     interactiveNeverPaced: bool(
       "OPENCODE_CALIBER_INTERACTIVE_NEVER_PACED",

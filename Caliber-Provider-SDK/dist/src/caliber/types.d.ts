@@ -66,6 +66,7 @@ export interface CaliberConfig {
     readonly burstAllowanceTokens: number;
     readonly targetLatencyMs: number;
     readonly codelSigmaMultiple: number;
+    readonly maxWindow: number;
     readonly toolSizing: boolean;
     readonly interactiveNeverPaced: boolean;
 }

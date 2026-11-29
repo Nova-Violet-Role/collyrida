@@ -77,6 +77,7 @@
     "caliber-tuning",
     "caliber-weights",
     "caliber-welford",
+    "caliber-window-config",
     "caliber-wire"
   ],
   "repoChecks": [
@@ -108,11 +109,68 @@
   ],
   "presets": [
     {
-      "name": "major-low-cost",
-      "tier": 1,
-      "what": "The cheapest bill, and the longest waits. A small declared budget, a small burst, a short patience and deferral on: a send that would exceed patience is not made at all. Choose this when cost matters more than latency.",
+      "name": "speed-immediate",
+      "family": "control",
+      "rank": 1,
+      "what": "Never wait. The interactive exemption is on, so the user's own send leaves at once and nothing is delayed — the engine still charges the bucket and still counts the loss, it simply never holds the bytes back.",
       "tin": "interactive",
-      "flow": "tier-1",
+      "flow": "speed-1",
+      "config": {
+        "interactiveNeverPaced": true
+      }
+    },
+    {
+      "name": "speed-brisk",
+      "family": "control",
+      "rank": 2,
+      "what": "Wait briefly, then drop rather than wait longer. Pacing is on, patience is a quarter second, and a send that would exceed it is not made — the shortest wait that still shapes anything.",
+      "tin": "interactive",
+      "flow": "speed-2",
+      "config": {
+        "interactiveNeverPaced": false
+      },
+      "envelope": {
+        "patienceMs": 500,
+        "deferWhenCapped": true
+      }
+    },
+    {
+      "name": "speed-steady",
+      "family": "control",
+      "rank": 3,
+      "what": "Wait, and send late rather than not at all. Three seconds of patience and no deferral: a capped send is delayed to its patience and then goes, which is the ordinary paced experience.",
+      "tin": "interactive",
+      "flow": "speed-3",
+      "config": {
+        "interactiveNeverPaced": false
+      },
+      "envelope": {
+        "patienceMs": 3000,
+        "deferWhenCapped": false
+      }
+    },
+    {
+      "name": "speed-patient",
+      "family": "control",
+      "rank": 4,
+      "what": "Wait as long as the engine allows. Ten seconds of patience, the hard pace cap, and no deferral — the most the user can spend on a single departure without dropping it.",
+      "tin": "interactive",
+      "flow": "speed-4",
+      "config": {
+        "interactiveNeverPaced": false
+      },
+      "envelope": {
+        "patienceMs": 10000,
+        "deferWhenCapped": false
+      }
+    },
+    {
+      "name": "cost-major-low",
+      "family": "money",
+      "rank": 1,
+      "what": "The cheapest bill, and the most work dropped. A small declared budget, a small burst, a short patience and deferral on: a send that would exceed patience is not made at all.",
+      "tin": "interactive",
+      "flow": "cost-1",
       "config": {
         "interactiveNeverPaced": false
       },
@@ -124,11 +182,12 @@
       }
     },
     {
-      "name": "low-cost",
-      "tier": 2,
-      "what": "A strong saving with a wait a person can still sit through. Twice the budget of tier 1 and deferral kept, so a capped send is dropped rather than delayed past what is useful.",
+      "name": "cost-low",
+      "family": "money",
+      "rank": 2,
+      "what": "A strong saving with a wait a person can sit through. Twice the budget of the cheapest tier, and deferral kept so a capped send is dropped rather than delayed past what is useful.",
       "tin": "interactive",
-      "flow": "tier-2",
+      "flow": "cost-2",
       "config": {
         "interactiveNeverPaced": false
       },
@@ -140,11 +199,12 @@
       }
     },
     {
-      "name": "mid-cost",
-      "tier": 3,
+      "name": "cost-mid",
+      "family": "money",
+      "rank": 3,
       "what": "A moderate saving. The budget is wide enough that ordinary turns rarely wait, and deferral is off: a capped send is delayed to its patience rather than dropped, because at this tier the wait is the better trade.",
       "tin": "interactive",
-      "flow": "tier-3",
+      "flow": "cost-3",
       "config": {
         "interactiveNeverPaced": false
       },
@@ -156,13 +216,62 @@
       }
     },
     {
-      "name": "normal-cost",
-      "tier": 4,
-      "what": "The engine's own defaults with nothing declared: no envelope, no overrides, the interactive exemption kept. This is the experience a user gets before choosing a tier, and it is the control arm item 3.3 measures the cheaper tiers against.",
+      "name": "cost-normal",
+      "family": "money",
+      "rank": 4,
+      "what": "The engine's own defaults with nothing declared: no envelope, no overrides, the interactive exemption kept. The experience a user gets before choosing a tier, and the control arm the cheaper tiers are measured against.",
       "tin": "interactive",
-      "flow": "tier-4",
+      "flow": "cost-4",
       "config": {
         "interactiveNeverPaced": true
+      }
+    },
+    {
+      "name": "shape-tight",
+      "family": "congestion",
+      "rank": 1,
+      "what": "The window barely opens. A ceiling of two means the law can offer at most an eighth of the fair share, so a burst reaches the provider in a thin trickle — the strongest protection against refusal, at the cost of the slowest ramp.",
+      "tin": "interactive",
+      "flow": "shape-1",
+      "config": {
+        "interactiveNeverPaced": false,
+        "maxWindow": 2
+      }
+    },
+    {
+      "name": "shape-narrow",
+      "family": "congestion",
+      "rank": 2,
+      "what": "A narrow window: a ceiling of four, a quarter of the fair share at most. It still learns the link quickly enough to recover from a loss, and never opens far enough to flood a queue.",
+      "tin": "interactive",
+      "flow": "shape-2",
+      "config": {
+        "interactiveNeverPaced": false,
+        "maxWindow": 4
+      }
+    },
+    {
+      "name": "shape-balanced",
+      "family": "congestion",
+      "rank": 3,
+      "what": "A ceiling of eight, half the reference window. The law can use most of the link while keeping a reserve it can halve into when a loss lands, which is the ordinary trade between throughput and safety.",
+      "tin": "interactive",
+      "flow": "shape-3",
+      "config": {
+        "interactiveNeverPaced": false,
+        "maxWindow": 8
+      }
+    },
+    {
+      "name": "shape-full",
+      "family": "congestion",
+      "rank": 4,
+      "what": "The reference ceiling of sixteen, the window the engine was proved against. The law may open fully and take the whole fair share; this is the default and the arm the narrower shapes are measured against.",
+      "tin": "interactive",
+      "flow": "shape-4",
+      "config": {
+        "interactiveNeverPaced": false,
+        "maxWindow": 16
       }
     }
   ]

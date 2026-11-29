@@ -72,6 +72,59 @@ public theorem rateFor_pos (share cwnd : Nat) (h : MAX_WINDOW ≤ share * cwnd) 
   unfold rateFor MAX_WINDOW
   exact Nat.div_pos h (by norm_num)
 
+/-! ## The ceiling as a parameter (a congestion preset turns this knob)
+
+`MAX_WINDOW` is fixed at the reference's 16, and `Governor` built every law with
+no argument, so the window ceiling could not be configured at all — the third
+family, congestion, had no lever while the other two did. Generalising the
+ceiling is what lets a preset shape the window.
+
+Two properties are needed for that to be safe:
+
+* `rateForIn_le` — however the ceiling is set, a window at or below it never
+  asks for more than the whole share. The bound the engine relies on is a
+  property of the ceiling, not of the number 16.
+* `rateForIn_antitone` — a narrower ceiling never offers a larger rate. That is
+  what makes a narrower window mean "less arriving at once" rather than merely
+  "a different number".
+-/
+
+/-- `rateFor` with the ceiling as a parameter. -/
+public def rateForIn (share cwnd maxWindow : Nat) : Nat := share * cwnd / maxWindow
+
+/-- No window at or below the ceiling asks for more than the whole share,
+    whatever the ceiling is. -/
+public theorem rateForIn_le (share cwnd maxWindow : Nat) (hm : 0 < maxWindow)
+    (h : cwnd ≤ maxWindow) : rateForIn share cwnd maxWindow ≤ share := by
+  unfold rateForIn
+  calc share * cwnd / maxWindow ≤ share * maxWindow / maxWindow :=
+        Nat.div_le_div_right (Nat.mul_le_mul_left share h)
+    _ = share := Nat.mul_div_cancel _ hm
+
+/-- At the reference's ceiling the parameterised form is the original. -/
+public theorem rateForIn_max_window (share cwnd : Nat) :
+    rateForIn share cwnd MAX_WINDOW = rateFor share cwnd := by
+  unfold rateForIn rateFor
+  rfl
+
+/-- A narrower ceiling never offers a larger rate: the preset's monotonicity.
+    `0 < small` is not decoration — with a zero ceiling the theorem is false,
+    because Lean's `Nat` division by zero is 0 and the right-hand side would
+    collapse while the left stays positive. -/
+public theorem rateForIn_antitone (share cwnd small large : Nat) (hs : 0 < small)
+    (h : small ≤ large) : rateForIn share cwnd large ≤ rateForIn share cwnd small := by
+  unfold rateForIn
+  rw [Nat.le_div_iff_mul_le hs]
+  calc share * cwnd / large * small ≤ share * cwnd / large * large := Nat.mul_le_mul_left _ h
+    _ ≤ share * cwnd := Nat.div_mul_le_self _ _
+
+/-- A zero ceiling yields zero rather than the port's `Infinity`: Lean's `Nat`
+    division by zero is 0 and JavaScript's is not, so the caller must refuse a
+    zero ceiling instead of relying on the division. -/
+public theorem rateForIn_zero_ceiling (share cwnd : Nat) : rateForIn share cwnd 0 = 0 := by
+  unfold rateForIn
+  simp
+
 /-! ## The zero-rate hole and its fix
 
 governor.ts guards the deficit with `rate > 0`. That guard is not a guarantee:
