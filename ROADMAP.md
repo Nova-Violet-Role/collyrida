@@ -41,7 +41,7 @@ Measured at handover, 2026-11-30:
 user SDK     206 pass / 0 fail   25 suites
 provider     128 pass / 0 fail   14 suites
 live tree     77 pass / 0 fail   11 suites
-lake build    exit 0             receipt 129 theorems, zero sorry, zero custom axioms
+lake build    exit 0             receipt 132 theorems, zero sorry, zero custom axioms
 both locks    0 failures
 artifact      user 137 pass / 0 fail across 18 files, run inside the unpacked zip
 artifact      provider 98 pass / 0 fail across 11 files, run inside the unpacked zip
@@ -397,13 +397,13 @@ Read this before planning anything. Three trees, three different conditions.
 ### 1. The proof site — `D:\OPENCODE-SRC\lean-cover`
 
 Toolchain pinned `v4.36.0`. `lakefile.toml` declares `defaultTargets = ["Cover"]`
-with **eighteen** roots. Mathlib is required at `v4.36.0`.
+with **nineteen** roots. Mathlib is required at `v4.36.0`.
 
-**Thirty `.lean` files, eighteen of them build roots.** Measured 2026-11-30. The
+**Thirty-one `.lean` files, nineteen of them build roots.** Measured 2026-11-30, plus `CaliberGovernedAdapter` 2026-12-18. The
 table below lists the nine that were read whole when this section was written;
 seven more joined them (`CaliberEnvelope`, `CaliberWeights`, `CaliberWelford`,
 `CaliberStride`, `CaliberDepth`, `CaliberDefer`, `CaliberRoute`) plus
-`Precedence` and `Expander`. The receipt covers **129 theorems across sixteen
+`Precedence` and `Expander`. The receipt covers **132 theorems across seventeen
 namespaces**, zero `sorryAx`, zero custom axioms.
 
 | file | lines | what it proves |
@@ -1075,7 +1075,7 @@ explicit go in the moment.
   files hid them. 2026-11-30 added a third gap the import check could not see:
   `CaliberActuator` was imported but never printed, so its thirteen theorems
   carried no receipt while the module sat as a build root. The receipt now
-  covers 129 theorems across sixteen namespaces, and
+  covers 132 theorems across seventeen namespaces, and
   `scripts/check-receipt-coverage.mjs` compares the roots in `lakefile.toml`
   against the imports in `AxiomAudit.lean`, because a clean exit code never
   proved coverage.

@@ -16,7 +16,7 @@ measured down at handover.
 
 **Everything else that closed on 2026-11-30:** `[6.1]`–`[6.3]` (both profiles as
 data, both artifacts built and unpacked with their own suites green), `[10.1]`
-(the receipt now covers 129 theorems), and three items that were not on this list
+(the receipt now covers 132 theorems), and three items that were not on this list
 and are now done — twelve presets across three families, both profiles' declared
 surfaces, and the provider's raw channel. They are recorded in `ROADMAP.md` under
 *The user's three families, and the twelve presets*.

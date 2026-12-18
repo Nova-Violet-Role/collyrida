@@ -52,12 +52,12 @@ user SDK     206 pass / 0 fail   25 suites
 provider     128 pass / 0 fail   14 suites
 live tree     77 pass / 0 fail   11 suites
 lake build    exit 0             18 286 jobs
-receipt       129 theorems, zero sorry, zero custom axioms
+receipt       132 theorems, zero sorry, zero custom axioms
 both locks    0 failures
 ```
 
 Engine: **13 modules**, byte-identical across the user tree, the provider tree and
-the live tree. Proof site: **30 `.lean` files**, 18 of them build roots.
+the live tree. Proof site: **31 `.lean` files**, 19 of them build roots.
 Instruments: 16 `.mjs` in `Caliber-User-SDK/eval/`.
 
 **First three actions, every session:**

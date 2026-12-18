@@ -11,6 +11,7 @@
     "eval": "bun eval/caliber-eval-adapters.mjs"
   },
   "dependencies": {
+    "@awesome-agent/agent-core": "0.6.0",
     "effect": "4.0.0-beta.83"
   },
   "peerDependencies": {

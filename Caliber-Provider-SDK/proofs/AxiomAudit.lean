@@ -13,6 +13,7 @@ public import CaliberWelford
 public import CaliberStride
 public import CaliberDepth
 public import CaliberDefer
+public import CaliberGovernedAdapter
 public import CaliberRoute
 public import CaliberFlow
 public import Precedence
@@ -106,6 +107,10 @@ public import Expander
 #print axioms CaliberDefer.sent_delay_le_patience
 #print axioms CaliberDefer.sent_never_at_cap
 #print axioms CaliberDefer.defer_never_lengthens
+
+#print axioms CaliberGovernedAdapter.retry_excess_witness
+#print axioms CaliberGovernedAdapter.turnCharge_eq_max
+#print axioms CaliberGovernedAdapter.turnCharge_single
 
 #print axioms CaliberRoute.head?_mem
 #print axioms CaliberRoute.head?_isSome

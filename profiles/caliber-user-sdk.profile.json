@@ -68,6 +68,8 @@
     "caliber-envelope",
     "caliber-eval-build",
     "caliber-factory-tap",
+    "caliber-governed-llm-adapter",
+    "caliber-governed-loop",
     "caliber-provider-compose",
     "caliber-route",
     "caliber-single-bill",

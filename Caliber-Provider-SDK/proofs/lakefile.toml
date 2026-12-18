@@ -27,4 +27,4 @@ rev = "v4.36.0"
 name = "Cover"
 roots = ["Caliber", "CaliberActuator", "CaliberGovernor", "CaliberAdapter", "CaliberCluster", "CaliberPool",
   "CaliberReport", "CaliberProvider", "CaliberFlow", "CaliberEnvelope", "CaliberWeights", "CaliberWelford",
-  "CaliberStride", "CaliberDepth", "CaliberDefer", "CaliberRoute", "Precedence", "Expander"]
+  "CaliberStride", "CaliberDepth", "CaliberDefer", "CaliberRoute", "Precedence", "Expander", "CaliberGovernedAdapter"]
