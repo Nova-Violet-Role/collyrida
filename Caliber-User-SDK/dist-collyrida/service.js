@@ -80,6 +80,10 @@ const makeService = (cfg, enabledOverride, envelope) => {
             if (enabled())
                 governor.settle(scope, flow, billedTokens);
         }),
+        forgive: (scope, flow, costTokens) => Effect.sync(() => {
+            if (enabled())
+                governor.forgive(scope, flow, costTokens);
+        }),
         observe: (scope, rttMs) => Effect.sync(() => {
             if (enabled())
                 governor.observe(scope, rttMs);

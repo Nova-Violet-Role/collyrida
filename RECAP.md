@@ -247,8 +247,9 @@ transcript, not here — this section is the map, not the territory):
   and loss; retry set `[429, 500, 503, 504, 529]`; `isRetryable` reads
   `.status` because the default message matcher never fires on real errors.
 - RRD-7: `observe()` gets headers-time, never TTFT.
-- RRD-8: retry excess kept — a retried turn charges `max(sum, bill)`,
-  pinned at 800 vs 604; forgiving needs its own lemma first.
+- RRD-8/17: retry excess FIXED — `Governor.forgive` reverses one failed
+  pace charge (clamped, no-op after settle); a retried turn ends exactly
+  at the bill, proved as `forgive_turn`, pinned at 604 for 400+604.
 - RRD-9: stubs follow the real single-use `LLMStream` contract; the seam
   is dependency-free, one typed boundary in the factory.
 - RRD-2/2-B/12/14/16: seam duplicated byte-identical in both trees; loop
@@ -261,16 +262,18 @@ transcript, not here — this section is the map, not the territory):
   (`CaliberGovernedAdapter`, 19 roots); the loop reuses it per call.
 
 States the next worker must know:
-- `opencode-dev` `bun install` is broken pre-existing
-  (`patches/@ai-sdk/openai@3.0.88.patch:244` hunk failure, reproduces on
-  a clean install). Its `node_modules` was restored by hand from registry
-  tarballs; manifests untouched. The live package has no declared
+- `opencode-dev` `bun install` is FIXED (openai/openai-compatible/google/photon rebased; xai verified as-is)
+  The live package has no declared
   `agent-core` dep — the store entry is physical only.
-- Retry excess is documented in the user README's NOT-verified section.
-- Ship blockers, all partner-gated: `LICENSING.md` + `LICENSE-*` absent,
-  root `README.md` 0 bytes, no `.github/workflows`, proxy down (3.3),
-  `Axioms.lean` decision, Lane 7 provider eval not started, no push.
-  Q&A answers pending at handover time.
+- Retry excess is FIXED and the user README bullet now states the forgiving behavior with proof and pin.
+- Launcher measured 2026-12-18 on `cpa-gui/muse-spark-1.3-contributor`
+  (`eval/eval-launcher.json`): single 50s/253ch; session 38s/172ch,
+  83s/534ch, 137s/999ch, 85s/362ch — all exit 0. Refuseless lane down
+  (provider errors; out of credits).
+- Ship blockers remaining: root `README.md` (0 bytes + architecture
+  depth), `.github/workflows` + repo + push + runner watch (needs API
+  key), Lane 7 provider eval, Real-marking the README claims.
+  Done since: licences written, Axioms trio repaired, proxy measured.
 
 Revert paths:
 - Live dist misbehaves: revert `dist-collyrida` (src mirrors stay the

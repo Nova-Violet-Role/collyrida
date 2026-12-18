@@ -19,10 +19,12 @@ rev = "v4.36.0"
 # theorems below were never checked by the toolchain. The roots are declared so
 # a clean build is the instrument, and a broken proof fails the build.
 #
-# Ax2, Ax3 and Axioms are deliberately NOT roots: `Axioms.lean` carries 8 errors
-# of its own, and Ax2/Ax3 pull Mathlib modules whose artifacts fail to read under
-# load. Neither is caused by the Caliber cover. Build them by name when that is
-# the subject — do NOT delete them to make a build pass (see TODO-11).
+# Ax2, Ax3 and Axioms are deliberately NOT roots: they duplicate names carried
+# by `Caliber` and `Precedence`, so no root can ever import them alongside the
+# cover. Repaired 2026-12-18 (`lake env lean` exit 0 on each, zero sorry;
+# Ax2's `native_decide` widened nothing and is now kernel `decide`). Verify one
+# with `lake env lean Ax2.lean` (or Ax3, Axioms) — do NOT delete them to make a
+# build pass (see TODO-11).
 [[lean_lib]]
 name = "Cover"
 roots = ["Caliber", "CaliberActuator", "CaliberGovernor", "CaliberAdapter", "CaliberCluster", "CaliberPool",

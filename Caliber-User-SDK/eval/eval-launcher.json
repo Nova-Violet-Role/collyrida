@@ -1,0 +1,53 @@
+{
+  "startedAt": "2026-12-18T09:43:28.854Z",
+  "model": "muse-spark-1.3-contributor",
+  "lean": {
+    "turnCharge.unforgiven": "800",
+    "turnCharge.forgiven": "604",
+    "forgive.vanishes": "(0, 0)",
+    "queue.k10.d10000": "100000",
+    "concurrent.k10.d10000": "10000"
+  },
+  "runs": [
+    {
+      "lane": "cpa-gui",
+      "kind": "single",
+      "turn": 1,
+      "wallMs": 50234,
+      "chars": 253,
+      "exit": 0
+    },
+    {
+      "lane": "cpa-gui",
+      "kind": "session",
+      "turn": 1,
+      "wallMs": 37696,
+      "chars": 172,
+      "exit": 0
+    },
+    {
+      "lane": "cpa-gui",
+      "kind": "session",
+      "turn": 2,
+      "wallMs": 82772,
+      "chars": 534,
+      "exit": 0
+    },
+    {
+      "lane": "cpa-gui",
+      "kind": "session",
+      "turn": 3,
+      "wallMs": 137425,
+      "chars": 999,
+      "exit": 0
+    },
+    {
+      "lane": "cpa-gui",
+      "kind": "session",
+      "turn": 4,
+      "wallMs": 84542,
+      "chars": 362,
+      "exit": 0
+    }
+  ]
+}
