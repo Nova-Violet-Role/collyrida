@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { LLMRequestError, MockLLMAdapter } from "@awesome-agent/agent-core"
+import { DefaultToolRegistry, LLMRequestError, MockLLMAdapter } from "@awesome-agent/agent-core"
 import { createGovernedLoop } from "../src/caliber/adapter/governed-loop"
 
 // RED: the loop composition for the awesome-agent-sdk merge (RRD-12).
@@ -70,9 +70,48 @@ describe("createGovernedLoop", () => {
     })
     const result = await loop.run("hi", "sess-1")
     expect(result.success).toBe(false)
+    expect(cal.calls.filter((call) => call.op === "pace")).toHaveLength(1)
     expect(
       cal.calls.filter((call) => call.op === "loss").map((call) => call.args),
     ).toEqual([["s", "rate-limit"]])
     expect(cal.calls.filter((call) => call.op === "settle")).toHaveLength(0)
+  })
+
+  test("a caller-registered tool runs through the factory with per-iteration charges", async () => {
+    const cal = fakeCaliber()
+    const inner = new MockLLMAdapter()
+      .addResponse({
+        toolCalls: [{ id: "1", name: "echo", args: { text: "hi" } }],
+        usage: { inputTokens: 10, outputTokens: 5 },
+      })
+      .addResponse({ text: "done", usage: { inputTokens: 20, outputTokens: 7 } })
+    const tools = new DefaultToolRegistry()
+    tools.register({
+      name: "echo",
+      description: "echo the text back",
+      parameters: { type: "object", properties: {} },
+      execute: async (input) => ({ success: true, content: `echo:${input["text"]}` }),
+    })
+    const loop = createGovernedLoop({
+      inner,
+      caliber: cal,
+      scope: "s",
+      flow: "f",
+      agent: { id: "t", name: "T", prompt: "P" },
+      tools,
+    })
+    const result = await loop.run("go", "sess-2")
+    expect(result.success).toBe(true)
+    expect(result.output).toBe("done")
+    expect(result.toolCalls).toHaveLength(1)
+    // L4D-2 in the original language: loop iterations are independent
+    // governed calls, so the total is the sum of per-call charges.
+    expect(cal.calls.filter((call) => call.op === "pace")).toHaveLength(2)
+    expect(
+      cal.calls.filter((call) => call.op === "settle").map((call) => call.args),
+    ).toEqual([
+      ["s", "f", 15],
+      ["s", "f", 27],
+    ])
   })
 })

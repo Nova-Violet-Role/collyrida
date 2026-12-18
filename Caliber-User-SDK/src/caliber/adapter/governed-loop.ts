@@ -6,9 +6,24 @@ import {
   DefaultToolRegistry,
   RetryLLMAdapter,
   type AgentConfig,
+  type Compactor,
+  type ContextBuilder,
+  type HookManager,
   type LLMAdapter,
   type LLMStream,
+  type LoopEvent,
+  type MCPClient,
+  type MemoryStore,
+  type Pruner,
   type RunnableLoop,
+  type SkillDetector,
+  type SkillLoader,
+  type SkillRegistry,
+  type StorageBackend,
+  type SubagentRunner,
+  type TokenEstimator,
+  type ToolExecutor,
+  type ToolRegistry,
 } from "@awesome-agent/agent-core"
 import { GovernedLLMAdapter, type GovernedCaliber } from "./governed-llm-adapter"
 import type { Tin } from "../types"
@@ -18,11 +33,15 @@ import type { Tin } from "../types"
  *
  * The loop is assembled user-side with a governed `llm`: the inner
  * adapter wrapped in `GovernedLLMAdapter`, with `RetryLLMAdapter`
- * OUTSIDE it — every attempt paces and reports (RRD-5), the retry
+ * OUTSIDE — every attempt paces and reports (RRD-5), the retry
  * predicate reads `.status` because the default message matcher never
  * fires on real adapter errors (RRD-5-AMENDED), and the retry set is the
  * union of the governor's loss set and the adapter's 500 (RRD-6).
- * Everything else is awesome defaults.
+ *
+ * Every other loop service is caller-supplied with awesome defaults
+ * only when absent — and the default executor is built from the
+ * supplied-or-default registry, so a caller-provided tool is always
+ * executable. Nothing here invents a default the core does not have.
  *
  * Unlike the seam, this module imports `@awesome-agent/agent-core` at
  * runtime: composition, not structure. It ships user-side (and as the
@@ -31,6 +50,7 @@ import type { Tin } from "../types"
  */
 
 export interface GovernedLoopOptions {
+  // Governed seam (required).
   readonly inner: LLMAdapter
   readonly caliber: GovernedCaliber
   readonly scope: string
@@ -39,6 +59,29 @@ export interface GovernedLoopOptions {
   readonly tin?: Tin
   readonly estimateCost?: number
   readonly maxRetries?: number
+  // Loop composition: caller-supplied services win, awesome defaults
+  // fill the rest. Mirrors LoopConfig minus `llm`, which is governed.
+  readonly tools?: ToolRegistry
+  readonly executor?: ToolExecutor
+  readonly hooks?: HookManager
+  readonly context?: ContextBuilder
+  readonly pruner?: Pruner
+  readonly compactor?: Compactor
+  readonly skills?: SkillRegistry
+  readonly skillDetector?: SkillDetector
+  readonly skillLoader?: SkillLoader
+  readonly subagentRunner?: SubagentRunner
+  readonly memory?: MemoryStore
+  readonly storage?: StorageBackend
+  readonly mcpClients?: readonly MCPClient[]
+  readonly tokenEstimator?: TokenEstimator
+  readonly maxContextTokens?: number
+  readonly prunePreserveLastN?: number
+  readonly memoryMaxResults?: number
+  readonly planMode?: boolean
+  readonly approvedPlan?: string
+  readonly toolExtensions?: Readonly<Record<string, unknown>>
+  readonly onEvent?: (event: LoopEvent) => void
 }
 
 /** Retryable statuses: the governor's loss set plus the adapter's 500. */
@@ -66,16 +109,62 @@ class GovernedLoopLLMAdapter implements LLMAdapter {
 }
 
 export function createGovernedLoop(options: GovernedLoopOptions): RunnableLoop {
-  const { inner, caliber, scope, flow, agent, tin = "bulk", estimateCost, maxRetries = 3 } = options
+  const {
+    inner,
+    caliber,
+    scope,
+    flow,
+    agent,
+    tin = "bulk",
+    estimateCost,
+    maxRetries = 3,
+    tools = new DefaultToolRegistry(),
+    executor = new DefaultToolExecutor(tools),
+    hooks = new DefaultHookManager(),
+    context = new DefaultContextBuilder(),
+    pruner,
+    compactor,
+    skills,
+    skillDetector,
+    skillLoader,
+    subagentRunner,
+    memory,
+    storage,
+    mcpClients,
+    tokenEstimator,
+    maxContextTokens,
+    prunePreserveLastN,
+    memoryMaxResults,
+    planMode,
+    approvedPlan,
+    toolExtensions,
+    onEvent,
+  } = options
   const governed = new GovernedLLMAdapter(inner, { caliber, scope, flow, tin, estimateCost })
   const retrying = new RetryLLMAdapter(new GovernedLoopLLMAdapter(governed), { maxRetries, isRetryable })
-  const tools = new DefaultToolRegistry()
   return new AgenticLoop({
     llm: retrying,
     agent,
     tools,
-    executor: new DefaultToolExecutor(tools),
-    hooks: new DefaultHookManager(),
-    context: new DefaultContextBuilder(),
+    executor,
+    hooks,
+    context,
+    pruner,
+    compactor,
+    skills,
+    skillDetector,
+    skillLoader,
+    subagentRunner,
+    memory,
+    storage,
+    mcpClients,
+    tokenEstimator,
+    maxContextTokens,
+    prunePreserveLastN,
+    memoryMaxResults,
+    planMode,
+    approvedPlan,
+    toolExtensions,
+    onEvent,
   })
 }

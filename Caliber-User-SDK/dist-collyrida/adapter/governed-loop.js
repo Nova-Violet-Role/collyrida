@@ -26,17 +26,33 @@ class GovernedLoopLLMAdapter {
     }
 }
 export function createGovernedLoop(options) {
-    const { inner, caliber, scope, flow, agent, tin = "bulk", estimateCost, maxRetries = 3 } = options;
+    const { inner, caliber, scope, flow, agent, tin = "bulk", estimateCost, maxRetries = 3, tools = new DefaultToolRegistry(), executor = new DefaultToolExecutor(tools), hooks = new DefaultHookManager(), context = new DefaultContextBuilder(), pruner, compactor, skills, skillDetector, skillLoader, subagentRunner, memory, storage, mcpClients, tokenEstimator, maxContextTokens, prunePreserveLastN, memoryMaxResults, planMode, approvedPlan, toolExtensions, onEvent, } = options;
     const governed = new GovernedLLMAdapter(inner, { caliber, scope, flow, tin, estimateCost });
     const retrying = new RetryLLMAdapter(new GovernedLoopLLMAdapter(governed), { maxRetries, isRetryable });
-    const tools = new DefaultToolRegistry();
     return new AgenticLoop({
         llm: retrying,
         agent,
         tools,
-        executor: new DefaultToolExecutor(tools),
-        hooks: new DefaultHookManager(),
-        context: new DefaultContextBuilder(),
+        executor,
+        hooks,
+        context,
+        pruner,
+        compactor,
+        skills,
+        skillDetector,
+        skillLoader,
+        subagentRunner,
+        memory,
+        storage,
+        mcpClients,
+        tokenEstimator,
+        maxContextTokens,
+        prunePreserveLastN,
+        memoryMaxResults,
+        planMode,
+        approvedPlan,
+        toolExtensions,
+        onEvent,
     });
 }
 //# sourceMappingURL=governed-loop.js.map

@@ -44,7 +44,9 @@
     "./adapter/openai-compatible": "Caliber-Provider-SDK/dist/adapter/openai-compatible.js",
     "./adapter/provider": "Caliber-Provider-SDK/dist/adapter/provider.js",
     "./adapter/provider-openai": "Caliber-Provider-SDK/dist/adapter/provider-openai.js",
-    "./adapter/provider-openai-compatible": "Caliber-Provider-SDK/dist/adapter/provider-openai-compatible.js"
+    "./adapter/provider-openai-compatible": "Caliber-Provider-SDK/dist/adapter/provider-openai-compatible.js",
+ "./adapter/governed-llm-adapter": "Caliber-Provider-SDK/dist/src/caliber/adapter/governed-llm-adapter.js",
+ "./adapter/governed-loop": "Caliber-Provider-SDK/dist/src/caliber/adapter/governed-loop.js"
   },
   "includes": [
     "Caliber-Provider-SDK/src/caliber",

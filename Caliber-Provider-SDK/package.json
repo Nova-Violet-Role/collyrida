@@ -33,6 +33,14 @@
     "./adapter/provider-openai-compatible": {
       "types": "./dist/adapter/provider-openai-compatible.d.ts",
       "import": "./dist/adapter/provider-openai-compatible.js"
+    },
+    "./adapter/governed-llm-adapter": {
+      "types": "./dist/src/caliber/adapter/governed-llm-adapter.d.ts",
+      "import": "./dist/src/caliber/adapter/governed-llm-adapter.js"
+    },
+    "./adapter/governed-loop": {
+      "types": "./dist/src/caliber/adapter/governed-loop.d.ts",
+      "import": "./dist/src/caliber/adapter/governed-loop.js"
     }
   },
   "files": [
