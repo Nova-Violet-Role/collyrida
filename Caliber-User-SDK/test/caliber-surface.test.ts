@@ -73,9 +73,9 @@ describe("the user profile declares its real surface", () => {
     expect(surfaceNames(profile().surface!).filter((name) => !declared.has(name))).toEqual([])
   })
 
-  test("the surface names all 41 exports the build carries", () => {
-    expect(declaredExports().length).toBe(41)
-    expect(surfaceNames(profile().surface!).length).toBe(41)
+  test("the surface names all 43 exports the build carries", () => {
+    expect(declaredExports().length).toBe(43)
+    expect(surfaceNames(profile().surface!).length).toBe(43)
   })
 
   test("no name appears in two families", () => {

@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test"
-import { existsSync, readFileSync, readdirSync } from "node:fs"
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs"
 import { join } from "node:path"
 
 // The provider profile is checked against the provider's own code.
@@ -27,17 +27,30 @@ interface Surface {
 
 const profile = (): { surface?: Surface } => JSON.parse(readFileSync(PROFILE, "utf8"))
 
-// Every name the provider's own build declares, from its .d.ts files.
+// Every name the provider's own build declares, from its .d.ts files,
+// including the adapter seam one level down: a seam export that ships
+// undeclared is the blind spot this file exists to close.
 const declaredExports = (): string[] => {
   const names = new Set<string>()
-  for (const dir of [join(PROVIDER, "dist", "src", "caliber"), join(PROVIDER, "dist", "adapter")]) {
-    if (!existsSync(dir)) continue
+  const scan = (dir: string): void => {
+    if (!existsSync(dir)) return
     for (const file of readdirSync(dir)) {
+      const full = join(dir, file)
+      if (statSync(full).isDirectory()) {
+        for (const sub of readdirSync(full)) {
+          if (!sub.endsWith(".d.ts")) continue
+          const text = readFileSync(join(full, sub), "utf8")
+          for (const m of text.matchAll(/export declare (?:function|class|const|interface|type) (\w+)/g))
+            names.add(m[1]!)
+        }
+        continue
+      }
       if (!file.endsWith(".d.ts")) continue
-      const text = readFileSync(join(dir, file), "utf8")
+      const text = readFileSync(full, "utf8")
       for (const m of text.matchAll(/export declare (?:function|class|const|interface|type) (\w+)/g)) names.add(m[1]!)
     }
   }
+  for (const dir of [join(PROVIDER, "dist", "src", "caliber"), join(PROVIDER, "dist", "adapter")]) scan(dir)
   return [...names].sort()
 }
 

@@ -150,7 +150,9 @@
       "MODEL_SCOPE",
       "RETRYABLE_STATUS",
       "DEFAULT_CALIBER_CONFIG",
-      "TUNING_DERIVATION"
+      "TUNING_DERIVATION",
+      "GovernedLLMAdapter",
+      "createGovernedLoop"
     ],
     "options": {
       "CaliberOptions": [
