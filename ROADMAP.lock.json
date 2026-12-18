@@ -42,15 +42,15 @@
     "profiles/caliber-user-sdk.profile.json": true,
     "profiles/caliber-provider-sdk.profile.json": true,
     ".github/workflows/release.yml": false,
-    "LICENSE-AGPL-3.0": false,
-    "LICENSE-EUPL-1.2": false,
-    "LICENSING.md": false
+    "LICENSE-AGPL-3.0": true,
+    "LICENSE-EUPL-1.2": true,
+    "LICENSING.md": true
   },
   "counts": {
     "the proof site's cover files": { "kind": "files-in-ext", "path": "../lean-cover", "extension": ".lean", "count": 31 },
     "the repo's proof mirror files": { "kind": "files-in-ext", "path": "Caliber-Provider-SDK/proofs", "extension": ".lean", "count": 21 },
     "the provider driver's suites": { "kind": "suites-in", "path": "Caliber-Provider-SDK/test", "count": 14 },
-    "the user driver's suites": { "kind": "suites-in", "path": "Caliber-User-SDK/test", "count": 27 },
+    "the user driver's suites": { "kind": "suites-in", "path": "Caliber-User-SDK/test", "count": 28 },
     "the user driver's figures as svg": { "kind": "files-in-ext", "path": "Caliber-User-SDK/eval/svg", "extension": ".svg", "count": 12 }
   },
   "checks": [

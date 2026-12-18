@@ -212,6 +212,31 @@ export class Governor {
         this.drain(scope, flow, share, owed);
         e.chargedTokens += owed;
     }
+    /**
+     * Forgive one pace charge when its send fails.
+     *
+     * A failed attempt keeps nothing: at most `costTokens` comes off the
+     * pending charge and the lifetime counter together, so `chargedTokens`
+     * never goes negative (`charged >= pending` holds at every pace, and
+     * both move by the same forgiven amount). Forgiving finds nothing
+     * pending after a settle and charges nothing — a second settle still
+     * finds nothing, exactly as before.
+     *
+     * Forgive releases the CHARGE, not the bucket deficit: failed sends
+     * used the link, so future pacing stays conservative while the token
+     * accounting is restored. Proved in
+     * `lean-cover/CaliberGovernedAdapter.lean`: `forgive_full`,
+     * `forgive_none`, `forgive_clamp`, `forgive_self`, `forgive_turn`.
+     */
+    forgive(scope, flow, costTokens) {
+        const e = this.entries.get(scope);
+        const state = this.flows.get(scope)?.get(flow);
+        if (!e || !state || state.pendingTokens === undefined)
+            return;
+        const forgiven = Math.min(Math.max(0, costTokens), state.pendingTokens);
+        state.pendingTokens -= forgiven;
+        e.chargedTokens -= forgiven;
+    }
     observe(scope, rttMs) {
         const e = this.entry(scope);
         e.lastRttMs = rttMs;

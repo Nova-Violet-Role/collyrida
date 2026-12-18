@@ -49,7 +49,8 @@ export class GovernedLLMAdapter {
     }
     async stream(request) {
         const { caliber, scope, flow, tin = "bulk", estimateCost } = this.options;
-        const delay = await caliber.paceDelayMs(scope, tin, estimateOf(request, estimateCost), flow);
+        const cost = estimateOf(request, estimateCost);
+        const delay = await caliber.paceDelayMs(scope, tin, cost, flow);
         await sleep(delay);
         const startedAt = Date.now();
         let inner;
@@ -57,8 +58,9 @@ export class GovernedLLMAdapter {
             inner = await this.inner.stream(request);
         }
         catch (error) {
-            // The send never got headers: report what the status says, settle
-            // nothing, and let the OUTER retry decide.
+            // The send never got headers: forgive its estimate, report what
+            // the status says, settle nothing, and let the OUTER retry decide.
+            await caliber.forgive(scope, flow, cost);
             const status = statusOf(error);
             const kind = status === undefined ? "overload" : lossKind(status);
             if (kind !== null)
@@ -89,8 +91,10 @@ export class GovernedLLMAdapter {
                 }
             }
             catch (error) {
-                // Cut mid-stream: no bill arrived, so settle nothing; the cut is
-                // congestion until a status says otherwise.
+                // Cut mid-stream: no bill arrived, so forgive the estimate and
+                // settle nothing; the cut is congestion until a status says
+                // otherwise.
+                await caliber.forgive(scope, flow, cost);
                 const status = statusOf(error);
                 const kind = status === undefined ? "overload" : lossKind(status);
                 if (kind !== null)

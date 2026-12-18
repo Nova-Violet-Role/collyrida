@@ -43,6 +43,7 @@ export interface GovernedCaliber {
   observe(scope: string, rttMs: number): Promise<void>
   onLoss(scope: string, kind: LossSignal): Promise<void>
   settle(scope: string, flow: string, billedTokens: number): Promise<void>
+  forgive(scope: string, flow: string, costTokens: number): Promise<void>
 }
 
 export interface GovernedLLMOptions {
@@ -107,15 +108,17 @@ export class GovernedLLMAdapter {
 
   async stream(request: unknown): Promise<GovernedStream> {
     const { caliber, scope, flow, tin = "bulk", estimateCost } = this.options
-    const delay = await caliber.paceDelayMs(scope, tin, estimateOf(request, estimateCost), flow)
+    const cost = estimateOf(request, estimateCost)
+    const delay = await caliber.paceDelayMs(scope, tin, cost, flow)
     await sleep(delay)
     const startedAt = Date.now()
     let inner: GovernedStream
     try {
       inner = await this.inner.stream(request)
     } catch (error) {
-      // The send never got headers: report what the status says, settle
-      // nothing, and let the OUTER retry decide.
+      // The send never got headers: forgive its estimate, report what
+      // the status says, settle nothing, and let the OUTER retry decide.
+      await caliber.forgive(scope, flow, cost)
       const status = statusOf(error)
       const kind = status === undefined ? "overload" : lossKind(status)
       if (kind !== null) await caliber.onLoss(scope, kind)
@@ -142,8 +145,10 @@ export class GovernedLLMAdapter {
           yield next.value
         }
       } catch (error) {
-        // Cut mid-stream: no bill arrived, so settle nothing; the cut is
-        // congestion until a status says otherwise.
+        // Cut mid-stream: no bill arrived, so forgive the estimate and
+        // settle nothing; the cut is congestion until a status says
+        // otherwise.
+        await caliber.forgive(scope, flow, cost)
         const status = statusOf(error)
         const kind = status === undefined ? "overload" : lossKind(status)
         if (kind !== null) await caliber.onLoss(scope, kind)

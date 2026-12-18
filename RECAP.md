@@ -52,7 +52,7 @@ user SDK     206 pass / 0 fail   25 suites
 provider     128 pass / 0 fail   14 suites
 live tree     77 pass / 0 fail   11 suites
 lake build    exit 0             18 286 jobs
-receipt       132 theorems, zero sorry, zero custom axioms
+receipt       137 theorems, zero sorry, zero custom axioms
 both locks    0 failures
 ```
 
@@ -229,3 +229,51 @@ honest step is 3.3 when the proxy is up, and 7.1 before it if you want the figur
 to describe the engine that exists rather than the one that did.
 
 Good luck. The work is real and the measurements hold.
+
+---
+
+## 10. Successor handover — 2026-12-18 merge session
+
+Three commits on top of `fb64f2e` (`20f3f32`, `48a2271`, `2c8a425`):
+the governed LLM seam, the open loop factory, the declared surfaces.
+Suites green (user 216/0, provider 128/0, live 77/0), `lake build` exit 0
+under the v4.36.0 pin, receipt 137 theorems, TODO lock 0 failures.
+
+Decisions, one line each (full RRD/L4D blocks live in the session
+transcript, not here — this section is the map, not the territory):
+- RRD-1/3: the merge is a `GovernedLLMAdapter` decorator around any
+  `LLMAdapter`, not a fetch injection (no fetch seam exists to inject).
+- RRD-5/5-AMENDED/6: order is `Retry(Governed(inner))`, per-attempt pace
+  and loss; retry set `[429, 500, 503, 504, 529]`; `isRetryable` reads
+  `.status` because the default message matcher never fires on real errors.
+- RRD-7: `observe()` gets headers-time, never TTFT.
+- RRD-8: retry excess kept — a retried turn charges `max(sum, bill)`,
+  pinned at 800 vs 604; forgiving needs its own lemma first.
+- RRD-9: stubs follow the real single-use `LLMStream` contract; the seam
+  is dependency-free, one typed boundary in the factory.
+- RRD-2/2-B/12/14/16: seam duplicated byte-identical in both trees; loop
+  user-side plus the provider's optional entry; `agent-core@0.6.0`
+  external in both Collyrida packages; live `dist-collyrida` rebuilt
+  (additive) so both surfaces declare the governed names (43 user).
+- RRD-4/13: no vendoring — zero `@awesome-agent` imports outside the
+  factory, Apache-2.0 stays a dependency.
+- L4D-1/2: new proof only for retry accounting
+  (`CaliberGovernedAdapter`, 19 roots); the loop reuses it per call.
+
+States the next worker must know:
+- `opencode-dev` `bun install` is broken pre-existing
+  (`patches/@ai-sdk/openai@3.0.88.patch:244` hunk failure, reproduces on
+  a clean install). Its `node_modules` was restored by hand from registry
+  tarballs; manifests untouched. The live package has no declared
+  `agent-core` dep — the store entry is physical only.
+- Retry excess is documented in the user README's NOT-verified section.
+- Ship blockers, all partner-gated: `LICENSING.md` + `LICENSE-*` absent,
+  root `README.md` 0 bytes, no `.github/workflows`, proxy down (3.3),
+  `Axioms.lean` decision, Lane 7 provider eval not started, no push.
+  Q&A answers pending at handover time.
+
+Revert paths:
+- Live dist misbehaves: revert `dist-collyrida` (src mirrors stay the
+  authority); user surface falls back to declaring on next live rebuild.
+- Live store breaks again: `npm pack` the named version into
+  `node_modules/.bun/<name>@<version>/node_modules/<scope>/<pkg>/`.

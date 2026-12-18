@@ -111,6 +111,11 @@ public import Expander
 #print axioms CaliberGovernedAdapter.retry_excess_witness
 #print axioms CaliberGovernedAdapter.turnCharge_eq_max
 #print axioms CaliberGovernedAdapter.turnCharge_single
+#print axioms CaliberGovernedAdapter.forgive_full
+#print axioms CaliberGovernedAdapter.forgive_none
+#print axioms CaliberGovernedAdapter.forgive_clamp
+#print axioms CaliberGovernedAdapter.forgive_self
+#print axioms CaliberGovernedAdapter.forgive_turn
 
 #print axioms CaliberRoute.head?_mem
 #print axioms CaliberRoute.head?_isSome

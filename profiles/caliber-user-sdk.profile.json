@@ -68,6 +68,7 @@
     "caliber-envelope",
     "caliber-eval-build",
     "caliber-factory-tap",
+    "caliber-forgive",
     "caliber-governed-llm-adapter",
     "caliber-governed-loop",
     "caliber-provider-compose",

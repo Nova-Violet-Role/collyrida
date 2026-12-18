@@ -37,6 +37,7 @@ export interface GovernedCaliber {
     observe(scope: string, rttMs: number): Promise<void>;
     onLoss(scope: string, kind: LossSignal): Promise<void>;
     settle(scope: string, flow: string, billedTokens: number): Promise<void>;
+    forgive(scope: string, flow: string, costTokens: number): Promise<void>;
 }
 export interface GovernedLLMOptions {
     readonly caliber: GovernedCaliber;

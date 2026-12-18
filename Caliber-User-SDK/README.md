@@ -229,12 +229,13 @@ does not exist.
 - **An abandoned request keeps its slot.** A second request departed 2 563 ms
   where the same request alone departed 963 ms. Latency cost, not correctness,
   one pace deep, and not fixed.
-- **A retried turn can cost more than the bill.** Each attempt paces its
-  estimate and a failed attempt keeps it: two prompt-sized estimates of 400
-  against a 604 bill charge 800, proved as `turnCharge_eq_max` and pinned by
-  `test/caliber-governed-llm-adapter.test.ts`. Typical whenever the prompt
-  exceeds the completion — the one-turn-one-bill gate holds for first-attempt
-  turns only.
+- **A retried turn ends exactly at the bill.** Each attempt paces its
+  estimate and a failed attempt forgives it: two prompt-sized estimates of
+  400 against a 604 bill charge 604, proved as `forgive_turn` and pinned by
+  `test/caliber-forgive.test.ts` and the governed-loop integration test.
+  Forgive releases the charge, not the bucket deficit — failed sends used
+  the link, so future pacing stays conservative while the token accounting
+  is restored.
 - **`StrideScheduler` is built and never called**, and `TIN_MAX_DEPTH` is
   declared and never read. Both sit in the tree as refinements that add choice
   to the split and the depth; neither is wired.

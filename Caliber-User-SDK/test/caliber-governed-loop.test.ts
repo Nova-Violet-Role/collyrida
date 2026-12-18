@@ -26,6 +26,9 @@ const fakeCaliber = () => {
     settle: async (...args: unknown[]) => {
       calls.push({ op: "settle", args })
     },
+    forgive: async (...args: unknown[]) => {
+      calls.push({ op: "forgive", args })
+    },
   }
 }
 

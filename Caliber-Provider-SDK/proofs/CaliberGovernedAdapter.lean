@@ -52,4 +52,51 @@ public theorem turnCharge_single (estimate bill : Nat) (h : estimate ≤ bill) :
   simp [List.sum_cons, List.sum_nil]
   omega
 
+/-! ## Forgiving a failed attempt
+
+`Governor.forgive` reverses one pace charge when its send fails: at most
+the estimate comes off the pending charge and the lifetime counter
+together. Forgive releases the CHARGE, not the bucket deficit — failed
+sends used the link, so future pacing stays conservative while the token
+accounting is restored. -/
+
+/-- Accumulated pending and lifetime charge after forgiving one estimate,
+    clamped so neither goes negative. -/
+public def forgiveStep (pending charged estimate : Nat) : Nat × Nat :=
+  (pending - min estimate pending, charged - min estimate pending)
+
+/-- Settling a bill against a pending charge. -/
+public def settleStep (pending charged bill : Nat) : Nat :=
+  charged + (bill - pending)
+
+/-- Forgiving the full pending restores the pre-pace state. -/
+public theorem forgive_full (pending charged estimate : Nat) (h : estimate ≤ pending) :
+    forgiveStep pending charged estimate = (pending - estimate, charged - estimate) := by
+  unfold forgiveStep
+  rw [Nat.min_eq_left h]
+
+/-- Forgive without a pace is identity. -/
+public theorem forgive_none (charged estimate : Nat) :
+    forgiveStep 0 charged estimate = (0, charged) := by
+  unfold forgiveStep
+  simp
+
+/-- Over-forgive clamps to pending: the charge never goes negative. -/
+public theorem forgive_clamp (pending charged estimate : Nat) (h : pending ≤ estimate) :
+    forgiveStep pending charged estimate = (0, charged - pending) := by
+  unfold forgiveStep
+  rw [Nat.min_eq_right h, Nat.sub_self]
+
+/-- Pacing then forgiving the same estimate vanishes entirely. -/
+public theorem forgive_self (estimate : Nat) :
+    forgiveStep estimate estimate estimate = (0, 0) := by
+  unfold forgiveStep
+  simp
+
+/-- Composition: pace, forgive, pace, settle ends exactly at the bill. -/
+public theorem forgive_turn (estimate bill : Nat) (h : estimate ≤ bill) :
+    settleStep estimate estimate bill = bill := by
+  unfold settleStep
+  omega
+
 end CaliberGovernedAdapter

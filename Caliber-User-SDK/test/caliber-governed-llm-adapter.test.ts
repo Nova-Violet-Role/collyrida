@@ -49,6 +49,9 @@ const fakeCaliber = () => {
     settle: async (...args: unknown[]) => {
       calls.push({ op: "settle", args })
     },
+    forgive: async (...args: unknown[]) => {
+      calls.push({ op: "forgive", args })
+    },
   }
 }
 
@@ -125,6 +128,9 @@ describe("GovernedLLMAdapter", () => {
     }
     const governed = new GovernedLLMAdapter(failing, { caliber: cal, scope: "s", flow: "f" })
     await expect(governed.stream({ model: "m", messages: [] })).rejects.toThrow("status 429")
+    expect(
+      cal.calls.filter((call) => call.op === "forgive").map((call) => call.args),
+    ).toEqual([["s", "f", 1]])
     expect(
       cal.calls.filter((call) => call.op === "loss").map((call) => call.args),
     ).toEqual([["s", "rate-limit"]])
@@ -203,11 +209,10 @@ describe("GovernedLLMAdapter", () => {
     expect(cal.calls.filter((call) => call.op === "settle")).toHaveLength(1)
   })
 
-  test("retry excess against the real governor: two prompt-sized estimates, one bill, charged max", async () => {
-    // COUNTER in the original language (RRD-8-AMENDED): estimates stand
-    // across attempts, so a retried turn charges max(sum, bill) — here
-    // 400 + 400 against a 604 bill charges 800, and the settle finds
-    // nothing owed. Typical whenever prompt exceeds completion, not edge.
+  test("retry excess forgiven against the real governor: two estimates, one bill, charged bill", async () => {
+    // RRD-17: the failed attempt's estimate is forgiven, so a retried
+    // turn ends exactly at the bill — 400 forgiven, 400 paced, 604
+    // settled. Typical whenever prompt exceeds completion, not edge.
     const gov = new Governor(DEFAULT_CALIBER_CONFIG)
     const tin: Tin = "bulk"
     const caliber = {
@@ -217,6 +222,7 @@ describe("GovernedLLMAdapter", () => {
       onLoss: (scope: string, kind: "rate-limit" | "overload" | "context-overflow") =>
         Promise.resolve(gov.onLoss(scope, kind)),
       settle: (scope: string, flow: string, billed: number) => Promise.resolve(gov.settle(scope, flow, billed)),
+      forgive: (scope: string, flow: string, cost: number) => Promise.resolve(gov.forgive(scope, flow, cost)),
     }
     let attempts = 0
     const flaky = {
@@ -241,7 +247,7 @@ describe("GovernedLLMAdapter", () => {
       // drain
     }
     expect(attempts).toBe(2)
-    expect(gov.stats("s")?.chargedTokens).toBe(800)
+    expect(gov.stats("s")?.chargedTokens).toBe(604)
     expect(gov.stats("s")?.lossCount).toBe(1)
   })
 })
