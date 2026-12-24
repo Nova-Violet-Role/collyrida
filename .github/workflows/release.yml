@@ -43,9 +43,9 @@ jobs:
           cd scratch/Caliber-User-SDK
           bun install
           bun run build:collyrida
-          bun test | tee proof.txt
+          bun test 2>&1 | tee proof.txt
           grep -q "0 fail" proof.txt
-          bun demo/live-collyrida.mjs | tee -a proof.txt
+          bun demo/live-collyrida.mjs 2>&1 | tee -a proof.txt
           grep -q "DUMMY-TOY-OK faculties=8" proof.txt
       - uses: actions/upload-artifact@v4
         with:
@@ -69,10 +69,10 @@ jobs:
           cd scratch/Caliber-Provider-SDK
           bun install
           bunx tsgo -p tsconfig.build.json
-          bun test | tee proof.txt
+          bun test 2>&1 | tee proof.txt
           grep -q "0 fail" proof.txt
-          bun demo/pow-governor.mjs | grep -q "POW-GOVERNOR-OK"
-          bun demo/caliber-exports-probe.mjs | grep -q "EXPORTS-OK"
+          bun demo/pow-governor.mjs 2>&1 | grep -q "POW-GOVERNOR-OK"
+          bun demo/caliber-exports-probe.mjs 2>&1 | grep -q "EXPORTS-OK"
       - uses: actions/upload-artifact@v4
         with:
           name: caliber-provider-sdk
