@@ -1,14 +1,14 @@
 # Licensing
 
-Copyright (c) Saimonokuma — Nova-Violet-Role org on GitHub.
+Copyright (c) Saimonokuma. Nova-Violet-Role org on GitHub.
 
 ## The grant
 
-The shared Collyrida engine — every module both drivers carry — is
+The shared Collyrida engine, every module both drivers carry, is
 dual-licensed **AGPL-3.0-or-later OR EUPL-1.2**, at your option:
 
-- `LICENSE-AGPL-3.0` — the GNU Affero General Public License, version 3.
-- `LICENSE-EUPL-1.2` — the European Union Public Licence, version 1.2.
+- `LICENSE-AGPL-3.0`. The GNU Affero General Public License, version 3.
+- `LICENSE-EUPL-1.2`. The European Union Public Licence, version 1.2.
 
 One source tree with two profiles cannot carry two exclusive licences
 without contradiction, so it carries a dual grant and each release
@@ -22,7 +22,7 @@ artifact names the licence it ships under as its default:
 ## What is not covered by this grant
 
 `@awesome-agent/agent-core` is an external runtime dependency of the
-governed loop composition — it is not vendored into this tree, and it
+governed loop composition. It is not vendored into this tree, and it
 keeps its own licence (`Apache-2.0`, see its `LICENSE` and `NOTICE`).
 Nothing here re-licenses it.
 

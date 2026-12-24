@@ -17,7 +17,9 @@
 //   stream             chunks, reasoning chunks, content chunks, clean terminator
 //   delivered          what the SDK handed the application: text and reasoning parts
 //
-//   CALIBER_EVAL_KEY=... bun script/caliber-eval-adapters.mjs
+//   CALIBER_EVAL_KEY=... bun eval/caliber-eval-adapters.mjs
+import { join } from "node:path"
+
 const KEY = process.env.CALIBER_EVAL_KEY
 if (!KEY) {
   console.error("CALIBER_EVAL_KEY is not set")
@@ -329,7 +331,7 @@ const report = {
   concurrency: concurrencyResult,
 }
 
-const out = process.env.CALIBER_EVAL_OUT ?? "D:/OPENCODE-SRC/caliber-probe/eval/eval-adapters.json"
+const out = process.env.CALIBER_EVAL_OUT ?? join(import.meta.dir, "eval-adapters.json")
 await Bun.write(out, JSON.stringify(report, null, 2) + "\n")
 
 const line = (label, s) =>

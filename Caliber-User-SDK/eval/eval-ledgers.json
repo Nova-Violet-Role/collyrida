@@ -1,0 +1,46 @@
+{
+  "generatedAt": "2026-12-22T17:40:22.374Z",
+  "turns": [
+    {
+      "turn": 1,
+      "billed": 604,
+      "charged": 604,
+      "cumulativeCharged": 604
+    },
+    {
+      "turn": 2,
+      "billed": 1200,
+      "charged": 1200,
+      "cumulativeCharged": 1804
+    },
+    {
+      "turn": 3,
+      "billed": 800,
+      "charged": 800,
+      "cumulativeCharged": 2604
+    },
+    {
+      "turn": 4,
+      "billed": 1500,
+      "charged": 1500,
+      "cumulativeCharged": 4104
+    },
+    {
+      "turn": 5,
+      "billed": 950,
+      "charged": 950,
+      "cumulativeCharged": 5054
+    },
+    {
+      "turn": 6,
+      "billed": 2000,
+      "charged": 2000,
+      "cumulativeCharged": 7054
+    }
+  ],
+  "historical": {
+    "billed": 604,
+    "charged": 628,
+    "source": "eval-billing.json as of Nov 28, pre-fix turn"
+  }
+}

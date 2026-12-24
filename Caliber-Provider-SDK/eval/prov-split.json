@@ -1,0 +1,84 @@
+{
+  "generatedAt": "2026-12-22T16:54:45.607Z",
+  "globalPerMin": 60000,
+  "cases": [
+    {
+      "weights": [
+        1
+      ],
+      "slices": [
+        60000
+      ],
+      "sum": 60000,
+      "leftover": 0,
+      "withinWhole": true
+    },
+    {
+      "weights": [
+        3,
+        1
+      ],
+      "slices": [
+        45000,
+        15000
+      ],
+      "sum": 60000,
+      "leftover": 0,
+      "withinWhole": true
+    },
+    {
+      "weights": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "slices": [
+        15000,
+        15000,
+        15000,
+        15000
+      ],
+      "sum": 60000,
+      "leftover": 0,
+      "withinWhole": true
+    },
+    {
+      "weights": [
+        100,
+        50,
+        12
+      ],
+      "slices": [
+        37037,
+        18518,
+        4444
+      ],
+      "sum": 59999,
+      "leftover": 1,
+      "withinWhole": true
+    }
+  ],
+  "skew": {
+    "weights": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "slices": [
+      15000,
+      15000,
+      15000,
+      15000
+    ],
+    "demand": [
+      30000,
+      15000,
+      15000,
+      0
+    ],
+    "unmet": 15000,
+    "stranded": 15000
+  }
+}

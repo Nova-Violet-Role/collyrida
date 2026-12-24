@@ -44,7 +44,7 @@ export const DEFAULT_CALIBER_CONFIG = {
 export const TUNING_DERIVATION = {
     sustainableTokensPerMin: {
         source: "measured",
-        note: "eval/README.md §3-4: the measured turn is 604 tokens (eval-billing.json); 60 000 tpm sustains one such turn per ~0.6 s and held time-to-first-byte to 3 864 ms while cost stayed within the model's own variance ($0.0001180 against unpaced $0.0001364). Proved floor: CaliberActuator.effectiveRate_pos.",
+        note: "eval/README.md §3-4: the measured turn is 604 tokens (eval-billing.json); 60 000 tpm sustains one such turn per ~0.6 s and held time-to-first-byte to 2 863 ms while cost stayed within the model's own variance ($0.0001552 against unpaced $0.0001485). Proved floor: CaliberActuator.effectiveRate_pos.",
     },
     burstAllowanceTokens: {
         source: "measured",

@@ -15,7 +15,7 @@
  * The knobs are set low and burst is zero so the pace is a real wait rather than
  * a rounding artefact. The key is read from the environment and never printed.
  *
- *   CALIBER_PROBE_KEY=... bun script/caliber-live-probe.mjs
+ *   CALIBER_PROBE_KEY=... bun eval/caliber-live-probe.mjs
  */
 import * as compatibleModule from "@ai-sdk/openai-compatible"
 import { Effect } from "effect"
@@ -43,8 +43,14 @@ process.env.OPENCODE_CALIBER_SUSTAINABLE_TPM = "48000"
 process.env.OPENCODE_CALIBER_BURST = "0"
 process.env.OPENCODE_CALIBER_INTERACTIVE_NEVER_PACED = "false"
 
-const { createCaliberCompatibleProvider } = await import("../dist-caliber/adapter/provider-openai-compatible.js")
-const { caliberService } = await import("../dist-caliber/adapter/provider.js")
+// The build is named and checked before anything is measured: a probe pointed
+// at the frozen lane reports an engine we do not ship.
+const { resolveEvalBuild, requireCurrent } = await import("./caliber-eval-build.mjs")
+const build = requireCurrent(resolveEvalBuild(import.meta.dir))
+const BUILD = build.build
+
+const { createCaliberCompatibleProvider } = await import(`${BUILD}/adapter/provider-openai-compatible.js`)
+const { caliberService } = await import(`${BUILD}/adapter/provider.js`)
 
 const call = async (model, label) => {
   const started = Date.now()

@@ -7,7 +7,8 @@ const caliberConfig = Config.all({
     sustainableTokensPerMin: Config.number("OPENCODE_CALIBER_SUSTAINABLE_TPM").pipe(Config.withDefault(DEFAULT_CALIBER_CONFIG.sustainableTokensPerMin)),
     burstAllowanceTokens: Config.number("OPENCODE_CALIBER_BURST").pipe(Config.withDefault(DEFAULT_CALIBER_CONFIG.burstAllowanceTokens)),
     targetLatencyMs: Config.number("OPENCODE_CALIBER_TARGET_LATENCY_MS").pipe(Config.withDefault(DEFAULT_CALIBER_CONFIG.targetLatencyMs)),
-    codelIntervalSamples: Config.number("OPENCODE_CALIBER_CODEL_SAMPLES").pipe(Config.withDefault(DEFAULT_CALIBER_CONFIG.codelIntervalSamples)),
+    codelSigmaMultiple: Config.number("OPENCODE_CALIBER_CODEL_SIGMA").pipe(Config.withDefault(DEFAULT_CALIBER_CONFIG.codelSigmaMultiple)),
+    maxWindow: Config.number("OPENCODE_CALIBER_MAX_WINDOW").pipe(Config.withDefault(DEFAULT_CALIBER_CONFIG.maxWindow)),
     toolSizing: Config.boolean("OPENCODE_CALIBER_TOOL_SIZING").pipe(Config.withDefault(DEFAULT_CALIBER_CONFIG.toolSizing)),
     interactiveNeverPaced: Config.boolean("OPENCODE_CALIBER_INTERACTIVE_NEVER_PACED").pipe(Config.withDefault(DEFAULT_CALIBER_CONFIG.interactiveNeverPaced)),
 });
@@ -55,7 +56,8 @@ export function resolveCaliberConfig(env = process.env) {
         sustainableTokensPerMin: num("OPENCODE_CALIBER_SUSTAINABLE_TPM", DEFAULT_CALIBER_CONFIG.sustainableTokensPerMin),
         burstAllowanceTokens: num("OPENCODE_CALIBER_BURST", DEFAULT_CALIBER_CONFIG.burstAllowanceTokens),
         targetLatencyMs: num("OPENCODE_CALIBER_TARGET_LATENCY_MS", DEFAULT_CALIBER_CONFIG.targetLatencyMs),
-        codelIntervalSamples: num("OPENCODE_CALIBER_CODEL_SAMPLES", DEFAULT_CALIBER_CONFIG.codelIntervalSamples),
+        codelSigmaMultiple: num("OPENCODE_CALIBER_CODEL_SIGMA", DEFAULT_CALIBER_CONFIG.codelSigmaMultiple),
+        maxWindow: num("OPENCODE_CALIBER_MAX_WINDOW", DEFAULT_CALIBER_CONFIG.maxWindow),
         toolSizing: bool("OPENCODE_CALIBER_TOOL_SIZING", DEFAULT_CALIBER_CONFIG.toolSizing),
         interactiveNeverPaced: bool("OPENCODE_CALIBER_INTERACTIVE_NEVER_PACED", DEFAULT_CALIBER_CONFIG.interactiveNeverPaced),
     };
@@ -67,12 +69,21 @@ const disabledStats = {
     pacedCount: 0,
     lossCount: 0,
     flowRatePerMin: 0,
+    chargedTokens: 0,
 };
-const makeService = (cfg, enabledOverride) => {
-    const governor = new Governor(cfg);
+const makeService = (cfg, enabledOverride, envelope) => {
+    const governor = new Governor(cfg, Date.now, envelope);
     const enabled = () => enabledOverride ?? true;
     return Service.of({
         paceDelayMs: (scope, tin, costTokens = 0, flow = "") => Effect.sync(() => (enabled() ? governor.paceDelayMs(scope, tin, costTokens, flow) : 0)),
+        settle: (scope, flow, billedTokens) => Effect.sync(() => {
+            if (enabled())
+                governor.settle(scope, flow, billedTokens);
+        }),
+        forgive: (scope, flow, costTokens) => Effect.sync(() => {
+            if (enabled())
+                governor.forgive(scope, flow, costTokens);
+        }),
         observe: (scope, rttMs) => Effect.sync(() => {
             if (enabled())
                 governor.observe(scope, rttMs);
@@ -92,10 +103,10 @@ export const layer = Layer.effect(Service, Effect.gen(function* () {
     const cfg = yield* caliberConfig.pipe(Effect.orDie);
     return makeService({ ...DEFAULT_CALIBER_CONFIG, ...cfg });
 }));
-export const layerWith = (overrides = {}) => Layer.effect(Service, Effect.gen(function* () {
+export const layerWith = (overrides = {}, envelope) => Layer.effect(Service, Effect.gen(function* () {
     const cfg = yield* caliberConfig.pipe(Effect.orDie);
     const { enabled, ...rest } = overrides;
-    return makeService({ ...DEFAULT_CALIBER_CONFIG, ...cfg, ...rest }, enabled);
+    return makeService({ ...DEFAULT_CALIBER_CONFIG, ...cfg, ...rest }, enabled, envelope);
 }));
 export const defaultLayer = layer;
 export * as Caliber from "./service";

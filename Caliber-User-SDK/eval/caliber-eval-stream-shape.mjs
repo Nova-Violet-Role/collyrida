@@ -6,7 +6,7 @@
 // arrives at the end of it — where exactly is what this probe asks, because
 // the settlement has to hook the right place.
 //
-// Run: bun script/caliber-eval-stream-shape.mjs
+// Run: bun eval/caliber-eval-stream-shape.mjs
 import { createServer } from "node:http"
 
 const BILLED = { prompt_tokens: 28, completion_tokens: 576, total_tokens: 604 }

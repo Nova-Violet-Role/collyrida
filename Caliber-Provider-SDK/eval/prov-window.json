@@ -1,0 +1,592 @@
+{
+  "generatedAt": "2026-12-22T17:09:11.965Z",
+  "config": {
+    "sustainableTokensPerMin": 60000,
+    "maxWindow": 16,
+    "baseRttMs": 400,
+    "peakRttMs": 1400
+  },
+  "phases": {
+    "clean": 20,
+    "ramp": 20,
+    "loss": 3,
+    "recovery": 20
+  },
+  "samples": [
+    {
+      "step": 0,
+      "phase": "clean",
+      "rttMs": 400,
+      "loss": false,
+      "cwnd": 1,
+      "mode": "slow-start",
+      "rate": 3750
+    },
+    {
+      "step": 1,
+      "phase": "clean",
+      "rttMs": 400,
+      "loss": false,
+      "cwnd": 2,
+      "mode": "slow-start",
+      "rate": 7500
+    },
+    {
+      "step": 2,
+      "phase": "clean",
+      "rttMs": 400,
+      "loss": false,
+      "cwnd": 4,
+      "mode": "slow-start",
+      "rate": 15000
+    },
+    {
+      "step": 3,
+      "phase": "clean",
+      "rttMs": 400,
+      "loss": false,
+      "cwnd": 8,
+      "mode": "slow-start",
+      "rate": 30000
+    },
+    {
+      "step": 4,
+      "phase": "clean",
+      "rttMs": 400,
+      "loss": false,
+      "cwnd": 16,
+      "mode": "slow-start",
+      "rate": 60000
+    },
+    {
+      "step": 5,
+      "phase": "clean",
+      "rttMs": 400,
+      "loss": false,
+      "cwnd": 16,
+      "mode": "slow-start",
+      "rate": 60000
+    },
+    {
+      "step": 6,
+      "phase": "clean",
+      "rttMs": 400,
+      "loss": false,
+      "cwnd": 16,
+      "mode": "slow-start",
+      "rate": 60000
+    },
+    {
+      "step": 7,
+      "phase": "clean",
+      "rttMs": 400,
+      "loss": false,
+      "cwnd": 16,
+      "mode": "slow-start",
+      "rate": 60000
+    },
+    {
+      "step": 8,
+      "phase": "clean",
+      "rttMs": 400,
+      "loss": false,
+      "cwnd": 16,
+      "mode": "slow-start",
+      "rate": 60000
+    },
+    {
+      "step": 9,
+      "phase": "clean",
+      "rttMs": 400,
+      "loss": false,
+      "cwnd": 16,
+      "mode": "slow-start",
+      "rate": 60000
+    },
+    {
+      "step": 10,
+      "phase": "clean",
+      "rttMs": 400,
+      "loss": false,
+      "cwnd": 16,
+      "mode": "slow-start",
+      "rate": 60000
+    },
+    {
+      "step": 11,
+      "phase": "clean",
+      "rttMs": 400,
+      "loss": false,
+      "cwnd": 16,
+      "mode": "slow-start",
+      "rate": 60000
+    },
+    {
+      "step": 12,
+      "phase": "clean",
+      "rttMs": 400,
+      "loss": false,
+      "cwnd": 16,
+      "mode": "slow-start",
+      "rate": 60000
+    },
+    {
+      "step": 13,
+      "phase": "clean",
+      "rttMs": 400,
+      "loss": false,
+      "cwnd": 16,
+      "mode": "slow-start",
+      "rate": 60000
+    },
+    {
+      "step": 14,
+      "phase": "clean",
+      "rttMs": 400,
+      "loss": false,
+      "cwnd": 16,
+      "mode": "slow-start",
+      "rate": 60000
+    },
+    {
+      "step": 15,
+      "phase": "clean",
+      "rttMs": 400,
+      "loss": false,
+      "cwnd": 16,
+      "mode": "slow-start",
+      "rate": 60000
+    },
+    {
+      "step": 16,
+      "phase": "clean",
+      "rttMs": 400,
+      "loss": false,
+      "cwnd": 16,
+      "mode": "slow-start",
+      "rate": 60000
+    },
+    {
+      "step": 17,
+      "phase": "clean",
+      "rttMs": 400,
+      "loss": false,
+      "cwnd": 16,
+      "mode": "slow-start",
+      "rate": 60000
+    },
+    {
+      "step": 18,
+      "phase": "clean",
+      "rttMs": 400,
+      "loss": false,
+      "cwnd": 16,
+      "mode": "slow-start",
+      "rate": 60000
+    },
+    {
+      "step": 19,
+      "phase": "clean",
+      "rttMs": 400,
+      "loss": false,
+      "cwnd": 16,
+      "mode": "slow-start",
+      "rate": 60000
+    },
+    {
+      "step": 20,
+      "phase": "ramp",
+      "rttMs": 450,
+      "loss": false,
+      "cwnd": 16,
+      "mode": "slow-start",
+      "rate": 60000
+    },
+    {
+      "step": 21,
+      "phase": "ramp",
+      "rttMs": 500,
+      "loss": false,
+      "cwnd": 8,
+      "mode": "competing",
+      "rate": 30000
+    },
+    {
+      "step": 22,
+      "phase": "ramp",
+      "rttMs": 550,
+      "loss": false,
+      "cwnd": 9,
+      "mode": "recovery",
+      "rate": 33750
+    },
+    {
+      "step": 23,
+      "phase": "ramp",
+      "rttMs": 600,
+      "loss": false,
+      "cwnd": 10,
+      "mode": "yeah",
+      "rate": 37500
+    },
+    {
+      "step": 24,
+      "phase": "ramp",
+      "rttMs": 650,
+      "loss": false,
+      "cwnd": 11,
+      "mode": "yeah",
+      "rate": 41250
+    },
+    {
+      "step": 25,
+      "phase": "ramp",
+      "rttMs": 700,
+      "loss": false,
+      "cwnd": 12,
+      "mode": "yeah",
+      "rate": 45000
+    },
+    {
+      "step": 26,
+      "phase": "ramp",
+      "rttMs": 750,
+      "loss": false,
+      "cwnd": 13,
+      "mode": "yeah",
+      "rate": 48750
+    },
+    {
+      "step": 27,
+      "phase": "ramp",
+      "rttMs": 800,
+      "loss": false,
+      "cwnd": 14,
+      "mode": "yeah",
+      "rate": 52500
+    },
+    {
+      "step": 28,
+      "phase": "ramp",
+      "rttMs": 850,
+      "loss": false,
+      "cwnd": 15,
+      "mode": "yeah",
+      "rate": 56250
+    },
+    {
+      "step": 29,
+      "phase": "ramp",
+      "rttMs": 900,
+      "loss": false,
+      "cwnd": 16,
+      "mode": "yeah",
+      "rate": 60000
+    },
+    {
+      "step": 30,
+      "phase": "ramp",
+      "rttMs": 950,
+      "loss": false,
+      "cwnd": 16,
+      "mode": "yeah",
+      "rate": 60000
+    },
+    {
+      "step": 31,
+      "phase": "ramp",
+      "rttMs": 1000,
+      "loss": false,
+      "cwnd": 16,
+      "mode": "yeah",
+      "rate": 60000
+    },
+    {
+      "step": 32,
+      "phase": "ramp",
+      "rttMs": 1050,
+      "loss": false,
+      "cwnd": 14,
+      "mode": "competing",
+      "rate": 52500
+    },
+    {
+      "step": 33,
+      "phase": "ramp",
+      "rttMs": 1100,
+      "loss": false,
+      "cwnd": 13,
+      "mode": "competing",
+      "rate": 48750
+    },
+    {
+      "step": 34,
+      "phase": "ramp",
+      "rttMs": 1150,
+      "loss": false,
+      "cwnd": 12,
+      "mode": "competing",
+      "rate": 45000
+    },
+    {
+      "step": 35,
+      "phase": "ramp",
+      "rttMs": 1200,
+      "loss": false,
+      "cwnd": 11,
+      "mode": "competing",
+      "rate": 41250
+    },
+    {
+      "step": 36,
+      "phase": "ramp",
+      "rttMs": 1250,
+      "loss": false,
+      "cwnd": 10,
+      "mode": "competing",
+      "rate": 37500
+    },
+    {
+      "step": 37,
+      "phase": "ramp",
+      "rttMs": 1300,
+      "loss": false,
+      "cwnd": 9,
+      "mode": "competing",
+      "rate": 33750
+    },
+    {
+      "step": 38,
+      "phase": "ramp",
+      "rttMs": 1350,
+      "loss": false,
+      "cwnd": 8,
+      "mode": "competing",
+      "rate": 30000
+    },
+    {
+      "step": 39,
+      "phase": "ramp",
+      "rttMs": 1400,
+      "loss": false,
+      "cwnd": 7,
+      "mode": "competing",
+      "rate": 26250
+    },
+    {
+      "step": 40,
+      "phase": "loss",
+      "rttMs": 1400,
+      "loss": true,
+      "cwnd": 4,
+      "mode": "competing",
+      "rate": 15000
+    },
+    {
+      "step": 41,
+      "phase": "loss",
+      "rttMs": 1400,
+      "loss": true,
+      "cwnd": 4,
+      "mode": "competing",
+      "rate": 15000
+    },
+    {
+      "step": 42,
+      "phase": "loss",
+      "rttMs": 1400,
+      "loss": true,
+      "cwnd": 4,
+      "mode": "competing",
+      "rate": 15000
+    },
+    {
+      "step": 43,
+      "phase": "recovery",
+      "rttMs": 400,
+      "loss": false,
+      "cwnd": 4,
+      "mode": "yeah",
+      "rate": 15000
+    },
+    {
+      "step": 44,
+      "phase": "recovery",
+      "rttMs": 400,
+      "loss": false,
+      "cwnd": 4,
+      "mode": "yeah",
+      "rate": 15000
+    },
+    {
+      "step": 45,
+      "phase": "recovery",
+      "rttMs": 400,
+      "loss": false,
+      "cwnd": 4,
+      "mode": "yeah",
+      "rate": 15000
+    },
+    {
+      "step": 46,
+      "phase": "recovery",
+      "rttMs": 400,
+      "loss": false,
+      "cwnd": 5,
+      "mode": "yeah",
+      "rate": 18750
+    },
+    {
+      "step": 47,
+      "phase": "recovery",
+      "rttMs": 400,
+      "loss": false,
+      "cwnd": 5,
+      "mode": "yeah",
+      "rate": 18750
+    },
+    {
+      "step": 48,
+      "phase": "recovery",
+      "rttMs": 400,
+      "loss": false,
+      "cwnd": 5,
+      "mode": "yeah",
+      "rate": 18750
+    },
+    {
+      "step": 49,
+      "phase": "recovery",
+      "rttMs": 400,
+      "loss": false,
+      "cwnd": 5,
+      "mode": "yeah",
+      "rate": 18750
+    },
+    {
+      "step": 50,
+      "phase": "recovery",
+      "rttMs": 400,
+      "loss": false,
+      "cwnd": 5,
+      "mode": "yeah",
+      "rate": 18750
+    },
+    {
+      "step": 51,
+      "phase": "recovery",
+      "rttMs": 400,
+      "loss": false,
+      "cwnd": 6,
+      "mode": "yeah",
+      "rate": 22500
+    },
+    {
+      "step": 52,
+      "phase": "recovery",
+      "rttMs": 400,
+      "loss": false,
+      "cwnd": 6,
+      "mode": "yeah",
+      "rate": 22500
+    },
+    {
+      "step": 53,
+      "phase": "recovery",
+      "rttMs": 400,
+      "loss": false,
+      "cwnd": 6,
+      "mode": "yeah",
+      "rate": 22500
+    },
+    {
+      "step": 54,
+      "phase": "recovery",
+      "rttMs": 400,
+      "loss": false,
+      "cwnd": 6,
+      "mode": "yeah",
+      "rate": 22500
+    },
+    {
+      "step": 55,
+      "phase": "recovery",
+      "rttMs": 400,
+      "loss": false,
+      "cwnd": 6,
+      "mode": "yeah",
+      "rate": 22500
+    },
+    {
+      "step": 56,
+      "phase": "recovery",
+      "rttMs": 400,
+      "loss": false,
+      "cwnd": 6,
+      "mode": "yeah",
+      "rate": 22500
+    },
+    {
+      "step": 57,
+      "phase": "recovery",
+      "rttMs": 400,
+      "loss": false,
+      "cwnd": 7,
+      "mode": "yeah",
+      "rate": 26250
+    },
+    {
+      "step": 58,
+      "phase": "recovery",
+      "rttMs": 400,
+      "loss": false,
+      "cwnd": 7,
+      "mode": "yeah",
+      "rate": 26250
+    },
+    {
+      "step": 59,
+      "phase": "recovery",
+      "rttMs": 400,
+      "loss": false,
+      "cwnd": 7,
+      "mode": "yeah",
+      "rate": 26250
+    },
+    {
+      "step": 60,
+      "phase": "recovery",
+      "rttMs": 400,
+      "loss": false,
+      "cwnd": 7,
+      "mode": "yeah",
+      "rate": 26250
+    },
+    {
+      "step": 61,
+      "phase": "recovery",
+      "rttMs": 400,
+      "loss": false,
+      "cwnd": 7,
+      "mode": "yeah",
+      "rate": 26250
+    },
+    {
+      "step": 62,
+      "phase": "recovery",
+      "rttMs": 400,
+      "loss": false,
+      "cwnd": 7,
+      "mode": "yeah",
+      "rate": 26250
+    }
+  ],
+  "episode": {
+    "startWindow": 1,
+    "peakWindow": 16,
+    "postLossWindow": 4,
+    "lossCount": 3,
+    "endWindow": 7,
+    "endMode": "yeah"
+  }
+}

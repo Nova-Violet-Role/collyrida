@@ -1,0 +1,5 @@
+{
+  "name": "regile",
+  "version": "0.1.0",
+  "description": "On-demand triple-license helper: governs any tree with the AGPL/GPL/EUPL conjunctive cover, full REUSE 3.3 steps, and a compliance probe. Runs only when asked."
+}

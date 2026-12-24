@@ -1,0 +1,84 @@
+{
+  "generatedAt": "2026-12-22T17:12:32.854Z",
+  "provider": "MODEL: shared queue, 429 past the overload ceiling; virtual clock",
+  "config": {
+    "sustainableTokensPerMin": 60000,
+    "burstAllowanceTokens": 20000,
+    "overloadAt": 90000,
+    "baseRttMs": 400,
+    "endpoints": 4,
+    "turnsPerEndpoint": 24,
+    "baseCtx": 2000,
+    "ctxGrowth": 200,
+    "retries": 2,
+    "retryWaitMs": 1000
+  },
+  "arms": {
+    "unpaced": {
+      "turns": 96,
+      "completed": 33,
+      "lost": 63,
+      "refusals": 189,
+      "retries": 126,
+      "arrivalsTokens": 1058400,
+      "peakTokensPerMin": 501600,
+      "elapsedMs": 130800,
+      "meanDelayMs": 0,
+      "series": [
+        {
+          "min": 0,
+          "cumTokens": 452000
+        },
+        {
+          "min": 1,
+          "cumTokens": 953600
+        },
+        {
+          "min": 2,
+          "cumTokens": 1058400
+        }
+      ]
+    },
+    "paced": {
+      "turns": 96,
+      "completed": 96,
+      "lost": 0,
+      "refusals": 0,
+      "retries": 0,
+      "arrivalsTokens": 412800,
+      "peakTokensPerMin": 79600,
+      "elapsedMs": 392800,
+      "meanDelayMs": 4087,
+      "series": [
+        {
+          "min": 0,
+          "cumTokens": 79600
+        },
+        {
+          "min": 1,
+          "cumTokens": 136200
+        },
+        {
+          "min": 2,
+          "cumTokens": 199200
+        },
+        {
+          "min": 3,
+          "cumTokens": 255600
+        },
+        {
+          "min": 4,
+          "cumTokens": 318000
+        },
+        {
+          "min": 5,
+          "cumTokens": 373600
+        },
+        {
+          "min": 6,
+          "cumTokens": 412800
+        }
+      ]
+    }
+  }
+}

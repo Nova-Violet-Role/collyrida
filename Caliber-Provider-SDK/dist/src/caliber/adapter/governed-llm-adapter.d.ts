@@ -14,10 +14,13 @@ import type { LossSignal, Tin } from "../types";
  * Backoff ownership (RRD-6): the governor pace prices congestion spacing,
  * the outer retry prices failure backoff; both apply.
  *
- * Accounting (proved in scratch/governed-turn-charge.lean): failed
- * attempts keep their estimate — `settle` charges `max(0, bill - pending)`
- * once — so a retried turn charges `max(sum(estimates), bill)`, not the
- * bill. Forgiving would invent a refund the provider never gave.
+ * Accounting (proved in `lean-cover/CaliberGovernedAdapter.lean`): each
+ * attempt paces its estimate; a failed attempt forgives it (`Governor.forgive`
+ * reverses the pace charge, clamped, never the bucket deficit); the surviving
+ * attempt settles against the bill. An unforgiven turn charges
+ * `max(sum(estimates), bill)` (`turnCharge_eq_max`, witnessed by
+ * `retry_excess_witness` at 800 vs 604); a forgiven one ends exactly at the
+ * bill (`forgive_turn`, pinned at 604 for 400+604).
  */
 export interface GovernedUsage {
     readonly inputTokens: number;

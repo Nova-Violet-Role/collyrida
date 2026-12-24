@@ -4,6 +4,7 @@
     "module": "ESNext",
     "moduleResolution": "bundler",
     "lib": ["ESNext", "DOM", "DOM.Iterable"],
+    "types": ["node"],
     "strict": true,
     "noUncheckedIndexedAccess": false,
     "declaration": true,

@@ -22,7 +22,9 @@
 //   lossRecorded      the governor counts it
 //   abortHoldsPipe    does an aborted request keep the slot it claimed
 //
-//   CALIBER_EVAL_KEY=... bun script/caliber-eval-integrity.mjs
+//   CALIBER_EVAL_KEY=... bun eval/caliber-eval-integrity.mjs
+import { join } from "node:path"
+
 const KEY = process.env.CALIBER_EVAL_KEY
 if (!KEY) {
   console.error("CALIBER_EVAL_KEY is not set")
@@ -44,8 +46,13 @@ const usd = (tokens, perMillion) => (tokens / 1_000_000) * perMillion
 
 const openaiModule = await import("@ai-sdk/openai")
 const compatibleModule = await import("@ai-sdk/openai-compatible")
-const { caliberFetch, FlowQueue, observeStream } = await import("../dist-caliber/adapter/caliber-adapter.js")
-const { caliberService, resetCaliberService } = await import("../dist-caliber/adapter/provider.js")
+// The build is named and checked before anything is measured: a comparison
+// pointed at the frozen lane reports an engine we do not ship.
+const { resolveEvalBuild, requireCurrent } = await import("./caliber-eval-build.mjs")
+const build = requireCurrent(resolveEvalBuild(import.meta.dir))
+const BUILD = build.build
+const { caliberFetch, FlowQueue, observeStream } = await import(`${BUILD}/adapter/caliber-adapter.js`)
+const { caliberService, resetCaliberService } = await import(`${BUILD}/adapter/provider.js`)
 const { Effect } = await import("effect")
 
 const factoryOf = (module, label) => {
@@ -272,7 +279,7 @@ arms["openai-compatible"] = await armSummary("openai-compatible", (tapped) => {
   return provider.languageModel(MODEL)
 })
 
-const { createCaliberCompatibleProvider } = await import("../dist-caliber/adapter/provider-openai-compatible.js")
+const { createCaliberCompatibleProvider } = await import(`${BUILD}/adapter/provider-openai-compatible.js`)
 
 for (const rate of RATES) {
   process.env.OPENCODE_CALIBER_SUSTAINABLE_TPM = String(rate)
@@ -435,7 +442,7 @@ const refusal = await (async () => {
     const service = caliberService()
     const queue = new FlowQueue()
     const { createCaliberCompatibleProvider: createForRefusal } = await import(
-      "../dist-caliber/adapter/provider-openai-compatible.js"
+      `${BUILD}/adapter/provider-openai-compatible.js`
     )
     const provider = createForRefusal({ name: "refusal", apiKey: "k", baseURL: url, tin: "bulk", flow: "f" })
     let status = null
@@ -469,7 +476,7 @@ const abortHoldsPipe = await (async () => {
     process.env.OPENCODE_CALIBER_INTERACTIVE_NEVER_PACED = "false"
     const service = caliberService()
     const { createCaliberCompatibleProvider: createForAbort } = await import(
-      "../dist-caliber/adapter/provider-openai-compatible.js"
+      `${BUILD}/adapter/provider-openai-compatible.js`
     )
     const provider = createForAbort({ name: "abort", apiKey: "k", baseURL: url, tin: "bulk", flow: "f" })
 
@@ -505,7 +512,13 @@ const abortHoldsPipe = await (async () => {
     }
     try {
       const result = await first
-      if (result?.stream) await result.stream.getReader().read()
+      if (result?.stream) {
+        // Cancelled: the stub never ends this stream, and an uncancelled reader
+        // holds the socket open, which holds the process open past the report.
+        const reader = result.stream.getReader()
+        await reader.read()
+        await reader.cancel().catch(() => {})
+      }
     } catch {
       // the abort is the point
     }
@@ -540,12 +553,19 @@ const abortHoldsPipe = await (async () => {
       lossCount: stats?.lossCount ?? null,
     }
   } finally {
+    // The stub never ends its stream: close() alone waits on the open socket
+    // forever, so the idle connections go first.
+    server.closeAllConnections?.()
     server.close()
   }
 })()
 
 const report = {
   generatedAt: new Date().toISOString(),
+  // Which engine produced these numbers. A figure that cannot say this cannot be
+  // checked against the engine it claims to describe.
+  build: BUILD,
+  buildCurrent: build.current,
   endpoint: BASE_URL,
   model: MODEL,
   effort: EFFORT,
@@ -558,10 +578,11 @@ const report = {
   abortHoldsPipe,
 }
 
-const out = process.env.CALIBER_EVAL_OUT ?? "D:/OPENCODE-SRC/caliber-probe/eval/eval-integrity.json"
+const out = process.env.CALIBER_EVAL_OUT ?? join(import.meta.dir, "eval-integrity.json")
 await Bun.write(out, JSON.stringify(report, null, 2) + "\n")
 
 console.log(`EVAL-INTEGRITY-OK ${out}`)
+console.log(`engine under test: ${BUILD} (current=${build.current})`)
 console.log("")
 for (const [name, arm] of Object.entries(arms)) {
   console.log(

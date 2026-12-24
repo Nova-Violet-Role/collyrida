@@ -1,6 +1,6 @@
 {
   "billed": 604,
-  "elapsedMs": 728,
+  "elapsedMs": 344,
   "sdkUsage": {
     "inputTokens": {
       "total": 28,
@@ -22,13 +22,13 @@
     "caliber://model": {
       "chargedTokens": 604,
       "pacedCount": 1,
-      "lastRttMs": 391
+      "lastRttMs": 6
     },
-    "http://127.0.0.1:62970/v1/chat/completions": {
-      "chargedTokens": 24,
-      "pacedCount": 1,
+    "http://127.0.0.1:58911/v1/chat/completions": {
+      "chargedTokens": 0,
+      "pacedCount": 0,
       "lastRttMs": 3
     }
   },
-  "totalCharged": 628
+  "totalCharged": 604
 }

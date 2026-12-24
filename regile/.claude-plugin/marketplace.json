@@ -1,0 +1,20 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "regile",
+  "description": "On-demand REUSE 3.3 triple-license governance for any repo.",
+  "owner": {
+    "name": "Saimonokuma"
+  },
+  "plugins": [
+    {
+      "name": "regile",
+      "source": "./",
+      "description": "Govern any tree with the AGPL/GPL/EUPL conjunctive cover: headers, REUSE.toml, coverage sweep, SBOM, badge run, CI gate. Runs only when asked.",
+      "author": {
+        "name": "Saimonokuma"
+      },
+      "category": "compliance",
+      "keywords": ["regile", "reuse", "spdx", "licensing", "sbom"]
+    }
+  ]
+}

@@ -16,19 +16,22 @@ import { readFile, readdir } from "node:fs/promises"
 import { dirname, join } from "node:path"
 
 const HERE = dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1"))
-const SVG_DIR = process.env.EVAL_SVG_DIR ?? join(HERE, "../../../../caliber-probe/eval/svg")
-const MODEL_PATH = process.env.EVAL_MODEL_JSON ?? join(HERE, "../../../../caliber-probe/eval/eval-model.json")
-const LIVE_PATH = process.env.EVAL_LIVE_JSON ?? join(HERE, "../../../../caliber-probe/eval/eval-live.json")
+const SVG_DIR = process.env.EVAL_SVG_DIR ?? join(HERE, "svg")
+const MODEL_PATH = process.env.EVAL_MODEL_JSON ?? join(HERE, "eval-model.json")
+const LIVE_PATH = process.env.EVAL_LIVE_JSON ?? join(HERE, "eval-live.json")
 const ADAPTERS_PATH =
-  process.env.EVAL_ADAPTERS_JSON ?? join(HERE, "../../../../caliber-probe/eval/eval-adapters.json")
+  process.env.EVAL_ADAPTERS_JSON ?? join(HERE, "eval-adapters.json")
 const INTEGRITY_PATH =
-  process.env.EVAL_INTEGRITY_JSON ?? join(HERE, "../../../../caliber-probe/eval/eval-integrity.json")
+  process.env.EVAL_INTEGRITY_JSON ?? join(HERE, "eval-integrity.json")
+const LEDGERS_PATH =
+  process.env.EVAL_LEDGERS_JSON ?? join(HERE, "eval-ledgers.json")
 
 const measurement = [
   await readFile(MODEL_PATH, "utf8"),
   await readFile(LIVE_PATH, "utf8"),
   await readFile(ADAPTERS_PATH, "utf8"),
   await readFile(INTEGRITY_PATH, "utf8"),
+  await readFile(LEDGERS_PATH, "utf8"),
 ].join("\n")
 
 const NEEDS = {
@@ -44,6 +47,7 @@ const NEEDS = {
   "10-cost-of-shaping.svg": ["polyline", "circle", "text"],
   "11-stream-not-slowed.svg": ["polygon", "text"],
   "12-concurrency.svg": ["rect", "line", "text"],
+  "13-two-ledgers.svg": ["line", "circle", "polygon", "text"],
 }
 
 const numbers = (text) => (text.match(/-?\d+(?:\.\d+)?/g) ?? []).map(Number)

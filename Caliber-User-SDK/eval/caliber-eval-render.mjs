@@ -21,11 +21,12 @@ import { readFile, mkdir } from "node:fs/promises"
 import { dirname, join } from "node:path"
 
 const HERE = dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1"))
-const OUT_DIR = process.env.EVAL_SVG_DIR ?? join(HERE, "../../../../caliber-probe/eval/svg")
-const MODEL_PATH = process.env.EVAL_MODEL_JSON ?? join(HERE, "../../../../caliber-probe/eval/eval-model.json")
-const LIVE_PATH = process.env.EVAL_LIVE_JSON ?? join(HERE, "../../../../caliber-probe/eval/eval-live.json")
-const ADAPTERS_PATH = process.env.EVAL_ADAPTERS_JSON ?? join(HERE, "../../../../caliber-probe/eval/eval-adapters.json")
-const INTEGRITY_PATH = process.env.EVAL_INTEGRITY_JSON ?? join(HERE, "../../../../caliber-probe/eval/eval-integrity.json")
+const OUT_DIR = process.env.EVAL_SVG_DIR ?? join(HERE, "svg")
+const MODEL_PATH = process.env.EVAL_MODEL_JSON ?? join(HERE, "eval-model.json")
+const LIVE_PATH = process.env.EVAL_LIVE_JSON ?? join(HERE, "eval-live.json")
+const ADAPTERS_PATH = process.env.EVAL_ADAPTERS_JSON ?? join(HERE, "eval-adapters.json")
+const INTEGRITY_PATH = process.env.EVAL_INTEGRITY_JSON ?? join(HERE, "eval-integrity.json")
+const LEDGERS_PATH = process.env.EVAL_LEDGERS_JSON ?? join(HERE, "eval-ledgers.json")
 
 const readJson = async (path) => {
   try {
@@ -39,22 +40,24 @@ const model = await readJson(MODEL_PATH)
 const live = await readJson(LIVE_PATH)
 const adapters = await readJson(ADAPTERS_PATH)
 const integrity = await readJson(INTEGRITY_PATH)
+const ledgers = await readJson(LEDGERS_PATH)
 
 const W = 980
 const H = 620
 const PAD = { left: 78, right: 42, top: 92, bottom: 76 }
-const INK = "#10141a"
-const MUTED = "#5b6673"
-const GRID = "#d8dee6"
-const BG = "#fbfcfd"
+// C Control theme (T10-2): parchment ink on near-black, gold/green/crimson series.
+const INK = "#f2e9d8"
+const MUTED = "#8a7f68"
+const GRID = "#2a2418"
+const BG = "#0d0b08"
 
 const PALETTE = {
-  ungoverned: "#c0392b",
-  reno: "#e08b1f",
-  vegas: "#2f6fb0",
-  queueOnly: "#7d5aa6",
-  caliber: "#1f8a5b",
-  caliberNoQueue: "#5aa88a",
+  ungoverned: "#e05555",
+  reno: "#f0a030",
+  vegas: "#5b8def",
+  queueOnly: "#9a7fd1",
+  caliber: "#2fbf71",
+  caliberNoQueue: "#6fd3a0",
 }
 
 const ARMS = {
@@ -141,7 +144,7 @@ const figurePipeline = () => {
   boxes.forEach((box, index) => {
     const x = left + index * (bw + gap)
     parts.push(
-      `<rect x="${x}" y="${top}" width="${bw}" height="${bh}" rx="10" fill="#ffffff" stroke="${INK}" stroke-width="1.6"/>`,
+      `<rect x="${x}" y="${top}" width="${bw}" height="${bh}" rx="10" fill="#16120c" stroke="${INK}" stroke-width="1.6"/>`,
       `<text x="${x + bw / 2}" y="${top + 30}" font-size="15" font-weight="700" text-anchor="middle" fill="${INK}">${esc(box.title)}</text>`,
     )
     box.lines.forEach((line, lineIndex) => {
@@ -324,7 +327,7 @@ const figureComposition = () => {
 const figureFairShare = () => {
   if (!model) return emptyFigure("5 · Fair share between traffic classes", "eval-model.json was not found")
   const mixes = model.components.shares
-  const TIN_COLOR = { interactive: "#1f8a5b", bulk: "#2f6fb0", probe: "#e08b1f" }
+  const TIN_COLOR = { interactive: "#2fbf71", bulk: "#5b8def", probe: "#f0a030" }
   const UNIT = 1000
   const COLS = 20
   const R = 7
@@ -351,7 +354,7 @@ const figureFairShare = () => {
       const row = Math.floor(i / COLS)
       const cx = left + R + col * GAP
       const cy = y + 26 + R + row * GAP
-      const fill = owner === "free" ? "#e7ebf0" : TIN_COLOR[owner]
+      const fill = owner === "free" ? "#3a3324" : TIN_COLOR[owner]
       parts.push(`<circle cx="${cx}" cy="${cy}" r="${R}" fill="${fill}"/>`)
     })
     const counts = mix.rows
@@ -385,10 +388,10 @@ const figureWindow = () => {
   const sx = (step) => x0 + ((x1 - x0) * step) / maxStep
   const sy = (value) => y1 - ((y1 - y0) * (value - 0)) / 17
   const phases = [
-    { from: 1, to: 12, label: "clean samples", color: "#eef7f1" },
-    { from: 13, to: 24, label: "rising round trip", color: "#fdf3e3" },
-    { from: 25, to: 30, label: "loss", color: "#fbeae8" },
-    { from: 31, to: 40, label: "recovery", color: "#eef2f8" },
+    { from: 1, to: 12, label: "clean samples", color: "#14261b" },
+    { from: 13, to: 24, label: "rising round trip", color: "#2b2110" },
+    { from: 25, to: 30, label: "loss", color: "#2e1414" },
+    { from: 31, to: 40, label: "recovery", color: "#141d2b" },
   ]
   const parts = []
   for (const phase of phases) {
@@ -712,7 +715,7 @@ const figureConcurrency = () => {
     const y = top + index * 92
     const track = `M ${left} ${y + 17} L ${right} ${y + 17}`
     parts.push(
-      `<path d="${track}" stroke="#eef1f5" stroke-width="34" stroke-linecap="round" fill="none"/>`,
+      `<path d="${track}" stroke="#241f14" stroke-width="34" stroke-linecap="round" fill="none"/>`,
       `<line x1="${sx(value)}" y1="${y - 10}" x2="${sx(value)}" y2="${y + 44}" stroke="${PALETTE.caliber}" stroke-width="2.6"/>`,
       `<circle cx="${sx(value)}" cy="${y + 17}" r="6" fill="${PALETTE.caliber}"/>`,
       `<text x="${left - 12}" y="${y + 21}" font-size="12.5" text-anchor="end" fill="${INK}">stream ${index + 1}</text>`,
@@ -729,6 +732,54 @@ const figureConcurrency = () => {
 }
 
 // ---------------------------------------------------------------------------
+// 13 — the two ledgers, charged vs billed over turns
+// ---------------------------------------------------------------------------
+const figureLedgers = () => {
+  if (!ledgers) return emptyFigure("13 · The two ledgers", "eval-ledgers.json was not found")
+  const turns = ledgers.turns
+  const hist = ledgers.historical
+  const left = PAD.left + 40
+  const right = W - PAD.right - 40
+  const top = PAD.top + 40
+  const bottom = H - PAD.bottom - 40
+  const maxV = 2000
+  const sx = (v) => left + ((right - left) * v) / maxV
+  const sy = (v) => bottom - ((bottom - top) * v) / maxV
+  const xTicks = [604, 1200, 2000]
+  const yTicks = [628, 1200, 2000]
+  const parts = [
+    axis({
+      x0: left, y0: top, x1: right, y1: bottom,
+      xLabels: xTicks.map((v) => ({ x: sx(v), label: String(v) })),
+      yLabels: yTicks.map((v) => ({ y: sy(v), label: String(v) })),
+      xTitle: "provider billed (tokens per turn)",
+      yTitle: "governor charged (tokens per turn)",
+    }),
+    `<line x1="${sx(0)}" y1="${sy(0)}" x2="${sx(maxV)}" y2="${sy(maxV)}" stroke="${MUTED}" stroke-width="1.5" stroke-dasharray="7 5"/>`,
+  ]
+  for (const t of turns) {
+    parts.push(
+      `<circle cx="${sx(t.billed)}" cy="${sy(t.charged)}" r="7" fill="${PALETTE.caliber}"/>`,
+      `<text x="${sx(t.billed)}" y="${sy(t.charged) - 12}" font-size="11" text-anchor="middle" fill="${INK}">${t.turn}</text>`,
+    )
+  }
+  const hx = sx(hist.billed)
+  const hy = sy(hist.charged)
+  parts.push(
+    `<polygon points="${hx},${hy - 10} ${hx + 10},${hy} ${hx},${hy + 10} ${hx - 10},${hy}" fill="${PALETTE.ungoverned}"/>`,
+    `<text x="${hx + 16}" y="${hy + 4}" font-size="12" fill="${INK}">pre-fix: billed ${hist.billed}, charged ${hist.charged}</text>`,
+    legend(
+      [
+        { color: PALETTE.caliber, label: "this session: every turn on the line" },
+        { color: PALETTE.ungoverned, label: "history: the recorded double charge" },
+      ],
+      left, top + 24,
+    ),
+  )
+  return svgOpen("13 · The two ledgers", "what the governor charged vs what the provider billed, per turn") + "\n" + parts.join("\n") + "\n" + svgClose()
+}
+
+// ---------------------------------------------------------------------------
 const figures = [
   ["01-pipeline.svg", figurePipeline],
   ["02-congestion-probability.svg", figureCongestion],
@@ -742,6 +793,7 @@ const figures = [
   ["10-cost-of-shaping.svg", figureShapingCost],
   ["11-stream-not-slowed.svg", figureGapDistribution],
   ["12-concurrency.svg", figureConcurrency],
+  ["13-two-ledgers.svg", figureLedgers],
 ]
 
 await mkdir(OUT_DIR, { recursive: true })

@@ -18,8 +18,8 @@ precautionary shed as `cwnd - cwnd/8`, the arithmetic the comment implies. The
 code is `s.cwnd >> 3`, which is floor division and is **zero for every window
 below 8**. On a window that spans 1..16 rather than a packet count in the
 hundreds, the shift and the division are different functions over most of the
-range. The bound theorems were still true — an upper-bound argument does not
-care — but they described a function the code does not run.
+range. The bound theorems were still true. An upper-bound argument does not
+care. But they described a function the code does not run.
 
 Rule taken: model the operation the language actually performs. `>>` is
 division only when the operand is large.
@@ -51,7 +51,7 @@ three defects were found this way:
 Both were turned into failing tests in TypeScript before any fix, and the tests
 failed for the stated reason rather than for a typo.
 
-## 5. Prove, then port back — always
+## 5. Prove, then port back. Always
 
 Every proof that succeeded produced a change in the shipped TypeScript, and the
 change was shown as a diff. Where a proof revealed a state bound, the state
@@ -110,4 +110,5 @@ lake env lean AxiomAudit.lean   # optional: print the axiom base per theorem
 ```
 
 `AxiomAudit.lean` in the parent project prints the axiom base for every theorem
-in the three files. Its output is the receipt.
+in every cover root. 43 roots, last measured 2026-12-20. Its output is the
+receipt.

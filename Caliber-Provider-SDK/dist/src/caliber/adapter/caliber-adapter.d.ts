@@ -170,6 +170,9 @@ export declare function caliberFetch(fetchImpl: typeof fetch, caliber: Caliber.I
     onStream?: (sample: StreamSample) => void;
     collect?: boolean;
     chargeTokens?: boolean;
+    maxRetries?: number;
+    baseDelayMs?: number;
+    maxDelayMs?: number;
 }): typeof fetch;
 /**
  * The subset of a model this seam touches. Structural on purpose: no AI SDK

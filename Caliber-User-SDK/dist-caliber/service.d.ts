@@ -1,7 +1,9 @@
 import { Context, Effect, Layer } from "effect";
-import type { CaliberConfig, CaliberStats, LossSignal, Tin } from "./types";
+import type { CaliberConfig, CaliberEnvelope, CaliberStats, LossSignal, Tin } from "./types";
 export interface Interface {
     readonly paceDelayMs: (scope: string, tin: Tin, costTokens?: number, flow?: string) => Effect.Effect<number>;
+    readonly settle: (scope: string, flow: string, billedTokens: number) => Effect.Effect<void>;
+    readonly forgive: (scope: string, flow: string, costTokens: number) => Effect.Effect<void>;
     readonly observe: (scope: string, rttMs: number) => Effect.Effect<void>;
     readonly onLoss: (scope: string, kind: LossSignal) => Effect.Effect<void>;
     readonly windowOf: (scope: string) => Effect.Effect<number>;
@@ -29,7 +31,7 @@ export declare class Service extends Service_base {
 export declare function resolveCaliberConfig(env?: NodeJS.ProcessEnv): Partial<CaliberConfig>;
 export declare const layer: Layer.Layer<Service, never, never>;
 export declare const layerWith: (overrides?: Partial<CaliberConfig> & {
-    enabled?: boolean | undefined;
-}) => Layer.Layer<Service, never, never>;
+    enabled?: boolean;
+}, envelope?: CaliberEnvelope) => Layer.Layer<Service, never, never>;
 export declare const defaultLayer: Layer.Layer<Service, never, never>;
 export * as Caliber from "./service";

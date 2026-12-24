@@ -95,6 +95,11 @@ describe("the mirror is internally consistent", () => {
     expect(roots(lake).filter((name) => !audited.has(name))).toEqual([])
   })
 
+  test("mirror lakefile roots match the proof site roots (RR-23)", () => {
+    const siteLake = readFileSync(join(SITE, "lakefile.toml"), "utf8")
+    expect(roots(lake)).toEqual(roots(siteLake))
+  })
+
   test("the consistency check can fail", () => {
     // The control: the same logic over a module list missing Precedence and
     // Expander must report both. An alarm nobody has tripped is not an alarm.

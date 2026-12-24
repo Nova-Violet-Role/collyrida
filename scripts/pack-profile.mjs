@@ -100,10 +100,12 @@ mkdirSync(dirname(out), { recursive: true })
 const listPath = out + ".filelist"
 writeFileSync(listPath, unique.join("\n") + "\n", "utf8")
 
+// Relative paths under cwd: an absolute `D:\…` makes bsdtar read `D:` as a
+// remote host (`Cannot connect to D: resolve failed`), measured Dec 22.
 execFileSync(
   "tar",
-  ["-a", "-c", "-f", out, "-C", REPO, "-T", listPath],
-  { stdio: ["ignore", "pipe", "pipe"] },
+  ["-a", "-c", "-f", relative(REPO, out), "-T", relative(REPO, listPath)],
+  { cwd: REPO, stdio: ["ignore", "pipe", "pipe"] },
 )
 
 // Measured after the write.

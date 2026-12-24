@@ -22,6 +22,8 @@
  * simply paces every request as `bulk`, which is the safe direction.
  */
 import { Caliber } from "../service";
+import { parseRetryAfterMs } from "../errors";
+import { RETRYABLE_STATUSES as RETRY_SET, retryDelayMs } from "../llm/retry-adapter";
 import { Effect } from "effect";
 /** Statuses the governor treats as a loss signal. */
 export const RETRYABLE_STATUS = new Set([429, 503, 504, 529]);
@@ -273,8 +275,27 @@ export function observeStream(response, onSample, options) {
  *
  * `onStream` turns on the measurement tap. It is opt-in and costs nothing when
  * absent: without it the body is handed back exactly as it arrived.
+ *
+ * `chargeTokens` says whether this seam owns the turn's tokens. It does when it
+ * is the only seam attached. It does not when `governedModel` wraps the same
+ * turn: this seam sees the endpoint but never the provider's bill, while the
+ * model seam sees the bill and never the endpoint, so the two are different
+ * axes — this one owns latency, that one owns spend. Charging here as well
+ * would put one turn's tokens in two scopes, and the cluster root bounds their
+ * sum.
  */
 export function caliberFetch(fetchImpl, caliber, queue = new FlowQueue(), options) {
+    // Send-level retry, on by default: a 429/500/503/504/529 is re-paced and
+    // re-sent up to maxRetries times before the failure surfaces. The set and
+    // the backoff are the proved ones (CaliberRetry via llm/retry-adapter).
+    // Layering, stated so the next reader does not "fix" it: the LOOP retries
+    // turns, the SEAM retries sends — worst case 3 turn attempts × 3 sends,
+    // every send paced and backed off, never a hammer. A bare-factory consumer
+    // (no loop) gets transport retry from this layer alone.
+    const maxRetries = options?.maxRetries ?? 2;
+    const baseDelayMs = options?.baseDelayMs ?? 1000;
+    const maxDelayMs = options?.maxDelayMs ?? 30000;
+    const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
     return (async (input, init) => {
         const scope = scopeOf(input);
         const headers = new Headers(init?.headers);
@@ -282,23 +303,39 @@ export function caliberFetch(fetchImpl, caliber, queue = new FlowQueue(), option
         const flow = headers.get(FLOW_HEADER) ?? "default";
         headers.delete(TIN_HEADER);
         headers.delete(FLOW_HEADER);
-        const cost = typeof init?.body === "string" ? Math.ceil(init.body.length / 4) : 0;
+        const estimate = typeof init?.body === "string" ? Math.ceil(init.body.length / 4) : 0;
+        const cost = options?.chargeTokens === false ? 0 : estimate;
         const requestedAt = Date.now();
-        const pace = await Effect.runPromise(caliber.paceDelayMs(scope, tin, cost, flow));
-        // The delay is claimed, not merely slept: the queue makes it a departure
-        // slot, so concurrent callers space out instead of leaving together.
-        return queue.enqueue(`${scope}\u0000${flow}`, pace, async () => {
-            const start = Date.now();
-            const response = await fetchImpl(input, { ...init, headers });
-            const rtt = Date.now() - start;
-            await Effect.runPromise(caliber.observe(scope, rtt));
-            const kind = lossKind(response.status);
-            if (kind !== null)
-                await Effect.runPromise(caliber.onLoss(scope, kind));
-            return options?.onStream
-                ? observeStream(response, options.onStream, { startedAt: requestedAt, collect: options.collect })
-                : response;
-        });
+        for (let attempt = 0;; attempt++) {
+            // Every attempt re-paces, mirroring the loop: the governor sees
+            // continued demand rather than one stale estimate.
+            const pace = await Effect.runPromise(caliber.paceDelayMs(scope, tin, cost, flow));
+            // The delay is claimed, not merely slept: the queue makes it a departure
+            // slot, so concurrent callers space out instead of leaving together.
+            const response = await queue.enqueue(`${scope}\u0000${flow}`, pace, async () => {
+                const start = Date.now();
+                const res = await fetchImpl(input, { ...init, headers });
+                const rtt = Date.now() - start;
+                await Effect.runPromise(caliber.observe(scope, rtt));
+                const kind = lossKind(res.status);
+                if (kind !== null)
+                    await Effect.runPromise(caliber.onLoss(scope, kind));
+                return res;
+            });
+            if (!RETRY_SET.includes(response.status) || attempt >= maxRetries) {
+                return options?.onStream
+                    ? observeStream(response, options.onStream, { startedAt: requestedAt, collect: options.collect })
+                    : response;
+            }
+            // Retryable and attempts left: drain the failure so the socket closes,
+            // forgive the paced estimate (the send bought nothing), honor
+            // Retry-After above the proved backoff, and go again.
+            await response.arrayBuffer().catch(() => undefined);
+            await Effect.runPromise(caliber.forgive(scope, flow, cost));
+            const hinted = parseRetryAfterMs(response.headers.get("retry-after"));
+            const calculated = retryDelayMs(baseDelayMs, attempt, maxDelayMs);
+            await sleep(hinted !== undefined ? Math.max(calculated, hinted) : calculated);
+        }
     });
 }
 const statusOf = (error) => {
@@ -315,6 +352,94 @@ const promptTokens = (options) => {
         return 0;
     }
 };
+/**
+ * The provider's own token count for a turn.
+ *
+ * The AI SDK v5 counts `inputTokens.total` and `outputTokens.total`; the v4
+ * SDK counts `promptTokens` and `completionTokens`; both carry the wire
+ * block's own total under `raw`. The wire total is read first, then the two
+ * halves — the same order the Lean model reads them in
+ * (`CaliberGovernor.billedOf`).
+ *
+ * `undefined` means the provider reported nothing, and the request estimate
+ * stands: that is the documented fallback, and it is why the binding asks
+ * the provider for the count.
+ */
+const billedTokensOf = (usage) => {
+    if (!usage || typeof usage !== "object")
+        return undefined;
+    const report = usage;
+    const raw = report.raw;
+    if (raw && typeof raw === "object") {
+        const total = raw.total_tokens;
+        if (typeof total === "number" && Number.isFinite(total))
+            return total;
+    }
+    const input = report.inputTokens;
+    const output = report.outputTokens;
+    const inputTotal = input && typeof input === "object" ? input.total : undefined;
+    const outputTotal = output && typeof output === "object" ? output.total : undefined;
+    if (typeof inputTotal === "number" && typeof outputTotal === "number")
+        return inputTotal + outputTotal;
+    const prompt = report.promptTokens;
+    const completion = report.completionTokens;
+    if (typeof prompt === "number" && typeof completion === "number")
+        return prompt + completion;
+    return undefined;
+};
+/**
+ * Watch a stream for the provider's count.
+ *
+ * A streaming call reports its count with the stream's last part, which
+ * arrives after the call has returned, so the settlement waits for it. The
+ * parts are handed on unchanged: the tap reads, it never rewrites.
+ */
+const tapStreamForUsage = (source, caliber, flow) => new ReadableStream({
+    async start(controller) {
+        const reader = source.getReader();
+        try {
+            for (;;) {
+                const { done, value } = await reader.read();
+                if (done)
+                    break;
+                const billed = billedTokensOf(value?.usage);
+                if (billed !== undefined)
+                    await Effect.runPromise(caliber.settle(MODEL_SCOPE, flow, billed));
+                controller.enqueue(value);
+            }
+            controller.close();
+        }
+        catch (error) {
+            controller.error(error);
+            throw error;
+        }
+        finally {
+            reader.releaseLock();
+        }
+    },
+    cancel(reason) {
+        return source.cancel(reason);
+    },
+});
+/**
+ * Settle a turn against the provider's own count, when the provider gave one.
+ *
+ * A non-streaming call reports its count on the result; a streaming one
+ * reports it with the stream's last part, so the stream is tapped for it.
+ * When the provider reports nothing the estimate stands — the documented
+ * fallback.
+ */
+const settleIfBilled = async (caliber, flow, result) => {
+    const billed = billedTokensOf(result?.usage);
+    if (billed !== undefined) {
+        await Effect.runPromise(caliber.settle(MODEL_SCOPE, flow, billed));
+        return result;
+    }
+    const stream = result?.stream;
+    if (!stream)
+        return result;
+    return { ...result, stream: tapStreamForUsage(stream, caliber, flow) };
+};
 const governedCall = async (caliber, options, run, tin = "bulk", queue, flow) => {
     if (!(await Effect.runPromise(caliber.isEnabled())))
         return run();
@@ -327,7 +452,7 @@ const governedCall = async (caliber, options, run, tin = "bulk", queue, flow) =>
         try {
             const result = await run();
             await Effect.runPromise(caliber.observe(MODEL_SCOPE, Date.now() - start));
-            return result;
+            return await settleIfBilled(caliber, flow, result);
         }
         catch (error) {
             const status = statusOf(error);
@@ -338,14 +463,6 @@ const governedCall = async (caliber, options, run, tin = "bulk", queue, flow) =>
         }
     });
 };
-/**
- * The queue shared by every governed model call.
- *
- * Model-level calls all account against `MODEL_SCOPE`, so one queue is the right
- * unit: two models on one provider are one flow, exactly as `caliberFetch` treats
- * the same scope. A per-model queue would give each model its own slot and let
- * them depart together — the defect this queue exists to prevent.
- */
 const modelQueue = new FlowQueue();
 /**
  * Wrap a model so its calls are governed, for SDKs that replace the `fetch`

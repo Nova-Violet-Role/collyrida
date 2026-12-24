@@ -23,6 +23,7 @@ const idle = Caliber.Service.of({
   sizingEnabled: () => Effect.succeed(false),
   stats: () => Effect.succeed(undefined),
   scopes: () => Effect.succeed([]),
+  forgive: () => Effect.void,
 })
 
 const encoder = new TextEncoder()
@@ -152,5 +153,78 @@ describe("the tap can keep what it saw", () => {
     })
     await drain(response)
     expect(samples[0].ttfbMs).toBeGreaterThanOrEqual(110)
+  })
+})
+
+describe("seam retry", () => {
+  // The seam retries sends; the loop retries turns. A 429-then-200 takes the
+  // second answer; a persistent 429 surfaces after 1 + maxRetries attempts
+  // with every attempt paced and every failed attempt forgiven.
+
+  const stubFetch = (handler: (call: number) => Response) => {
+    let calls = 0
+    const callsOf = () => calls
+    const fetch = (async () => {
+      calls++
+      return handler(calls)
+    }) as typeof globalThis.fetch
+    return { fetch, callsOf }
+  }
+
+  const fail429 = () =>
+    new Response(JSON.stringify({ error: { message: "slow (429)" } }), {
+      status: 429,
+      headers: { "content-type": "application/json" },
+    })
+
+  test("a 429-then-200 takes the second answer", async () => {
+    const { fetch, callsOf } = stubFetch((call) =>
+      call === 1 ? fail429() : new Response("ok", { status: 200 }),
+    )
+    const governed = caliberFetch(fetch, idle as any, undefined, { baseDelayMs: 1, maxDelayMs: 5 })
+    const response = await governed("http://127.0.0.1:9/v1/x", { method: "POST", body: "{}" })
+    expect(response.status).toBe(200)
+    expect(await response.text()).toBe("ok")
+    expect(callsOf()).toBe(2)
+  })
+
+  test("a persistent 429 surfaces after 1 + maxRetries attempts", async () => {
+    const { fetch, callsOf } = stubFetch(() => fail429())
+    const governed = caliberFetch(fetch, idle as any, undefined, { baseDelayMs: 1, maxDelayMs: 5 })
+    const response = await governed("http://127.0.0.1:9/v1/x", { method: "POST", body: "{}" })
+    expect(response.status).toBe(429)
+    expect(callsOf()).toBe(3)
+  })
+
+  test("maxRetries: 0 preserves the old single-attempt behavior", async () => {
+    const { fetch, callsOf } = stubFetch(() => fail429())
+    const governed = caliberFetch(fetch, idle as any, undefined, { maxRetries: 0, baseDelayMs: 1 })
+    const response = await governed("http://127.0.0.1:9/v1/x", { method: "POST", body: "{}" })
+    expect(response.status).toBe(429)
+    expect(callsOf()).toBe(1)
+  })
+
+  test("a 400 is not retryable and a failed attempt is forgiven", async () => {
+    const { fetch, callsOf } = stubFetch(
+      () => new Response("bad", { status: 400 }),
+    )
+    let forgiven = 0
+    const counting = { ...idle, forgive: () => Effect.succeed(forgiven++) } as any
+    const governed = caliberFetch(fetch, counting, undefined, { baseDelayMs: 1, maxDelayMs: 5 })
+    const response = await governed("http://127.0.0.1:9/v1/x", { method: "POST", body: "{}" })
+    expect(response.status).toBe(400)
+    expect(callsOf()).toBe(1)
+    expect(forgiven).toBe(0)
+
+    const { fetch: fetch2, callsOf: callsOf2 } = stubFetch((call) =>
+      call <= 2 ? fail429() : new Response("ok", { status: 200 }),
+    )
+    let forgiven2 = 0
+    const counting2 = { ...idle, forgive: () => Effect.succeed(forgiven2++) } as any
+    const governed2 = caliberFetch(fetch2, counting2, undefined, { baseDelayMs: 1, maxDelayMs: 5 })
+    const response2 = await governed2("http://127.0.0.1:9/v1/x", { method: "POST", body: "{}" })
+    expect(response2.status).toBe(200)
+    expect(callsOf2()).toBe(3)
+    expect(forgiven2).toBe(2)
   })
 })

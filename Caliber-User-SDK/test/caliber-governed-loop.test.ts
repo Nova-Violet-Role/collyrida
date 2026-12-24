@@ -117,4 +117,56 @@ describe("createGovernedLoop", () => {
       ["s", "f", 27],
     ])
   })
+
+  test("a statusCode-shaped 503 retries", async () => {
+    // Hardened predicate: third-party shapes carry statusCode with an
+    // arbitrary message, so the retry decision reads the field, not the text.
+    const cal = fakeCaliber()
+    let attempts = 0
+    const inner = {
+      stream: async (request: unknown) => {
+        attempts += 1
+        if (attempts === 1) {
+          const err = new Error("Service Unavailable") as Error & { statusCode: number }
+          err.statusCode = 503
+          throw err
+        }
+        return new MockLLMAdapter().addResponse({ text: "recovered" }).stream(request)
+      },
+    }
+    const loop = createGovernedLoop({
+      inner,
+      caliber: cal,
+      scope: "s",
+      flow: "f",
+      agent: { id: "t", name: "T", prompt: "P" },
+    })
+    const result = await loop.run("hi", "sess-harden")
+    expect(result.success).toBe(true)
+    expect(result.output).toBe("recovered")
+    expect(attempts).toBe(2)
+  })
+
+  test("a statusCode-shaped 400 never retries", async () => {
+    const cal = fakeCaliber()
+    let attempts = 0
+    const inner = {
+      stream: async (_request: unknown) => {
+        attempts += 1
+        const err = new Error("Bad Request") as Error & { statusCode: number }
+        err.statusCode = 400
+        throw err
+      },
+    }
+    const loop = createGovernedLoop({
+      inner,
+      caliber: cal,
+      scope: "s",
+      flow: "f",
+      agent: { id: "t", name: "T", prompt: "P" },
+    })
+    const result = await loop.run("hi", "sess-harden-400")
+    expect(result.success).toBe(false)
+    expect(attempts).toBe(1)
+  })
 })

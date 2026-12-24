@@ -1,0 +1,223 @@
+{
+  "generatedAt": "2026-12-22T17:05:33.832Z",
+  "config": {
+    "endpoints": [
+      "ep-a",
+      "ep-b",
+      "ep-c"
+    ],
+    "failuresToDemote": 3,
+    "cooldownMs": 5000
+  },
+  "steps": [
+    {
+      "step": 0,
+      "action": "start: all healthy",
+      "healthy": [
+        "ep-a",
+        "ep-b",
+        "ep-c"
+      ],
+      "healthyCount": 3,
+      "demoted": [],
+      "failures": {
+        "ep-a": 0,
+        "ep-b": 0,
+        "ep-c": 0
+      },
+      "pick": "ep-a"
+    },
+    {
+      "step": 1,
+      "action": "loss 1 on ep-a",
+      "healthy": [
+        "ep-a",
+        "ep-b",
+        "ep-c"
+      ],
+      "healthyCount": 3,
+      "demoted": [],
+      "failures": {
+        "ep-a": 1,
+        "ep-b": 0,
+        "ep-c": 0
+      },
+      "pick": "ep-a"
+    },
+    {
+      "step": 2,
+      "action": "loss 2 on ep-a",
+      "healthy": [
+        "ep-a",
+        "ep-b",
+        "ep-c"
+      ],
+      "healthyCount": 3,
+      "demoted": [],
+      "failures": {
+        "ep-a": 2,
+        "ep-b": 0,
+        "ep-c": 0
+      },
+      "pick": "ep-a"
+    },
+    {
+      "step": 3,
+      "action": "loss 3 on ep-a",
+      "healthy": [
+        "ep-b",
+        "ep-c"
+      ],
+      "healthyCount": 2,
+      "demoted": [
+        "ep-a"
+      ],
+      "failures": {
+        "ep-a": 3,
+        "ep-b": 0,
+        "ep-c": 0
+      },
+      "pick": "ep-b"
+    },
+    {
+      "step": 4,
+      "action": "loss 1 on ep-b",
+      "healthy": [
+        "ep-b",
+        "ep-c"
+      ],
+      "healthyCount": 2,
+      "demoted": [
+        "ep-a"
+      ],
+      "failures": {
+        "ep-a": 3,
+        "ep-b": 1,
+        "ep-c": 0
+      },
+      "pick": "ep-b"
+    },
+    {
+      "step": 5,
+      "action": "loss 2 on ep-b",
+      "healthy": [
+        "ep-b",
+        "ep-c"
+      ],
+      "healthyCount": 2,
+      "demoted": [
+        "ep-a"
+      ],
+      "failures": {
+        "ep-a": 3,
+        "ep-b": 2,
+        "ep-c": 0
+      },
+      "pick": "ep-b"
+    },
+    {
+      "step": 6,
+      "action": "loss 3 on ep-b",
+      "healthy": [
+        "ep-c"
+      ],
+      "healthyCount": 1,
+      "demoted": [
+        "ep-a",
+        "ep-b"
+      ],
+      "failures": {
+        "ep-a": 3,
+        "ep-b": 3,
+        "ep-c": 0
+      },
+      "pick": "ep-c"
+    },
+    {
+      "step": 7,
+      "action": "loss 1 on ep-c",
+      "healthy": [
+        "ep-c"
+      ],
+      "healthyCount": 1,
+      "demoted": [
+        "ep-a",
+        "ep-b"
+      ],
+      "failures": {
+        "ep-a": 3,
+        "ep-b": 3,
+        "ep-c": 1
+      },
+      "pick": "ep-c"
+    },
+    {
+      "step": 8,
+      "action": "loss 2 on ep-c",
+      "healthy": [
+        "ep-c"
+      ],
+      "healthyCount": 1,
+      "demoted": [
+        "ep-a",
+        "ep-b"
+      ],
+      "failures": {
+        "ep-a": 3,
+        "ep-b": 3,
+        "ep-c": 2
+      },
+      "pick": "ep-c"
+    },
+    {
+      "step": 9,
+      "action": "loss 3 on ep-c",
+      "healthy": [
+        "ep-c"
+      ],
+      "healthyCount": 1,
+      "demoted": [
+        "ep-a",
+        "ep-b"
+      ],
+      "failures": {
+        "ep-a": 3,
+        "ep-b": 3,
+        "ep-c": 3
+      },
+      "pick": "ep-c"
+    },
+    {
+      "step": 10,
+      "action": "cooldown expired",
+      "healthy": [
+        "ep-a",
+        "ep-b",
+        "ep-c"
+      ],
+      "healthyCount": 3,
+      "demoted": [],
+      "failures": {
+        "ep-a": 3,
+        "ep-b": 3,
+        "ep-c": 3
+      },
+      "pick": "ep-a"
+    }
+  ],
+  "guard": {
+    "demotedAtThreshold": [
+      "ep-a"
+    ],
+    "lastHealthyKept": [
+      "ep-c"
+    ],
+    "lastHealthyFailures": 3,
+    "pickNeverEmpty": true,
+    "returnedAfterCooldown": [
+      "ep-a",
+      "ep-b",
+      "ep-c"
+    ]
+  }
+}

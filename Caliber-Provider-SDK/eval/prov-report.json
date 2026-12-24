@@ -1,0 +1,198 @@
+{
+  "generatedAt": "2026-12-22T17:15:09.313Z",
+  "config": {
+    "sustainableTokensPerMin": 60000,
+    "burstAllowanceTokens": 20000,
+    "scopes": [
+      "https://fleet-ep-0.example/v1",
+      "https://fleet-ep-1.example/v1",
+      "https://fleet-ep-2.example/v1"
+    ],
+    "costTokens": 1200
+  },
+  "checkpoints": [
+    {
+      "name": "healthy",
+      "report": {
+        "root": {
+          "tokens": -1200,
+          "burst": 20000,
+          "ratePerMin": 60000
+        },
+        "endpoints": [
+          {
+            "scope": "https://fleet-ep-0.example/v1",
+            "window": 16,
+            "mode": "slow-start",
+            "lastRttMs": 400,
+            "paced": 0,
+            "losses": 0,
+            "healthy": true,
+            "failures": 0
+          },
+          {
+            "scope": "https://fleet-ep-1.example/v1",
+            "window": 16,
+            "mode": "slow-start",
+            "lastRttMs": 400,
+            "paced": 0,
+            "losses": 0,
+            "healthy": true,
+            "failures": 0
+          },
+          {
+            "scope": "https://fleet-ep-2.example/v1",
+            "window": 16,
+            "mode": "slow-start",
+            "lastRttMs": 400,
+            "paced": 0,
+            "losses": 0,
+            "healthy": true,
+            "failures": 0
+          }
+        ]
+      },
+      "scrapeLines": 40,
+      "scrapeFamilies": [
+        "caliber_root_tokens",
+        "caliber_root_burst",
+        "caliber_root_rate_per_min",
+        "caliber_endpoint_window",
+        "caliber_endpoint_rtt_ms",
+        "caliber_endpoint_paced",
+        "caliber_endpoint_losses",
+        "caliber_endpoint_healthy",
+        "caliber_endpoint_failures"
+      ],
+      "scrapeFamilyCount": 9
+    },
+    {
+      "name": "one demoted",
+      "report": {
+        "root": {
+          "tokens": -1200,
+          "burst": 20000,
+          "ratePerMin": 60000
+        },
+        "endpoints": [
+          {
+            "scope": "https://fleet-ep-0.example/v1",
+            "window": 16,
+            "mode": "slow-start",
+            "lastRttMs": 400,
+            "paced": 0,
+            "losses": 3,
+            "healthy": false,
+            "failures": 3
+          },
+          {
+            "scope": "https://fleet-ep-1.example/v1",
+            "window": 16,
+            "mode": "slow-start",
+            "lastRttMs": 400,
+            "paced": 0,
+            "losses": 0,
+            "healthy": true,
+            "failures": 0
+          },
+          {
+            "scope": "https://fleet-ep-2.example/v1",
+            "window": 16,
+            "mode": "slow-start",
+            "lastRttMs": 400,
+            "paced": 0,
+            "losses": 0,
+            "healthy": true,
+            "failures": 0
+          }
+        ]
+      },
+      "scrapeLines": 40,
+      "scrapeFamilies": [
+        "caliber_root_tokens",
+        "caliber_root_burst",
+        "caliber_root_rate_per_min",
+        "caliber_endpoint_window",
+        "caliber_endpoint_rtt_ms",
+        "caliber_endpoint_paced",
+        "caliber_endpoint_losses",
+        "caliber_endpoint_healthy",
+        "caliber_endpoint_failures"
+      ],
+      "scrapeFamilyCount": 9
+    },
+    {
+      "name": "last held",
+      "report": {
+        "root": {
+          "tokens": -1200,
+          "burst": 20000,
+          "ratePerMin": 60000
+        },
+        "endpoints": [
+          {
+            "scope": "https://fleet-ep-0.example/v1",
+            "window": 16,
+            "mode": "slow-start",
+            "lastRttMs": 400,
+            "paced": 0,
+            "losses": 3,
+            "healthy": false,
+            "failures": 3
+          },
+          {
+            "scope": "https://fleet-ep-1.example/v1",
+            "window": 2,
+            "mode": "competing",
+            "lastRttMs": 400,
+            "paced": 0,
+            "losses": 3,
+            "healthy": false,
+            "failures": 3
+          },
+          {
+            "scope": "https://fleet-ep-2.example/v1",
+            "window": 2,
+            "mode": "competing",
+            "lastRttMs": 400,
+            "paced": 0,
+            "losses": 3,
+            "healthy": true,
+            "failures": 3
+          }
+        ]
+      },
+      "scrapeLines": 40,
+      "scrapeFamilies": [
+        "caliber_root_tokens",
+        "caliber_root_burst",
+        "caliber_root_rate_per_min",
+        "caliber_endpoint_window",
+        "caliber_endpoint_rtt_ms",
+        "caliber_endpoint_paced",
+        "caliber_endpoint_losses",
+        "caliber_endpoint_healthy",
+        "caliber_endpoint_failures"
+      ],
+      "scrapeFamilyCount": 9
+    }
+  ],
+  "scrapes": {
+    "healthy": "# HELP caliber_root_tokens Fleet token bucket balance; negative is backpressure\n# TYPE caliber_root_tokens gauge\ncaliber_root_tokens -1200\n# HELP caliber_root_burst Fleet burst allowance in tokens\n# TYPE caliber_root_burst gauge\ncaliber_root_burst 20000\n# HELP caliber_root_rate_per_min Fleet sustainable rate in tokens per minute\n# TYPE caliber_root_rate_per_min gauge\ncaliber_root_rate_per_min 60000\n# HELP caliber_endpoint_window Congestion window per endpoint, 1..16\n# TYPE caliber_endpoint_window gauge\ncaliber_endpoint_window{scope=\"https://fleet-ep-0.example/v1\"} 16\ncaliber_endpoint_window{scope=\"https://fleet-ep-1.example/v1\"} 16\ncaliber_endpoint_window{scope=\"https://fleet-ep-2.example/v1\"} 16\n# HELP caliber_endpoint_rtt_ms Last measured round-trip per endpoint in milliseconds\n# TYPE caliber_endpoint_rtt_ms gauge\ncaliber_endpoint_rtt_ms{scope=\"https://fleet-ep-0.example/v1\"} 400\ncaliber_endpoint_rtt_ms{scope=\"https://fleet-ep-1.example/v1\"} 400\ncaliber_endpoint_rtt_ms{scope=\"https://fleet-ep-2.example/v1\"} 400\n# HELP caliber_endpoint_paced Sends delayed per endpoint since process start\n# TYPE caliber_endpoint_paced counter\ncaliber_endpoint_paced{scope=\"https://fleet-ep-0.example/v1\"} 0\ncaliber_endpoint_paced{scope=\"https://fleet-ep-1.example/v1\"} 0\ncaliber_endpoint_paced{scope=\"https://fleet-ep-2.example/v1\"} 0\n# HELP caliber_endpoint_losses Loss signals per endpoint since process start\n# TYPE caliber_endpoint_losses counter\ncaliber_endpoint_losses{scope=\"https://fleet-ep-0.example/v1\"} 0\ncaliber_endpoint_losses{scope=\"https://fleet-ep-1.example/v1\"} 0\ncaliber_endpoint_losses{scope=\"https://fleet-ep-2.example/v1\"} 0\n# HELP caliber_endpoint_healthy 1 when the pool still routes to the endpoint, 0 when demoted\n# TYPE caliber_endpoint_healthy gauge\ncaliber_endpoint_healthy{scope=\"https://fleet-ep-0.example/v1\"} 1\ncaliber_endpoint_healthy{scope=\"https://fleet-ep-1.example/v1\"} 1\ncaliber_endpoint_healthy{scope=\"https://fleet-ep-2.example/v1\"} 1\n# HELP caliber_endpoint_failures Consecutive failures per endpoint\n# TYPE caliber_endpoint_failures gauge\ncaliber_endpoint_failures{scope=\"https://fleet-ep-0.example/v1\"} 0\ncaliber_endpoint_failures{scope=\"https://fleet-ep-1.example/v1\"} 0\ncaliber_endpoint_failures{scope=\"https://fleet-ep-2.example/v1\"} 0\n# EOF\n",
+    "one demoted": "# HELP caliber_root_tokens Fleet token bucket balance; negative is backpressure\n# TYPE caliber_root_tokens gauge\ncaliber_root_tokens -1200\n# HELP caliber_root_burst Fleet burst allowance in tokens\n# TYPE caliber_root_burst gauge\ncaliber_root_burst 20000\n# HELP caliber_root_rate_per_min Fleet sustainable rate in tokens per minute\n# TYPE caliber_root_rate_per_min gauge\ncaliber_root_rate_per_min 60000\n# HELP caliber_endpoint_window Congestion window per endpoint, 1..16\n# TYPE caliber_endpoint_window gauge\ncaliber_endpoint_window{scope=\"https://fleet-ep-0.example/v1\"} 16\ncaliber_endpoint_window{scope=\"https://fleet-ep-1.example/v1\"} 16\ncaliber_endpoint_window{scope=\"https://fleet-ep-2.example/v1\"} 16\n# HELP caliber_endpoint_rtt_ms Last measured round-trip per endpoint in milliseconds\n# TYPE caliber_endpoint_rtt_ms gauge\ncaliber_endpoint_rtt_ms{scope=\"https://fleet-ep-0.example/v1\"} 400\ncaliber_endpoint_rtt_ms{scope=\"https://fleet-ep-1.example/v1\"} 400\ncaliber_endpoint_rtt_ms{scope=\"https://fleet-ep-2.example/v1\"} 400\n# HELP caliber_endpoint_paced Sends delayed per endpoint since process start\n# TYPE caliber_endpoint_paced counter\ncaliber_endpoint_paced{scope=\"https://fleet-ep-0.example/v1\"} 0\ncaliber_endpoint_paced{scope=\"https://fleet-ep-1.example/v1\"} 0\ncaliber_endpoint_paced{scope=\"https://fleet-ep-2.example/v1\"} 0\n# HELP caliber_endpoint_losses Loss signals per endpoint since process start\n# TYPE caliber_endpoint_losses counter\ncaliber_endpoint_losses{scope=\"https://fleet-ep-0.example/v1\"} 3\ncaliber_endpoint_losses{scope=\"https://fleet-ep-1.example/v1\"} 0\ncaliber_endpoint_losses{scope=\"https://fleet-ep-2.example/v1\"} 0\n# HELP caliber_endpoint_healthy 1 when the pool still routes to the endpoint, 0 when demoted\n# TYPE caliber_endpoint_healthy gauge\ncaliber_endpoint_healthy{scope=\"https://fleet-ep-0.example/v1\"} 0\ncaliber_endpoint_healthy{scope=\"https://fleet-ep-1.example/v1\"} 1\ncaliber_endpoint_healthy{scope=\"https://fleet-ep-2.example/v1\"} 1\n# HELP caliber_endpoint_failures Consecutive failures per endpoint\n# TYPE caliber_endpoint_failures gauge\ncaliber_endpoint_failures{scope=\"https://fleet-ep-0.example/v1\"} 3\ncaliber_endpoint_failures{scope=\"https://fleet-ep-1.example/v1\"} 0\ncaliber_endpoint_failures{scope=\"https://fleet-ep-2.example/v1\"} 0\n# EOF\n",
+    "last held": "# HELP caliber_root_tokens Fleet token bucket balance; negative is backpressure\n# TYPE caliber_root_tokens gauge\ncaliber_root_tokens -1200\n# HELP caliber_root_burst Fleet burst allowance in tokens\n# TYPE caliber_root_burst gauge\ncaliber_root_burst 20000\n# HELP caliber_root_rate_per_min Fleet sustainable rate in tokens per minute\n# TYPE caliber_root_rate_per_min gauge\ncaliber_root_rate_per_min 60000\n# HELP caliber_endpoint_window Congestion window per endpoint, 1..16\n# TYPE caliber_endpoint_window gauge\ncaliber_endpoint_window{scope=\"https://fleet-ep-0.example/v1\"} 16\ncaliber_endpoint_window{scope=\"https://fleet-ep-1.example/v1\"} 2\ncaliber_endpoint_window{scope=\"https://fleet-ep-2.example/v1\"} 2\n# HELP caliber_endpoint_rtt_ms Last measured round-trip per endpoint in milliseconds\n# TYPE caliber_endpoint_rtt_ms gauge\ncaliber_endpoint_rtt_ms{scope=\"https://fleet-ep-0.example/v1\"} 400\ncaliber_endpoint_rtt_ms{scope=\"https://fleet-ep-1.example/v1\"} 400\ncaliber_endpoint_rtt_ms{scope=\"https://fleet-ep-2.example/v1\"} 400\n# HELP caliber_endpoint_paced Sends delayed per endpoint since process start\n# TYPE caliber_endpoint_paced counter\ncaliber_endpoint_paced{scope=\"https://fleet-ep-0.example/v1\"} 0\ncaliber_endpoint_paced{scope=\"https://fleet-ep-1.example/v1\"} 0\ncaliber_endpoint_paced{scope=\"https://fleet-ep-2.example/v1\"} 0\n# HELP caliber_endpoint_losses Loss signals per endpoint since process start\n# TYPE caliber_endpoint_losses counter\ncaliber_endpoint_losses{scope=\"https://fleet-ep-0.example/v1\"} 3\ncaliber_endpoint_losses{scope=\"https://fleet-ep-1.example/v1\"} 3\ncaliber_endpoint_losses{scope=\"https://fleet-ep-2.example/v1\"} 3\n# HELP caliber_endpoint_healthy 1 when the pool still routes to the endpoint, 0 when demoted\n# TYPE caliber_endpoint_healthy gauge\ncaliber_endpoint_healthy{scope=\"https://fleet-ep-0.example/v1\"} 0\ncaliber_endpoint_healthy{scope=\"https://fleet-ep-1.example/v1\"} 0\ncaliber_endpoint_healthy{scope=\"https://fleet-ep-2.example/v1\"} 1\n# HELP caliber_endpoint_failures Consecutive failures per endpoint\n# TYPE caliber_endpoint_failures gauge\ncaliber_endpoint_failures{scope=\"https://fleet-ep-0.example/v1\"} 3\ncaliber_endpoint_failures{scope=\"https://fleet-ep-1.example/v1\"} 3\ncaliber_endpoint_failures{scope=\"https://fleet-ep-2.example/v1\"} 3\n# EOF\n"
+  },
+  "omission": {
+    "emptyReport": {
+      "root": {
+        "tokens": null,
+        "burst": null,
+        "ratePerMin": null
+      },
+      "endpoints": []
+    },
+    "emptyScrape": "# EOF\n",
+    "emptyLines": 1,
+    "rendersZero": false
+  }
+}

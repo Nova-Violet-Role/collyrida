@@ -4,7 +4,6 @@ import {
   DefaultHookManager,
   DefaultToolExecutor,
   DefaultToolRegistry,
-  RetryLLMAdapter,
   type AgentConfig,
   type Compactor,
   type ContextBuilder,
@@ -26,6 +25,7 @@ import {
   type ToolRegistry,
 } from "@awesome-agent/agent-core"
 import { GovernedLLMAdapter, type GovernedCaliber } from "./governed-llm-adapter"
+import { RETRYABLE_STATUSES, RetryLLMAdapter } from "../llm/retry-adapter"
 import type { Tin } from "../types"
 
 /**
@@ -34,8 +34,10 @@ import type { Tin } from "../types"
  * The loop is assembled user-side with a governed `llm`: the inner
  * adapter wrapped in `GovernedLLMAdapter`, with `RetryLLMAdapter`
  * OUTSIDE — every attempt paces and reports (RRD-5), the retry
- * predicate reads `.status` because the default message matcher never
- * fires on real adapter errors (RRD-5-AMENDED), and the retry set is the
+ * predicate reads `.status` and `.statusCode` because the default
+ * message matcher never fires on real adapter errors (RRD-5-AMENDED),
+ * either listed field retries (`isRetryableNew_iff` in
+ * `lean-cover/CaliberGovernedAdapter.lean`), and the retry set is the
  * union of the governor's loss set and the adapter's 500 (RRD-6).
  *
  * Every other loop service is caller-supplied with awesome defaults
@@ -84,13 +86,26 @@ export interface GovernedLoopOptions {
   readonly onEvent?: (event: LoopEvent) => void
 }
 
-/** Retryable statuses: the governor's loss set plus the adapter's 500. */
-const RETRYABLE = new Set([429, 500, 503, 504, 529])
+/** Retryable statuses: the shared set — the governor's loss set plus the adapter's 500. */
+const RETRYABLE = new Set(RETRYABLE_STATUSES)
 
 const isRetryable = (error: unknown): boolean => {
   if (typeof error !== "object" || error === null) return false
-  if (!("status" in error) || typeof error.status !== "number") return false
-  return RETRYABLE.has(error.status)
+  if (
+    "status" in error &&
+    typeof error.status === "number" &&
+    RETRYABLE.has(error.status)
+  ) {
+    return true
+  }
+  if (
+    "statusCode" in error &&
+    typeof error.statusCode === "number" &&
+    RETRYABLE.has(error.statusCode)
+  ) {
+    return true
+  }
+  return false
 }
 
 /**
@@ -141,7 +156,15 @@ export function createGovernedLoop(options: GovernedLoopOptions): RunnableLoop {
     onEvent,
   } = options
   const governed = new GovernedLLMAdapter(inner, { caliber, scope, flow, tin, estimateCost })
-  const retrying = new RetryLLMAdapter(new GovernedLoopLLMAdapter(governed), { maxRetries, isRetryable })
+  // Our retry adapter (proved in CaliberRetry.lean), not agent-core's: ours
+  // honors retryAfterMs, theirs ignores it. The cast is the same single
+  // boundary this file already uses above: retry returns the inner stream
+  // verbatim and creates no events, so the variant gap (our StreamEvent adds
+  // reasoning-delta/reasoning) is carried, never created, here.
+  const retrying = new RetryLLMAdapter(new GovernedLoopLLMAdapter(governed), {
+    maxRetries,
+    isRetryable,
+  }) as unknown as LLMAdapter
   return new AgenticLoop({
     llm: retrying,
     agent,

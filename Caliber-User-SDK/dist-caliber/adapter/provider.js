@@ -19,19 +19,19 @@ import { caliberFetch, governedModel, FlowQueue, TIN_HEADER, FLOW_HEADER } from 
  * to the provider, and the governor sits between it and the wire.
  */
 export function createCaliber(options) {
-    const { name, upstream, tin, flow, classify, onStream, collect, ...rest } = options;
+    const { name, upstream, tin, flow, classify, onStream, collect, envelope, ...rest } = options;
     if (!upstream) {
         throw new Error("createCaliber: an `upstream` factory (or module namespace) is required");
     }
     const factory = resolveFactory(upstream);
-    const service = caliberService();
+    const service = caliberService(envelope);
     const queue = new FlowQueue();
     // Compose under the caller's transport, never replace it. The loader installs
     // its own fetch before it calls a provider factory — that is where the chunk,
     // header and SSE timeouts live — so a governor built on `globalThis.fetch`
     // would silently remove every timeout the loader applied.
     const callerFetch = rest.fetch;
-    const governed = caliberFetch(typeof callerFetch === "function" ? callerFetch : globalThis.fetch, service, queue, onStream ? { onStream, collect } : undefined);
+    const governed = caliberFetch(typeof callerFetch === "function" ? callerFetch : globalThis.fetch, service, queue, onStream ? { onStream, collect, chargeTokens: false } : { chargeTokens: false });
     const defaults = { tin: (tin ?? "interactive"), flow: flow ?? name };
     // Stamp the tin and flow so the governor knows the traffic class without the
     // caller having to. A caller's own values win.
@@ -47,6 +47,12 @@ export function createCaliber(options) {
     const provider = factory({ name, ...rest, fetch: stamped });
     // Wrap each model factory so a provider that replaces its own fetch (the
     // ai-gateway family) is still governed. Getters stay live through the proxy.
+    //
+    // `chargeTokens: false` because this function attaches BOTH seams to every
+    // turn, and the turn's tokens belong to exactly one scope. The fetch seam
+    // keeps the endpoint's window, round-trip and CoDel; the model seam holds the
+    // spend, because the provider's bill arrives only with the model result.
+    // Charging at both put one turn in two scopes, and `Cluster` bounds their sum.
     const modelKeys = new Set(["languageModel", "embeddingModel", "imageModel", "chat", "responses", "completion"]);
     return new Proxy(provider, {
         get(target, prop, receiver) {
@@ -77,7 +83,30 @@ function resolveFactory(upstream) {
  * passes its own Layer — that is the only other way off.
  */
 let service;
-export function caliberService() {
+/**
+ * The governor service for this provider.
+ *
+ * A provider that declares an envelope gets its OWN service, because two
+ * providers with different envelopes must not share one governor — a shared
+ * service would silently apply the first provider's envelope to the second.
+ * Cached by envelope signature so repeated lookups cost nothing.
+ */
+const enveloped = new Map();
+export function caliberService(envelope) {
+    if (envelope) {
+        const key = JSON.stringify([
+            envelope.budgetTokensPerMin,
+            envelope.burstAllowanceTokens,
+            envelope.patienceMs,
+            envelope.weights,
+        ]);
+        const cached = enveloped.get(key);
+        if (cached)
+            return cached;
+        const built = Effect.runSync(Effect.provide(Caliber.Service, Caliber.layerWith({ ...Caliber.resolveCaliberConfig() }, envelope)));
+        enveloped.set(key, built);
+        return built;
+    }
     if (service)
         return service;
     // Live-read the knobs, then pass them as overrides. `layerWith` would otherwise
@@ -89,6 +118,7 @@ export function caliberService() {
 /** Reset the cached service. Tests only. */
 export function resetCaliberService() {
     service = undefined;
+    enveloped.clear();
 }
 // The seam itself, re-exported here so a consumer that reaches this module for
 // the factory also gets the fetch and model wrappers it needs — one import path

@@ -7,6 +7,8 @@
     "",
     "Counts measured 2026-11-29. Every number here came from a command run in",
     "that session; the checker is what keeps them true afterwards.",
+    "Provider eval claims added 2026-12-22 as [7.2] landed them; each new",
+    "measurement bumps the three provider-eval counts with its evidence.",
     "",
     "The ROADMAP.md lock is ROADMAP.lock.json. The two lock different claims:",
     "this one locks the working list, that one locks the plan."
@@ -44,25 +46,28 @@
     "LICENSE-AGPL-3.0": true,
     "LICENSE-EUPL-1.2": true,
     "LICENSING.md": true,
-    ".github/workflows/release.yml": false,
+    ".github/workflows/release.yml": true,
     "Caliber-User-SDK/package.json": true,
-    "Caliber-Provider-SDK/eval": false,
+    "Caliber-Provider-SDK/eval": true,
     "caliber-fork": false,
     "caliber-governor": false
   },
   "counts": {
-    "user-side engine modules": { "kind": "files-in-ext", "path": "Caliber-User-SDK/src/caliber", "extension": ".ts", "count": 13 },
-    "user-side adapter bindings": { "kind": "files-in-ext", "path": "Caliber-User-SDK/src/caliber/adapter", "extension": ".ts", "count": 6 },
-    "user-side suites": { "kind": "suites-in", "path": "Caliber-User-SDK/test", "count": 28 },
-    "user-side evaluation scripts": { "kind": "files-in-ext", "path": "Caliber-User-SDK/eval", "extension": ".mjs", "count": 17 },
-    "user-side measurement files": { "kind": "files-in-ext", "path": "Caliber-User-SDK/eval", "extension": ".json", "count": 6 },
+    "user-side engine modules": { "kind": "files-in-ext", "path": "Caliber-User-SDK/src/caliber", "extension": ".ts", "count": 14 },
+    "user-side adapter bindings": { "kind": "files-in-ext", "path": "Caliber-User-SDK/src/caliber/adapter", "extension": ".ts", "count": 10 },
+    "user-side suites": { "kind": "suites-in", "path": "Caliber-User-SDK/test", "count": 42 },
+    "user-side evaluation scripts": { "kind": "files-in-ext", "path": "Caliber-User-SDK/eval", "extension": ".mjs", "count": 19 },
+    "user-side measurement files": { "kind": "files-in-ext", "path": "Caliber-User-SDK/eval", "extension": ".json", "count": 8 },
     "user-side figures as png": { "kind": "files-in-ext", "path": "Caliber-User-SDK/eval/png", "extension": ".png", "count": 12 },
-    "user-side figures as svg": { "kind": "files-in-ext", "path": "Caliber-User-SDK/eval/svg", "extension": ".svg", "count": 12 },
-    "provider-side engine modules": { "kind": "files-in-ext", "path": "Caliber-Provider-SDK/src/caliber", "extension": ".ts", "count": 13 },
+    "user-side figures as svg": { "kind": "files-in-ext", "path": "Caliber-User-SDK/eval/svg", "extension": ".svg", "count": 13 },
+    "provider-side engine modules": { "kind": "files-in-ext", "path": "Caliber-Provider-SDK/src/caliber", "extension": ".ts", "count": 14 },
     "provider-side adapter bindings": { "kind": "files-in-ext", "path": "Caliber-Provider-SDK/adapter", "extension": ".ts", "count": 6 },
     "provider-side suites": { "kind": "suites-in", "path": "Caliber-Provider-SDK/test", "count": 14 },
-    "provider-side demos": { "kind": "files-in-ext", "path": "Caliber-Provider-SDK/demo", "extension": ".mjs", "count": 4 },
-    "provider-side proof files": { "kind": "files-in-ext", "path": "Caliber-Provider-SDK/proofs", "extension": ".lean", "count": 21 }
+    "provider-side demos": { "kind": "files-in-ext", "path": "Caliber-Provider-SDK/demo", "extension": ".mjs", "count": 11 },
+    "provider-side proof files": { "kind": "files-in-ext", "path": "Caliber-Provider-SDK/proofs", "extension": ".lean", "count": 45 },
+    "provider-side evaluation scripts": { "kind": "files-in-ext", "path": "Caliber-Provider-SDK/eval", "extension": ".mjs", "count": 9 },
+    "provider-side measurement files": { "kind": "files-in-ext", "path": "Caliber-Provider-SDK/eval", "extension": ".json", "count": 7 },
+    "provider-side figures as svg": { "kind": "files-in-ext", "path": "Caliber-Provider-SDK/eval/svg", "extension": ".svg", "count": 7 }
   },
   "checks": [
     {
@@ -130,6 +135,30 @@
       "command": ["bun", "test", "test/caliber*.test.ts"],
       "cwd": "../opencode-dev/packages/llm",
       "expect": "0 fail"
+    },
+    {
+      "label": "the user driver's collyrida build typechecks",
+      "command": ["bun", "run", "build:collyrida"],
+      "cwd": "Caliber-User-SDK",
+      "expect": "tsgo"
+    },
+    {
+      "label": "the user driver's caliber build typechecks",
+      "command": ["bun", "run", "build:caliber"],
+      "cwd": "Caliber-User-SDK",
+      "expect": "tsgo"
+    },
+    {
+      "label": "the provider driver's build typechecks",
+      "command": ["bunx", "tsgo", "-p", "tsconfig.build.json"],
+      "cwd": "Caliber-Provider-SDK",
+      "expect": ""
+    },
+    {
+      "label": "the provider figures verify clean against their measurement JSON",
+      "command": ["bun", "eval/caliber-prov-verify.mjs"],
+      "cwd": "Caliber-Provider-SDK",
+      "expect": "PROV-SVG-VERIFY OK"
     }
   ]
 }

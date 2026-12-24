@@ -1,0 +1,114 @@
+# Lane 9 runner: two zips from one tree by profile, two separate Releases.
+#
+# Dispatch with a tag (e.g. v1.0.0); the workflow packs both drivers from
+# the versioned tree, re-proves each unpacked tree (install, build,
+# suites, dummy/probes), then cuts TWO GitHub Releases, one per driver:
+# caliber-user-sdk-<tag> and caliber-provider-sdk-<tag>. Never one
+# release with two files.
+#
+# Enablement is gated by TODO [9.4]: this file existing does not publish
+# anything. Only a dispatched run touches the remote.
+
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag, e.g. v1.0.0"
+        required: true
+      driver:
+        description: "Which driver to release"
+        required: true
+        default: "both"
+        type: choice
+        options: ["both", "user", "provider"]
+
+permissions:
+  contents: write
+
+jobs:
+  pack-user:
+    if: inputs.driver == 'both' || inputs.driver == 'user'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - name: Pack the user driver
+        run: node scripts/pack-profile.mjs profiles/caliber-user-sdk.profile.json artifacts/caliber-user-sdk.zip
+      - name: Unpack to scratch and prove it
+        run: |
+          rm -rf scratch && mkdir scratch
+          tar -xf artifacts/caliber-user-sdk.zip -C scratch
+          cd scratch/Caliber-User-SDK
+          bun install
+          bun run build:collyrida
+          bun test | tee proof.txt
+          grep -q "0 fail" proof.txt
+          bun demo/live-collyrida.mjs | tee -a proof.txt
+          grep -q "DUMMY-TOY-OK faculties=8" proof.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: caliber-user-sdk
+          path: |
+            artifacts/caliber-user-sdk.zip
+            artifacts/caliber-user-sdk.json
+
+  pack-provider:
+    if: inputs.driver == 'both' || inputs.driver == 'provider'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - name: Pack the provider driver
+        run: node scripts/pack-profile.mjs profiles/caliber-provider-sdk.profile.json artifacts/caliber-provider-sdk.zip
+      - name: Unpack to scratch and prove it
+        run: |
+          rm -rf scratch && mkdir scratch
+          tar -xf artifacts/caliber-provider-sdk.zip -C scratch
+          cd scratch/Caliber-Provider-SDK
+          bun install
+          bunx tsgo -p tsconfig.build.json
+          bun test | tee proof.txt
+          grep -q "0 fail" proof.txt
+          bun demo/pow-governor.mjs | grep -q "POW-GOVERNOR-OK"
+          bun demo/caliber-exports-probe.mjs | grep -q "EXPORTS-OK"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: caliber-provider-sdk
+          path: |
+            artifacts/caliber-provider-sdk.zip
+            artifacts/caliber-provider-sdk.json
+
+  release:
+    runs-on: ubuntu-latest
+    needs: [pack-user, pack-provider]
+    if: always() && (needs.pack-user.result == 'success' || needs.pack-provider.result == 'success')
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+      - name: Cut the user release
+        if: needs.pack-user.result == 'success'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd dist/caliber-user-sdk
+          FILES=$(node -e "console.log(require('./artifacts/caliber-user-sdk.json').files + ' files, ' + require('./artifacts/caliber-user-sdk.json').bytes + ' bytes')")
+          SHA=$(node -e "console.log(require('./artifacts/caliber-user-sdk.json').sha256)")
+          gh release create "caliber-user-sdk-${{ inputs.tag }}" \
+            artifacts/caliber-user-sdk.zip artifacts/caliber-user-sdk.json \
+            --title "caliber-user-sdk ${{ inputs.tag }}" \
+            --notes "The user driver of Collyrida: paced fetch, envelopes, streamed settlement. ${FILES}. sha256 ${SHA}. Unpacked proof: suites green, DUMMY-TOY-OK faculties=8. Install: see INSTALL.md in the zip; AI setup: see AI-INSTALL.md. Licence: AGPL-3.0 OR EUPL-1.2."
+      - name: Cut the provider release
+        if: needs.pack-provider.result == 'success'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          cd dist/caliber-provider-sdk
+          FILES=$(node -e "console.log(require('./artifacts/caliber-provider-sdk.json').files + ' files, ' + require('./artifacts/caliber-provider-sdk.json').bytes + ' bytes')")
+          SHA=$(node -e "console.log(require('./artifacts/caliber-provider-sdk.json').sha256)")
+          gh release create "caliber-provider-sdk-${{ inputs.tag }}" \
+            artifacts/caliber-provider-sdk.zip artifacts/caliber-provider-sdk.json \
+            --title "caliber-provider-sdk ${{ inputs.tag }}" \
+            --notes "The provider driver of Collyrida: the same turn accounted from the other side, with proofs. ${FILES}. sha256 ${SHA}. Unpacked proof: suites green, POW-GOVERNOR-OK, EXPORTS-OK. Licence: AGPL-3.0 OR EUPL-1.2."

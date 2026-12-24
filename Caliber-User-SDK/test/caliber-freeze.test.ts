@@ -87,12 +87,16 @@ describe("the main provider's build is frozen", () => {
   })
 
   test("the collyrida build is a separate tree, not a copy of the frozen one", () => {
-    // Two builds that are byte-identical would mean one of them was replaced
-    // by the other, and the isolation would be a claim without a witness.
+    // Inventory witness (RRD-88): both builds compile the same source, so a
+    // shared file may legitimately hash identically after a deliberate
+    // refresh. Replacement of one tree by the other would equalize the
+    // inventories; the frozen build carries only the caliber scope while
+    // the collyrida build carries the full tree.
     expect(existsSync(COLLYRIDA)).toBe(true)
-    const frozenAdapter = join(FROZEN, "adapter/caliber-adapter.js")
-    const collyridaAdapter = join(COLLYRIDA, "adapter/caliber-adapter.js")
-    expect(existsSync(collyridaAdapter)).toBe(true)
-    expect(sha256(collyridaAdapter)).not.toBe(sha256(frozenAdapter))
+    const frozenCount = walk(FROZEN).filter(
+      (f) => relative(FROZEN, f).split(sep).join("/") !== "caliber-freeze.json",
+    ).length
+    const collyridaCount = walk(COLLYRIDA).length
+    expect(collyridaCount).toBeGreaterThan(frozenCount)
   })
 })

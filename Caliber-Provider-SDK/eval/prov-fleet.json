@@ -1,0 +1,118 @@
+{
+  "generatedAt": "2026-12-22T16:52:51.367Z",
+  "provider": "MODEL: shared queue, 429 past the overload ceiling; virtual clock",
+  "config": {
+    "sustainableTokensPerMin": 60000,
+    "burstAllowanceTokens": 20000,
+    "overloadAt": 90000,
+    "baseRttMs": 400,
+    "costTokens": 1200,
+    "sendsPerEndpoint": 40
+  },
+  "arms": {
+    "separate": [
+      {
+        "n": 1,
+        "sends": 40,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 28003,
+        "meanRttMs": 400,
+        "meanDelayMs": 699.7,
+        "pacedSends": 24,
+        "offeredTokensPerMin": 102846,
+        "admittedTokensPerMin": 102846
+      },
+      {
+        "n": 2,
+        "sends": 80,
+        "losses": 5,
+        "lossPct": 6.3,
+        "elapsedMs": 39355,
+        "meanRttMs": 504,
+        "meanDelayMs": 491.5,
+        "pacedSends": 48,
+        "offeredTokensPerMin": 146360,
+        "admittedTokensPerMin": 137213
+      },
+      {
+        "n": 4,
+        "sends": 160,
+        "losses": 17,
+        "lossPct": 10.6,
+        "elapsedMs": 146031,
+        "meanRttMs": 460,
+        "meanDelayMs": 912,
+        "pacedSends": 53,
+        "offeredTokensPerMin": 78887,
+        "admittedTokensPerMin": 70506
+      },
+      {
+        "n": 8,
+        "sends": 320,
+        "losses": 95,
+        "lossPct": 29.7,
+        "elapsedMs": 207714,
+        "meanRttMs": 527,
+        "meanDelayMs": 648.5,
+        "pacedSends": 114,
+        "offeredTokensPerMin": 110922,
+        "admittedTokensPerMin": 77992
+      }
+    ],
+    "rooted": [
+      {
+        "n": 1,
+        "sends": 40,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 28003,
+        "meanRttMs": 400,
+        "meanDelayMs": 699.7,
+        "pacedSends": 24,
+        "offeredTokensPerMin": 102846,
+        "admittedTokensPerMin": 102846,
+        "endRootTokens": -1197
+      },
+      {
+        "n": 2,
+        "sends": 80,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 76000,
+        "meanRttMs": 445,
+        "meanDelayMs": 949.8,
+        "pacedSends": 64,
+        "offeredTokensPerMin": 75789,
+        "admittedTokensPerMin": 75789,
+        "endRootTokens": -1200
+      },
+      {
+        "n": 4,
+        "sends": 160,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 172000,
+        "meanRttMs": 435,
+        "meanDelayMs": 1074.9,
+        "pacedSends": 144,
+        "offeredTokensPerMin": 66977,
+        "admittedTokensPerMin": 66977,
+        "endRootTokens": -1200
+      },
+      {
+        "n": 8,
+        "sends": 320,
+        "losses": 0,
+        "lossPct": 0,
+        "elapsedMs": 364000,
+        "meanRttMs": 429,
+        "meanDelayMs": 1137.5,
+        "pacedSends": 304,
+        "offeredTokensPerMin": 63297,
+        "admittedTokensPerMin": 63297,
+        "endRootTokens": -1200
+      }
+    ]
+  }
+}

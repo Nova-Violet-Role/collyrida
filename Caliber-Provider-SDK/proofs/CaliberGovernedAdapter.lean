@@ -7,20 +7,22 @@ Lean cover for the governed LLM seam's retry accounting
 proofs stop.
 
 `Governor.pace` charges each attempt's estimate immediately and accumulates
-it in `pendingTokens`; nothing clears the pending charge when an attempt
-throws. `Governor.settle` then charges `max 0 (bill - pending)` exactly
-once — a second settle finds nothing pending and charges nothing.
+it in `pendingTokens`. When an attempt throws, `Governor.forgive` reverses
+that attempt's pace charge (clamped at zero); `Governor.settle` then charges
+`max 0 (bill - pending)` exactly once — a second settle finds nothing
+pending and charges nothing.
 
 So a turn that succeeds on its first attempt charges exactly the bill
-(`turn_charge_is_billed`, proved over the governor). A turn that retries
-charges the worse of the accumulated estimates and the bill: the failed
-sends spent wire bytes, and forgiving their estimates would invent a refund
-the provider never gave.
+(`turn_charge_is_billed`, proved over the governor). An unforgiven retry
+charges the worse of the accumulated estimates and the bill
+(`turnCharge_eq_max`); a forgiven one ends exactly at the bill
+(`forgive_turn`). Forgive releases the charge, not the bucket deficit:
+failed sends used the link, so future pacing stays conservative while the
+token accounting is restored.
 
-`retry_excess_witness` is the number that matters: two prompt-sized
-estimates of 400 against a 604 bill charge 800, not 604. Typical whenever
-the prompt exceeds the completion — not an edge case, which is why the
-finished gate "one turn = one bill" does not extend to retried turns.
+`retry_excess_witness` is the number that shows why forgive exists: two
+prompt-sized estimates of 400 against a 604 bill charge 800 unforgiven.
+Typical whenever the prompt exceeds the completion — not an edge case.
 -/
 
 namespace CaliberGovernedAdapter
@@ -98,5 +100,44 @@ public theorem forgive_turn (estimate bill : Nat) (h : estimate ≤ bill) :
     settleStep estimate estimate bill = bill := by
   unfold settleStep
   omega
+
+-- Statuses model as Int: a negative status misses the set in both languages.
+-- Non-integer numbers are outside the model (status fields are integers by construction).
+public def retryableStatuses : List Int := [429, 500, 503, 504, 529]
+
+public def statusRetries (status : Option Int) : Bool :=
+  match status with
+  | some s => retryableStatuses.contains s
+  | none => false
+
+public def isRetryableNew (status statusCode : Option Int) : Bool :=
+  statusRetries status || statusRetries statusCode
+
+public theorem statusRetries_iff (s : Int) :
+    statusRetries (some s) = true ↔ s = 429 ∨ s = 500 ∨ s = 503 ∨ s = 504 ∨ s = 529 := by
+  simp [statusRetries, retryableStatuses]
+
+public theorem isRetryableNew_iff (status statusCode : Option Int) :
+    isRetryableNew status statusCode = true ↔
+      (statusRetries status = true ∨ statusRetries statusCode = true) := by
+  simp only [isRetryableNew]
+  generalize statusRetries status = a
+  generalize statusRetries statusCode = b
+  cases a <;> cases b <;> decide
+
+public theorem isRetryableNew_misses_code_only (status statusCode : Option Int) :
+    (isRetryableNew status statusCode = true ∧ statusRetries status = false) ↔
+      (statusRetries statusCode = true ∧ statusRetries status = false) := by
+  simp only [isRetryableNew]
+  generalize statusRetries status = a
+  generalize statusRetries statusCode = b
+  cases a <;> cases b <;> decide
+
+public theorem no_retry_400 :
+    statusRetries (some 400) = false ∧ isRetryableNew (some 400) (some 400) = false := by
+  decide
+
+public theorem retries_503_code : isRetryableNew none (some 503) = true := by
+  decide
 
 end CaliberGovernedAdapter

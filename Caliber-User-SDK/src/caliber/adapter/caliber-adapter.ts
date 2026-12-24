@@ -23,6 +23,8 @@
  */
 import { Caliber } from "../service"
 import type { LossSignal, Tin } from "../types"
+import { parseRetryAfterMs } from "../errors"
+import { RETRYABLE_STATUSES as RETRY_SET, retryDelayMs } from "../llm/retry-adapter"
 import { Effect } from "effect"
 
 /** Statuses the governor treats as a loss signal. */
@@ -360,8 +362,26 @@ export function caliberFetch(
   fetchImpl: typeof fetch,
   caliber: Caliber.Interface,
   queue: FlowQueue = new FlowQueue(),
-  options?: { onStream?: (sample: StreamSample) => void; collect?: boolean; chargeTokens?: boolean },
+  options?: {
+    onStream?: (sample: StreamSample) => void
+    collect?: boolean
+    chargeTokens?: boolean
+    maxRetries?: number
+    baseDelayMs?: number
+    maxDelayMs?: number
+  },
 ): typeof fetch {
+  // Send-level retry, on by default: a 429/500/503/504/529 is re-paced and
+  // re-sent up to maxRetries times before the failure surfaces. The set and
+  // the backoff are the proved ones (CaliberRetry via llm/retry-adapter).
+  // Layering, stated so the next reader does not "fix" it: the LOOP retries
+  // turns, the SEAM retries sends — worst case 3 turn attempts × 3 sends,
+  // every send paced and backed off, never a hammer. A bare-factory consumer
+  // (no loop) gets transport retry from this layer alone.
+  const maxRetries = options?.maxRetries ?? 2
+  const baseDelayMs = options?.baseDelayMs ?? 1000
+  const maxDelayMs = options?.maxDelayMs ?? 30000
+  const sleep = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms))
   return (async (input, init) => {
     const scope = scopeOf(input)
     const headers = new Headers(init?.headers)
@@ -372,20 +392,35 @@ export function caliberFetch(
     const estimate = typeof init?.body === "string" ? Math.ceil(init.body.length / 4) : 0
     const cost = options?.chargeTokens === false ? 0 : estimate
     const requestedAt = Date.now()
-    const pace = await Effect.runPromise(caliber.paceDelayMs(scope, tin, cost, flow))
-    // The delay is claimed, not merely slept: the queue makes it a departure
-    // slot, so concurrent callers space out instead of leaving together.
-    return queue.enqueue(`${scope}\u0000${flow}`, pace, async () => {
-      const start = Date.now()
-      const response = await fetchImpl(input, { ...init, headers })
-      const rtt = Date.now() - start
-      await Effect.runPromise(caliber.observe(scope, rtt))
-      const kind = lossKind(response.status)
-      if (kind !== null) await Effect.runPromise(caliber.onLoss(scope, kind))
-      return options?.onStream
-        ? observeStream(response, options.onStream, { startedAt: requestedAt, collect: options.collect })
-        : response
-    })
+    for (let attempt = 0; ; attempt++) {
+      // Every attempt re-paces, mirroring the loop: the governor sees
+      // continued demand rather than one stale estimate.
+      const pace = await Effect.runPromise(caliber.paceDelayMs(scope, tin, cost, flow))
+      // The delay is claimed, not merely slept: the queue makes it a departure
+      // slot, so concurrent callers space out instead of leaving together.
+      const response = await queue.enqueue(`${scope}\u0000${flow}`, pace, async () => {
+        const start = Date.now()
+        const res = await fetchImpl(input, { ...init, headers })
+        const rtt = Date.now() - start
+        await Effect.runPromise(caliber.observe(scope, rtt))
+        const kind = lossKind(res.status)
+        if (kind !== null) await Effect.runPromise(caliber.onLoss(scope, kind))
+        return res
+      })
+      if (!RETRY_SET.includes(response.status) || attempt >= maxRetries) {
+        return options?.onStream
+          ? observeStream(response, options.onStream, { startedAt: requestedAt, collect: options.collect })
+          : response
+      }
+      // Retryable and attempts left: drain the failure so the socket closes,
+      // forgive the paced estimate (the send bought nothing), honor
+      // Retry-After above the proved backoff, and go again.
+      await response.arrayBuffer().catch(() => undefined)
+      await Effect.runPromise(caliber.forgive(scope, flow, cost))
+      const hinted = parseRetryAfterMs(response.headers.get("retry-after"))
+      const calculated = retryDelayMs(baseDelayMs, attempt, maxDelayMs)
+      await sleep(hinted !== undefined ? Math.max(calculated, hinted) : calculated)
+    }
   }) as typeof fetch
 }
 

@@ -1,4 +1,4 @@
-# Collyrida — the build prompt
+# Collyrida. The build prompt
 
 Paste this whole file as the first message to the agent that builds collyrida.
 It assumes no memory of any earlier session. Read it once, completely, before
@@ -10,11 +10,11 @@ you touch anything.
 
 **Collyrida** is one AI-SDK with two drivers, shipped from one source tree.
 
-- **The Adapter driver** — what a *user* holds, from inside their CLI. It gives
+- **The Adapter driver**: what a *user* holds, from inside their CLI. It gives
   them complete control over how their own token flow is steered: how wide the
   window opens, when the bytes leave, how their bill behaves. This is the
   counterside.
-- **The Provider driver** — the *same SDK*, driven from the provider's end. It
+- **The Provider driver**: the *same SDK*, driven from the provider's end. It
   sets the window the user is allowed to steer inside: the bounds, the maximum,
   the minimum, and when the user may not move at all.
 
@@ -26,11 +26,11 @@ with no window is at the mercy of a user who can reshape the model. Each half
 exists because the other is strong. That mutual necessity is the thing being
 shipped.
 
-### The two SDKs — and exactly how they differ
+### The two SDKs: and exactly how they differ
 
 This distinction has drifted before, so it is stated here in code terms.
 
-**The engine is shared. Both SDKs contain all of it — every algorithm.**
+**The engine is shared. Both SDKs contain all of it. Every algorithm.**
 
 **The complete inventory, measured from the source. Both sides carry all of it:**
 
@@ -38,7 +38,7 @@ This distinction has drifted before, so it is stated here in code terms.
 | --- | --- | --- |
 | **YeAH** | `yeah.ts:52-208` | the main congestion law; four modes: slow-start, yeah, competing, recovery |
 | **Slow start** | `yeah.ts:96-121` | doubles on a free sample, halves on first competition |
-| **Vegas** | `yeah.ts:178-184` | on loss, clamp the window to the measured backlog between `cwnd/2` and `cwnd` — react to the queue, not the drop |
+| **Vegas** | `yeah.ts:178-184` | on loss, clamp the window to the measured backlog between `cwnd/2` and `cwnd`. React to the queue, not the drop |
 | **Reno** | `yeah.ts:178` | `renoCount > RHO(16)` → full halve; AIMD, gated by a counter literally named `renoCount` |
 | **STCP** (Scalable TCP) | `yeah.ts:125-133` | additive increase +1 every `min(cwnd, 8)` samples on the fast path |
 | **Leaky-bucket RTT floor** | `yeah.ts:88` | true-min floor drifting ×1.02 to re-learn |
@@ -48,7 +48,7 @@ This distinction has drifted before, so it is stated here in code terms.
 | **CAKE fair share** | `cake.ts:19-31` | splits rate and burst by tin weight 100/50/12 |
 | **SFQ stride scheduler** | `cake.ts:39-61` | pass values and virtual time; smallest pass served next |
 | **CoDel** | `codel.ts:9-49` | minimum-sojourn pacing with the ingest guard |
-| **Welford — ABSENT** | nowhere | running mean **and variance** in O(1); the code has neither |
+| **Welford. ABSENT** | nowhere | running mean **and variance** in O(1); the code has neither |
 | **Token bucket + debt floor** | `governor.ts:144-163` | the backpressure, floored at what the cap can repay |
 | **FlowQueue** | `adapter/caliber-adapter.ts` | claims a departure slot before sleeping, so pacing becomes spacing |
 | **Cluster root bucket** | `cluster.ts` | one ceiling over many endpoints |
@@ -56,22 +56,22 @@ This distinction has drifted before, so it is stated here in code terms.
 | **EndpointPool** | `pool.ts` | failover routing with the demote guard |
 | **Report + metrics** | `report.ts`, `metrics.ts` | the view and the scrape |
 
-**`governor.ts:1-3` imports all three laws into one class** — `CoDel`, `fairShare`
+**`governor.ts:1-3` imports all three laws into one class**: `CoDel`, `fairShare`
 and `YeahLaw`. That class is the engine. Both SDKs use it.
 
 ### The one algorithm that is missing: Welford
 
 The shaper family is **cake, codel, Welford**. Two of the three are in the code.
-Welford is not — zero hits across 247 files in the llm package, 177 in the repo,
+Welford is not. Zero hits across 247 files in the llm package, 177 in the repo,
 and every Lean cover.
 
 What the engine tracks today: `codel.ts:10` keeps a `samples: number[]` capped at
 32 and recomputes `Math.min(...this.samples)` on every observe; `yeah.ts:89`
-smooths the RTT base with EWMA at α = 0.125. **Mean and minimum — never
+smooths the RTT base with EWMA at α = 0.125. **Mean and minimum. Never
 variance.**
 
 **Consequence:** `targetLatencyMs` is the only number in the whole engine still
-typed by hand — a fixed 2000 ms for every provider — when it should come from the
+typed by hand, a fixed 2000 ms for every provider, when it should come from the
 measured spread. A noisy link and a clean one do not deserve the same target.
 Welford is the instrument that derives it, and it also replaces the sample array
 with O(1) running statistics.
@@ -82,12 +82,12 @@ That is Lane 5 in the roadmap, and it is a normal Lean4-agile cycle.
 side" and no "shaping side". A user's adapter runs YeAH *and* CAKE *and* CoDel.
 A provider's SDK runs the same YeAH, the same CAKE, the same CoDel.
 
-**Two things implemented and unused — examine before inventing anything:**
+**Two things implemented and unused. Examine before inventing anything:**
 
-- **`StrideScheduler`** (`cake.ts:39-61`) — the SFQ stride scheduler. The
+- **`StrideScheduler`** (`cake.ts:39-61`). The SFQ stride scheduler. The
   governor imports only `fairShare` from that file, so the scheduler is never
   called.
-- **`TIN_MAX_DEPTH`** (`types.ts:36-40`, 4/8/16) — declared and read by nothing.
+- **`TIN_MAX_DEPTH`** (`types.ts:36-40`, 4/8/16). Declared and read by nothing.
 
 Both are live candidates for user-side control.
 
@@ -97,10 +97,10 @@ turn.**
 | | the user SDK (Adapter) | the provider SDK |
 | --- | --- | --- |
 | where it runs | the user's process, inside their CLI | the provider's process, on their server |
-| what it attaches to | an AI SDK provider factory, through `adapter/` — `caliberFetch`, `withCaliber`, `governedModel` | the provider's own request path, through `Governor` and `Cluster` called directly |
-| its entry points | `createCaliberProvider`, `createCaliberCompatibleProvider` — the loader finds an export starting with `create` and calls it synchronously | `Cluster`, `Governor`, `EndpointPool`, `snapshot`, `renderPrometheus` |
+| what it attaches to | an AI SDK provider factory, through `adapter/`: `caliberFetch`, `withCaliber`, `governedModel` | the provider's own request path, through `Governor` and `Cluster` called directly |
+| its entry points | `createCaliberProvider`, `createCaliberCompatibleProvider`. The loader finds an export starting with `create` and calls it synchronously | `Cluster`, `Governor`, `EndpointPool`, `snapshot`, `renderPrometheus` |
 | its knobs | `tin` (traffic class: interactive / bulk / probe) and `flow` (identity) | the six config values: `sustainableTokensPerMin`, `burstAllowanceTokens`, `targetLatencyMs`, `codelIntervalSamples`, `toolSizing`, `interactiveNeverPaced` |
-| what it runs | **every algorithm** — YeAH, Reno, Vegas, STCP, slow-start, CAKE, CoDel | **the same every algorithm** |
+| what it runs | **every algorithm**: YeAH, Reno, Vegas, STCP, slow-start, CAKE, CoDel | **the same every algorithm** |
 | what it decides | where inside the window to move | where the window's edges are |
 | what it ships | the engine plus the adapter seam | the engine as the product, with the adapter bindings included so a provider can also offer a drop-in client |
 
@@ -109,7 +109,7 @@ user's own outgoing requests. The provider SDK is a *server* library that bounds
 everything arriving through the provider.
 
 **Neither of them is "the governor."** `Governor` is a class inside the shared
-engine — the composition of the window law, the pacing signal and the per-flow
+engine. The composition of the window law, the pacing signal and the per-flow
 bucket. Both SDKs use it. Calling either side "the governor" re-imports the old
 mechanism axis and is the exact confusion this section exists to prevent. The
 same holds for `Cluster`: it is a fleet feature a provider usually wants, not a
@@ -124,14 +124,14 @@ definition of what makes the provider side the provider side.
 ### The two axes, stated so you cannot confuse them
 
 **Neutrality runs between provider and user.** We ship both drivers and take no
-side between them. This is not a moral position — it is the revenue model. Take
+side between them. This is not a moral position. It is the revenue model. Take
 a side and half the market has no reason to buy.
 
 **Opposition runs against a third party.** Code-mode is a tool-use pattern where
 the model writes code as a compact executable plan: intermediate data stays in
 one sandbox, only the final value returns, and tool definitions are discovered
 on demand instead of loaded as a whole catalog per request. State it accurately
-— it is a real context economy and it *reduces* how much context exists.
+, it is a real context economy and it *reduces* how much context exists.
 
 What code-mode does not do is give the user the wheel. Its sandbox is the
 provider's execution environment, so its savings land on whoever controls that
@@ -139,7 +139,7 @@ environment. Collyrida governs the *delivery* of whatever workload arrives,
 including one shaped by code-mode. Different layers, same budget line.
 
 **Unmeasured, and to be treated as a question:** code-mode may *sharpen* the
-traffic peak — long quiet, a dense burst, a trickle — and a sharp peak is what
+traffic peak, long quiet, a dense burst, a trickle, and a sharp peak is what
 overflows a queue. If true, code-mode makes shaping more necessary, not less.
 
 ### The product, in one sentence
@@ -149,23 +149,23 @@ agent, and does not manage their own context or watch a meter. The provider runs
 a fleet end to end without over-provisioning against unpredictable latency.
 Nobody does the pipe's job in their head.
 
-### Why this actually saves money — the argument the README must make
+### Why this actually saves money: the argument the README must make
 
 Two mechanism families, and they are not the same job. **Both sides carry
 both.**
 
-**Shaping** — `cake` and `codel` — controls the tokens in and out: how the
+**Shaping**: `cake` and `codel`. Controls the tokens in and out: how the
 available rate is divided between concurrent traffic classes, and how long a
 request waits before its bytes leave.
 
-**Congestion control** — `yeah`, with Reno and Vegas living inside it — is run
+**Congestion control**: `yeah`, with Reno and Vegas living inside it. Is run
 **in reverse**. Ordinary congestion control reacts to loss: the packet dropped,
 so slow down. This one is computed on the client side, against the provider,
 *before* the provider's queue can form. It watches the round-trip time, keeps a
 floor under it, and opens or closes the window so the queue never reaches the
 point where the provider refuses.
 
-**That is where the money is.** Not in the tokens that work — in the tokens that
+**That is where the money is.** Not in the tokens that work. In the tokens that
 fail. A 429 is a failed user turn, a retry, and the whole context sent again.
 The governor's own benchmark states the size of it: ungoverned, 399 of 400
 requests lost; governed, 15. Every one of those 384 losses would have been a
@@ -173,7 +173,7 @@ full context re-sent.
 
 So the case is: **you are not paying for speed. You are not paying to be
 refused.** And the reason it lands on the user's side is that the user's
-controller is the one holding the window — it sees the latency signal before the
+controller is the one holding the window. It sees the latency signal before the
 provider's queue turns into a refusal.
 
 **And because both sides hold both families, the argument runs both ways.** The
@@ -181,7 +181,7 @@ user's adapter shapes and congests its own outgoing flow. The provider's SDK
 shapes and congests everything arriving through its server. Same tools, two ends
 of one pipe. That is what makes an agreement possible instead of an imposition.
 
-### The user controls the distribution — speed is only one axis of it
+### The user controls the distribution: speed is only one axis of it
 
 This is the argument the README must lead with, because it is the thing no other
 SDK does.
@@ -192,16 +192,16 @@ carries it, how much burst is spent now rather than later, and whether a send
 happens at all.
 
 **Everything the provider can decide about arrivals, the user can decide about
-departures** — over the same tokens, from the other end of the same pipe. That
+departures**. Over the same tokens, from the other end of the same pipe. That
 symmetry is the product. It belongs on the surface, stated plainly, not hidden
 behind a speed setting.
 
 Distribution is also where the money is, because the money is not in the tokens
-that work — it is in the tokens that fail:
+that work. It is in the tokens that fail:
 
 - A paced request never builds the provider's queue, so it is never refused, so
   there is nothing to retry.
-- **A retry re-sends the whole context** — the largest single cost in a long
+- **A retry re-sends the whole context**: the largest single cost in a long
   session.
 - A steady stream keeps the prompt cache warm, so the re-sent prefix bills at the
   cached rate rather than the full one.
@@ -210,15 +210,15 @@ that work — it is in the tokens that fail:
 
 **The user shepherds latency, token flow and consistency. The bill follows the
 shepherding.** A user can decide to make the model slower on purpose and end a
-long session paying a fraction of what an unpaced one would have cost — but slow
+long session paying a fraction of what an unpaced one would have cost. But slow
 is one axis. The others are flow, class, endpoint, burst and deferral, and they
 are the rest of the surface.
 
-**Measured, and only this far:** the same prompt across six arms —
+**Measured, and only this far:** the same prompt across six arms:
 `eval/README.md:75-83`. Caliber at 240 000 tokens/min cost **$0.0001148** per
 turn against **$0.0001364** unpaced: 16% cheaper, 560 output tokens against 668.
-That is one turn. The compounding across a session — fewer refusals, a warmer
-cache, shorter chains — is what the user is actually buying, and it has **not**
+That is one turn. The compounding across a session. Fewer refusals, a warmer
+cache, shorter chains. Is what the user is actually buying, and it has **not**
 been measured end to end. That measurement is a lane, not a claim. Do not write
 a session-level multiplier into the README until a session-level run produces it.
 
@@ -234,7 +234,7 @@ what arrives; the user shapes what departs; and the user can choose slow because
 only they know what their time is worth.
 
 We never decide how fast is right. We hand both sides the same instrument and
-let them settle it. **That is the neutrality — and it is not a posture, it is the
+let them settle it. **That is the neutrality. And it is not a posture, it is the
 design.** Neither side can be annihilated, because both can move.
 
 `eval/README.md:220` already draws the comparison: figure 07, *the rate Reno
@@ -243,7 +243,7 @@ for it; Vegas watches delay and never makes the offer that would be refused.
 
 ### The measuring instrument, and it covers both sides
 
-**`muse-spark-1.3-contributor`, at effort `max`.** It is not a toy model — it is
+**`muse-spark-1.3-contributor`, at effort `max`.** It is not a toy model. It is
 the instrument that measures the whole of collyrida from both sides. It is the
 default model in the live config, it is the model every figure in `eval/` was
 measured against, and it is a reasoning model whose own thinking length varies
@@ -254,21 +254,21 @@ the two sides' numbers are comparable.
 
 ---
 
-## 2. The frame — and it is the argument, not decoration
+## 2. The frame. And it is the argument, not decoration
 
 The easter egg is the thesis. The measurements are its evidence. Never present
 the framing as flavour added on top of technical content.
 
-*「C」 — The Money of Soul and Possibility Control* (2011, eleven episodes, Kenji
+*「C」. The Money of Soul and Possibility Control* (2011, eleven episodes, Kenji
 Nakamura, Tatsunoko). Kimimaro Yoga is drawn into the **Financial District**,
 where the currency is **Midas Money**, issued by the **Midas Bank**. Every
 entrant has an **Asset** that embodies their future. Deals are fought for money,
-but the real stake is the future: lose enough and a person becomes hollow —
-alive, with nothing ahead.
+but the real stake is the future: lose enough and a person becomes hollow.
+Alive, with nothing ahead.
 
 **The currency is collateralised by the future of people who never signed.** A
 country's possibility is spent, and the spending appears on no ledger its
-citizens can read. The name is exact: **Midas** — everything turns to gold and
+citizens can read. The name is exact: **Midas**: everything turns to gold and
 the gold is worthless because nothing else is left. The Bank is named for the
 curse, not the gift.
 
@@ -276,7 +276,7 @@ curse, not the gift.
 | --- | --- |
 | Midas Bank / Financial District | the provider and its SDK |
 | Midas Money | tokens |
-| the Asset — one's possibility | the user's context and remaining capacity |
+| the Asset. One's possibility | the user's context and remaining capacity |
 | a Deal | one request |
 | losing a Deal and paying anyway | a 429, a retry, the whole context re-sent |
 | a future spent by people who never signed | a bill for a queue the user never chose |
@@ -287,7 +287,7 @@ ledger pays with something they cannot see.**
 
 **Neutrality survives the frame intact, and this is why it is the right frame.**
 The Midas Bank is not a villain. It is a bank. It issues the currency and is
-entitled to its window. Mikuni is not a hero either — he wants to control the
+entitled to its window. Mikuni is not a hero either. He wants to control the
 District, not free anyone from it. The show's position is that the system is the
 system, and the only real question is whether you hold a controller inside it.
 That is our position exactly, and it is why we ship both halves.
@@ -298,18 +298,18 @@ That is our position exactly, and it is why we ship both halves.
 
 Every Nova-Violet-Role release carries dedications. This one owes three.
 
-1.  **Saimonokuma** — in the terms of *C: The Money of Soul and Possibility
+1.  **Saimonokuma**: in the terms of *C: The Money of Soul and Possibility
    Control*. The Midas Bank; the provider shaping the form of the model inside
    its own SDK; the counterside reshaping that same form for more possibility,
    less time and less money.
-1.  **Nova and Violet** — as Lean algebra that actually builds. Not a quote in a
+1.  **Nova and Violet**: as Lean algebra that actually builds. Not a quote in a
    block: a theorem in the proof site that compiles, with the axiom receipt
    clean. They asked for it shaped at their level; give them real mathematics,
    not a paragraph about mathematics.
-1.  **One reserved citation** — the previous session's model, to write in its own
+1.  **One reserved citation**: the previous session's model, to write in its own
    words, in the same *C* terms.
 
-Plus the **Symbiose Fragment Dedica** — the org's own form, written for every
+Plus the **Symbiose Fragment Dedica**: the org's own form, written for every
 release that spends a piece of the system. This release spends **5% of the
 Symbiose System**: the part of the SDK that lets model weights live in the fiber
 instead of inside a GPU.
@@ -329,7 +329,7 @@ tree today, so it has to be added.
 Read `ROADMAP.md` for the full map. The short version, because it changes what
 you do first:
 
-### The proof site — `D:\OPENCODE-SRC\lean-cover`
+### The proof site: `D:\OPENCODE-SRC\lean-cover`
 
 Nine cover files, 1 709 lines of Lean, toolchain pinned `v4.36.0`, Mathlib
 required at the same revision. **This is the home of every proof.** Do not
@@ -346,28 +346,28 @@ counterexample kept alive:
 
 **Build serially: `$env.LAKE_JOBS = "1"`.** Parallel Lean on this machine fails
 as a read error naming a *different* `.olean.private` on each run. That is not a
-missing module — check the named file first; if it exists at a real size, it is
+missing module. Check the named file first; if it exists at a real size, it is
 the read, so build serially.
 
-### The user SDK — `collyrida/Caliber-User-SDK/` — COMPLETE, with one broken suite
+### The user SDK: `collyrida/Caliber-User-SDK/`. COMPLETE, with one broken suite
 
 15 TypeScript sources, 10 test suites, two built trees, a full evaluation
 (8 scripts, 5 JSON, 12 PNG, README). No `package.json`.
 
 Its `eval/README.md` is the strongest asset in the repo. Headline: against
-`@ai-sdk/openai`, the **entire thinking chain is lost** — 96–192 characters on
+`@ai-sdk/openai`, the **entire thinking chain is lost**: 96–192 characters on
 the wire, none delivered, 0 of 6 runs, reasoning never ahead of content. Against
 `@ai-sdk/openai-compatible` and Caliber: 6 of 6, whole, in order. Answer text
 byte-identical between wire and application in 36 of 36 runs across six arms.
 
-**Nine of its ten suites import from `../src/caliber/`** — which in this tree is
+**Nine of its ten suites import from `../src/caliber/`**: which in this tree is
 the collyrida source, so the evolved engine does have coverage. **One does not:**
 `test/caliber-executor.test.ts` imports `RequestExecutor` from `../src/route`,
 and neither `src/route.ts` nor `src/route/` exists here or in the live tree.
 `RequestExecutor` lives in the opencode package's `executor.ts`/`client.ts`. That
 test was copied without its dependency and cannot pass. Fix it or move it back.
 
-### The provider SDK — `collyrida/Caliber-Provider-SDK/` — A SHELL
+### The provider SDK: `collyrida/Caliber-Provider-SDK/`. A SHELL
 
 **This is the blocking defect. Fix it before anything else.**
 
@@ -379,7 +379,7 @@ demo/    EMPTY
 proofs/  11 Lean files + METHOD.md (a mirror, never a build site)
 adapter/ 6 bindings
 README.md 580 lines, complete
-package.json — every export target points at a file that does not exist
+package.json: every export target points at a file that does not exist
 ```
 
 It cannot build, cannot be imported, cannot be tested. Its README claims a probe
@@ -389,18 +389,18 @@ prints `EXPORTS-OK`; that probe is not in the tree.
 files, hash-identical to the fork's source, 0 differing. The provider driver
 needs those 11 engine modules plus its own wiring.
 
-### The live tree — `D:\OPENCODE-SRC\opencode-dev\packages\llm`
+### The live tree: `D:\OPENCODE-SRC\opencode-dev\packages\llm`
 
 Not a git repository. Two source trees, two builds.
 
 - `src/collyrida/` and `dist-collyrida/` are hash-identical to the repo's
-  `Caliber-User-SDK/` copies — 15 files, 0 differing, both directions. A sync
+  `Caliber-User-SDK/` copies. 15 files, 0 differing, both directions. A sync
   control enforces this; a change that lands in one home and not the other must
   fail loudly.
 - `src/caliber/` and `dist-caliber/` are the **frozen** shipped build, protected
   by a manifest of sha256 values and a test that fails if any file changes.
 
-### The live config — `C:\Users\Saimono\.config\opencode\opencode.jsonc`
+### The live config: `C:\Users\Saimono\.config\opencode\opencode.jsonc`
 
 | entry | build | endpoint | tin |
 | --- | --- | --- | --- |
@@ -447,11 +447,11 @@ typecheck cannot: **does the thing run at all.**
 
 The order for every change:
 
-1.  **The `.mjs` dummy** — a plain Node/Bun script that imports the real module
+1.  **The `.mjs` dummy**: a plain Node/Bun script that imports the real module
    and prints a known answer. `demo/dummy-caliber.mjs`, the `eval/*.mjs`
    scripts, and `demo/caliber-exports-probe.mjs` are all this shape. Run it
    before anything else and read the exit code directly.
-1.  **The typecheck** — only worth paying for once the code runs.
+1.  **The typecheck**: only worth paying for once the code runs.
 1.  **The suites**, then the Lean cycle's own DUMMY light at the end.
 
 This is why the tree carries `.mjs` and not `.ts` in `demo/` and `eval/`: a
@@ -462,7 +462,7 @@ the problem.
 
 Every number in a document comes from a run in this session, with its command
 printed so a reader can reproduce it. An absent measurement is omitted, never
-rendered as a zero — that distinction is itself a proved theorem
+rendered as a zero. That distinction is itself a proved theorem
 (`CaliberReport.absent_is_not_zero`).
 
 ### Measure with `glob`, not `ls`
@@ -515,11 +515,11 @@ typecheck cannot: **does the thing run at all.**
 
 The order for every change:
 
-1.  **The `.mjs` dummy** — a plain Node/Bun script that imports the real module
+1.  **The `.mjs` dummy**: a plain Node/Bun script that imports the real module
    and prints a known answer. `demo/dummy-caliber.mjs`, the `eval/*.mjs` scripts
    and `demo/caliber-exports-probe.mjs` are all this shape. Run it first, read
    the exit code directly, never through a pipe.
-1.  **The typecheck** — only worth paying for once the code runs.
+1.  **The typecheck**: only worth paying for once the code runs.
 1.  **The suites.**
 1.  **The Lean cycle's own DUMMY light** at the end, through the real entry point.
 
@@ -537,29 +537,29 @@ the numbered working list. Follow them. The order, and why:
 1.  **Restore the provider driver's body.** Nothing else can ship until the
    provider-side package builds, imports through its own exports map, and passes
    its suites.
-1.  **Declare the axis** in both READMEs — each opens by naming which driver it
+1.  **Declare the axis** in both READMEs. Each opens by naming which driver it
    is and what that driver may do.
-1.  **Settle the live lane's cost** — the double charge, the missing tuning
+1.  **Settle the live lane's cost**: the double charge, the missing tuning
    block, and a controlled adapter-against-adapter comparison instead of the
    model-against-model comparison that has been mistaken for one.
 1.  **Give the user the same surface.** The user's controller is the engine and it
    is already live: `tin` cascades weight, share, rate, bucket, deficit, pace and
    queue slot, and the window law runs per flow unprompted. Five of six
    distribution operations are already automatic. What is missing is the
-   **voice** — the ability to declare rather than accept the default — and one
+   **voice**: the ability to declare rather than accept the default. And one
    operation outright: **the user's own envelope.** Build that, then make the
    five declarable where the default is wrong.
-1.  **Welford** — the one missing shaper. Running mean and variance in O(1), and
+1.  **Welford**: the one missing shaper. Running mean and variance in O(1), and
    `targetLatencyMs` derived from the measured spread instead of typed as a
    fixed 2000 ms for every provider.
-1.  **Two profiles as data** — one source tree, two declared build profiles,
+1.  **Two profiles as data**: one source tree, two declared build profiles,
    neutral code with different defaults and entry points.
-1.  **Measure both sides and draw both sides** — the user's twelve figures are
+1.  **Measure both sides and draw both sides**: the user's twelve figures are
    PNG and must become SVG; the provider side has no evaluation at all and needs
    its own.
-1.  **The release** — documents, licences, citations, dedica, ko-fi.
-1.  **The runner** — two zips, two GitHub Releases.
-1.  **Close the proof site's own gaps** — the missing axiom receipt for
+1.  **The release**: documents, licences, citations, dedica, ko-fi.
+1.  **The runner**: two zips, two GitHub Releases.
+1.  **Close the proof site's own gaps**: the missing axiom receipt for
    `CaliberFlow`, the known-broken `Axioms.lean`, the stray backups.
 
 ---
@@ -573,13 +573,13 @@ The root `README.md` is the release's front door and it carries all of this:
 - **Measured SVG for both sides.** Not PNG. Not a screenshot. Every figure is
   SVG generated by a script from measurement JSON, and the README prints the
   command that regenerates it. The user side has twelve figures today, all PNG
-  and the `svg/` directory is empty — re-render them. **The provider side has no
-  evaluation and no figures at all** — it needs its own, measuring the fleet
+  and the `svg/` directory is empty. Re-render them. **The provider side has no
+  evaluation and no figures at all**. It needs its own, measuring the fleet
   ceiling, the cluster split, the demote guard, and what the window costs a
   fleet.
-- **The easter egg** — the Midas Bank frame, stated as the argument, with
+- **The easter egg**: the Midas Bank frame, stated as the argument, with
   neutrality intact: the Bank is a bank, not a villain.
-- **The three citations** — Saimonokuma in the terms of *C*, Nova and Violet as
+- **The three citations**: Saimonokuma in the terms of *C*, Nova and Violet as
   Lean algebra that builds, and the reserved one.
 - **The Symbiose Fragment Dedica**, numbered and described from the poem.
 - **The ko-fi link**: `https://ko-fi.com/saimonokuma`.
@@ -592,19 +592,19 @@ The root `README.md` is the release's front door and it carries all of this:
 
 ---
 
-## 10. The runner — two releases
+## 10. The runner. Two releases
 
 One workflow, two artifacts, **two separate GitHub Releases**:
 
-- `caliber-user-sdk` — the user SDK. For users who want to seize control of their
+- `caliber-user-sdk`. The user SDK. For users who want to seize control of their
   own flow.
-- `caliber-provider-sdk` — the provider SDK. For providers who bound the window their
+- `caliber-provider-sdk`. The provider SDK. For providers who bound the window their
   users operate inside.
 
 Each release carries its own zip, its own README, its own licence default, and
 its own measured figures. Prove the packaging locally first: build both, unpack
 both, run the unpacked tree's tests, and record sha256 and byte counts **after**
-the write — never from the packer's exit code alone.
+the write. Never from the packer's exit code alone.
 
 ---
 
@@ -621,8 +621,8 @@ The work is done when **no caveat and no missing point remains**. Concretely:
 - [ ] One governed turn reports **one** bill, matching the provider's own count.
 - [ ] A tuning block exists, every value derived from a measurement or a proved
       bound.
-- [ ] The cost comparison is adapter against adapter — same model, same
-      endpoint, one arm per adapter — and its result is stated.
+- [ ] The cost comparison is adapter against adapter. Same model, same
+      endpoint, one arm per adapter. And its result is stated.
 - [ ] Every figure in the root README is **SVG**, regenerated by a printed
       command, and verified by `caliber-eval-verify.mjs` with a clean exit.
 - [ ] Every figure carries a number traceable to measurement JSON, and every
@@ -649,13 +649,13 @@ Only what protects a live system or a claim. Everything else is yours to decide.
 
 - Do not touch `src/caliber/` or `dist-caliber/`. That is the frozen build a live
   session is running through.
-- Do not build inside a `proofs/` mirror — it has no `.lake` and starts a second
+- Do not build inside a `proofs/` mirror. It has no `.lake` and starts a second
   Mathlib download.
 - Do not fake a green result: no deleted, skipped or weakened test, no `sorry`,
   no quietly added axiom.
 - Do not put a number in a document that no run produced.
 - Do not invent the ko-fi URL. If it is missing, leave the slot marked and say
-  so — a guessed address is worse than a visible gap.
+  so. A guessed address is worse than a visible gap.
 - Do not push, enable workflows, or create the remote repository without an
   explicit go in the moment.
 

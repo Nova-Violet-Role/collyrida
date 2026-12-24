@@ -1,0 +1,54 @@
+{
+  "$comment": "T10-2 Lean plates: exact theorem statements (verified by grep against the files named). Regenerate: bun docs/cover/plates/render-plates.mjs (from collyrida/).",
+  "plates": [
+    {
+      "id": "nova-violet-agree",
+      "file": "lean/NovaViolet.lean",
+      "name": "nova_violet_agree",
+      "statement": "charge .nova = charge .violet",
+      "gloss": "Nova and Violet agree on the 604/604 settlement"
+    },
+    {
+      "id": "turn-charge-is-billed",
+      "file": "Caliber-Provider-SDK/proofs/CaliberGovernor.lean",
+      "name": "turn_charge_is_billed",
+      "statement": "turnCharge estimated billed = (billed : Int)",
+      "gloss": "the turn charge is the billed count"
+    },
+    {
+      "id": "share-sum-le-pool",
+      "file": "Caliber-Provider-SDK/proofs/CaliberGovernor.lean",
+      "name": "share_sum_le_pool",
+      "statement": "(ws.map (fun w => share pool w total)).sum ≤ pool",
+      "gloss": "shares never pass the pool"
+    },
+    {
+      "id": "window-bound-all",
+      "file": "Caliber-Provider-SDK/proofs/Caliber.lean",
+      "name": "window_bound_all",
+      "statement": "(h : 1 ≤ cwnd ∧ cwnd ≤ 16) → all six transitions keep cwnd in [1,16] …",
+      "gloss": "the window stays in [1,16]; full text in Caliber.lean"
+    },
+    {
+      "id": "last-healthy-survives",
+      "file": "Caliber-Provider-SDK/proofs/CaliberPool.lean",
+      "name": "last_healthy_survives",
+      "statement": "(pick [e]).isSome",
+      "gloss": "the last healthy endpoint never leaves"
+    },
+    {
+      "id": "absent-is-not-zero",
+      "file": "Caliber-Provider-SDK/proofs/CaliberReport.lean",
+      "name": "absent_is_not_zero",
+      "statement": "absentField ≠ some 0",
+      "gloss": "absent data is omitted, never a false zero"
+    },
+    {
+      "id": "attempts-le-two",
+      "file": "lean-cover/CaliberMCP.lean (proof site)",
+      "name": "attempts_le_two",
+      "statement": "attempts hadSession first ≤ 2",
+      "gloss": "a 404 recovery replays at most once"
+    }
+  ]
+}

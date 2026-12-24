@@ -23,9 +23,11 @@ mutual necessity is the thing being shipped.
 Both SDKs contain every algorithm. Neither side holds a private half.
 
 This is not a claim about intent, it is a check that runs. Measured
-2026-11-29: all eleven engine modules are byte-identical between
-`Caliber-User-SDK/src/caliber/` and `Caliber-Provider-SDK/src/caliber/` — the
-same sha256 for the same file, eleven of eleven, none differing.
+2026-12-22: all fourteen top-level engine modules, plus the thirteen
+subdirectories the merge added, are byte-identical between
+`Caliber-User-SDK/src/caliber/` and `Caliber-Provider-SDK/src/caliber/`. The
+same sha256 for the same file, held by the green profiles and live-sync
+suites.
 
 | mechanism | file | what it decides |
 |---|---|---|
@@ -81,7 +83,7 @@ pointed at.
 
 The user holds the wheel; the provider sets the fence. Stated as code:
 
-**The wheel** — `tin` declares a traffic class, `flow` declares an identity, and
+**The wheel**: `tin` declares a traffic class, `flow` declares an identity, and
 those two words cascade through the whole chain: weight, share, rate, bucket
 drain, deficit, pace, departure slot. Five operations then act for the user
 whether or not they think about them:
@@ -94,21 +96,22 @@ whether or not they think about them:
 | defer | the bucket deficit paces, the flow queue claims the slot, `interactive` exempts |
 | law | the per-scope window law opens, sheds, halves and recovers, per flow |
 
-**The fence** — six values, each an edge rather than a setting:
+**The fence**: seven values, each an edge rather than a setting:
 
 | value | the edge it sets | default |
 |---|---|---|
 | `sustainableTokensPerMin` | the rate a scope may spend | 60 000 |
 | `burstAllowanceTokens` | how much may arrive at once | 20 000 |
 | `targetLatencyMs` | the excess over the measured floor that counts as queueing | 2 000 |
-| `codelIntervalSamples` | how many readings the floor and the spread are measured over | 32 |
+| `codelSigmaMultiple` | the sigmas of spread the CoDel target allows | 3 |
+| `maxWindow` | the widest the congestion window may open | 16 |
 | `toolSizing` | whether tool results are sized | false |
 | `interactiveNeverPaced` | the human-turn exemption | true |
 
 **The nesting rule, and it is the only asymmetry:** the provider's total bounds
 the sum, and the user's distribution happens inside it. A user who sets a larger
 total than the provider allows gains nothing. Inside the total, the user's
-freedom is complete — a distribution, not a tightened copy of the provider's
+freedom is complete. A distribution, not a tightened copy of the provider's
 numbers.
 
 **The user's own envelope** is how that nesting becomes something a user can
@@ -150,13 +153,13 @@ behind and re-sends the whole context.
 can reshape the model. A thousand clients each believing they may spend the full
 rate is the `N × budget` error one level up from the flow queue. When the queue
 forms, the refusal that comes back is a failed turn, a retry, and a context
-re-sent — and the cost lands on whoever's context was largest, which is the last
+re-sent. And the cost lands on whoever's context was largest, which is the last
 thing a user should be punished for.
 
 **Together** they settle the argument by instrument rather than by rhetoric.
 Today only one side holds a knob: a provider inserts features, features cost
 tokens, and the user has nothing to answer with. Collyrida hands both sides the
-same instrument and lets them settle it. That is the neutrality — not a posture,
+same instrument and lets them settle it. That is the neutrality. Not a posture,
 the design. Neither side can be annihilated, because both can move.
 
 The two drivers hold their controllers sideways: the same instrument, the same
@@ -169,13 +172,13 @@ because neither has an operation the other lacks.
 
 Read this before quoting anything above.
 
-**Measured on 2026-11-29, in this repository:**
+**Measured on 2026-12-22, in this repository:**
 
-- The eleven engine modules are hash-identical between the two SDKs — twelve
-  now, with `envelope.ts`, still hash-identical file for file.
-- The Adapter driver's suites: 82 passing, 0 failing, across 11 files.
-- The Provider driver's suites: 98 passing, 0 failing, across 11 files, with its
-  build exiting clean and its exports probe printing `EXPORTS-OK`.
+- The fourteen top-level engine modules, plus the thirteen subdirectories the
+  merge added, are hash-identical between the two SDKs, file for file.
+- The Adapter driver's suites: 799 passing, 0 failing, across 42 files.
+- The Provider driver's suites: 129 passing, 0 failing, across 14 files, with
+  its build exiting clean and its exports probe printing `EXPORTS-OK`.
 - The live tree's suites: 77 passing, 0 failing, across 11 files.
 - One governed turn is charged exactly what the provider billed: 604 tokens
   against a bill of 604. Before the accounting repair it was 622.
@@ -183,23 +186,27 @@ Read this before quoting anything above.
   public factory, on a stub server billing 604, the flow rate moved 3 750 → 937
   for a 15 000 budget and stayed 3 750 for a 9 000 000 one, with every arm still
   charged exactly 604 (`eval/caliber-envelope-probe.mjs`).
-- The proof site builds under Lean 4.36.0 with Lake 5.0.0, and its axiom receipt
-  names only `propext` and `Quot.sound` — no `sorry`, no custom axiom.
+- The proof site builds under Lean 4.36.0 with Lake 5.0.0; its axiom receipt
+  was last measured 2026-12-22 at 578 prints over 43 roots. No `sorry`, no
+  custom axiom (R-4 recovery theorems; full build green, 18336 jobs).
+  Re-run `lake build` with the receipt scripts before quoting the base.
 
 **Recorded elsewhere in the tree, not re-measured here:** the evaluation figures
-in `Caliber-User-SDK/eval/README.md` — the whole thinking chain lost by one
-upstream SDK in 0 of 6 runs and carried whole in 6 of 6 by the compatible path,
-answer text byte-identical in 36 of 36 runs, zero SDK overhead from first delta
-to first part, and time-to-first-byte moving from 3 042 to 7 114 ms as the rate
-drops while the inter-chunk gap holds at 39 to 44 ms. Those are the user driver's
-own measurements and they stand in that file with their commands.
+in `Caliber-User-SDK/eval/README.md`. The whole thinking chain lost by one
+upstream SDK in 0 of 2 runs and carried whole in 2 of 2 by the compatible path,
+answer text byte-identical in 12 of 12 runs, zero SDK overhead from first delta
+to first part, and time-to-first-byte flat at 2 666–3 091 ms across rates (the
+November gradient not reproduced) while the inter-chunk gap holds at 48 to
+51.5 ms. Those are the user driver's own measurements and they stand in that
+file with their commands.
 
-**Not measured anywhere yet:** a whole session with growing context, and any
-provider-side figure at all. The single-turn saving is measured; the session
-multiplier is not, and no document here prints one.
+**Measured since, Dec 22:** the whole session with growing context now stands
+in `eval-session.json`. Five turns bill 1.016x governed over raw, no saving
+and no premium. And the provider side carries seven figures of its own
+(`Caliber-Provider-SDK/eval/README.md`). The single-turn and session numbers
+agree; the multiplier may be printed.
 
-**Not built yet:** the five automatic operations are not declarable. Weight,
-route, split, defer and law act for the user by default, and the user cannot yet
-say what they should do when the default is wrong. That is Lane 4, item 4.3, and
-it is the difference between a controller that works and a controller that can
-be told what to want.
+**Built since 2026-11-30:** the five automatic operations are declarable. Lane
+4 closed through item 4.8, and twelve presets across three families carry the
+common declarations (`profiles/caliber-user-sdk.profile.json`, measured in
+`eval/caliber-presets-probe.mjs`).

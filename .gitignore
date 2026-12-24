@@ -21,3 +21,9 @@ artifacts/
 # stay ignored so a leftover local copy is never staged again.
 .shift/
 HANDOFF.md
+
+# Secrets never enter the repo.
+.env
+.secret.txt
+*.pem
+*.key

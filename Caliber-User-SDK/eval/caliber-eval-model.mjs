@@ -20,6 +20,7 @@ import { CoDel } from "../src/caliber/codel.ts"
 import { fairShare } from "../src/caliber/cake.ts"
 import { FlowQueue } from "../src/caliber/adapter/caliber-adapter.ts"
 import { DEFAULT_CALIBER_CONFIG } from "../src/caliber/types.ts"
+import { join } from "node:path"
 
 const SUSTAINABLE = Number(process.env.EVAL_SUSTAINABLE_TPM ?? 60_000)
 const OVERLOAD_AT = Number(process.env.EVAL_OVERLOAD_TPM ?? 90_000)
@@ -355,7 +356,7 @@ const report = {
   },
 }
 
-const out = process.env.EVAL_OUT ?? "../../../caliber-probe/eval/eval-model.json"
+const out = process.env.EVAL_OUT ?? join(import.meta.dir, "eval-model.json")
 await Bun.write(out, JSON.stringify(report, null, 2) + "\n")
 
 console.log(`EVAL-MODEL-OK ${out}`)

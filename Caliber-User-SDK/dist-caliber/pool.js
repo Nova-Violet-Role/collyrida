@@ -47,14 +47,30 @@ export class EndpointPool {
         });
     }
     /**
-     * Pick the endpoint to send to: the healthy one with the fewest failures.
+     * Pick the endpoint to send to, honouring the caller's preference when it can.
+     *
+     * `preferred` is the user's choice of which endpoint carries this flow. It is a
+     * TIE-BREAK inside the healthy set, never an override of demotion: the user
+     * chooses which of their working endpoints carries a flow, and the pool keeps
+     * deciding what is working. A preference for a demoted endpoint, or for one the
+     * pool does not hold, is ignored rather than refused — the pool's law is
+     * "always yield a place to send", and a typo must not break it.
+     *
      * Falls back to the whole pool when every endpoint is demoted, because
      * refusing to route is worse than routing to a degraded endpoint.
+     * Proved: `CaliberRoute.route_mem`, `route_honours_healthy`,
+     * `route_ignores_demoted`, `route_exists`.
      */
-    pick() {
+    pick(preferred) {
         if (this.order.length === 0)
             return undefined;
         const healthy = this.healthyIds();
+        // A preference applies only inside the healthy set. When the pool has fallen
+        // back to its whole order, no endpoint is healthy, so none is preferred
+        // either — the safety rule outranks the user's choice by construction.
+        if (preferred !== undefined && healthy.length > 0 && healthy.includes(preferred)) {
+            return preferred;
+        }
         const candidates = healthy.length > 0 ? healthy : this.order;
         // Declared order among the healthy. Failures drive DEMOTION only: routing on
         // a single failure flaps, and flapping is worse than a slightly loaded
@@ -81,11 +97,16 @@ export class EndpointPool {
         const reached = failures >= this.failuresToDemote;
         const healthy = this.healthyIds();
         const wouldEmpty = reached && healthy.length <= 1 && healthy.includes(id);
+        // The demotion is refused when it would empty the healthy set: the failure
+        // count still rises, so `state()` reports the problem, but the endpoint
+        // stays in service. v0.0.0 forced the demotion exactly here, leaving
+        // `state().healthy` empty and `pick` standing only on its fallback.
+        // Proved: CaliberPool.guard_fixed_never_empties (proofs/CaliberPool.lean).
         this.health.set(id, {
             ...h,
             failures,
-            demoted: wouldEmpty ? true : reached,
-            demotedAtMs: wouldEmpty || reached ? this.now() : h.demotedAtMs,
+            demoted: wouldEmpty ? h.demoted : reached,
+            demotedAtMs: reached ? this.now() : h.demotedAtMs,
         });
     }
     /** Every endpoint with its health, for an operator who needs to see the fleet. */

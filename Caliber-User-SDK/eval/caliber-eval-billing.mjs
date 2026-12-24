@@ -11,7 +11,7 @@
 // what EACH scope was charged, because a rate limit is spent once and two
 // buckets each holding a full bill spend it twice.
 //
-// Run: bun script/caliber-eval-billing.mjs
+// Run: bun eval/caliber-eval-billing.mjs
 import { createServer } from "node:http"
 import { Effect } from "effect"
 import { createCaliberCompatibleProvider } from "../src/caliber/adapter/provider-openai-compatible"

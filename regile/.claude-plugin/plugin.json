@@ -1,0 +1,11 @@
+{
+  "name": "regile",
+  "displayName": "Regile",
+  "version": "0.1.0",
+  "description": "On-demand triple-license helper: governs any tree with the AGPL/GPL/EUPL conjunctive cover, full REUSE 3.3 steps, and a compliance probe. Runs only when asked.",
+  "author": {
+    "name": "Saimonokuma"
+  },
+  "license": "AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2",
+  "keywords": ["regile", "reuse", "spdx", "licensing", "sbom", "compliance"]
+}

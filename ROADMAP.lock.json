@@ -41,17 +41,17 @@
     "profiles": true,
     "profiles/caliber-user-sdk.profile.json": true,
     "profiles/caliber-provider-sdk.profile.json": true,
-    ".github/workflows/release.yml": false,
+    ".github/workflows/release.yml": true,
     "LICENSE-AGPL-3.0": true,
     "LICENSE-EUPL-1.2": true,
     "LICENSING.md": true
   },
   "counts": {
-    "the proof site's cover files": { "kind": "files-in-ext", "path": "../lean-cover", "extension": ".lean", "count": 31 },
-    "the repo's proof mirror files": { "kind": "files-in-ext", "path": "Caliber-Provider-SDK/proofs", "extension": ".lean", "count": 21 },
+    "the proof site's cover files": { "kind": "files-in-ext", "path": "../lean-cover", "extension": ".lean", "count": 55 },
+    "the repo's proof mirror files": { "kind": "files-in-ext", "path": "Caliber-Provider-SDK/proofs", "extension": ".lean", "count": 45 },
     "the provider driver's suites": { "kind": "suites-in", "path": "Caliber-Provider-SDK/test", "count": 14 },
-    "the user driver's suites": { "kind": "suites-in", "path": "Caliber-User-SDK/test", "count": 28 },
-    "the user driver's figures as svg": { "kind": "files-in-ext", "path": "Caliber-User-SDK/eval/svg", "extension": ".svg", "count": 12 }
+    "the user driver's suites": { "kind": "suites-in", "path": "Caliber-User-SDK/test", "count": 42 },
+    "the user driver's figures as svg": { "kind": "files-in-ext", "path": "Caliber-User-SDK/eval/svg", "extension": ".svg", "count": 13 }
   },
   "checks": [
     {
@@ -81,10 +81,41 @@
     },
     {
       "label": "the axiom receipt is clean",
-      "command": ["lake", "env", "lean", "AxiomAudit.lean"],
-      "cwd": "../lean-cover",
-      "expect": "depends on axioms: [propext",
+      "command": ["node", "scripts/check-receipt-clean.mjs", "../lean-cover/AxiomAudit.lean", "sorryAx"],
+      "cwd": ".",
+      "expect": "RECEIPT-CLEAN",
       "timeoutMs": 900000
+    },
+    {
+      "label": "the axiom receipt covers every build root",
+      "command": ["node", "scripts/check-receipt-coverage.mjs"],
+      "expect": "RECEIPT-COVERAGE-OK",
+      "timeoutMs": 60000
+    },
+    {
+      "label": "the receipt refusal trips on a sorryAx line (negative control)",
+      "command": ["node", "scripts/check-receipt-clean.mjs", "--scan-text", "depends on axioms: [propext, sorryAx]", "sorryAx"],
+      "expect": "sorryAx",
+      "allowNonZero": true,
+      "timeoutMs": 60000
+    },
+    {
+      "label": "the user driver's collyrida build typechecks",
+      "command": ["bun", "run", "build:collyrida"],
+      "cwd": "Caliber-User-SDK",
+      "expect": "tsgo"
+    },
+    {
+      "label": "the user driver's caliber build typechecks",
+      "command": ["bun", "run", "build:caliber"],
+      "cwd": "Caliber-User-SDK",
+      "expect": "tsgo"
+    },
+    {
+      "label": "the provider driver's build typechecks",
+      "command": ["bunx", "tsgo", "-p", "tsconfig.build.json"],
+      "cwd": "Caliber-Provider-SDK",
+      "expect": ""
     }
   ]
 }

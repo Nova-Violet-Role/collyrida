@@ -1,0 +1,249 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1180" viewBox="0 0 1600 1180">
+<defs>
+<radialGradient id="bg" cx="50%" cy="30%" r="90%">
+<stop offset="0%" stop-color="#1d160b"/>
+<stop offset="100%" stop-color="#0d0b08"/>
+</radialGradient>
+<linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
+<stop offset="0%" stop-color="#2fbf71"/>
+<stop offset="50%" stop-color="#e8c33a"/>
+<stop offset="100%" stop-color="#b3122e"/>
+</linearGradient>
+</defs>
+<rect width="1600" height="1180" fill="url(#bg)"/>
+<text x="800" y="90" text-anchor="middle" font-size="72" font-weight="bold" letter-spacing="18" fill="#e8c33a" font-family='Segoe UI, Noto Sans, sans-serif'>CALIBER</text>
+<text x="800" y="130" text-anchor="middle" font-size="20" letter-spacing="4" fill="#f2e9d8" font-family='Segoe UI, Noto Sans, sans-serif'>A CONTROLLER FOR AI TRAFFIC</text>
+<!-- user, left -->
+<g>
+<rect x="80" y="180" width="560" height="430" rx="14" fill="#16120c" stroke="#2fbf71" stroke-width="3"/>
+<text x="360" y="232" text-anchor="middle" font-size="26" font-weight="bold" letter-spacing="6" fill="#2fbf71" font-family='Segoe UI, Noto Sans, sans-serif'>THE USER</text>
+<circle cx="360" cy="380" r="90" fill="none" stroke="#2fbf71" stroke-width="8"/>
+<circle cx="360" cy="380" r="18" fill="#2fbf71"/>
+<g stroke="#2fbf71" stroke-width="8" stroke-linecap="round">
+<line x1="360" y1="272" x2="360" y2="308"/>
+<line x1="360" y1="452" x2="360" y2="488"/>
+<line x1="252" y1="380" x2="288" y2="380"/>
+<line x1="432" y1="380" x2="468" y2="380"/>
+<line x1="284" y1="304" x2="310" y2="330"/>
+<line x1="410" y1="430" x2="436" y2="456"/>
+<line x1="436" y1="304" x2="410" y2="330"/>
+<line x1="310" y1="430" x2="284" y2="456"/>
+</g>
+<text x="360" y="556" text-anchor="middle" font-size="17" fill="#f2e9d8" font-family='Segoe UI, Noto Sans, sans-serif'>holds the wheel</text>
+<text x="360" y="584" text-anchor="middle" font-size="13" fill="#8a7f68" font-family='Segoe UI, Noto Sans, sans-serif'>declares the budget, keeps the freedom inside</text>
+</g>
+<!-- malus bank with the provider, right -->
+<g>
+<rect x="960" y="180" width="560" height="430" rx="14" fill="#16120c" stroke="#b3122e" stroke-width="3"/>
+<text x="1240" y="232" text-anchor="middle" font-size="26" font-weight="bold" letter-spacing="6" fill="#b3122e" font-family='Segoe UI, Noto Sans, sans-serif'>THE MALUS BANK</text>
+<polygon points="1240,280 1130,360 1350,360" fill="none" stroke="#e8c33a" stroke-width="8" stroke-linejoin="round"/>
+<g stroke="#e8c33a" stroke-width="8">
+<line x1="1150" y1="380" x2="1150" y2="470"/>
+<line x1="1195" y1="380" x2="1195" y2="470"/>
+<line x1="1240" y1="380" x2="1240" y2="470"/>
+<line x1="1285" y1="380" x2="1285" y2="470"/>
+<line x1="1330" y1="380" x2="1330" y2="470"/>
+</g>
+<line x1="1120" y1="488" x2="1360" y2="488" stroke="#e8c33a" stroke-width="8"/>
+<text x="1240" y="556" text-anchor="middle" font-size="17" fill="#f2e9d8" font-family='Segoe UI, Noto Sans, sans-serif'>counts futures you never signed</text>
+<text x="1240" y="584" text-anchor="middle" font-size="13" fill="#8a7f68" font-family='Segoe UI, Noto Sans, sans-serif'>the provider shapes the form of the model</text>
+</g>
+<!-- the Caliber beam between them -->
+<g>
+<rect x="660" y="372" width="280" height="76" rx="10" fill="#0d0b08" stroke="url(#beam)" stroke-width="3"/>
+<text x="800" y="404" text-anchor="middle" font-size="19" font-weight="bold" fill="#e8c33a" font-family='Consolas, monospace'>charged == billed</text>
+<text x="800" y="428" text-anchor="middle" font-size="12" letter-spacing="3" fill="#8a7f68" font-family='Segoe UI, Noto Sans, sans-serif'>THE CALIBER</text>
+<polygon points="640,398 660,388 660,408" fill="#2fbf71"/>
+<polygon points="960,398 940,388 940,408" fill="#b3122e"/>
+</g>
+<text x="800" y="672" text-anchor="middle" font-size="22" font-style="italic" fill="#f2e9d8" font-family='Segoe UI, Noto Sans, sans-serif'>«Who holds the wheel pays nothing for the storm.»</text>
+<text x="800" y="716" text-anchor="middle" font-size="14" letter-spacing="5" fill="#8a7f68" font-family='Segoe UI, Noto Sans, sans-serif'>SPEECH COVERAGE · 21 · GLYPH + MOTTO + COLOR EACH</text>
+<g>
+<rect x="15" y="760" width="214" height="118" rx="8" fill="#16120c" stroke="#e8c33a" stroke-width="2"/>
+<circle cx="37" cy="784" r="9" fill="#e8c33a"/>
+<text x="53" y="790" font-size="13" font-weight="bold" fill="#f2e9d8" font-family='Consolas, monospace'>en</text>
+<text x="217" y="792" text-anchor="end" font-size="20" fill="#e8c33a" font-family='Segoe UI, Noto Sans, sans-serif'>A</text>
+<text x="27" y="816" font-size="11" fill="#f2e9d8" font-family='Segoe UI, Noto Sans, sans-serif'>«Who holds the wheel pays</text>
+<text x="27" y="831" font-size="11" fill="#f2e9d8" font-family='Segoe UI, Noto Sans, sans-serif'>nothing for the storm.»</text>
+<text x="27" y="870" font-size="10" fill="#8a7f68" font-family='Segoe UI, Noto Sans, sans-serif'>English</text>
+</g>
+<g>
+<rect x="241" y="760" width="214" height="118" rx="8" fill="#16120c" stroke="#4a90d9" stroke-width="2"/>
+<circle cx="263" cy="784" r="9" fill="#4a90d9"/>
+<text x="279" y="790" font-size="13" font-weight="bold" fill="#f2e9d8" font-family='Consolas, monospace'>fr</text>
+<text x="443" y="792" text-anchor="end" font-size="20" fill="#4a90d9" font-family='Segoe UI, Noto Sans, sans-serif'>É</text>
+<text x="253" y="816" font-size="11" fill="#f2e9d8" font-family='Segoe UI, Noto Sans, sans-serif'>« Qui tient le gouvernail ne</text>
+<text x="253" y="831" font-size="11" fill="#f2e9d8" font-family='Segoe UI, Noto Sans, sans-serif'>paie pas la tempête. »</text>
+<text x="253" y="870" font-size="10" fill="#8a7f68" font-family='Segoe UI, Noto Sans, sans-serif'>French</text>
+</g>
+<g>
+<rect x="467" y="760" width="214" height="118" rx="8" fill="#16120c" stroke="#e04848" stroke-width="2"/>
+<circle cx="489" cy="784" r="9" fill="#e04848"/>
+<text x="505" y="790" font-size="13" font-weight="bold" fill="#f2e9d8" font-family='Consolas, monospace'>de</text>
+<text x="669" y="792" text-anchor="end" font-size="20" fill="#e04848" font-family='Segoe UI, Noto Sans, sans-serif'>ß</text>
+<text x="479" y="816" font-size="11" fill="#f2e9d8" font-family='Segoe UI, Noto Sans, sans-serif'>« Wer das Steuer hält, zahlt</text>
+<text x="479" y="831" font-size="11" fill="#f2e9d8" font-family='Segoe UI, Noto Sans, sans-serif'>den Sturm nicht. »</text>
+<text x="479" y="870" font-size="10" fill="#8a7f68" font-family='Segoe UI, Noto Sans, sans-serif'>German</text>
+</g>
+<g>
+<rect x="693" y="760" width="214" height="118" rx="8" fill="#16120c" stroke="#f0a030" stroke-width="2"/>
+<circle cx="715" cy="784" r="9" fill="#f0a030"/>
+<text x="731" y="790" font-size="13" font-weight="bold" fill="#f2e9d8" font-family='Consolas, monospace'>es</text>
+<text x="895" y="792" text-anchor="end" font-size="20" fill="#f0a030" font-family='Segoe UI, Noto Sans, sans-serif'>ñ</text>
+<text x="705" y="816" font-size="11" fill="#f2e9d8" font-family='Segoe UI, Noto Sans, sans-serif'>« Quien lleva el timón no paga</text>
+<text x="705" y="831" font-size="11" fill="#f2e9d8" font-family='Segoe UI, Noto Sans, sans-serif'>la tormenta. »</text>
+<text x="705" y="870" font-size="10" fill="#8a7f68" font-family='Segoe UI, Noto Sans, sans-serif'>Spanish</text>
+</g>
+<g>
+<rect x="919" y="760" width="214" height="118" rx="8" fill="#16120c" stroke="#3fbf6f" stroke-width="2"/>
+<circle cx="941" cy="784" r="9" fill="#3fbf6f"/>
+<text x="957" y="790" font-size="13" font-weight="bold" fill="#f2e9d8" font-family='Consolas, monospace'>it</text>
+<text x="1121" y="792" text-anchor="end" font-size="20" fill="#3fbf6f" font-family='Segoe UI, Noto Sans, sans-serif'>à</text>
+<text x="931" y="816" font-size="11" fill="#f2e9d8" font-family='Segoe UI, Noto Sans, sans-serif'>« Chi tiene il timone non paga</text>
+<text x="931" y="831" font-size="11" fill="#f2e9d8" font-family='Segoe UI, Noto Sans, sans-serif'>la tempesta. »</text>
+<text x="931" y="870" font-size="10" fill="#8a7f68" font-family='Segoe UI, Noto Sans, sans-serif'>Italian</text>
+</g>
+<g>
+<rect x="1145" y="760" width="214" height="118" rx="8" fill="#16120c" stroke="#2fbf9f" stroke-width="2"/>
+<circle cx="1167" cy="784" r="9" fill="#2fbf9f"/>
+<text x="1183" y="790" font-size="13" font-weight="bold" fill="#f2e9d8" font-family='Consolas, monospace'>pt</text>
+<text x="1347" y="792" text-anchor="end" font-size="20" fill="#2fbf9f" font-family='Segoe UI, Noto Sans, sans-serif'>ã</text>
+<text x="1157" y="816" font-size="11" fill="#f2e9d8" font-family='Segoe UI, Noto Sans, sans-serif'>« Quem segura o leme não paga</text>
+<text x="1157" y="831" font-size="11" fill="#f2e9d8" font-family='Segoe UI, Noto Sans, sans-serif'>a tempestade. »</text>
+<text x="1157" y="870" font-size="10" fill="#8a7f68" font-family='Segoe UI, Noto Sans, sans-serif'>Portuguese</text>
+</g>
+<g>
+<rect x="1371" y="760" width="214" height="118" rx="8" fill="#16120c" stroke="#35c759" stroke-width="2"/>
+<circle cx="1393" cy="784" r="9" fill="#35c759"/>
+<text x="1409" y="790" font-size="13" font-weight="bold" fill="#f2e9d8" font-family='Consolas, monospace'>pt-BR</text>
+<text x="1573" y="792" text-anchor="end" font-size="20" fill="#35c759" font-family='Segoe UI, Noto Sans, sans-serif'>ç</text>
+<text x="1383" y="816" font-size="11" fill="#f2e9d8" font-family='Segoe UI, Noto Sans, sans-serif'>« Quem está no leme não paga a</text>
+<text x="1383" y="831" font-size="11" fill="#f2e9d8" font-family='Segoe UI, Noto Sans, sans-serif'>tempestade. »</text>
+<text x="1383" y="870" font-size="10" fill="#8a7f68" font-family='Segoe UI, Noto Sans, sans-serif'>Brazilian Portuguese</text>
+</g>
+<g>
+<rect x="15" y="890" width="214" height="118" rx="8" fill="#16120c" stroke="#ff9f43" stroke-width="2"/>
+<circle cx="37" cy="914" r="9" fill="#ff9f43"/>
+<text x="53" y="920" font-size="13" font-weight="bold" fill="#f2e9d8" font-family='Consolas, monospace'>es-419</text>
+<text x="217" y="922" text-anchor="end" font-size="20" fill="#ff9f43" font-family='Segoe UI, Noto Sans, sans-serif'>¿</text>
+<text x="27" y="946" font-size="11" fill="#f2e9d8" font-family='Segoe UI, Noto Sans, sans-serif'>« El que tiene el timón no le</text>
+<text x="27" y="961" font-size="11" fill="#f2e9d8" font-family='Segoe UI, Noto Sans, sans-serif'>teme a la tormenta. »</text>
+<text x="27" y="1000" font-size="10" fill="#8a7f68" font-family='Segoe UI, Noto Sans, sans-serif'>Latin American Spanish</text>
+</g>
+<g>
+<rect x="241" y="890" width="214" height="118" rx="8" fill="#16120c" stroke="#e06c9f" stroke-width="2"/>
+<circle cx="263" cy="914" r="9" fill="#e06c9f"/>
+<text x="279" y="920" font-size="13" font-weight="bold" fill="#f2e9d8" font-family='Consolas, monospace'>ja</text>
+<text x="443" y="922" text-anchor="end" font-size="20" fill="#e06c9f" font-family='Segoe UI, Noto Sans, sans-serif'>あ</text>
+<text x="253" y="946" font-size="11" fill="#f2e9d8" font-family='Segoe UI, Noto Sans, sans-serif'>「舵を握る者は嵐に支払わない。」</text>
+<text x="253" y="1000" font-size="10" fill="#8a7f68" font-family='Segoe UI, Noto Sans, sans-serif'>Japanese</text>
+</g>
+<g>
+<rect x="467" y="890" width="214" height="118" rx="8" fill="#16120c" stroke="#e0322d" stroke-width="2"/>
+<circle cx="489" cy="914" r="9" fill="#e0322d"/>
+<text x="505" y="920" font-size="13" font-weight="bold" fill="#f2e9d8" font-family='Consolas, monospace'>zh-Hans</text>
+<text x="669" y="922" text-anchor="end" font-size="20" fill="#e0322d" font-family='Segoe UI, Noto Sans, sans-serif'>汉</text>
+<text x="479" y="946" font-size="11" fill="#f2e9d8" font-family='Segoe UI, Noto Sans, sans-serif'>「握舵者，不为风暴买单。」</text>
+<text x="479" y="1000" font-size="10" fill="#8a7f68" font-family='Segoe UI, Noto Sans, sans-serif'>Simplified Chinese</text>
+</g>
+<g>
+<rect x="693" y="890" width="214" height="118" rx="8" fill="#16120c" stroke="#7b9ff0" stroke-width="2"/>
+<circle cx="715" cy="914" r="9" fill="#7b9ff0"/>
+<text x="731" y="920" font-size="13" font-weight="bold" fill="#f2e9d8" font-family='Consolas, monospace'>ko</text>
+<text x="895" y="922" text-anchor="end" font-size="20" fill="#7b9ff0" font-family='Segoe UI, Noto Sans, sans-serif'>한</text>
+<text x="705" y="946" font-size="11" fill="#f2e9d8" font-family='Segoe UI, Noto Sans, sans-serif'>"키를 잡은 자는 폭풍에 값을 치르지 않는다."</text>
+<text x="705" y="1000" font-size="10" fill="#8a7f68" font-family='Segoe UI, Noto Sans, sans-serif'>Korean</text>
+</g>
+<g>
+<rect x="919" y="890" width="214" height="118" rx="8" fill="#16120c" stroke="#ff7a1a" stroke-width="2"/>
+<circle cx="941" cy="914" r="9" fill="#ff7a1a"/>
+<text x="957" y="920" font-size="13" font-weight="bold" fill="#f2e9d8" font-family='Consolas, monospace'>hi</text>
+<text x="1121" y="922" text-anchor="end" font-size="20" fill="#ff7a1a" font-family='Segoe UI, Noto Sans, sans-serif'>अ</text>
+<text x="931" y="946" font-size="11" fill="#f2e9d8" font-family='Segoe UI, Noto Sans, sans-serif'>"जो पतवार थामे है, वह तूफ़ान</text>
+<text x="931" y="961" font-size="11" fill="#f2e9d8" font-family='Segoe UI, Noto Sans, sans-serif'>का दाम नहीं चुकाता।"</text>
+<text x="931" y="1000" font-size="10" fill="#8a7f68" font-family='Segoe UI, Noto Sans, sans-serif'>Hindi</text>
+</g>
+<g>
+<rect x="1145" y="890" width="214" height="118" rx="8" fill="#16120c" stroke="#2fbf71" stroke-width="2"/>
+<circle cx="1167" cy="914" r="9" fill="#2fbf71"/>
+<text x="1183" y="920" font-size="13" font-weight="bold" fill="#f2e9d8" font-family='Consolas, monospace'>ar</text>
+<text x="1347" y="922" text-anchor="end" font-size="20" fill="#2fbf71" font-family='Segoe UI, Noto Sans, sans-serif'>ع</text>
+<text x="1157" y="946" font-size="11" fill="#f2e9d8" direction='rtl' font-family='Segoe UI, Noto Sans, sans-serif'>«من يمسك الدفّة لا يدفع ثمن</text>
+<text x="1157" y="961" font-size="11" fill="#f2e9d8" direction='rtl' font-family='Segoe UI, Noto Sans, sans-serif'>العاصفة.»</text>
+<text x="1157" y="1000" font-size="10" fill="#8a7f68" font-family='Segoe UI, Noto Sans, sans-serif'>Arabic</text>
+</g>
+<g>
+<rect x="1371" y="890" width="214" height="118" rx="8" fill="#16120c" stroke="#8fd14f" stroke-width="2"/>
+<circle cx="1393" cy="914" r="9" fill="#8fd14f"/>
+<text x="1409" y="920" font-size="13" font-weight="bold" fill="#f2e9d8" font-family='Consolas, monospace'>sw</text>
+<text x="1573" y="922" text-anchor="end" font-size="20" fill="#8fd14f" font-family='Segoe UI, Noto Sans, sans-serif'>Ng</text>
+<text x="1383" y="946" font-size="11" fill="#f2e9d8" font-family='Segoe UI, Noto Sans, sans-serif'>«Anayeshika usukani hailipii</text>
+<text x="1383" y="961" font-size="11" fill="#f2e9d8" font-family='Segoe UI, Noto Sans, sans-serif'>dhoruba.»</text>
+<text x="1383" y="1000" font-size="10" fill="#8a7f68" font-family='Segoe UI, Noto Sans, sans-serif'>Swahili</text>
+</g>
+<g>
+<rect x="15" y="1020" width="214" height="118" rx="8" fill="#16120c" stroke="#c9a227" stroke-width="2"/>
+<circle cx="37" cy="1044" r="9" fill="#c9a227"/>
+<text x="53" y="1050" font-size="13" font-weight="bold" fill="#f2e9d8" font-family='Consolas, monospace'>ka</text>
+<text x="217" y="1052" text-anchor="end" font-size="20" fill="#c9a227" font-family='Segoe UI, Noto Sans, sans-serif'>ა</text>
+<text x="27" y="1076" font-size="11" fill="#f2e9d8" font-family='Segoe UI, Noto Sans, sans-serif'>«ვინც საჭეს უჭირავს, ის</text>
+<text x="27" y="1091" font-size="11" fill="#f2e9d8" font-family='Segoe UI, Noto Sans, sans-serif'>ქარიშხალს არ იხდის.»</text>
+<text x="27" y="1130" font-size="10" fill="#8a7f68" font-family='Segoe UI, Noto Sans, sans-serif'>Georgian</text>
+</g>
+<g>
+<rect x="241" y="1020" width="214" height="118" rx="8" fill="#16120c" stroke="#d93636" stroke-width="2"/>
+<circle cx="263" cy="1044" r="9" fill="#d93636"/>
+<text x="279" y="1050" font-size="13" font-weight="bold" fill="#f2e9d8" font-family='Consolas, monospace'>da</text>
+<text x="443" y="1052" text-anchor="end" font-size="20" fill="#d93636" font-family='Segoe UI, Noto Sans, sans-serif'>ø</text>
+<text x="253" y="1076" font-size="11" fill="#f2e9d8" font-family='Segoe UI, Noto Sans, sans-serif'>«Den, der holder roret,</text>
+<text x="253" y="1091" font-size="11" fill="#f2e9d8" font-family='Segoe UI, Noto Sans, sans-serif'>betaler ikke for stormen.»</text>
+<text x="253" y="1130" font-size="10" fill="#8a7f68" font-family='Segoe UI, Noto Sans, sans-serif'>Danish</text>
+</g>
+<g>
+<rect x="467" y="1020" width="214" height="118" rx="8" fill="#16120c" stroke="#3f7fd1" stroke-width="2"/>
+<circle cx="489" cy="1044" r="9" fill="#3f7fd1"/>
+<text x="505" y="1050" font-size="13" font-weight="bold" fill="#f2e9d8" font-family='Consolas, monospace'>cs</text>
+<text x="669" y="1052" text-anchor="end" font-size="20" fill="#3f7fd1" font-family='Segoe UI, Noto Sans, sans-serif'>ř</text>
+<text x="479" y="1076" font-size="11" fill="#f2e9d8" font-family='Segoe UI, Noto Sans, sans-serif'>«Kdo drží kormidlo, neplatí za</text>
+<text x="479" y="1091" font-size="11" fill="#f2e9d8" font-family='Segoe UI, Noto Sans, sans-serif'>bouři.»</text>
+<text x="479" y="1130" font-size="10" fill="#8a7f68" font-family='Segoe UI, Noto Sans, sans-serif'>Czech</text>
+</g>
+<g>
+<rect x="693" y="1020" width="214" height="118" rx="8" fill="#16120c" stroke="#5b8def" stroke-width="2"/>
+<circle cx="715" cy="1044" r="9" fill="#5b8def"/>
+<text x="731" y="1050" font-size="13" font-weight="bold" fill="#f2e9d8" font-family='Consolas, monospace'>ru</text>
+<text x="895" y="1052" text-anchor="end" font-size="20" fill="#5b8def" font-family='Segoe UI, Noto Sans, sans-serif'>Ж</text>
+<text x="705" y="1076" font-size="11" fill="#f2e9d8" font-family='Segoe UI, Noto Sans, sans-serif'>«Кто держит руль, тот за бурю</text>
+<text x="705" y="1091" font-size="11" fill="#f2e9d8" font-family='Segoe UI, Noto Sans, sans-serif'>не платит.»</text>
+<text x="705" y="1130" font-size="10" fill="#8a7f68" font-family='Segoe UI, Noto Sans, sans-serif'>Russian</text>
+</g>
+<g>
+<rect x="919" y="1020" width="214" height="118" rx="8" fill="#16120c" stroke="#f2d13c" stroke-width="2"/>
+<circle cx="941" cy="1044" r="9" fill="#f2d13c"/>
+<text x="957" y="1050" font-size="13" font-weight="bold" fill="#f2e9d8" font-family='Consolas, monospace'>sv</text>
+<text x="1121" y="1052" text-anchor="end" font-size="20" fill="#f2d13c" font-family='Segoe UI, Noto Sans, sans-serif'>å</text>
+<text x="931" y="1076" font-size="11" fill="#f2e9d8" font-family='Segoe UI, Noto Sans, sans-serif'>«Den som håller rodret betalar</text>
+<text x="931" y="1091" font-size="11" fill="#f2e9d8" font-family='Segoe UI, Noto Sans, sans-serif'>inte för stormen.»</text>
+<text x="931" y="1130" font-size="10" fill="#8a7f68" font-family='Segoe UI, Noto Sans, sans-serif'>Swedish</text>
+</g>
+<g>
+<rect x="1145" y="1020" width="214" height="118" rx="8" fill="#16120c" stroke="#e05575" stroke-width="2"/>
+<circle cx="1167" cy="1044" r="9" fill="#e05575"/>
+<text x="1183" y="1050" font-size="13" font-weight="bold" fill="#f2e9d8" font-family='Consolas, monospace'>de-AT</text>
+<text x="1347" y="1052" text-anchor="end" font-size="20" fill="#e05575" font-family='Segoe UI, Noto Sans, sans-serif'>ö</text>
+<text x="1157" y="1076" font-size="11" fill="#f2e9d8" font-family='Segoe UI, Noto Sans, sans-serif'>«Wer das Steuer in der Hand</text>
+<text x="1157" y="1091" font-size="11" fill="#f2e9d8" font-family='Segoe UI, Noto Sans, sans-serif'>hat, zahlt für den Sturm</text>
+<text x="1157" y="1106" font-size="11" fill="#f2e9d8" font-family='Segoe UI, Noto Sans, sans-serif'>nichts.»</text>
+<text x="1157" y="1130" font-size="10" fill="#8a7f68" font-family='Segoe UI, Noto Sans, sans-serif'>Austrian German</text>
+</g>
+<g>
+<rect x="1371" y="1020" width="214" height="118" rx="8" fill="#16120c" stroke="#f27b50" stroke-width="2"/>
+<circle cx="1393" cy="1044" r="9" fill="#f27b50"/>
+<text x="1409" y="1050" font-size="13" font-weight="bold" fill="#f2e9d8" font-family='Consolas, monospace'>nl-BE</text>
+<text x="1573" y="1052" text-anchor="end" font-size="20" fill="#f27b50" font-family='Segoe UI, Noto Sans, sans-serif'>ĳ</text>
+<text x="1383" y="1076" font-size="11" fill="#f2e9d8" font-family='Segoe UI, Noto Sans, sans-serif'>«Wie het roer vasthoudt,</text>
+<text x="1383" y="1091" font-size="11" fill="#f2e9d8" font-family='Segoe UI, Noto Sans, sans-serif'>betaalt de storm niet.»</text>
+<text x="1383" y="1130" font-size="10" fill="#8a7f68" font-family='Segoe UI, Noto Sans, sans-serif'>Belgian Dutch</text>
+</g>
+<text x="800" y="1156" text-anchor="middle" font-size="13" letter-spacing="2" fill="#8a7f68" font-family='Segoe UI, Noto Sans, sans-serif'>numbers frozen · code frozen · warnings exact · motto and eggs free · 578 theorems over 43 roots</text>
+</svg>

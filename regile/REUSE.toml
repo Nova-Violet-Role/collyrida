@@ -1,0 +1,7 @@
+version = 1
+
+# COVER — project-level SPDX declaration
+[[annotations]]
+path = ["*", "**/*"]
+SPDX-FileCopyrightText = "YEAR, OWNER_NAME <EMAIL>"
+SPDX-License-Identifier = "AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2"

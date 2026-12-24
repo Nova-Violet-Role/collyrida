@@ -1,0 +1,53 @@
+{
+  "generatedAt": "2026-12-22T17:40:22.470Z",
+  "seam": "Governor pace/settle direct",
+  "turns": [
+    {
+      "turn": 1,
+      "estimate": 181,
+      "billed": 604,
+      "charged": 604,
+      "cumulativeCharged": 604
+    },
+    {
+      "turn": 2,
+      "estimate": 360,
+      "billed": 1200,
+      "charged": 1200,
+      "cumulativeCharged": 1804
+    },
+    {
+      "turn": 3,
+      "estimate": 240,
+      "billed": 800,
+      "charged": 800,
+      "cumulativeCharged": 2604
+    },
+    {
+      "turn": 4,
+      "estimate": 450,
+      "billed": 1500,
+      "charged": 1500,
+      "cumulativeCharged": 4104
+    },
+    {
+      "turn": 5,
+      "estimate": 285,
+      "billed": 950,
+      "charged": 950,
+      "cumulativeCharged": 5054
+    },
+    {
+      "turn": 6,
+      "estimate": 600,
+      "billed": 2000,
+      "charged": 2000,
+      "cumulativeCharged": 7054
+    }
+  ],
+  "historical": {
+    "billed": 604,
+    "charged": 628,
+    "source": "Caliber-User-SDK/eval/eval-billing.json as of Nov 28, pre-fix turn"
+  }
+}
