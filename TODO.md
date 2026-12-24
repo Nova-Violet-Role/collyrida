@@ -1223,5 +1223,6 @@ TODO-9/10 transcription order kept as-is. No reorder performed.
       green); 7 Lean plates rendered + XML-valid. **Gated on the
       partner:** the cover expression (Regile ships the conjunctive
       triple; the repo settled AGPL OR EUPL: narrowing needs a
-      decision), owner name + email, the repo URL, the badge
-      registration go, and the git key.
+      decision), owner name + email, the repo URL (CLEARED
+      2026-12-24: `Nova-Violet-Role/collyrida` is public with two
+      releases), the badge registration go, and the git key.
