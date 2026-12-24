@@ -94,10 +94,10 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           cd dist/caliber-user-sdk
-          FILES=$(node -e "console.log(require('./artifacts/caliber-user-sdk.json').files + ' files, ' + require('./artifacts/caliber-user-sdk.json').bytes + ' bytes')")
-          SHA=$(node -e "console.log(require('./artifacts/caliber-user-sdk.json').sha256)")
+          FILES=$(node -e "console.log(require('./caliber-user-sdk.json').files + ' files, ' + require('./caliber-user-sdk.json').bytes + ' bytes')")
+          SHA=$(node -e "console.log(require('./caliber-user-sdk.json').sha256)")
           gh release create "caliber-user-sdk-${{ inputs.tag }}" \
-            artifacts/caliber-user-sdk.zip artifacts/caliber-user-sdk.json \
+            caliber-user-sdk.zip caliber-user-sdk.json \
             --title "caliber-user-sdk ${{ inputs.tag }}" \
             --notes "The user driver of Collyrida: paced fetch, envelopes, streamed settlement. ${FILES}. sha256 ${SHA}. Unpacked proof: suites green, DUMMY-TOY-OK faculties=8. Install: see INSTALL.md in the zip; AI setup: see AI-INSTALL.md. Licence: AGPL-3.0 OR EUPL-1.2."
       - name: Cut the provider release
@@ -106,9 +106,9 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           cd dist/caliber-provider-sdk
-          FILES=$(node -e "console.log(require('./artifacts/caliber-provider-sdk.json').files + ' files, ' + require('./artifacts/caliber-provider-sdk.json').bytes + ' bytes')")
-          SHA=$(node -e "console.log(require('./artifacts/caliber-provider-sdk.json').sha256)")
+          FILES=$(node -e "console.log(require('./caliber-provider-sdk.json').files + ' files, ' + require('./caliber-provider-sdk.json').bytes + ' bytes')")
+          SHA=$(node -e "console.log(require('./caliber-provider-sdk.json').sha256)")
           gh release create "caliber-provider-sdk-${{ inputs.tag }}" \
-            artifacts/caliber-provider-sdk.zip artifacts/caliber-provider-sdk.json \
+            caliber-provider-sdk.zip caliber-provider-sdk.json \
             --title "caliber-provider-sdk ${{ inputs.tag }}" \
             --notes "The provider driver of Collyrida: the same turn accounted from the other side, with proofs. ${FILES}. sha256 ${SHA}. Unpacked proof: suites green, POW-GOVERNOR-OK, EXPORTS-OK. Licence: AGPL-3.0 OR EUPL-1.2."
