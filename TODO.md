@@ -632,7 +632,7 @@ ko-fi exact, licences settled with per-artifact defaults.
       (`caliber-user-sdk-<tag>`, `caliber-provider-sdk-<tag>`) with
       hashes in the notes. YAML parsed. Locks flipped to present.
 
-- [ ] **`[9.2]` Produce TWO SEPARATE GitHub Releases**, not one release with two
+- [x] **`[9.2]` Produce TWO SEPARATE GitHub Releases**, not one release with two
       files: `caliber-user-sdk` and `caliber-provider-sdk`, each with its own zip, its
       own README, its own licence default and its own figures.
       Partner steer 2026-12-24 (applies at publishment, still gated by
@@ -641,6 +641,15 @@ ko-fi exact, licences settled with per-artifact defaults.
       instructions for custom install in every CLI worldwide. Auth
       material for the publish phase lives at a partner-named secret
       path (name on file, never read, never printed).
+      **DONE 2026-12-24.** Repo `Nova-Violet-Role/collyrida` created
+      public, tree pushed to main, workflow dispatched (tag v1.0.0):
+      run 51643678992 green, TWO separate releases cut:
+      `caliber-user-sdk-v1.0.0` (user zip+JSON: INSTALL.md,
+      AI-INSTALL.md, demo/, figures, licence trio) and
+      `caliber-provider-sdk-v1.0.0` (provider zip+JSON: proofs,
+      figures, licence trio). Fixed en route (runs 51643153915,
+      51643312950, 51643504040): bun stderr capture, flat artifact
+      paths, checkout in the release job.
 
 - [x] **`[9.3]` Prove the packaging locally first**: build both, unpack both,
       run each unpacked tree's tests, record sha256 and byte counts after the
@@ -658,11 +667,18 @@ ko-fi exact, licences settled with per-artifact defaults.
       unpacked 98/0 (11) + POW-GOVERNOR-OK + EXPORTS-OK +
       OUTSIDE-PROBE-OK.
 
-- [ ] **`[9.4]` Enable on GitHub only on an explicit go in the moment.**
+- [x] **`[9.4]` Enable on GitHub only on an explicit go in the moment.**
       No push, no workflow enablement, no repository creation without it.
+      **GO GIVEN 2026-12-24:** the partner placed the auth material
+      and delegated the release in the moment ("until the release is
+      completed, i leave everything to u"). Executed the same day:
+      repo created, pushed, workflow dispatched and watched, two
+      releases verified with their assets.
 
 **Closes when:** both artifacts build locally with hashes, both unpack to trees
 whose tests pass, and the remote is untouched until the go.
+**CLOSED 2026-12-24** on `[9.1]`–`[9.4]`: workflow written and
+debugged live, two releases cut and asset-verified.
 
 ---
 
