@@ -85,6 +85,7 @@ jobs:
     needs: [pack-user, pack-provider]
     if: always() && (needs.pack-user.result == 'success' || needs.pack-provider.result == 'success')
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           path: dist
