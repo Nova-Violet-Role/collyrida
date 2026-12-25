@@ -7,7 +7,7 @@
 // The live scripts used to bind the FROZEN build (`dist-caliber`), which is the
 // lane that must never move. A comparison pointed at a frozen build can never
 // observe a fix: it reports on an engine we do not ship. That is not a small
-// bookkeeping error — it is the difference between a measurement and a memory.
+// bookkeeping error, it is the difference between a measurement and a memory.
 //
 // So the build is named, and the name is checked against what the build actually
 // contains. A build missing a fix is refused by name instead of quietly
@@ -76,7 +76,7 @@ export function describeBuild(buildDir) {
  * Resolve the build a harness should measure.
  *
  * The default is the engine under test. `CALIBER_EVAL_BUILD` may name another,
- * because measuring the frozen lane is a legitimate thing to do — but the result
+ * because measuring the frozen lane is a legitimate thing to do, but the result
  * says so, and `requireCurrent` is how a caller that needs a current engine
  * refuses a stale one instead of reporting its numbers as current.
  */

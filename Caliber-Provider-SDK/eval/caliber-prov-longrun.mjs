@@ -7,13 +7,13 @@
 // One question, one instrument: a fleet of sessions with growing context runs
 // for many virtual minutes, once unpaced and once through one Cluster root.
 // The unpaced arm refuses, retries, and re-sends whole contexts; the paced arm
-// waits instead. The provider counts arrivals — retries included — because a
+// waits instead. The provider counts arrivals, retries included, because a
 // retry storm is load it must absorb. Time is virtual; the provider is a MODEL.
 // Rate shaping only; billing settlement is not exercised here.
 //
 // Boundary, measured 2026-12-22: contexts stay under what the 10 s pace cap can
 // repay (10 000 tokens at 60 000 tpm). Above that a single send outruns the
-// debt floor and the provider refuses again — the floor's documented trade-off,
+// debt floor and the provider refuses again, the floor's documented trade-off,
 // not the window's. That escape is a separate result, not part of these arms.
 import { writeFile } from "node:fs/promises"
 import { dirname, join } from "node:path"

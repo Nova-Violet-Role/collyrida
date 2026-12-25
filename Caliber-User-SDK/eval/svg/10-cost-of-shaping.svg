@@ -30,7 +30,7 @@
 <text x="68" y="106" font-size="11" text-anchor="end" fill="#8a7f68">3091</text>
 <line class="axis" x1="78" y1="544" x2="788" y2="544" stroke="#f2e9d8" stroke-width="1.5"/>
 <line class="axis" x1="78" y1="102" x2="78" y2="544" stroke="#f2e9d8" stroke-width="1.5"/>
-<text x="433" y="590" font-size="12" text-anchor="middle" fill="#f2e9d8">configured sustainable rate, tokens/min — lower is more shaping</text>
+<text x="433" y="590" font-size="12" text-anchor="middle" fill="#f2e9d8">configured sustainable rate, tokens/min, lower is more shaping</text>
 <text transform="translate(22 323) rotate(-90)" font-size="12" text-anchor="middle" fill="#f2e9d8">time to first byte (ms)</text>
 <text x="88" y="598" font-size="11.5" fill="#8a7f68">Red points are the two original adapters, which shape nothing. The governed curve rises only as the rate is set low.</text>
 </svg>

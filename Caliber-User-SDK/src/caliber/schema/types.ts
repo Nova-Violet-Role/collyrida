@@ -1,4 +1,4 @@
-// General-purpose JSON Schema — not owned by any specific module
+// General-purpose JSON Schema, not owned by any specific module
 /** JSON Schema representation for tool parameters and validation */
 export interface JsonSchema {
   readonly type: string

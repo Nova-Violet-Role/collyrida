@@ -6,7 +6,7 @@
 //
 // On-demand by construction: the only hook below is `config`, which reads
 // the command files and hands them to the host. No system-prompt injection,
-// no per-turn output, no session flag — licensing help appears when called.
+// no per-turn output, no session flag, licensing help appears when called.
 
 import fs from 'fs';
 import path from 'path';

@@ -10,13 +10,13 @@ export interface ClusterState {
  *
  * A `Governor` keeps a bucket per scope. That is correct for a single endpoint
  * and wrong for a fleet: N endpoints each believe they may spend the full
- * sustainable rate, so the total is N times the budget — the same multiplication
+ * sustainable rate, so the total is N times the budget, the same multiplication
  * error the flow queue fixed one level down, one level up.
  *
  * The cluster adds a ROOT bucket that every endpoint charges. A scope still has
  * its own window and its own flow shares; the root decides when the whole fleet
  * has spent the budget. The delay a scope observes is the larger of its own
- * deficit and the root's, capped — so no scope can leave while the root says
+ * deficit and the root's, capped, so no scope can leave while the root says
  * wait. Proved in proofs/QueueStride.lean: `clusterDelay_ge_root` (the
  * root's verdict is never dropped) and `clusterDelay_le` (the cap holds).
  *
@@ -24,7 +24,7 @@ export interface ClusterState {
  * the static split instead: `Cluster.split` gives each process a slice that
  * cannot exceed the whole, proved by `QueueStride.split_sum_le_global`. A coordinated
  * cross-process budget needs a shared clock and is deliberately not attempted
- * here — a split that is safe without coordination beats a budget that is wrong
+ * here, a split that is safe without coordination beats a budget that is wrong
  * when the network partitions.
  */
 export declare class Cluster {
@@ -54,7 +54,7 @@ export declare class Cluster {
      * The per-scope stats this cluster holds.
      *
      * The report must read from the governor that actually measured the traffic,
-     * and that is this one — not the Effect service, which is a separate instance
+     * and that is this one, not the Effect service, which is a separate instance
      * and would report zeros for scopes it never saw. Exposing it here is what
      * makes the aggregate view honest.
      */

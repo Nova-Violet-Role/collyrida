@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 
 // Live dummy: every faculty the shipped root README declares, exercised as a
-// consumer meets them — toy-first with planted values and known answers, then
+// consumer meets them, toy-first with planted values and known answers, then
 // live through the User-SDK on the cpagui lane.
 //
 // Toy (no network except a localhost stub): seam, governor, envelope, queue,
@@ -18,7 +18,7 @@
 // Faculties NOT exercised here, recorded not silent: HTTP MCP session
 // expiry/replay and stdio non-JSON noise (RR-32: no real MCP server stood
 // up); provider-side cluster/pool/scrape (this run is User-SDK per the
-// partner's steer — the provider figures already measure them).
+// partner's steer, the provider figures already measure them).
 import { readFileSync } from "node:fs"
 import { createServer } from "node:http"
 import { dirname, join } from "node:path"
@@ -269,7 +269,7 @@ for (let turn = 0; turn < PROMPTS.length; turn++) {
   const result = await model.doStream({
     prompt: [{ role: "user", content: [{ type: "text", text: PROMPTS[turn] }] }],
     // 2048: at 256 the turn ends length-cut with reasoning only (measured),
-    // and the longer second turn fills 1024 the same way — a cut turn
+    // and the longer second turn fills 1024 the same way, a cut turn
     // proves nothing about the chain.
     maxOutputTokens: 2048,
     providerOptions: { openaiCompatible: { reasoningEffort: "max" } },

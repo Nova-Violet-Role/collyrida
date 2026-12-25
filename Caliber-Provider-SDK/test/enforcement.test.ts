@@ -9,7 +9,7 @@ describe("adapter: enforcement (pacing must become spacing)", () => {
   // from the same bucket state, then sleeps in parallel, so ten requests given
   // a 10s delay each all leave at the same instant. Pacing was advice.
   //
-  // Proved in Lean: CaliberAdapter.queued_vs_concurrent — the queue spends k·d
+  // Proved in Lean: CaliberAdapter.queued_vs_concurrent, the queue spends k·d
   // where concurrency spends d, so an unqueued client multiplies its rate by k.
   test("concurrent sends on one flow are serialised, not advised", async () => {
     const { FlowQueue } = await import("../adapter/caliber-adapter")

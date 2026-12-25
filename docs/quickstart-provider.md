@@ -4,7 +4,7 @@
 # Quickstart: the provider driver in five minutes
 
 One ceiling over many endpoints. You need Bun 1.x (or Node 20+ for
-the built output) and the driver installed — from the zip
+the built output) and the driver installed, from the zip
 (`Caliber-Provider-SDK/INSTALL.md`) or from JSR:
 
 ```sh
@@ -43,13 +43,13 @@ root state: burst=10000 scopes=https://eu.example.com/v1,https://us.example.com/
 
 Without the root bucket each endpoint would believe it owns the
 whole 60 000 budget and the fleet would spend it twice. The combined
-delay drops neither scope's verdict nor the root's below the cap —
+delay drops neither scope's verdict nor the root's below the cap,
 proved in `proofs/QueueStride.lean` (`clusterDelay_ge_root`,
 `clusterDelay_le`).
 
 ## Step 2: many processes, no coordination
 
-The root lives in one process. Across processes, split statically —
+The root lives in one process. Across processes, split statically,
 each process gets its weight's slice and the slices cannot sum past
 the whole:
 
@@ -76,7 +76,7 @@ recovers, then holds a 5 000-turn soak inside the window bounds.
 
 ## Where next
 
-- `docs/api-provider.md` — the full exported surface.
-- `Caliber-Provider-SDK/proofs/METHOD.md` — how the proofs were
+- `docs/api-provider.md`, the full exported surface.
+- `Caliber-Provider-SDK/proofs/METHOD.md`, how the proofs were
   obtained and how to re-run the receipt yourself.
-- `docs/the-two-drivers.md` — how the two drivers relate.
+- `docs/the-two-drivers.md`, how the two drivers relate.

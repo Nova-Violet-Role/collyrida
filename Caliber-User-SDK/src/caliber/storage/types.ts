@@ -1,4 +1,4 @@
-// Abstract storage backend — developer provides implementation
+// Abstract storage backend, developer provides implementation
 // (HTTP, MCP, Firestore, file system, PostgreSQL, etc.)
 //
 // Agent tools use this interface for persistence.

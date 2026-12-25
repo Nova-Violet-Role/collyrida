@@ -1,4 +1,4 @@
-// Default SkillDetector — keyword + pattern matching with confidence scoring
+// Default SkillDetector, keyword + pattern matching with confidence scoring
 import type {
   Skill,
   SkillMatch,

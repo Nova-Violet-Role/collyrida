@@ -49,7 +49,7 @@ describe("CharBasedEstimator", () => {
         ],
       },
     ]
-    // RR-04: envelope chars count too — text 5 + id 3 + name 4 + args 7 = 19-chars
+    // RR-04: envelope chars count too, text 5 + id 3 + name 4 + args 7 = 19-chars
     expect(estimator.estimate(messages)).toBe(5)
   })
 

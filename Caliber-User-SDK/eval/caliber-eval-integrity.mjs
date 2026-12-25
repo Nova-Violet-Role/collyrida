@@ -4,7 +4,7 @@
 
 // Integrity: does the adapter carry what the provider sent?
 //
-// Everything else measures timing. This measures DELIVERY — whether the bytes
+// Everything else measures timing. This measures DELIVERY, whether the bytes
 // and the deltas that reached the application are the ones the provider
 // produced. Counting chunks proves a stream arrived; comparing the text proves
 // the same content arrived. A stream can arrive and still be degraded, and that
@@ -142,7 +142,7 @@ const streamed = async (model, tap) => {
     firstPartAt,
     finishReason,
     // One key only. A shorthand `usage,` beside this one would win, and it
-    // would win with the local null — which is how the cost came out as zero.
+    // would win with the local null, which is how the cost came out as zero.
     usage: reported ?? finishUsage ?? wire?.usage ?? null,
   }
 }
@@ -278,7 +278,7 @@ arms["openai"] = await armSummary("openai", (tapped) => {
 arms["openai-compatible"] = await armSummary("openai-compatible", (tapped) => {
   // `includeUsage` asks the provider for the billed token counts in the stream.
   // Without it the usage block never arrives, and a missing cost is not a zero
-  // cost — it is an unmeasured one.
+  // cost, it is an unmeasured one.
   const provider = compatibleFactory({ name: "probe", apiKey: KEY, baseURL: BASE_URL, fetch: tapped, includeUsage: true })
   return provider.languageModel(MODEL)
 })
@@ -486,7 +486,7 @@ const abortHoldsPipe = await (async () => {
 
     // Both requests start together. If the second started only after the first
     // had finished, the first's slot would already be in the past and a leaked
-    // slot would be invisible — the probe would measure nothing.
+    // slot would be invisible, the probe would measure nothing.
     const controller = new AbortController()
     const firstStart = Date.now()
     // The handler is attached at creation: an aborted promise with no handler is

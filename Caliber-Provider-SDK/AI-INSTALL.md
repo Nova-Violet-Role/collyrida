@@ -69,7 +69,7 @@ tighter budget), obey these in order:
    `TUNING_DERIVATION` paragraph is forbidden. Quote the paragraph
    in your summary when you touch tuning.
 5. **Unusable counts are nothing.** If you feed the governor numbers
-   from an upstream report, pass them as they are — the engine
+   from an upstream report, pass them as they are, the engine
    already ignores non-finite counts; do not add your own coercion
    that could turn a missing count into a fabricated one.
 

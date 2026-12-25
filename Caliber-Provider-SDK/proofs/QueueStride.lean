@@ -30,7 +30,7 @@ among equal passes, and per-scope governor internals (fragments 1–3).
 
 Counterexample found by the probe before modelling, fixed in the code
 first (2026-12-25): `Cluster.split(60000, [100, -50])` returned
-`[120000, -60000]` — a slice twice the whole budget — because `split`
+`[120000, -60000]`, a slice twice the whole budget, because `split`
 never clamped its weights. The code now clamps as `weightOf` does;
 the model below is over natural weights, which is what the clamp
 delivers. A declared weight above the stride unit makes the stride
@@ -104,7 +104,7 @@ public theorem rebase_ge_pass : p ≤ rebase p vt := le_max_left _ _
 public theorem rebase_leaves_ahead (h : vt ≤ p) : rebase p vt = p :=
   max_eq_left h
 
-/-- A stale class is lifted exactly to virtual time — it owes nothing
+/-- A stale class is lifted exactly to virtual time, it owes nothing
 for its absence and so cannot burst on return. -/
 public theorem rebase_lifts_stale (h : p ≤ vt) : rebase p vt = vt :=
   max_eq_right h
@@ -129,7 +129,7 @@ public theorem clusterDelay_ge_scope : min scope 10000 ≤ clusterDelay scope ro
   unfold clusterDelay
   omega
 
-/-- The static split never sums past the global budget — fragment 2's
+/-- The static split never sums past the global budget, fragment 2's
 bound with the pool renamed. -/
 public theorem split_sum_le_global (global : Nat) (ws : List Nat) :
     (ws.map (fun w => BucketShare.shareOf global w ws.sum)).sum ≤ global :=

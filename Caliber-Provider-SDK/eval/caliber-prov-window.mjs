@@ -5,8 +5,8 @@
 // Provider evaluation: the window episode under a provider-set rate.
 //
 // One question, one instrument: what does the provider's own number do to
-// latency when the link turns? A scripted episode — clean link, congestion
-// ramp, loss burst, recovery — runs through the real `YeahLaw` at the
+// latency when the link turns? A scripted episode, clean link, congestion
+// ramp, loss burst, recovery, runs through the real `YeahLaw` at the
 // provider's sustainable rate, recording the window, the mode, and the mapped
 // rate after every sample. No clock: the law answers samples, not time.
 import { writeFile } from "node:fs/promises"

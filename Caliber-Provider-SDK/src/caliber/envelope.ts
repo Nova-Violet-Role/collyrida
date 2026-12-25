@@ -18,7 +18,7 @@ import type { CaliberConfig, CaliberEnvelope } from "./types.js"
  *
  * Proved in `proofs/EnvelopeNest.lean`: `nest_le_fence`,
  * `nest_of_user_exceeds`, `nest_idem`, `nest_nest`, and
- * `envelope_shares_le_fence` — the partition law reused at the nested pool and
+ * `envelope_shares_le_fence`, the partition law reused at the nested pool and
  * still bounded by the fence.
  */
 export function nestEnvelope(fence: CaliberConfig, envelope?: CaliberEnvelope): CaliberConfig {
@@ -45,7 +45,7 @@ export function patienceOf(envelope: CaliberEnvelope | undefined, hardCapMs: num
 
 // A declaration must be usable before it may tighten anything: Math.min is
 // not defensive, and an unclamped NaN nested to a NaN pool after which every
-// pace delay computed to zero — pacing silently dead under a declared
+// pace delay computed to zero, pacing silently dead under a declared
 // envelope (fragment-5 probe, 2026-12-25). A non-finite declaration is no
 // declaration; a negative one tightens to zero, bounded and dead, exactly
 // as a negative weight or depth does.

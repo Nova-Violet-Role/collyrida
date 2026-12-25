@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 
-// LLMStream helper — wraps async event source, resolves usage/finishReason promises
+// LLMStream helper, wraps async event source, resolves usage/finishReason promises
 import type { LLMStream, StreamEvent, Usage, FinishReason } from "./types.js"
 
 export class DefaultLLMStream implements LLMStream {

@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 
-// HttpMCPClient — connects to a remote MCP server via Streamable HTTP (2025-03-26 spec)
+// HttpMCPClient, connects to a remote MCP server via Streamable HTTP (2025-03-26 spec)
 import type {
   MCPClient,
   MCPMessage,
@@ -117,7 +117,7 @@ export class HttpMCPClient implements MCPClient {
   /**
    * One call with exactly one recovery: on a 404 with a session id, the
    * server forgot the session, so reconnect once and replay once; anything
-   * else — including a second 404 — throws. Proved in
+   * else, including a second 404, throws. Proved in
    * `CaliberMCP` (`classify_*`: only 404-with-session recovers, never 401;
    * `attempts_le_two`; `recover_*`). The handshake itself never recovers:
    * failing `initialize` means the endpoint is wrong, and by the model a

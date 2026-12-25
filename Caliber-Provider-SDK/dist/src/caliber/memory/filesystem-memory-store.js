@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
-// File system memory store — each entry is a JSON file on disk
+// File system memory store, each entry is a JSON file on disk
 import { readdir, readFile, writeFile, unlink, mkdir } from "node:fs/promises";
 import { join, basename } from "node:path";
 import { generateMemoryId } from "./utils.js";
@@ -40,7 +40,7 @@ export class FileSystemMemoryStore {
             if (err.code !== "ENOENT") {
                 throw wrapError("Failed to delete memory file", err);
             }
-            // File already gone — idempotent delete
+            // File already gone, idempotent delete
         }
     }
     async getAll(filter) {

@@ -124,7 +124,7 @@ export class OpenAIStreamParser {
                     }
                 }
                 catch {
-                    // malformed args — keep empty
+                    // malformed args, keep empty
                 }
                 yield { type: "tool-call", id: state.id, name: state.name, args };
             }

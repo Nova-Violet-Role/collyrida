@@ -57,4 +57,4 @@ source; the two seed-comment precedence failures are pre-existing).
 
 ## License
 
-`AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2` — see [LICENSE](LICENSE) and `LICENSES/`.
+`AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2`, see [LICENSE](LICENSE) and `LICENSES/`.

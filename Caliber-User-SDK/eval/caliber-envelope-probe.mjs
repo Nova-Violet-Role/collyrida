@@ -6,8 +6,8 @@
 //
 // The unit suite proves the Governor honours an envelope. This probe answers the
 // different question: does a caller who reaches for the public factory actually
-// get one? It goes through `createCaliberCompatibleProvider` — the entry point a
-// provider config names — against a stub server that reports a fixed bill.
+// get one? It goes through `createCaliberCompatibleProvider`, the entry point a
+// provider config names, against a stub server that reports a fixed bill.
 //
 // Run: bun eval/caliber-envelope-probe.mjs
 

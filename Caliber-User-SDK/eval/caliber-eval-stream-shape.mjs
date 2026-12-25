@@ -7,7 +7,7 @@
 //
 // The billing probe measured a NON-streaming call: the SDK hands back
 // `usage` on the result. A streaming call hands back a stream, and the count
-// arrives at the end of it — where exactly is what this probe asks, because
+// arrives at the end of it, where exactly is what this probe asks, because
 // the settlement has to hook the right place.
 //
 // Run: bun eval/caliber-eval-stream-shape.mjs

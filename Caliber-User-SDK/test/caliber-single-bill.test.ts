@@ -12,15 +12,15 @@ import { MODEL_SCOPE } from "../src/caliber/adapter/caliber-adapter"
 // One turn, one bill.
 //
 // Measured before this file existed: a turn the provider billed 604 tokens was
-// charged 628 — the model scope's 604 (the bill, settled) PLUS the endpoint
+// charged 628, the model scope's 604 (the bill, settled) PLUS the endpoint
 // scope's 24 (the request estimate, which is a duplicate of the prompt half).
 // A rate limit is spent once; two scopes each holding a share of it spend it
 // twice, and the pipe is paced against a number the provider never charged.
 //
 // The model scope owns the bill, because the bill is where the bill is: the
 // provider's own count arrives with the model result. The endpoint scope keeps
-// its window, its flow shares and its RTT — that is what makes two endpoints
-// two independent scopes — but it does not hold a second copy of the turn's
+// its window, its flow shares and its RTT, that is what makes two endpoints
+// two independent scopes, but it does not hold a second copy of the turn's
 // tokens.
 //
 // So the claim here is about the TOTAL across every scope: one governed turn
@@ -133,7 +133,7 @@ describe("one governed turn, one bill", () => {
   }, 30_000)
 
   test("the endpoint scope does not hold a second copy of the prompt half", async () => {
-    // The endpoint scope keeps its own window and its own RTT — that is what
+    // The endpoint scope keeps its own window and its own RTT, that is what
     // makes two endpoints two independent scopes. What it must not do is hold a
     // count of the same tokens the model scope already holds.
     const { server, url } = await jsonServer()

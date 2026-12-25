@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 
-// Anthropic adapter — native Messages API
+// Anthropic adapter, native Messages API
 // Responsibility: HTTP communication + request building. Parsing delegated to AnthropicStreamParser.
 import type {
   LLMAdapter,

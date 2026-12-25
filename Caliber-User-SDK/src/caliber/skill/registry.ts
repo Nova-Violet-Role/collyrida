@@ -1,4 +1,4 @@
-// Default SkillRegistry — name-based lookup with progressive disclosure
+// Default SkillRegistry, name-based lookup with progressive disclosure
 import type {
   Skill,
   SkillRegistry,

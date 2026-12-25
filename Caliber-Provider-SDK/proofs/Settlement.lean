@@ -32,13 +32,13 @@ bill charged NaN into `chargedTokens` permanently and an infinite
 bill charged Infinity; the halves in `billedTokensOf` were typed as
 numbers without a finiteness check. The governor now admits only
 usable counts (finite, not below zero) at `pace`, `settle` and
-`forgive`, and an unusable bill is no report — the estimate stands
+`forgive`, and an unusable bill is no report, the estimate stands
 and the turn stays open. The model is over `Nat` counts, which is
 what that discipline delivers; Nat subtraction is exactly the code's
 `max(0, billed - pending)`.
 
 One printed claim the model states precisely because the code is
-precise: a turn ends charged `max(estimate, billed)` — the billed
+precise: a turn ends charged `max(estimate, billed)`, the billed
 amount when the bill covers the estimate, the estimate itself (never
 refunded) when it does not. `turn_charge` is that statement.
 
@@ -183,7 +183,7 @@ public theorem sent_delay_le_patience : (decide uncapped patience defer).delay �
   · exact Nat.zero_le _
   · exact min_le_left _ _
 
-/-- A deferred send was already beyond patience — deferral removes
+/-- A deferred send was already beyond patience, deferral removes
 only sends the cap was already cutting. -/
 public theorem deferred_implies_capped (h : (decide uncapped patience defer).deferred = true) :
     patience < uncapped := by
@@ -220,7 +220,7 @@ public theorem not_exempt_keeps : applyExempt false delay = delay := by
 /-! ## The billed count's read order -/
 
 /-- `billedTokensOf`: the wire total first, then the two halves (both
-required), then nothing — `none` means the estimate stands. -/
+required), then nothing, `none` means the estimate stands. -/
 public def billedOf (raw input output prompt completion : Option Nat) : Option Nat :=
   match raw with
   | some t => some t

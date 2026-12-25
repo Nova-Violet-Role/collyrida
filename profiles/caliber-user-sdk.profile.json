@@ -142,7 +142,7 @@
       "name": "speed-immediate",
       "family": "control",
       "rank": 1,
-      "what": "Never wait. The interactive exemption is on, so the user's own send leaves at once and nothing is delayed — the engine still charges the bucket and still counts the loss, it simply never holds the bytes back.",
+      "what": "Never wait. The interactive exemption is on, so the user's own send leaves at once and nothing is delayed, the engine still charges the bucket and still counts the loss, it simply never holds the bytes back.",
       "tin": "interactive",
       "flow": "speed-1",
       "config": {
@@ -153,7 +153,7 @@
       "name": "speed-brisk",
       "family": "control",
       "rank": 2,
-      "what": "Wait briefly, then drop rather than wait longer. Pacing is on, patience is a quarter second, and a send that would exceed it is not made — the shortest wait that still shapes anything.",
+      "what": "Wait briefly, then drop rather than wait longer. Pacing is on, patience is a quarter second, and a send that would exceed it is not made, the shortest wait that still shapes anything.",
       "tin": "interactive",
       "flow": "speed-2",
       "config": {
@@ -183,7 +183,7 @@
       "name": "speed-patient",
       "family": "control",
       "rank": 4,
-      "what": "Wait as long as the engine allows. Ten seconds of patience, the hard pace cap, and no deferral — the most the user can spend on a single departure without dropping it.",
+      "what": "Wait as long as the engine allows. Ten seconds of patience, the hard pace cap, and no deferral, the most the user can spend on a single departure without dropping it.",
       "tin": "interactive",
       "flow": "speed-4",
       "config": {
@@ -260,7 +260,7 @@
       "name": "shape-tight",
       "family": "congestion",
       "rank": 1,
-      "what": "The window barely opens. A ceiling of two means the law can offer at most an eighth of the fair share, so a burst reaches the provider in a thin trickle — the strongest protection against refusal, at the cost of the slowest ramp.",
+      "what": "The window barely opens. A ceiling of two means the law can offer at most an eighth of the fair share, so a burst reaches the provider in a thin trickle, the strongest protection against refusal, at the cost of the slowest ramp.",
       "tin": "interactive",
       "flow": "shape-1",
       "config": {

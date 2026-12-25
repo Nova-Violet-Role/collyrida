@@ -37,7 +37,7 @@ export function caliberCompatibleProvider(factory, settings, options, caliber) {
 }
 /**
  * Govern a provider instance the caller already built. See the note in
- * `adapter/openai.ts` — prefer the factory form, because at the model level the
+ * `adapter/openai.ts`, prefer the factory form, because at the model level the
  * tin and flow are not visible.
  */
 export function governedCompatibleProvider(provider, caliber, options) {

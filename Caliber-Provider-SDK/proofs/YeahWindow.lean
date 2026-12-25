@@ -13,9 +13,9 @@ This file is written from the TypeScript, not from the previous Lean cover.
 
 ## Scope
 
-In: every transition that writes `cwnd` — slow-start doubling and halving,
+In: every transition that writes `cwnd`, slow-start doubling and halving,
 the STCP fast tick, the precautionary shed, recovery growth, both loss
-branches, failover — plus `rateFor`.
+branches, failover, plus `rateFor`.
 Out: the RTT arithmetic itself. RTT values are floats in the code; they
 reach `cwnd` only through three things, each abstracted here:
 

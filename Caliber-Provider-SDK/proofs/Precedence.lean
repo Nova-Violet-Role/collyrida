@@ -69,7 +69,7 @@ public theorem synthetic_untagged_unweighted : classify .synthetic .other none =
 -- synthetic blocks, none minted today).
 public theorem live_other_is_user : classify .live .other none = some .user := by decide
 
--- Determinism: classification is a function — the same inputs always yield
+-- Determinism: classification is a function, the same inputs always yield
 -- the same class.
 public theorem classify_deterministic (k : PartKind) (r : Role) (t : Option Weight) :
     classify k r t = classify k r t := by simp [classify]

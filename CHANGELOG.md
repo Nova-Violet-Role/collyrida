@@ -7,7 +7,7 @@ All notable changes to Collyrida are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow
 semantic versioning. Both drivers version together.
 
-## [Unreleased] — 1.0.2 in preparation
+## [Unreleased]: 1.0.2 in preparation
 
 ### Fixed
 
@@ -37,11 +37,11 @@ semantic versioning. Both drivers version together.
 - The settle rule is stated exactly in the code as its proof:
   a turn ends charged `max(estimate, billed)`.
 
-## [1.0.1] — 2026-12-25
+## [1.0.1]: 2026-12-25
 
 - README verify instructions matched to the public tree.
 
-## [1.0.0] — 2026-12-24
+## [1.0.0]: 2026-12-24
 
 - First release: the user driver and the provider driver over one
   engine (YeAH window law, CAKE fair share, CoDel pacing), the

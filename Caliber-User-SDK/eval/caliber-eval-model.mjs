@@ -235,7 +235,7 @@ const shareSeries = () => {
 }
 
 // The pace is the larger of two signals. Isolate them by giving one governor a
-// cost and no latency samples, and the other latency and no cost — then the
+// cost and no latency samples, and the other latency and no cost, then the
 // recorded value is that signal alone.
 const paceSeries = () => {
   const costs = [0, 2_000, 4_000, 8_000, 16_000, 32_000, 64_000]
@@ -282,7 +282,7 @@ const renoVegas = () => {
 
 // The queue's contribution is a scheduling fact, so it is measured on the real
 // FlowQueue: give it a clock that never moves, ask it for k concurrent slots,
-// and record the waits it hands back. The naive shape — sleep the same delay —
+// and record the waits it hands back. The naive shape, sleep the same delay,
 // is the control.
 const reservationSeries = async () => {
   const DELAY = 500

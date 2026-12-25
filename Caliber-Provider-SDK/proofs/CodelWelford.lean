@@ -21,7 +21,7 @@ positivity, the derived target's clamp bounds, and the pace delay's
 bounds (zero without excess, at most 10 000 with it).
 Out: the mean's own correctness against a two-pass computation (the
 probe checks it numerically; nothing downstream reads the mean except
-through the variance), and the square root in `stdDev` — jitter enters
+through the variance), and the square root in `stdDev`, jitter enters
 the pace arithmetic only as a non-negative number, which is all the
 model keeps.
 
@@ -30,7 +30,7 @@ Assumptions, stated:
   ("a truncating integer model would prove a different function").
   Float rounding is outside the model; notably the code's
   `if (m2 < 0) m2 = 0` guard is dead in exact arithmetic, which
-  `m2_growth_nonneg` is the proof of — the model keeps the guard, and
+  `m2_growth_nonneg` is the proof of, the model keeps the guard, and
   the fold theorem shows it can never fire here.
 * Readings are the usable ones (finite, strictly positive); the refusal
   of the others is a guard in the code, probed, and not arithmetic.

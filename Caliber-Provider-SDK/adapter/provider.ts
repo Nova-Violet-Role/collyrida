@@ -28,7 +28,7 @@ export interface CaliberProviderOptions extends CaliberOptions {
   readonly name: string
   /**
    * The provider to govern: a factory, or an imported module namespace whose
-   * `create*` export is used. NOT a package name — the loader calls this factory
+   * `create*` export is used. NOT a package name, the loader calls this factory
    * without awaiting, so a runtime import would hand back a promise. For a jsonc
    * entry, point at `adapter/provider-openai` or
    * `adapter/provider-openai-compatible`, which import their SDK statically.
@@ -39,7 +39,7 @@ export interface CaliberProviderOptions extends CaliberOptions {
    *
    * The factory builds the fetch its traffic actually uses, so the tap has to be
    * an option here: a wrapper created outside is bypassed. Cost is zero when
-   * absent — the body is handed back exactly as it arrived.
+   * absent, the body is handed back exactly as it arrived.
    */
   readonly onStream?: (sample: StreamSample) => void
   /**
@@ -77,8 +77,8 @@ export function createCaliber(options: CaliberProviderOptions): GovernableProvid
   const service = caliberService()
   const queue = new FlowQueue()
   // Compose under the caller's transport, never replace it. The loader installs
-  // its own fetch before it calls a provider factory — that is where the chunk,
-  // header and SSE timeouts live — so a governor built on `globalThis.fetch`
+  // its own fetch before it calls a provider factory, that is where the chunk,
+  // header and SSE timeouts live, so a governor built on `globalThis.fetch`
   // would silently remove every timeout the loader applied.
   const callerFetch = rest.fetch
   const governed = caliberFetch(
@@ -130,7 +130,7 @@ function resolveFactory(upstream: UpstreamFactory | Record<string, unknown>): Up
  * Built once per process from `DEFAULT_CALIBER_CONFIG`. Presence of the provider
  * entry in the config IS the switch: there is no environment variable to set,
  * and none that can turn it off. A caller that needs a governor it never feeds
- * passes its own Layer — that is the only other way off.
+ * passes its own Layer, that is the only other way off.
  */
 let service: Caliber.Interface | undefined
 
@@ -151,7 +151,7 @@ export function resetCaliberService(): void {
 }
 
 // The seam itself, re-exported here so a consumer that reaches this module for
-// the factory also gets the fetch and model wrappers it needs — one import path
+// the factory also gets the fetch and model wrappers it needs, one import path
 // for one adapter. A caller that only wants the seam can still take it alone.
 export { caliberFetch, governedModel, governedModelFor, FlowQueue, TIN_HEADER, FLOW_HEADER, MODEL_SCOPE, RETRYABLE_STATUS } from "./caliber-adapter"
 export type { CaliberOptions, GovernableModel } from "./caliber-adapter"

@@ -60,7 +60,7 @@ export const TUNING_DERIVATION = {
     },
     maxWindow: {
         source: "proved",
-        note: "The congestion family's lever: how far the window law may open. 16 is the reference's ceiling (YEAH.MAX_WINDOW). YeahWindow.run_inv keeps the window at or below the declared ceiling, YeahWindow.rateFor_le proves it never asks for more than the whole share, and YeahWindow.rateFor_mono proves a narrower window never offers a larger rate — so a preset can narrow it safely.",
+        note: "The congestion family's lever: how far the window law may open. 16 is the reference's ceiling (YEAH.MAX_WINDOW). YeahWindow.run_inv keeps the window at or below the declared ceiling, YeahWindow.rateFor_le proves it never asks for more than the whole share, and YeahWindow.rateFor_mono proves a narrower window never offers a larger rate, so a preset can narrow it safely.",
     },
     toolSizing: {
         source: "unmeasured",

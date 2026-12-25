@@ -11,9 +11,9 @@ import { join } from "node:path"
 // The provider driver forwards every option it does not recognise straight to
 // the upstream SDK, and that is deliberate: a provider needs it to configure the
 // model itself, not only the window. Measured at
-// Caliber-Provider-SDK/src/caliber/adapter/provider.ts:74 —
+// Caliber-Provider-SDK/src/caliber/adapter/provider.ts:74,
 //   const { name, upstream, tin, flow, classify, onStream, collect, envelope, ...rest } = options
-// and at :105 — factory({ name, ...rest, fetch: stamped }).
+// and at :105, factory({ name, ...rest, fetch: stamped }).
 //
 // The type says so only as `readonly [key: string]: unknown`, which is a
 // wildcard rather than a declaration. This file holds the declaration to its

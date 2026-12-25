@@ -1,4 +1,4 @@
-// Slug migration pass — re-keys legacy records (stored under raw names)
+// Slug migration pass, re-keys legacy records (stored under raw names)
 // to the slug ids the memory tools read by.
 import type { StorageBackend } from "./types.js"
 import { slugOf } from "../memory/slug.js"

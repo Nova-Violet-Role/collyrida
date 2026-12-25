@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 
-// Token estimation strategies — from simple heuristic to adaptive learning
+// Token estimation strategies, from simple heuristic to adaptive learning
 import type { Message } from "../llm/types.js"
 import type { EstimateExtras, TokenEstimator } from "./types.js"
 

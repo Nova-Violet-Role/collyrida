@@ -11,7 +11,7 @@ export declare class LLMRequestError extends AgentError {
 }
 /** Parse a Retry-After header value (delay-seconds or HTTP-date) to ms. */
 export declare function parseRetryAfterMs(value: string | null | undefined, now?: number): number | undefined;
-/** LLM response body is null — streaming not supported. */
+/** LLM response body is null, streaming not supported. */
 export declare class LLMStreamError extends AgentError {
     constructor(message?: string);
 }

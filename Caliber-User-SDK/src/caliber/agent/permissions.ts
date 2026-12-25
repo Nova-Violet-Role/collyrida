@@ -1,4 +1,4 @@
-// Permission rule matching — separated from config builder (SRP)
+// Permission rule matching, separated from config builder (SRP)
 import type { PermissionRule } from "./types.js"
 
 /** Match a tool+action against permission rules. First matching rule wins. Default: "ask". */
@@ -15,7 +15,7 @@ export function matchPermission(
   return "ask"
 }
 
-/** Simple glob match — supports * (any run) and ? (single char).
+/** Simple glob match, supports * (any run) and ? (single char).
     Wildcards never match line terminators, mirroring regex `.`;
     literals match themselves. Two-pointer scan with a saved star
     position keeps pathological patterns linear (RR-07). */

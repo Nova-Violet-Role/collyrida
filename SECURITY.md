@@ -27,6 +27,6 @@ names the issue once it is public.
 Collyrida is a pacing library. The failures that matter most here are
 silent ones: an input that makes pacing report no delay, a count that
 poisons the accounting, a declaration that buys past a fence. Reports
-of that shape — with a measured reproduction — are especially
+of that shape, with a measured reproduction, are especially
 welcome; three were found by seeded probes in the 1.0.2 cycle and are
 recorded in the changelog.

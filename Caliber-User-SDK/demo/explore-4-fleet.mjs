@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 
 // Explore X-4: pool threshold/cooldown/churn, split edges, report omission,
-// preferred pick — against the shipped build.
+// preferred pick, against the shipped build.
 // Run: bun demo/explore-4-fleet.mjs. Expect EXPLORE-4-OK.
 import { EndpointPool } from "../dist-collyrida/pool.js"
 import { Cluster } from "../dist-collyrida/cluster.js"

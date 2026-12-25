@@ -1,4 +1,4 @@
-// StdioMCPClient — spawns an MCP server as child process, communicates via stdin/stdout
+// StdioMCPClient, spawns an MCP server as child process, communicates via stdin/stdout
 import { spawn } from "node:child_process";
 import { createInterface } from "node:readline";
 import { MCPConnectionError, MCPTimeoutError } from "./errors.js";
@@ -47,7 +47,7 @@ export class StdioMCPClient {
                 this.rpc.handleMessage(message);
             }
             catch {
-                // Non-JSON output — ignore (server logs, etc.)
+                // Non-JSON output, ignore (server logs, etc.)
             }
         });
         this.process.on("exit", () => {

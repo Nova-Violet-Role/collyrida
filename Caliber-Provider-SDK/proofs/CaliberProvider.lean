@@ -7,15 +7,15 @@ Lean cover for the Caliber PROVIDER FACTORY (adapter/provider.ts).
 The fork's loader finds the factory by NAME PREFIX and calls it with ONE object
 (provider.ts:1902-1906). Two properties follow, and neither is about congestion:
 
-* `pickFactory_mem` — the chosen export is one the module actually carries. The
+* `pickFactory_mem`, the chosen export is one the module actually carries. The
   loader never invents an export, so a config naming this module cannot load a
   function that does not exist.
-* `pickFactory_prefix` — the chosen name carries the `create` prefix the loader
+* `pickFactory_prefix`, the chosen name carries the `create` prefix the loader
   searches for, which is why exactly one such export must exist.
 
 And one precedence law for the headers:
 
-* `explicit_wins` — a caller's tin beats the binding's default. Getting this
+* `explicit_wins`, a caller's tin beats the binding's default. Getting this
   backwards would let a batch job's default silence a human turn.
 
 Structural proofs over the full Mathlib import, per L4D-2.

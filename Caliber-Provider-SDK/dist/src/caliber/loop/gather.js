@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 import { MEMORY_SYSTEM_PROMPT } from "../storage/memory-tool.js";
 const DEFAULT_MEMORY_MAX_RESULTS = 10;
-const APPROVED_PLAN_INSTRUCTION = "Follow the approved plan above. Execute each step using available tools. Do not restate or summarize the plan — go directly to execution.";
+const APPROVED_PLAN_INSTRUCTION = "Follow the approved plan above. Execute each step using available tools. Do not restate or summarize the plan, go directly to execution.";
 function extractText(input) {
     if (typeof input === "string")
         return input;

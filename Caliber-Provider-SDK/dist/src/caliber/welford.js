@@ -9,7 +9,7 @@
  * observe, `codel.ts`). It has never known the variance, and variance is what
  * separates a real queue building from one noisy sample.
  *
- * The sequence is the reference's, exactly — `delta` before the mean update,
+ * The sequence is the reference's, exactly, `delta` before the mean update,
  * `delta2` after it, never reordered:
  *
  *     n++; delta = x - mean; mean += delta / n; delta2 = x - mean; m2 += delta * delta2

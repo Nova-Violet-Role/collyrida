@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 
-// Session: the run [3.4] asks for — a whole billed session per arm, growing
+// Session: the run [3.4] asks for, a whole billed session per arm, growing
 // context, with and without shepherding. Five turns through the raw compatible
 // path and five through the governed path, same script, same model, history
 // carried forward every turn. Record per turn: prompt/output/reasoning/cache

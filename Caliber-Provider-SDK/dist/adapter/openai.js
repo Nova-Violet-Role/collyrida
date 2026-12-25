@@ -11,8 +11,8 @@
  *
  *   const openai = caliberProvider(create[OI], { apiKey: process.env.OPENAI_API_KEY }, {}, caliber)
  *
- * The result is exactly what the factory returns — same provider, same `.chat()`
- * and `.responses()` methods — with the governed fetch installed and the tin and
+ * The result is exactly what the factory returns, same provider, same `.chat()`
+ * and `.responses()` methods, with the governed fetch installed and the tin and
  * flow headers defaulted.
  *
  * The factory is passed in rather than imported, so this file pins no AI SDK

@@ -1,4 +1,4 @@
-// UI-facing types — mirrors the wire protocol from the loop core.
+// UI-facing types, mirrors the wire protocol from the loop core.
 // Intentionally decoupled: this area never imports from the loop.
 export type ToolContentBlock =
   | { readonly type: "text"; readonly text: string }

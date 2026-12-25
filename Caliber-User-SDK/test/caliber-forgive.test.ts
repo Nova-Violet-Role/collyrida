@@ -9,7 +9,7 @@ import { DEFAULT_CALIBER_CONFIG } from "../src/caliber/types"
 // RED: a failed attempt must not keep its estimate (RRD-17).
 //
 // `pace` charges the estimate immediately; when the send fails the seam
-// forgives exactly that charge, so a retried turn ends at the bill —
+// forgives exactly that charge, so a retried turn ends at the bill,
 // `max(sum, bill)` becomes `bill`. Forgive releases the CHARGE, not the
 // bucket deficit: failed sends used the link, so future pacing stays
 // conservative while the token accounting is restored.

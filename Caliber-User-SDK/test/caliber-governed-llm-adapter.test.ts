@@ -11,11 +11,11 @@ import { DEFAULT_CALIBER_CONFIG, type Tin } from "../src/caliber/types"
 //
 // Collyrida paces at the transport; the awesome loop thinks above an
 // LLMAdapter. The seam is a decorator: pace before the send, observe the
-// headers-time, report loss by status, settle with the provider bill —
+// headers-time, report loss by status, settle with the provider bill,
 // without rewriting a single content byte. Retry stays OUTSIDE (each
 // attempt paces and reports); this unit never retries, it rethrows.
 //
-// Shape discipline: the stubs below follow the real LLMStream contract —
+// Shape discipline: the stubs below follow the real LLMStream contract,
 // an async-iterable of events plus usage/finishReason promises, single-use
 // iteration, the finish event carrying the usage. The implementation takes
 // only structural types and imports no @awesome-agent/* module, so the
@@ -215,7 +215,7 @@ describe("GovernedLLMAdapter", () => {
 
   test("retry excess forgiven against the real governor: two estimates, one bill, charged bill", async () => {
     // RRD-17: the failed attempt's estimate is forgiven, so a retried
-    // turn ends exactly at the bill — 400 forgiven, 400 paced, 604
+    // turn ends exactly at the bill, 400 forgiven, 400 paced, 604
     // settled. Typical whenever prompt exceeds completion, not edge.
     const gov = new Governor(DEFAULT_CALIBER_CONFIG)
     const tin: Tin = "bulk"

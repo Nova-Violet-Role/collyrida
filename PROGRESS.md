@@ -1,7 +1,7 @@
 <!-- SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com> -->
 <!-- SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2 -->
 
-# Collyrida 1.0.2 — progress
+# Collyrida 1.0.2: progress
 
 Started 2026-12-25 from `f6f7d66`. Source: "Collyrida massive review draft.md"
 plus the 28-answer intake of the same day (record:
@@ -22,7 +22,7 @@ fix, never a weakened test or proof.
 1. [x] Audit every piece, measured, before any fix (CHECKPOINT: report shown 2026-12-25)
 2. [x] P0: counts, versions, live-tree row aligned to measured truth;
        generator script plus CI drift check (branch p0/truth-counts;
-       the CI workflow landed with step 3 fragment 1 — see log)
+       the CI workflow landed with step 3 fragment 1, see log)
 3. [x] Lean: whole feature algebra formalised from scratch, ported back
        (six fragments; superseded legacy roots retired; peripheral
        legacy cover kept where the new formalisation does not reach)
@@ -64,7 +64,7 @@ fails with missing `effect` / `@awesome-agent/agent-core`.
   (2026-12-25). The user package declares no types, exports or files;
   the provider declares all three. Neither declares engines.
 - regile: already a package (regile/package.json, 0.1.0). Its own suite
-  (`node --test tests/*.test.js`) measures 22 pass, 2 fail today — a
+  (`node --test tests/*.test.js`) measures 22 pass, 2 fail today, a
   finding the draft did not carry; root cause to read before packaging.
 - Root test behaviour: `bun test` at the repository root discovers all
   suites plus regile's node tests mixed (811 tests, 62 files). There is
@@ -98,7 +98,7 @@ fails with missing `effect` / `@awesome-agent/agent-core`.
   guide matches the measured 129. Stale 799 also at
   docs/the-two-drivers.md:185 ("Adapter driver's suites"),
   Caliber-User-SDK/README.md:31 and media/dedica.svg:11
-  ("799 + 129 suites green" — a third surface the draft missed).
+  ("799 + 129 suites green", a third surface the draft missed).
 - Links and Spine: probe artifacts/audit-links-spine.mjs scans 41 md
   files; Spine paths all exist; simple relative links 0 broken. The
   probe is blind to nested badge links; manual check confirms exactly
@@ -183,7 +183,7 @@ fails with missing `effect` / `@awesome-agent/agent-core`.
   cannot be green on a machine without that site; the audit's .lake
   build directory was removed from the mirror. The counts CI
   workflow therefore lands with steps 3/4, when that coupling is
-  retired — adding it now would ship a permanently red gate.
+  retired, adding it now would ship a permanently red gate.
   Also found while writing the generator: media/dedica.svg printed
   567 prints (stale), now measured 578.
 - 2026-12-25: Lean fragment 1 on lean/in-tree-algebra. proofs/ is now
@@ -207,7 +207,7 @@ fails with missing `effect` / `@awesome-agent/agent-core`.
   Findings carried to step 4: (a) the in-tree build declares 59
   surface names by the old scan vs the linked build's 43 (16 error
   classes and adapter internals not re-exported by the entry, and the
-  package has no exports map) — the public-surface definition is the
+  package has no exports map), the public-surface definition is the
   API-reference decision; (b) the two engines are identical apart from
   licence headers (82/82 files differ by header only, diff measured),
   so the printed "hash-identical" sentence was corrected.
@@ -282,7 +282,7 @@ fails with missing `effect` / `@awesome-agent/agent-core`.
   ci.yml typechecks all three tsgo configs and builds the proof
   site on GitHub, asserting the axiom base (measured: 18 326 jobs,
   556 receipt lines, 1m49s). Package parity found the built JS used
-  extensionless specifiers — Bun-only in practice. All 108 relative
+  extensionless specifiers, Bun-only in practice. All 108 relative
   specifiers in both source trees now carry .js; dists rebuilt
   (dist-caliber restored untouched: it is the frozen build);
   exports maps and jsr.json written for both drivers
