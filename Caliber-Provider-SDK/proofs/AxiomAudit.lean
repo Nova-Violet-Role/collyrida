@@ -47,6 +47,7 @@ public import BucketShare
 public import CodelWelford
 public import QueueStride
 public import EnvelopeNest
+public import Settlement
 
 #print axioms CaliberGovernor.deficit_le_cap
 #print axioms CaliberGovernor.settle_deficit_le_cap
@@ -712,3 +713,23 @@ public import EnvelopeNest
 #print axioms EnvelopeNest.patience_never_increases
 #print axioms EnvelopeNest.patience_of_user_exceeds
 #print axioms EnvelopeNest.envelope_shares_le_fence
+#print axioms Settlement.settle_none_eq
+#print axioms Settlement.settle_some_eq
+#print axioms Settlement.forgive_none_eq
+#print axioms Settlement.forgive_some_eq
+#print axioms Settlement.inv_pace
+#print axioms Settlement.inv_settle
+#print axioms Settlement.inv_forgive
+#print axioms Settlement.turn_charge
+#print axioms Settlement.settle_twice
+#print axioms Settlement.forgive_full
+#print axioms Settlement.forgive_le
+#print axioms Settlement.forgive_exact
+#print axioms Settlement.sent_delay_le_patience
+#print axioms Settlement.deferred_implies_capped
+#print axioms Settlement.defer_preserves_fitting
+#print axioms Settlement.defer_never_lengthens
+#print axioms Settlement.billed_raw_wins
+#print axioms Settlement.billed_halves
+#print axioms Settlement.billed_v4
+#print axioms Settlement.billed_none_when_incomplete
