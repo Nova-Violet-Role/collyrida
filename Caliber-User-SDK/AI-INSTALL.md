@@ -14,9 +14,10 @@ Written to be followed literally, with proofs after every step.
 ## 0. Read first
 
 - `INSTALL.md`: the human install. Do exactly what it says, in order.
-- `package.json`: the manifest. Note `private: true`, runtime `bun`,
-  and that there is no `exports` map: consumers import the build
-  directory `dist-collyrida/` by relative path.
+- `package.json`: the manifest. Note the `exports` map (package
+  entry plus the adapter seam files) and `engines` (Node 20+, Bun
+  1+, Deno 2+, all measured); from the zip, consumers import the
+  build directory `dist-collyrida/` by relative path.
 - `src/caliber/types.ts`: the seven tuning values and their
   `TUNING_DERIVATION`. Never change a default without reading its
   derivation.
@@ -66,7 +67,7 @@ model, tighter budget), obey these in order:
    `TUNING_DERIVATION` paragraph is forbidden. Quote the paragraph
    in your summary when you touch tuning.
 5. **Profiles are data.** `profiles/caliber-user-sdk.profile.json`
-   in the source tree declares the surface (43 names) and the 12
+   in the source tree declares the surface (44 names) and the 12
    presets. A new export must be declared there first.
 
 ## 4. What not to do
