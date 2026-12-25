@@ -195,5 +195,5 @@
 <text x="506" y="586" font-size="11.5" fill="#f2e9d8">interactive 37 · bulk 19 · probe 4</text>
 <text x="506" y="606" font-size="11.5" fill="#8a7f68">grey dots are unallocated</text>
 <text x="88" y="580" font-size="11.5" fill="#f2e9d8">Weights: interactive 100, bulk 50, probe 12. Concurrent flows divide the budget; they never multiply it.</text>
-<text x="88" y="600" font-size="11.5" fill="#8a7f68">Proved: share_sum_le_pool — shares never sum past the pool, for any mix of classes.</text>
+<text x="88" y="600" font-size="11.5" fill="#8a7f68">Proved: share_sum_le_pool, shares never sum past the pool, for any mix of classes.</text>
 </svg>

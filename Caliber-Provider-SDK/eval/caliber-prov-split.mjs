@@ -7,7 +7,7 @@
 // Two questions, one instrument: do the static slices cover the budget without
 // ever summing past it, and what does the static split cost when demand skews?
 // The first is read off the real `Cluster.split`; the second replays one
-// skewed demand vector against those same slices — the idle slice stands
+// skewed demand vector against those same slices, the idle slice stands
 // stranded while the hungry process goes unmet, because a static split cannot
 // reallocate.
 import { writeFile } from "node:fs/promises"

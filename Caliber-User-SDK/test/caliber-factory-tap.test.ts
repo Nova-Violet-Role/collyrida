@@ -7,7 +7,7 @@ import { createCaliber, resetCaliberService } from "../src/caliber/adapter/provi
 
 // A measurement a consumer cannot turn on is a measurement only a test script
 // can take. The factory builds its own fetch, so the tap has to be an option of
-// the factory — wrapping its output from outside lands on a fetch nothing uses.
+// the factory, wrapping its output from outside lands on a fetch nothing uses.
 //
 // The second claim here is about the clock: ttfb must be measured from before
 // the request, not from when the response object appeared, or every run reports

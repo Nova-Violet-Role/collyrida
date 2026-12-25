@@ -11,8 +11,8 @@ import { join } from "node:path"
 // The two drivers cannot be validated against the same thing, and that is the
 // whole point of the diff. The user SDK's real code is the linked build at
 // opencode-dev/packages/llm/dist-collyrida. The provider's real code is its own
-// source and its own build, which has a different layout — dist/src/caliber and
-// dist/adapter, because tsconfig.build.json uses rootDir "." — so a provider
+// source and its own build, which has a different layout, dist/src/caliber and
+// dist/adapter, because tsconfig.build.json uses rootDir ".", so a provider
 // profile wired against the user's build would name paths that do not exist.
 //
 // This file therefore reads only the provider tree.

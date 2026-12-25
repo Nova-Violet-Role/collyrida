@@ -50,7 +50,7 @@ the same script appends two real turns and prints
 
 ## Use it
 
-Import through the declared entries — from the zip, the build
+Import through the declared entries, from the zip, the build
 output by relative path; from JSR, the package name
 (`@nova-violet-role/caliber-user-sdk` and `./adapter` subpaths):
 

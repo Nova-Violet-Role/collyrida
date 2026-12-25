@@ -116,7 +116,7 @@ export class AnthropicStreamParser {
             try {
               args = JSON.parse(state.args || "{}")
             } catch {
-              // malformed args — keep empty
+              // malformed args, keep empty
             }
             yield { type: "tool-call", id: state.id, name: state.name, args }
             pendingToolCalls.delete(index)

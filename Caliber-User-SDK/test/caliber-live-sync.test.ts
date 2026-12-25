@@ -16,7 +16,7 @@ import { join, relative, sep } from "node:path"
 // lands in the repository and not in the live copy fails here instead of at
 // the next build.
 //
-// The frozen main provider's build is a different matter — it is protected by
+// The frozen main provider's build is a different matter, it is protected by
 // `caliber-freeze.test.ts`, not by this one.
 //
 // The evolving source is called `src/collyrida` in the live package and

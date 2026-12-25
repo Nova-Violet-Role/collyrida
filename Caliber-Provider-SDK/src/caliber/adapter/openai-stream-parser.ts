@@ -177,7 +177,7 @@ export class OpenAIStreamParser {
             args = parsed as Record<string, unknown>
           }
         } catch {
-          // malformed args — keep empty
+          // malformed args, keep empty
         }
         yield { type: "tool-call", id: state.id, name: state.name, args }
       }

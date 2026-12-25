@@ -37,7 +37,7 @@ import type { Tin } from "../types.js"
  *
  * The loop is assembled user-side with a governed `llm`: the inner
  * adapter wrapped in `GovernedLLMAdapter`, with `RetryLLMAdapter`
- * OUTSIDE — every attempt paces and reports (RRD-5), the retry
+ * OUTSIDE, every attempt paces and reports (RRD-5), the retry
  * predicate reads `.status` and `.statusCode` because the default
  * message matcher never fires on real adapter errors (RRD-5-AMENDED),
  * either listed field retries (`isRetryableNew_iff` in
@@ -45,7 +45,7 @@ import type { Tin } from "../types.js"
  * union of the governor's loss set and the adapter's 500 (RRD-6).
  *
  * Every other loop service is caller-supplied with awesome defaults
- * only when absent — and the default executor is built from the
+ * only when absent, and the default executor is built from the
  * supplied-or-default registry, so a caller-provided tool is always
  * executable. Nothing here invents a default the core does not have.
  *
@@ -90,7 +90,7 @@ export interface GovernedLoopOptions {
   readonly onEvent?: (event: LoopEvent) => void
 }
 
-/** Retryable statuses: the shared set — the governor's loss set plus the adapter's 500. */
+/** Retryable statuses: the shared set, the governor's loss set plus the adapter's 500. */
 const RETRYABLE = new Set(RETRYABLE_STATUSES)
 
 const isRetryable = (error: unknown): boolean => {

@@ -1,4 +1,4 @@
-// Pure state reducer — no side effects, immutable transitions
+// Pure state reducer, no side effects, immutable transitions
 import type {
   ChatState,
   ChatStatus,

@@ -38,7 +38,7 @@ writeFileSync(
 mkdirSync(join(consumer, "node_modules"), { recursive: true })
 
 // The install is a link, so the consumer resolves the package's own name and
-// the package's own `exports` field — the same path npm would give it.
+// the package's own `exports` field, the same path npm would give it.
 //
 // A directory junction is made by Node itself, with no shell in the way:
 // `cmd /c mklink /J` mangles the `/J` switch when the arguments carry

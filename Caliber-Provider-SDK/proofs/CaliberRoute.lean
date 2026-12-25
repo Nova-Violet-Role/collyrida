@@ -14,7 +14,7 @@ The rule is narrow, and the narrowness is the point:
   * a preference is a TIE-BREAK inside the healthy set, never an override of
     demotion. The user chooses which of their working endpoints carries a flow;
     the pool keeps deciding what is working;
-  * a preference the pool cannot honour is ignored, not an error — the pool's law
+  * a preference the pool cannot honour is ignored, not an error, the pool's law
     is "always yield a place to send", and a typo must not break it.
 
 This file imports `Init.Omega` only, matching `CaliberPool.lean`: the properties

@@ -17,7 +17,7 @@ export interface CaliberProviderOptions extends CaliberOptions {
     readonly name: string;
     /**
      * The provider to govern: a factory, or an imported module namespace whose
-     * `create*` export is used. NOT a package name — the loader calls this factory
+     * `create*` export is used. NOT a package name, the loader calls this factory
      * without awaiting, so a runtime import would hand back a promise. For a jsonc
      * entry, point at `adapter/provider-openai` or
      * `adapter/provider-openai-compatible`, which import their SDK statically.
@@ -28,7 +28,7 @@ export interface CaliberProviderOptions extends CaliberOptions {
      *
      * The factory builds the fetch its traffic actually uses, so the tap has to be
      * an option here: a wrapper created outside is bypassed. Cost is zero when
-     * absent — the body is handed back exactly as it arrived.
+     * absent, the body is handed back exactly as it arrived.
      */
     readonly onStream?: (sample: StreamSample) => void;
     /**

@@ -2,7 +2,7 @@ module
 /-
   The context expander: a display-only transform of the context mark.
 
-  The real window still governs every decision — the shift mark, the handoff,
+  The real window still governs every decision, the shift mark, the handoff,
   compaction. Only the number the model reads is scaled. These theorems state
   the three properties that keep that display honest:
 

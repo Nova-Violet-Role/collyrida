@@ -30,7 +30,7 @@ node scripts/measure-counts.mjs --check  # no printed number may drift
 ```
 
 If your change moves a printed count, run
-`node scripts/measure-counts.mjs --write` and commit what it writes —
+`node scripts/measure-counts.mjs --write` and commit what it writes,
 never edit a count by hand. Translated guides carry the same proof
 line; the script tells you when one needs its digits updated.
 
@@ -58,7 +58,7 @@ model is not done.
   triple form (`AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2`); CI
   runs REUSE lint and will fail without it.
 - The two drivers' engines are the same files apart from licence
-  headers — a change to `src/caliber/…` lands in both copies or the
+  headers, a change to `src/caliber/…` lands in both copies or the
   PR explains why not.
 - Tests that compare this tree against another checkout or a linked
   build must be opt-in by environment variable, so the suites are
@@ -69,7 +69,7 @@ model is not done.
 
 Bugs: the driver and version, the smallest reproduction you can make,
 what you measured, and what you expected instead. Feature ideas are
-welcome as issues too — say what behavior you need and how you would
+welcome as issues too, say what behavior you need and how you would
 measure that you got it.
 
 ## Licence of contributions

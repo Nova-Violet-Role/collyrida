@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 
-// Default SkillDetector — keyword + pattern matching with confidence scoring
+// Default SkillDetector, keyword + pattern matching with confidence scoring
 import type {
   Skill,
   SkillMatch,

@@ -8,14 +8,14 @@ Lean cover for the Caliber POOL: failover routing (src/caliber/pool.ts).
 
 The YeAH law knows how to collapse its window on a failure (`onFailover`). What
 it cannot do is decide WHERE the next request goes. That is routing, and the
-safety property is not about congestion — it is about never running out of
+safety property is not about congestion, it is about never running out of
 places to send.
 
 Two properties matter:
 
-* `pick_mem` — the chosen endpoint is one of the pool's. Routing never invents
+* `pick_mem`, the chosen endpoint is one of the pool's. Routing never invents
   an endpoint that does not exist.
-* `pick_exists` — a non-empty pool ALWAYS yields an endpoint. A pool that
+* `pick_exists`, a non-empty pool ALWAYS yields an endpoint. A pool that
   demotes eagerly is worse than no pool: it converts one endpoint's bad day into
   a total outage.
 
@@ -49,7 +49,7 @@ public def pickFrom : List Endpoint → Option Endpoint
 public def candidates (es : List Endpoint) : List Endpoint := es.filter (fun e => !e.demoted)
 
 /-- The pool's routing decision: healthy endpoints if any, otherwise all of them
-— because refusing to route is worse than routing to a degraded endpoint. -/
+,  because refusing to route is worse than routing to a degraded endpoint. -/
 public def pick (es : List Endpoint) : Option Endpoint :=
   if (candidates es).isEmpty then pickFrom es else pickFrom (candidates es)
 
@@ -158,7 +158,7 @@ public theorem threshold_zero_demotes_always (e : Endpoint) : shouldDemote e 0 =
 
 /-! ## The last healthy endpoint is never demoted
 
-`pool.ts` v0.0.0 computed `wouldEmpty` and then demoted exactly then — the
+`pool.ts` v0.0.0 computed `wouldEmpty` and then demoted exactly then, the
 guard that was meant to refuse the demotion forced it. On a one-endpoint pool
 at its threshold the endpoint ends `demoted = true` and `state().healthy` is
 empty; only `pick`'s whole-pool fallback keeps traffic moving. `demoteGuard`
@@ -193,7 +193,7 @@ public theorem guard_allows (healthyCount failures threshold : Nat)
 
 /-- Applying one loss: the failure count rises either way; the demotion is
 written only when the guard allows it. An endpoint already demoted keeps its
-demotion — the guard refuses new demotions, it never undemotes. -/
+demotion, the guard refuses new demotions, it never undemotes. -/
 public def applyLoss (es : List Endpoint) (threshold : Nat) (e : Endpoint) : Endpoint :=
   { e with
     failures := e.failures + 1
@@ -213,7 +213,7 @@ example : applyLossBuggy 1 0 1 false = true := rfl
 /-- The fixed guard refuses exactly there. -/
 example : demoteGuard 1 0 1 = false := rfl
 
-/-- The failure count always rises, demotion or not — the observation
+/-- The failure count always rises, demotion or not, the observation
 `state()` reports is kept honest even when the demotion is refused. -/
 public theorem applyLoss_counts (es : List Endpoint) (threshold : Nat) (e : Endpoint) :
     (applyLoss es threshold e).failures = e.failures + 1 := by simp [applyLoss]
@@ -225,7 +225,7 @@ public theorem applyLoss_keeps_demoted (es : List Endpoint) (threshold : Nat) (e
   unfold applyLoss
   simp [h]
 
-/-- One loss can remove at most one healthy endpoint — the failing one.
+/-- One loss can remove at most one healthy endpoint, the failing one.
 Stated on the count the TypeScript guard reads. -/
 public theorem guard_demotes_at_most_one (healthyCount failures threshold : Nat) :
     healthyCount - (if demoteGuard healthyCount failures threshold then 1 else 0)

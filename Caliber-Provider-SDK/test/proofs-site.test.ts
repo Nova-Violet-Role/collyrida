@@ -11,8 +11,8 @@ import { join } from "node:path"
 // Until 2026-12-25 `proofs/` was a byte-mirror of an out-of-tree site
 // (D:/OPENCODE-SRC/lean-cover) and this suite compared the two, so the
 // provider suite could only go green on the development machine. The
-// 1.0.2 formalisation is written in-tree — fragment by fragment from the
-// TypeScript, starting with YeahWindow.lean — so `proofs/` is the site:
+// 1.0.2 formalisation is written in-tree, fragment by fragment from the
+// TypeScript, starting with YeahWindow.lean, so `proofs/` is the site:
 // it builds here, its receipt is AxiomAudit.lean, and nothing outside
 // this repository is consulted.
 //

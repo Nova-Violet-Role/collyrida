@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 
-// Memory system — persistent knowledge across conversations.
+// Memory system, persistent knowledge across conversations.
 
 // ─── Memory Entry ───────────────────────────────────────────
 

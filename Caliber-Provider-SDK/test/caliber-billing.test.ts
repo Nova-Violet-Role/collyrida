@@ -12,7 +12,7 @@ import { MODEL_SCOPE } from "../adapter/caliber-adapter"
 // What the governor is charged must be what the provider BILLS.
 //
 // Measured before this file existed: a turn the provider billed 604 tokens
-// was charged 45 — the request estimate at the model seam (21) plus the body
+// was charged 45, the request estimate at the model seam (21) plus the body
 // estimate at the fetch seam (24). The governor was pacing a pipe it believed
 // was nearly empty, thirteen times under the truth.
 //

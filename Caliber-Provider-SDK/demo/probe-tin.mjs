@@ -48,7 +48,7 @@ note("exemption", "interactiveNeverPaced defaults true (foreground pace-free by 
 
 // The two defaults, pinned as literals (text pins, labeled: the stamp is
 // consumed before any observation point, so behavior cannot distinguish them
-// — X-2 proved single-flow pace ignores tin entirely).
+//, X-2 proved single-flow pace ignores tin entirely).
 {
   const src = (p) => readFileSync(new URL(p, import.meta.url), "utf8")
   const provider = src("../src/caliber/adapter/provider.ts")

@@ -15,7 +15,7 @@ import { EndpointPool } from "../src/caliber/pool"
 //   * a preference is a TIE-BREAK inside the healthy set, never an override of
 //     demotion. The user chooses which of their working endpoints carries a flow;
 //     the pool keeps deciding what is working;
-//   * a preference the pool cannot honour is ignored, not an error — the pool's
+//   * a preference the pool cannot honour is ignored, not an error, the pool's
 //     own law is "always yield a place to send", and a typo must not break it.
 //
 // Reference: `pool.ts:81-86` computes `healthy` first and only falls back to the

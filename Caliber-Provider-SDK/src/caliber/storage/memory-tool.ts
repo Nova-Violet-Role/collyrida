@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 
-// Built-in memory tools — persistent knowledge across conversations
+// Built-in memory tools, persistent knowledge across conversations
 // Each operation is a separate tool (ISP) to avoid LLM filling irrelevant parameters
 import type { Tool } from "../tool/types.js"
 import type { StorageBackend } from "./types.js"
@@ -18,7 +18,7 @@ export const MEMORY_SYSTEM_PROMPT = [
   "Use memory_create to save important info (preferences, feedback, context).",
   "Use memory_update to modify existing memories.",
   "Use memory_delete to remove outdated memories.",
-  "Only access memory when genuinely needed — not on every message.",
+  "Only access memory when genuinely needed, not on every message.",
 ].join("\n")
 
 export const MEMORY_TOOL_NAMES = [

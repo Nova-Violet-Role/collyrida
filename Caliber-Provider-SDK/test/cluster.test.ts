@@ -62,7 +62,7 @@ describe("cluster: one ceiling over many endpoints", () => {
   test("a negative weight cannot make a slice larger than the whole budget", () => {
     // Counterexample from the fragment-4 probe (2026-12-25): with the raw
     // weights [100, -50] the total is 50, so the first slice came out at
-    // 120_000 — twice the global budget it must never exceed.
+    // 120_000, twice the global budget it must never exceed.
     const slices = Cluster.split(60_000, [100, -50])
     for (const s of slices) {
       expect(s).toBeGreaterThanOrEqual(0)

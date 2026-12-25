@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 
-// Explore X-5: the fringe — ui ids, anthropic smoke, stdio MCP under noise,
+// Explore X-5: the fringe, ui ids, anthropic smoke, stdio MCP under noise,
 // HTTP MCP sessions incl. expiry. Localhost + spawned fixture only.
 // Run: bun demo/explore-5-fringe.mjs. Expect EXPLORE-5-OK.
 import { createServer } from "node:http"
@@ -20,7 +20,7 @@ const fail = (exp, expected, actual) => {
 }
 const note = (exp, detail) => console.log(`EXPLORE-5 exp=${exp} ${detail}`)
 
-// E1 ui ids: 100 unique strings. (The dormant verdict is static — see §5.)
+// E1 ui ids: 100 unique strings. (The dormant verdict is static, see §5.)
 {
   const ids = new Set(Array.from({ length: 100 }, () => generateId()))
   if (ids.size !== 100 || [...ids].some((id) => typeof id !== "string" || id.length === 0)) {

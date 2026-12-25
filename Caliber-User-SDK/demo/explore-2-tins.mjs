@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 
 // Explore X-2: tin classes across pace/settle, the interactive exemption both
-// ways, and envelope edge cases — against the shipped build.
+// ways, and envelope edge cases, against the shipped build.
 // Run: bun demo/explore-2-tins.mjs. Expect EXPLORE-2-OK.
 import { Governor } from "../dist-collyrida/governor.js"
 import { DEFAULT_CALIBER_CONFIG } from "../dist-collyrida/types.js"
@@ -85,7 +85,7 @@ const BASE = { ...DEFAULT_CALIBER_CONFIG, sustainableTokensPerMin: 60000, burstA
   note("envelope-binds", `fence-total=${fenceTotal}ms nested10k-total=${nestedTotal}ms`)
 }
 
-// E5 tins competing: three flows, one starved governor — the weights must show.
+// E5 tins competing: three flows, one starved governor, the weights must show.
 {
   const tiny = { ...BASE, sustainableTokensPerMin: 3000, burstAllowanceTokens: 1200, interactiveNeverPaced: false }
   const governor = new Governor(tiny)
@@ -96,7 +96,7 @@ const BASE = { ...DEFAULT_CALIBER_CONFIG, sustainableTokensPerMin: 60000, burstA
   note("tins-competing", `interactive=${paces.interactive}ms bulk=${paces.bulk}ms probe=${paces.probe}ms`)
   // Pinned: each flow's bucket starts full at its arrival-time share, so the
   // first flow takes the whole pool and late flows split the rest. If the
-  // engine ever rebalances on join, this trips — that is the point.
+  // engine ever rebalances on join, this trips, that is the point.
   if (paces.interactive !== 0 || paces.bulk !== 10000 || paces.probe !== 10000) {
     fail("tins-arrival-order", "0/10000/10000", `${paces.interactive}/${paces.bulk}/${paces.probe}`)
   }

@@ -10,7 +10,7 @@ import { CoDel } from "../src/caliber/codel"
 // The engine used to give every provider the same 2 000 ms target. That is wrong
 // in both directions: a clean link pays for a queue that is not there, and a
 // noisy one treats real queueing as noise. The target now comes from the
-// measured spread — three sigmas of Welford's sample standard deviation, floored
+// measured spread, three sigmas of Welford's sample standard deviation, floored
 // so a clean link still has one, capped by the configured value so a
 // pathological spread cannot switch pacing off.
 //

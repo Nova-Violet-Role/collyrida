@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 
-// Explore R-2: close the loop — run a real governed loop, capture every event
+// Explore R-2: close the loop, run a real governed loop, capture every event
 // it emits, fold them through chatReducer, and assert the final ChatState.
 // Run: bun demo/explore-R2-loop-reducer.mjs. Expect EXPLORE-R2-OK.
 import { MockLLMAdapter } from "@awesome-agent/agent-core"
@@ -41,7 +41,7 @@ const loop = createGovernedLoop({
 })
 
 const result = await loop.run("hi", "r2-session")
-if (events.length === 0) fail("loop-emits", "events emitted", "none — nothing to fold")
+if (events.length === 0) fail("loop-emits", "events emitted", "none, nothing to fold")
 
 let state = chatReducer(INITIAL_CHAT_STATE, {
   type: "send",

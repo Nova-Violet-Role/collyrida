@@ -8,7 +8,7 @@ const STATUS_CODE_PATTERN = /\((\d+)\)/;
  * The retry set both retrying layers share: the loop's set (proved as the
  * predicate shape in `CaliberGovernedAdapter.isRetryableNew_iff`), which is
  * the adapter default plus the two transport failures 504/529. One constant,
- * two callers (the loop, the fetch seam) — a set that lives in two files
+ * two callers (the loop, the fetch seam), a set that lives in two files
  * drifts into two sets.
  */
 export const RETRYABLE_STATUSES = [429, 500, 503, 504, 529];

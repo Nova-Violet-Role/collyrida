@@ -10,7 +10,7 @@ import type { LossSignal, Tin } from "../types.js"
  *
  * The awesome loop thinks above an `LLMAdapter`; this decorator paces each
  * send through the governor, observes the headers-time, reports loss by
- * status and settles with the provider bill — without rewriting one
+ * status and settles with the provider bill, without rewriting one
  * content byte. Structural throughout: no `@awesome-agent/*` import, so
  * the seam stays usable without the SDK (the caliber-adapter.ts precedent).
  * The real `LLMAdapter` satisfies these shapes at the composition entry.

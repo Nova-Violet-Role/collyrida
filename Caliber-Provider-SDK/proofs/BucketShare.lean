@@ -17,7 +17,7 @@ previous Lean cover.
 
 In: the share arithmetic (one share, and the sum over all served flows),
 the weight and depth clamps as they reach that arithmetic, the served
-count bound, and the bucket step — refill capped at the burst, charge
+count bound, and the bucket step, refill capped at the burst, charge
 floored at what the hard pace cap can repay, and the deficit delay that
 floor implies.
 Out: stride scheduling, settlement and forgive (later fragments), and

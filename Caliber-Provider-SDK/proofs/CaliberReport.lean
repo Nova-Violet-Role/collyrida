@@ -6,7 +6,7 @@ Lean cover for the Caliber REPORT (src/caliber/report.ts).
 
 A report that lies is worse than no report: an operator who cannot trust the view
 cannot run a fleet. The safety property is therefore not about congestion at all,
-it is about honesty — every scope in the report came from a source that actually
+it is about honesty, every scope in the report came from a source that actually
 holds scopes, and an absent source contributes NOTHING rather than a zero that
 looks like data.
 

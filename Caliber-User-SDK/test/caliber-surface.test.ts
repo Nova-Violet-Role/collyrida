@@ -8,8 +8,8 @@ import { join } from "node:path"
 
 // The user profile declares the surface the package actually exports.
 //
-// The authority is the package's own declared entry points — the same
-// list package.json and jsr.json publish — imported from the tracked
+// The authority is the package's own declared entry points, the same
+// list package.json and jsr.json publish, imported from the tracked
 // build. The check is falsifiable in both directions:
 //
 //   * every runtime name the entries export must appear in the surface,

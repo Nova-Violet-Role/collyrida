@@ -4,7 +4,7 @@
 # Quickstart: the user driver in five minutes
 
 One governed turn, start to finish. You need Bun 1.x (or Node 20+ for
-the built output) and the driver installed — from the zip
+the built output) and the driver installed, from the zip
 (`Caliber-User-SDK/INSTALL.md`) or from JSR:
 
 ```sh
@@ -46,7 +46,7 @@ wait before send: 0 ms
 charged=604 cwnd=1 mode=slow-start
 ```
 
-The turn was estimated at 400, billed 604, and charged 604 — the
+The turn was estimated at 400, billed 604, and charged 604, the
 bill, not the estimate. That identity (charged =
 `max(estimate, billed)` per turn) is proved in
 `proofs/Settlement.lean` (`turn_charge`).
@@ -80,13 +80,13 @@ const governor = new Governor(DEFAULT_CALIBER_CONFIG, () => Date.now(), {
 })
 ```
 
-A budget above the fence buys nothing — that is proved
+A budget above the fence buys nothing, that is proved
 (`EnvelopeNest.nest_of_user_exceeds`), not conventional.
 
 ## Where next
 
-- `demo/live-collyrida.mjs` — the eight faculties against a stub
+- `demo/live-collyrida.mjs`, the eight faculties against a stub
   (expect `DUMMY-TOY-OK faculties=8`), then two live turns with a key.
-- `docs/README-Noob.md` — every faculty in plain language.
-- `docs/api-user.md` — the full exported surface.
-- `docs/the-two-drivers.md` — how the two drivers relate.
+- `docs/README-Noob.md`, every faculty in plain language.
+- `docs/api-user.md`, the full exported surface.
+- `docs/the-two-drivers.md`, how the two drivers relate.

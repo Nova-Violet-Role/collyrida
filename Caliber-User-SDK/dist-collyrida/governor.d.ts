@@ -5,7 +5,7 @@ import type { CaliberConfig, CaliberEnvelope, CaliberStats, LossSignal, Tin } fr
  * through a token bucket per flow (a flow is a session); the bucket drains at
  * the flow's fair share of the window's rate and refills with its share of
  * the burst allowance. CoDel paces before the provider queue overflows.
- * Pure, synchronous, unit-testable — the Effect service wraps it.
+ * Pure, synchronous, unit-testable, the Effect service wraps it.
  *
  * Fair share is the CAKE half: concurrent flows split the rate by tin weight
  * (interactive 100, bulk 50, probe 12), so a compaction burst cannot starve
@@ -54,7 +54,7 @@ export declare class Governor {
      * Charge a flow's bucket and report the resulting deficit.
      *
      * The bucket refills at the flow's share of the window's rate, capped at the
-     * burst allowance, and the charge may take it below zero — that negative
+     * burst allowance, and the charge may take it below zero, that negative
      * balance IS the backpressure. The debt is floored at what the pace cap can
      * repay, so a burst cannot hold the flow at the cap forever.
      * Proved: BucketShare.charge_ge_floor, BucketShare.deficit_le_cap.
@@ -75,7 +75,7 @@ export declare class Governor {
      * Deferral is the other half of patience: when the uncapped delay exceeds
      * patience AND the user asked for deferral, the send does not happen.
      *
-     * The law is narrow on purpose — deferral only ever removes a send that was
+     * The law is narrow on purpose, deferral only ever removes a send that was
      * ALREADY being capped, so it cannot touch a send that fits inside patience.
      * Proved in `proofs/Settlement.lean`: `defer_preserves_fitting`,
      * `deferred_implies_capped`, `sent_delay_le_patience`, `defer_never_lengthens`.
@@ -91,7 +91,7 @@ export declare class Governor {
      * The request estimate went in before the send; the bill comes back after
      * the response. The flow is charged the REST of the bill, so the turn ends
      * charged what the provider billed when the bill covers the estimate, and
-     * the estimate itself (never refunded) when it does not — charged, in
+     * the estimate itself (never refunded) when it does not, charged, in
      * short, max(estimate, billed). A settlement that arrives twice
      * finds nothing pending and charges nothing.
      * Proved: Settlement.turn_charge, Settlement.settle_none_eq.
@@ -104,7 +104,7 @@ export declare class Governor {
      * pending charge and the lifetime counter together, so `chargedTokens`
      * never goes negative (`charged >= pending` holds at every pace, and
      * both move by the same forgiven amount). Forgiving finds nothing
-     * pending after a settle and charges nothing — a second settle still
+     * pending after a settle and charges nothing, a second settle still
      * finds nothing, exactly as before.
      *
      * Forgive releases the CHARGE, not the bucket deficit: failed sends

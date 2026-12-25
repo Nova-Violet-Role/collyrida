@@ -5,7 +5,7 @@
 // The two ledgers: what the governor charged against what the provider billed.
 //
 // One question, one instrument: does every governed turn report exactly the
-// provider's bill — no double charge, no drift across turns? Six turns run
+// provider's bill, no double charge, no drift across turns? Six turns run
 // through the public factory against a stub server billing a different total
 // each turn; the charged delta per turn must equal that turn's bill. The
 // pre-fix turn is pinned at 604 billed / 628 charged (the Nov 28 billing

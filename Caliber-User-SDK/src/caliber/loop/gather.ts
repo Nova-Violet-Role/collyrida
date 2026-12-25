@@ -6,7 +6,7 @@ import type { LoopConfig } from "./types.js"
 const DEFAULT_MEMORY_MAX_RESULTS = 10
 
 const APPROVED_PLAN_INSTRUCTION =
-  "Follow the approved plan above. Execute each step using available tools. Do not restate or summarize the plan — go directly to execution."
+  "Follow the approved plan above. Execute each step using available tools. Do not restate or summarize the plan, go directly to execution."
 
 function extractText(input: UserContent): string {
   if (typeof input === "string") return input

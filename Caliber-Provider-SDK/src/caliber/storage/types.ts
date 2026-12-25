@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 
-// Abstract storage backend — developer provides implementation
+// Abstract storage backend, developer provides implementation
 // (HTTP, MCP, Firestore, file system, PostgreSQL, etc.)
 //
 // Agent tools use this interface for persistence.

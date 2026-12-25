@@ -9,7 +9,7 @@ proofs stop.
 `Governor.pace` charges each attempt's estimate immediately and accumulates
 it in `pendingTokens`. When an attempt throws, `Governor.forgive` reverses
 that attempt's pace charge (clamped at zero); `Governor.settle` then charges
-`max 0 (bill - pending)` exactly once — a second settle finds nothing
+`max 0 (bill - pending)` exactly once, a second settle finds nothing
 pending and charges nothing.
 
 So a turn that succeeds on its first attempt charges exactly the bill
@@ -22,7 +22,7 @@ token accounting is restored.
 
 `retry_excess_witness` is the number that shows why forgive exists: two
 prompt-sized estimates of 400 against a 604 bill charge 800 unforgiven.
-Typical whenever the prompt exceeds the completion — not an edge case.
+Typical whenever the prompt exceeds the completion, not an edge case.
 -/
 
 namespace CaliberGovernedAdapter
@@ -46,7 +46,7 @@ public theorem turnCharge_eq_max (estimates : List Nat) (bill : Nat) :
   unfold turnCharge
   omega
 
-/-- With no retry the settled turn is exactly the bill — the seam's half of
+/-- With no retry the settled turn is exactly the bill, the seam's half of
     `turn_charge_is_billed`, restated where the retry loop can reuse it. -/
 public theorem turnCharge_single (estimate bill : Nat) (h : estimate ≤ bill) :
     turnCharge [estimate] bill = bill := by
@@ -58,7 +58,7 @@ public theorem turnCharge_single (estimate bill : Nat) (h : estimate ≤ bill) :
 
 `Governor.forgive` reverses one pace charge when its send fails: at most
 the estimate comes off the pending charge and the lifetime counter
-together. Forgive releases the CHARGE, not the bucket deficit — failed
+together. Forgive releases the CHARGE, not the bucket deficit, failed
 sends used the link, so future pacing stays conservative while the token
 accounting is restored. -/
 

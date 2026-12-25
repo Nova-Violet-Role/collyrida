@@ -10,7 +10,7 @@ import { Caliber } from "../src/caliber/service"
 // The adapter sits on the only path every byte of a stream passes through, so it
 // is the only place token-level timing can be measured. These tests pin the tap:
 //// it must see the first byte, the first content delta, the thinking gap before
-// content, and the gaps between chunks — and it must cost nothing when off.
+// content, and the gaps between chunks, and it must cost nothing when off.
 //
 // The tap can also KEEP what it saw. Counting chunks proves a stream arrived;
 // keeping the text proves the same content arrived. That is the difference

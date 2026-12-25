@@ -8,7 +8,7 @@
 
 **Two drivers, one governor. Talk to your model without the Provider Thingy**
 
-Licence: `AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2` — all three at
+Licence: `AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2`, all three at
 once, never a choice between them. Full texts in `LICENSES/`, the
 grant stated once in `LICENSING.md`.
 
@@ -33,8 +33,8 @@ measured on the wire, proved in Lean 4*
 ## 🌊 What she is
 
 **You are welcome here, whatever you came for.** If you want a governor between
-your agent and its provider — pacing, shaping, refusal accounting, and a bill
-that matches the provider's own count — start with the two SDKs below. If you
+your agent and its provider, pacing, shaping, refusal accounting, and a bill
+that matches the provider's own count, start with the two SDKs below. If you
 came to check whether the numbers on this page are real, start with
 [Verify](#-verify-it-yourself) and try to falsify one; that is not tolerated
 here, it is the *point*. There is an issue form for exactly that.
@@ -44,7 +44,7 @@ leaves your machine; the provider driver accounts what arrives at theirs; the
 engine in the middle paces, windows, queues and settles, and both sides read
 the same state.
 
-The names, so the tree reads plainly: **Collyrida** is the whole work — this
+The names, so the tree reads plainly: **Collyrida** is the whole work, this
 repository, both drivers, the proofs and the measurement around them.
 **Caliber** is the engine's family name: the shared `src/caliber/` modules,
 the two packages (`@nova-violet-role/caliber-user-sdk` and
@@ -85,9 +85,9 @@ bunx jsr add @nova-violet-role/caliber-provider-sdk
 ```
 
 or from the release zips (`INSTALL.md` inside each driver). The built
-output runs on Node 20+, Bun 1+ and Deno 2 — all three measured.
+output runs on Node 20+, Bun 1+ and Deno 2, all three measured.
 
-**User side — one governed turn** (full walkthrough:
+**User side, one governed turn** (full walkthrough:
 [docs/quickstart-user.md](docs/quickstart-user.md)):
 
 ```js
@@ -97,11 +97,11 @@ const provider = createCaliberProvider({ apiKey: process.env.KEY })
 ```
 
 Every call through `provider` is paced before the send, queued per flow,
-measured on the wire, and settled against the provider's own usage count —
+measured on the wire, and settled against the provider's own usage count,
 a turn estimated at 400 and billed 604 ends charged 604. That identity is
 proved, not promised (`Settlement.turn_charge`).
 
-**Provider side — one ceiling over many endpoints**
+**Provider side, one ceiling over many endpoints**
 ([docs/quickstart-provider.md](docs/quickstart-provider.md)):
 
 ```js
@@ -200,7 +200,7 @@ lake env lean AxiomAudit.lean
 
 A green that cannot go red is decoration. The locks fail on a stale count,
 the verifiers fail on an untraced number, and the suites fail on a broken
-module. Each has been watched doing it — most recently in the 1.0.2 cycle,
+module. Each has been watched doing it, most recently in the 1.0.2 cycle,
 where seeded probes broke four real defects (a split that could exceed the
 whole budget, an envelope that could switch pacing off, a bill that could
 poison the counters, a comment that could mask a widened licence) and each
@@ -217,7 +217,7 @@ is a reading, not a hope. Last measured 2026-12-25: **556 prints over 38 roots**
 
 The pacing core's algebra was formalised from the TypeScript in six
 fragments, each with its scope, assumptions and preceding probe stated in
-its header — the window law (`YeahWindow`), fair shares and the token
+its header, the window law (`YeahWindow`), fair shares and the token
 bucket (`BucketShare`), the statistics and pace rule (`CodelWelford`), the
 queue, stride and cluster ceiling (`QueueStride`), envelope nesting
 (`EnvelopeNest`), and settlement (`Settlement`). The remaining roots are
@@ -390,7 +390,7 @@ not already proven in the open. Five percent today; the bench announces the rest
 ## 📄 Licence
 
 The shared engine is distributed under **AGPL-3.0-only AND GPL-3.0-only
-AND EUPL-1.2**: recipients comply with all three at once — it is not a
+AND EUPL-1.2**: recipients comply with all three at once, it is not a
 choice between them. See [LICENSING.md](LICENSING.md) for the grant and
 its history (dual until v1.0.0, triple from the partner's 2026-12-25
 decision). These are **copyleft** licences, chosen deliberately over

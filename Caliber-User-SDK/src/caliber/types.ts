@@ -47,7 +47,7 @@ export type CaliberWeights = Partial<Record<Tin, number>>
 /**
  * The user's own class depths: how many flows a class may serve at once.
  *
- * A flow beyond its class's depth is shed — no share, no burst — which the rate
+ * A flow beyond its class's depth is shed, no share, no burst, which the rate
  * floor turns into a hard defer rather than a stall. The oldest flows keep their
  * share, so a fresh burst cannot evict the session it was meant to leave alone.
  *
@@ -133,7 +133,7 @@ export const TUNING_DERIVATION: Record<keyof CaliberConfig, TuningDerivation> = 
   },
   maxWindow: {
     source: "proved",
-    note: "The congestion family's lever: how far the window law may open. 16 is the reference's ceiling (YEAH.MAX_WINDOW). YeahWindow.run_inv keeps the window at or below the declared ceiling, YeahWindow.rateFor_le proves it never asks for more than the whole share, and YeahWindow.rateFor_mono proves a narrower window never offers a larger rate — so a preset can narrow it safely.",
+    note: "The congestion family's lever: how far the window law may open. 16 is the reference's ceiling (YEAH.MAX_WINDOW). YeahWindow.run_inv keeps the window at or below the declared ceiling, YeahWindow.rateFor_le proves it never asks for more than the whole share, and YeahWindow.rateFor_mono proves a narrower window never offers a larger rate, so a preset can narrow it safely.",
   },
   toolSizing: {
     source: "unmeasured",
@@ -148,7 +148,7 @@ export const TUNING_DERIVATION: Record<keyof CaliberConfig, TuningDerivation> = 
 /**
  * The user's own envelope: a second, tighter set of the same kinds of bound the
  * provider sets. The engine takes the smaller of the two, so an envelope can
- * only tighten — never loosen — the fence it is nested inside.
+ * only tighten, never loosen, the fence it is nested inside.
  *
  * Absent fields inherit the fence unchanged. This is the one operation that was
  * missing from the user's surface: without it the user lives entirely inside the

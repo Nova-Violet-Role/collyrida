@@ -11,13 +11,13 @@
 // The tap is one function, applied to the fetch each adapter uses, so the bytes
 // are measured at the same layer in all three arms. For the Caliber arm the tap
 // wraps the fetch the governor was given, which means the governor's own pacing
-// sits ABOVE the measurement — that is deliberate: the question is what the
+// sits ABOVE the measurement, that is deliberate: the question is what the
 // application experiences, not what the wire sees after pacing.
 //
 // Measured per arm:
 //   ttfb / ttft        first byte, first delta of any kind
 //   content / think    first answer token, and the thinking gap before it
-//   gaps               inter-chunk median and p95 — the honest token speed
+//   gaps               inter-chunk median and p95, the honest token speed
 //   stream             chunks, reasoning chunks, content chunks, clean terminator
 //   delivered          what the SDK handed the application: text and reasoning parts
 //
@@ -42,7 +42,7 @@ const PROMPT = "Write numbered facts 1-5 about the number 7. One line each. List
 const openaiModule = await import("@ai-sdk/openai")
 const compatibleModule = await import("@ai-sdk/openai-compatible")
 // The build is named and checked before anything is measured. This script used
-// to bind `dist-caliber`, the lane that must never move — so it could not
+// to bind `dist-caliber`, the lane that must never move, so it could not
 // observe a fix, and a figure from it described an engine we do not ship.
 // `caliber-eval-build.mjs` refuses such a build by name instead.
 const { resolveEvalBuild, requireCurrent } = await import("./caliber-eval-build.mjs")
@@ -102,7 +102,7 @@ const streamOnce = async (model, tap, providerKey = "openaiCompatible") => {
     maxOutputTokens: MAX_TOKENS,
     // Every arm must ask for the same effort. `providerOptions` is keyed by the
     // SDK that reads it, so the compatible family ignores an `openai` key and
-    // would never request reasoning — which would look like an adapter defect and
+    // would never request reasoning, which would look like an adapter defect and
     // be a measurement one.
     providerOptions: { openai: { reasoningEffort: EFFORT }, [providerKey]: { reasoningEffort: EFFORT } },
   })
@@ -288,7 +288,7 @@ const concurrencyProvider = createForConcurrency({
 })
 // Each call must read ITS OWN sample. Reading `samples[before]` from a closure
 // captures one index for every concurrent call, so all three report the same
-// object — which looks like "they left together" no matter what happened.
+// object, which looks like "they left together" no matter what happened.
 // A failed arm is recorded, never thrown: one dead call must not take the whole
 // run with it, or a flaky endpoint costs every measurement taken beside it.
 const failedRun = (error) => ({
@@ -343,7 +343,7 @@ const line = (label, s) =>
 
 console.log(`EVAL-ADAPTERS-OK ${out}`)
 console.log(`engine under test: ${BUILD} (current=${build.current})`)
-console.log(`model: ${MODEL} at effort ${EFFORT} — one model, every arm, so a difference between arms is the adapter's`)
+console.log(`model: ${MODEL} at effort ${EFFORT}, one model, every arm, so a difference between arms is the adapter's`)
 console.log("")
 for (const [name, summary] of Object.entries(adapters)) console.log(line(name, summary))
 for (const [rate, summary] of Object.entries(caliberArms)) console.log(line(`caliber ${rate}`, summary))

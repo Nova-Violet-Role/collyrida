@@ -127,7 +127,7 @@ const legend = (items, x, y) =>
     .join("\n")
 
 // ---------------------------------------------------------------------------
-// 01 — the pipeline, annotated with measured values
+// 01, the pipeline, annotated with measured values
 // ---------------------------------------------------------------------------
 const figurePipeline = () => {
   const stats = live?.governor?.stats ?? null
@@ -187,7 +187,7 @@ const figurePipeline = () => {
 }
 
 // ---------------------------------------------------------------------------
-// 02 — loss probability as demand rises
+// 02, loss probability as demand rises
 // ---------------------------------------------------------------------------
 const figureCongestion = () => {
   if (!model) return emptyFigure("2 · Loss probability as demand rises", "eval-model.json was not found")
@@ -218,7 +218,7 @@ const figureCongestion = () => {
 }
 
 // ---------------------------------------------------------------------------
-// 03 — loss probability as the provider tightens: a threshold chart
+// 03, loss probability as the provider tightens: a threshold chart
 //
 // The question here is not "how much loss at each point" but "how tight may the
 // provider get before this client first fails". So the axis is the ceiling, and
@@ -274,7 +274,7 @@ const figureCeiling = () => {
 }
 
 // ---------------------------------------------------------------------------
-// 04 — where the delay comes from: horizontal bars, with the CoDel signal as a
+// 04, where the delay comes from: horizontal bars, with the CoDel signal as a
 // scatter. The two signals are different in kind (a bucket state and a latency
 // reading), so they are drawn in different shapes rather than on one axis.
 // ---------------------------------------------------------------------------
@@ -289,7 +289,7 @@ const figureComposition = () => {
   const maxDelay = Math.max(1, ...debt.map((d) => d.delayMs))
   const scale = (value) => (value / maxDelay) * (right - left)
   const parts = [
-    `<text x="${left}" y="${top - 14}" font-size="12" font-weight="700" fill="${INK}">token bucket debt — delay grows with the request's size</text>`,
+    `<text x="${left}" y="${top - 14}" font-size="12" font-weight="700" fill="${INK}">token bucket debt, delay grows with the request's size</text>`,
   ]
   debt.forEach((row, index) => {
     const y = top + index * rowH
@@ -306,7 +306,7 @@ const figureComposition = () => {
   const cy = (delay) => insetTop + 130 - (100 * delay) / maxCodel
   parts.push(
     `<line x1="${left}" y1="${insetTop + 130}" x2="${right}" y2="${insetTop + 130}" stroke="${INK}" stroke-width="1.4"/>`,
-    `<text x="${left}" y="${insetTop - 10}" font-size="12" font-weight="700" fill="${INK}">CoDel excess — delay grows with the round trip, before any refusal</text>`,
+    `<text x="${left}" y="${insetTop - 10}" font-size="12" font-weight="700" fill="${INK}">CoDel excess, delay grows with the round trip, before any refusal</text>`,
     `<text x="${right}" y="${insetTop + 150}" font-size="11" text-anchor="end" fill="${MUTED}">round trip ${codel[0].rttMs} → ${codel[codel.length - 1].rttMs} ms</text>`,
   )
   for (const point of codel) {
@@ -323,7 +323,7 @@ const figureComposition = () => {
 }
 
 // ---------------------------------------------------------------------------
-// 05 — fair share as a dot matrix: one dot per thousand tokens per minute of
+// 05, fair share as a dot matrix: one dot per thousand tokens per minute of
 // the pool, coloured by the class that owns it. A stacked bar says the split is
 // proportional; a dot matrix says how many actual units each class holds, and
 // leaves the unallocated dots visible rather than implied.
@@ -371,13 +371,13 @@ const figureFairShare = () => {
   })
   parts.push(
     `<text x="${PAD.left + 10}" y="${H - 40}" font-size="11.5" fill="${INK}">Weights: interactive 100, bulk 50, probe 12. Concurrent flows divide the budget; they never multiply it.</text>`,
-    `<text x="${PAD.left + 10}" y="${H - 20}" font-size="11.5" fill="${MUTED}">Proved: share_sum_le_pool — shares never sum past the pool, for any mix of classes.</text>`,
+    `<text x="${PAD.left + 10}" y="${H - 20}" font-size="11.5" fill="${MUTED}">Proved: share_sum_le_pool, shares never sum past the pool, for any mix of classes.</text>`,
   )
   return svgOpen("5 · One budget, divided between traffic classes", "dot matrix: one dot per 1 000 tokens/min of the pool") + "\n" + parts.join("\n") + "\n" + svgClose()
 }
 
 // ---------------------------------------------------------------------------
-// 06 — the congestion window as a staircase with a filled area. The window is a
+// 06, the congestion window as a staircase with a filled area. The window is a
 // whole number that holds and then jumps, so a staircase is the honest shape: a
 // smooth line would imply it moves continuously, which it does not.
 // ---------------------------------------------------------------------------
@@ -436,16 +436,16 @@ const figureWindow = () => {
   const peak = Math.max(...series.map((row) => row.cwnd))
   const trough = Math.min(...series.map((row) => row.cwnd))
   parts.push(
-    `<text x="${x0}" y="${H - 40}" font-size="11.5" fill="${INK}">Measured on this run: peak ${peak}, floor ${trough}. The window never leaves 1..16, and it scales a rate — it never caps an answer.</text>`,
+    `<text x="${x0}" y="${H - 40}" font-size="11.5" fill="${INK}">Measured on this run: peak ${peak}, floor ${trough}. The window never leaves 1..16, and it scales a rate, it never caps an answer.</text>`,
     `<text x="${x0}" y="${H - 20}" font-size="11.5" fill="${MUTED}">Proved: window_bound_all, across all six transitions.</text>`,
   )
-  return svgOpen("6 · The congestion window through a congestion episode", "staircase: the window holds, then steps — it is a whole number, not a dial") + "\n" + parts.join("\n") + "\n" + svgClose()
+  return svgOpen("6 · The congestion window through a congestion episode", "staircase: the window holds, then steps, it is a whole number, not a dial") + "\n" + parts.join("\n") + "\n" + svgClose()
 }
 
 // ---------------------------------------------------------------------------
-// 07 — Reno against Vegas as two filled areas, not two lines. The gap between
+// 07, Reno against Vegas as two filled areas, not two lines. The gap between
 // them IS the finding: Vegas gives up rate before the refusal, Reno gives it up
-// after. Filling makes the area that Reno keeps burning — and loses — visible.
+// after. Filling makes the area that Reno keeps burning, and loses, visible.
 // ---------------------------------------------------------------------------
 const figureRenoVegas = () => {
   if (!model) return emptyFigure("7 · Reno against Vegas", "eval-model.json was not found")
@@ -492,7 +492,7 @@ const figureRenoVegas = () => {
 }
 
 // ---------------------------------------------------------------------------
-// 08 — head to head on measured live data
+// 08, head to head on measured live data
 // ---------------------------------------------------------------------------
 const figureHeadToHead = () => {
   if (!live) return emptyFigure("8 · Caliber against the raw adapters", "eval-live.json was not found")
@@ -554,7 +554,7 @@ const figureHeadToHead = () => {
 }
 
 // ---------------------------------------------------------------------------
-// 09 — the thinking chain: what the provider sent, and what the application got
+// 09, the thinking chain: what the provider sent, and what the application got
 //
 // A lollipop per arm: the bar is the reasoning the provider sent, the marker is
 // the reasoning the application received. A marker at the end of the bar means
@@ -595,7 +595,7 @@ const figureThinkingChain = () => {
 }
 
 // ---------------------------------------------------------------------------
-// 10 — the cost of shaping: time to first byte against the configured rate
+// 10, the cost of shaping: time to first byte against the configured rate
 //
 // The originals are the floor: two points at zero shaping. The governed arm is
 // the curve. What the figure must show is that the curve rises only when the
@@ -640,7 +640,7 @@ const figureShapingCost = () => {
       xLabels: xTicks,
       yLabels: yTicks,
       yTitle: "time to first byte (ms)",
-      xTitle: "configured sustainable rate, tokens/min — lower is more shaping",
+      xTitle: "configured sustainable rate, tokens/min, lower is more shaping",
     }),
     `<text x="${PAD.left + 10}" y="${H - 22}" font-size="11.5" fill="${MUTED}">Red points are the two original adapters, which shape nothing. The governed curve rises only as the rate is set low.</text>`,
   )
@@ -648,7 +648,7 @@ const figureShapingCost = () => {
 }
 
 // ---------------------------------------------------------------------------
-// 11 — the inter-chunk gaps: the bytes are not slowed
+// 11, the inter-chunk gaps: the bytes are not slowed
 //
 // Every arm's chunk spacing, sorted and drawn as an area. If pacing slowed the
 // stream, these curves would separate. They do not: the shaping delays the
@@ -699,10 +699,10 @@ const figureGapDistribution = () => {
 }
 
 // ---------------------------------------------------------------------------
-// 12 — concurrency: three governed streams, three departures
+// 12, concurrency: three governed streams, three departures
 //
 // A timeline. Each bar is one stream's first byte. Without the queue they would
-// all sit at the left edge — that is what "advice, not control" looks like.
+// all sit at the left edge, that is what "advice, not control" looks like.
 // ---------------------------------------------------------------------------
 const figureConcurrency = () => {
   if (!adapters) return emptyFigure("12 · Concurrency under the governor", "eval-adapters.json was not found")
@@ -736,7 +736,7 @@ const figureConcurrency = () => {
 }
 
 // ---------------------------------------------------------------------------
-// 13 — the two ledgers, charged vs billed over turns
+// 13, the two ledgers, charged vs billed over turns
 // ---------------------------------------------------------------------------
 const figureLedgers = () => {
   if (!ledgers) return emptyFigure("13 · The two ledgers", "eval-ledgers.json was not found")

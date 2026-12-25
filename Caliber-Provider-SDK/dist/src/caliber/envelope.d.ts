@@ -13,7 +13,7 @@ import type { CaliberConfig, CaliberEnvelope } from "./types.js";
  *
  * Proved in `proofs/EnvelopeNest.lean`: `nest_le_fence`,
  * `nest_of_user_exceeds`, `nest_idem`, `nest_nest`, and
- * `envelope_shares_le_fence` — the partition law reused at the nested pool and
+ * `envelope_shares_le_fence`, the partition law reused at the nested pool and
  * still bounded by the fence.
  */
 export declare function nestEnvelope(fence: CaliberConfig, envelope?: CaliberEnvelope): CaliberConfig;

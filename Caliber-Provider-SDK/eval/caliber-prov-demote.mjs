@@ -5,7 +5,7 @@
 // Provider evaluation: the demote guard at its threshold.
 //
 // One question, one instrument: when endpoints fail, the pool must take the
-// sick ones out of service — but never the last healthy one. A scripted loss
+// sick ones out of service, but never the last healthy one. A scripted loss
 // replay against the real `EndpointPool` records the healthy set, the demoted
 // set, and what `pick` yields after every failure, through demotion, refusal,
 // and cooldown return. Virtual clock throughout.

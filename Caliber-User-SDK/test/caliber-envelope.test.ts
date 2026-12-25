@@ -12,8 +12,8 @@ import type { CaliberEnvelope } from "../src/caliber/types"
 // The user's own envelope.
 //
 // The provider sets the window; the user distributes inside it. An envelope is
-// the user's second, tighter set of the same kinds of bound — their own budget,
-// their own burst, their own patience — and the engine takes the smaller of the
+// the user's second, tighter set of the same kinds of bound, their own budget,
+// their own burst, their own patience, and the engine takes the smaller of the
 // two. That is the nesting rule, and it has one consequence worth stating as a
 // test: a user envelope above the provider's fence buys nothing. The fence is
 // the fence.
@@ -39,7 +39,7 @@ describe("the user's envelope is nested inside the provider's fence", () => {
     expect(after).toBeGreaterThan(0)
   })
 
-  test("a budget above the fence gains nothing — the fence is the fence", () => {
+  test("a budget above the fence gains nothing, the fence is the fence", () => {
     const fenceOnly = new Governor(fence, () => 0)
     const ignored = new Governor(fence, () => 0, { budgetTokensPerMin: 900_000 })
     touched(fenceOnly)
@@ -100,7 +100,7 @@ describe("the envelope is a partition, not a new instrument", () => {
 describe("an unusable declaration cannot switch pacing off", () => {
   // Counterexamples from the fragment-5 probe (2026-12-25): an unclamped
   // Math.min let a NaN budget nest to NaN, after which every pace delay
-  // computed to zero — pacing silently dead under a declared envelope —
+  // computed to zero, pacing silently dead under a declared envelope,
   // and a negative declaration nested to a negative pool and patience.
   test("a NaN budget is ignored: the fence stands and pacing stays alive", () => {
     const deep = { ...fence, burstAllowanceTokens: 0 }

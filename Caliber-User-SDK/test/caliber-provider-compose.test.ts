@@ -8,7 +8,7 @@ import { resetCaliberService } from "../src/caliber/adapter/provider"
 
 // The loader installs its own fetch before it calls a provider factory: that is
 // where `chunkTimeout`, `headerTimeout` and the SSE timeout wrapper live. A
-// provider factory that replaces it — rather than composing under it — silently
+// provider factory that replaces it, rather than composing under it, silently
 // removes every timeout the loader applied, so a stalled stream hangs a session
 // with nothing to stop it.
 //

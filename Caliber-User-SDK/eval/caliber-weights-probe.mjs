@@ -7,7 +7,7 @@
 // The unit suite proves `fairShare` honours declared weights and guards the zero
 // total. This probe answers the different question: does a caller who reaches
 // for the public factory actually get them, and does a pathological declaration
-// — every class weighted zero — stay finite all the way to the ledger?
+//, every class weighted zero, stay finite all the way to the ledger?
 //
 // Lean answers `0 / 0` with `0` by definition. JavaScript answers `NaN`. That
 // difference is the whole reason this probe exists: `CaliberWeights.zero_total_no_share`
@@ -15,7 +15,7 @@
 //
 // A weight only means anything with more than one flow: a lone flow takes the
 // whole pool whatever its weight, which is the partition law. So each arm runs
-// two flows — a bulk one and a probe one — and measures the bulk flow's wait.
+// two flows, a bulk one and a probe one, and measures the bulk flow's wait.
 //
 // Run: bun eval/caliber-weights-probe.mjs
 

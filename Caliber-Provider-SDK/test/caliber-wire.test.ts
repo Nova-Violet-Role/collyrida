@@ -11,7 +11,7 @@ import { resetCaliberService } from "../adapter/provider"
 
 // The claim this file earns, and nothing wider: a governed request crosses a
 // real socket, and two requests issued together do not ARRIVE together. The
-// arrival time is recorded by the SERVER, never by the client — a client that
+// arrival time is recorded by the SERVER, never by the client, a client that
 // sleeps and reports its own clock proves only that it slept.
 
 interface Arrival {
@@ -57,7 +57,7 @@ const rawCompatibleFactory = (() => {
 })()
 
 // The knobs, not a mock: 30000 tokens/min with no burst makes a small request
-// cost roughly 1.2s of pace — measurable on a socket, well under the 10s cap,
+// cost roughly 1.2s of pace, measurable on a socket, well under the 10s cap,
 // and fast enough that three tests stay under a few seconds.
 //
 // Only these keys are touched and only these are restored. Replacing
@@ -163,7 +163,7 @@ describe("the governed request on a wire", () => {
 // `paceDelayMs` charges the bucket, so the second caller sees a larger deficit
 // and waits longer. That is a different mechanism from the queue, and it hides
 // the queue's contribution. The queue's own job appears when the delay is
-// CONSTANT — at the cap, where every caller is told the same number. So this
+// CONSTANT, at the cap, where every caller is told the same number. So this
 // test fixes the pace to one value and asks only what the scheduler does with it.
 describe("the governed model path", () => {
   const fixedPace = (paceMs: number) => ({

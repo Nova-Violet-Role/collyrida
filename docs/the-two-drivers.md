@@ -18,7 +18,7 @@ Collyrida is one SDK with two drivers, shipped from one source tree.
 Same engine, same numbers, same proofs. What differs is who holds the wheel.
 
 The names, so the rest of the tree reads plainly: **Collyrida** is the
-whole work — this repository, both drivers, the proofs and the
+whole work, this repository, both drivers, the proofs and the
 measurement around them. **Caliber** is the engine's family name: the
 shared `src/caliber/` modules, the two packages
 (`caliber-user-sdk`, `caliber-provider-sdk` on JSR under

@@ -38,7 +38,7 @@ export type CaliberWeights = Partial<Record<Tin, number>>;
 /**
  * The user's own class depths: how many flows a class may serve at once.
  *
- * A flow beyond its class's depth is shed — no share, no burst — which the rate
+ * A flow beyond its class's depth is shed, no share, no burst, which the rate
  * floor turns into a hard defer rather than a stall. The oldest flows keep their
  * share, so a fresh burst cannot evict the session it was meant to leave alone.
  *
@@ -91,7 +91,7 @@ export declare const TUNING_DERIVATION: Record<keyof CaliberConfig, TuningDeriva
 /**
  * The user's own envelope: a second, tighter set of the same kinds of bound the
  * provider sets. The engine takes the smaller of the two, so an envelope can
- * only tighten — never loosen — the fence it is nested inside.
+ * only tighten, never loosen, the fence it is nested inside.
  *
  * Absent fields inherit the fence unchanged. This is the one operation that was
  * missing from the user's surface: without it the user lives entirely inside the

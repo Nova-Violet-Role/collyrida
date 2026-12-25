@@ -2,7 +2,7 @@
 <rect x="0" y="0" width="980" height="620" fill="#0d0b08"/>
 <text x="32" y="40" font-size="21" font-weight="700" fill="#f2e9d8">4 · Where the delay comes from</text>
 <text x="32" y="64" font-size="13" fill="#8a7f68">bars: bucket debt by request size · dots: CoDel excess by round trip</text>
-<text x="228" y="118" font-size="12" font-weight="700" fill="#f2e9d8">token bucket debt — delay grows with the request's size</text>
+<text x="228" y="118" font-size="12" font-weight="700" fill="#f2e9d8">token bucket debt, delay grows with the request's size</text>
 <text x="214" y="148" font-size="11.5" text-anchor="end" fill="#8a7f68">0 tokens</text>
 <rect x="228" y="136" width="1" height="18" rx="3" fill="#2fbf71" opacity="0.8"/>
 <text x="236" y="150" font-size="11.5" fill="#f2e9d8">0 ms</text>
@@ -25,7 +25,7 @@
 <rect x="228" y="364" width="560" height="18" rx="3" fill="#2fbf71" opacity="0.8"/>
 <text x="796" y="378" font-size="11.5" fill="#f2e9d8">10000 ms</text>
 <line x1="228" y1="582" x2="788" y2="582" stroke="#f2e9d8" stroke-width="1.4"/>
-<text x="228" y="442" font-size="12" font-weight="700" fill="#f2e9d8">CoDel excess — delay grows with the round trip, before any refusal</text>
+<text x="228" y="442" font-size="12" font-weight="700" fill="#f2e9d8">CoDel excess, delay grows with the round trip, before any refusal</text>
 <text x="788" y="602" font-size="11" text-anchor="end" fill="#8a7f68">round trip 400 → 3200 ms</text>
 <circle cx="293" cy="582" r="4.0" fill="#5b8def" opacity="0.78"/>
 <text x="293" y="573" font-size="10.5" text-anchor="middle" fill="#f2e9d8">0</text>

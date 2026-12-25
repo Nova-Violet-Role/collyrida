@@ -125,7 +125,7 @@ defer rule, the billed count). Each fragment's header states its
 scope, its modelling assumptions, and the probe that preceded it.
 
 The rest of the roots are the earlier cover, kept where the new
-formalisation does not reach — the peripheral modules (stores,
+formalisation does not reach, the peripheral modules (stores,
 parsing, retry classification, loop and hook machinery). The eleven
 early roots the fragments supersede (`Caliber`, `CaliberActuator`,
 `CaliberGovernor`, `CaliberAdapter`, `CaliberCluster`,
@@ -139,6 +139,6 @@ The counterexample rule paid again three times in this pass, each a
 failing test before a fix: `Cluster.split` with a negative weight
 handed out a slice twice the whole budget; a NaN envelope budget
 silently disabled pacing; a NaN bill poisoned the charge counter
-permanently. All three were the same missing discipline — a count
-that is not usable must count as nothing — and the fix in each case
+permanently. All three were the same missing discipline, a count
+that is not usable must count as nothing, and the fix in each case
 was one clamp at the boundary, not a new mechanism.

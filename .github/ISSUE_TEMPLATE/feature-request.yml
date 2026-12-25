@@ -10,7 +10,7 @@ body:
     id: need
     attributes:
       label: What do you need to do?
-      description: The behavior, in plain terms — what should be paced, charged, or reported differently
+      description: The behavior, in plain terms, what should be paced, charged, or reported differently
     validations:
       required: true
   - type: textarea

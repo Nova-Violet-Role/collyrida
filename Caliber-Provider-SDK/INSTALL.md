@@ -65,7 +65,7 @@ cd proofs && lake exe cache get && LAKE_JOBS=1 lake build
 
 ## Use it
 
-Import through the package entries — the build output by relative
+Import through the package entries, the build output by relative
 path from the zip, or the package name from JSR:
 
 ```js

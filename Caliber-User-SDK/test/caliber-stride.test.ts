@@ -16,7 +16,7 @@ import { StrideScheduler } from "../src/caliber/cake"
 // `_pass[tin] = Math.max(_pass[tin], _vtime)`).
 //
 // Without that re-base a class that goes quiet keeps its stale low pass. When it
-// comes back it wins every turn until its pass catches up — a burst that starves
+// comes back it wins every turn until its pass catches up, a burst that starves
 // everything else. That is the defect this file pins.
 
 const TINS = ["interactive", "bulk", "probe"] as const
@@ -93,7 +93,7 @@ describe("the stride scheduler serves the smallest pass", () => {
       scheduler.next(TINS.map((tin) => ({ tin, count: counts[tin] ?? 0 })))
     }
     // While probe is idle its pass is re-based, so it is never left stale at
-    // zero — which is what let it burst before the fix.
+    // zero, which is what let it burst before the fix.
     expect(scheduler.virtualTime).toBeGreaterThan(0)
     expect(scheduler.passOf("probe")).toBeGreaterThan(0)
     scheduler.next(TINS.map((tin) => ({ tin, count: tin === "probe" ? 1 : 100 })))

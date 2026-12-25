@@ -5,7 +5,7 @@
 // Dummy: the Caliber token-flow governor (faithful CAKE + YeAH port) against a
 // simulated provider whose latency rises with sustained rate and overloads
 // past a threshold. A naive client at max rate overloads constantly; the
-// governed client paces (CoDel) and sheds (YeAH) so it stays under — and
+// governed client paces (CoDel) and sheds (YeAH) so it stays under, and
 // recovers when a loss still lands. The no-restraint invariant is asserted:
 // the governor never carries an output-cap parameter.
 // Run: bun script/dummy-caliber.mjs from packages/llm. Expect DUMMY-GREEN.
@@ -70,7 +70,7 @@ console.log(
   `GOVERNED overloads=${governed.overloads}/${TURNS} paced=${governed.paced} minFlow=${governed.minFlow} finalCwnd=${governed.finalCwnd} mode=${governed.finalMode}`,
 )
 
-if (naive.overloads === 0) fail("naive client did not overload — simulator is not exercising the loss path")
+if (naive.overloads === 0) fail("naive client did not overload, simulator is not exercising the loss path")
 if (governed.overloads >= naive.overloads) fail("governed client did not reduce overloads")
 if (governed.minFlow < YEAH.MIN_WINDOW) fail("flow dropped below the minimum window")
 if ("maxOutputTokens" in new YeahLaw()) fail("no-restraint invariant broken: governor carries an output cap")

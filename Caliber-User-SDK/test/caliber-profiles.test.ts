@@ -10,12 +10,12 @@ import { join } from "node:path"
 //
 // One source tree, two artifacts. The split is a declared profile, not a code
 // fork, because the moment the two drivers hold different engine files they are
-// no longer one SDK with two drivers — they are two products that happen to look
+// no longer one SDK with two drivers, they are two products that happen to look
 // alike. That is the drift this file exists to refuse.
 //
 // What a profile declares: which driver it is, the engine it carries, how it
 // builds, what it ships, and the defaults it starts from. What this test checks
-// is that the declaration is TRUE of the tree — every path it ships exists, the
+// is that the declaration is TRUE of the tree, every path it ships exists, the
 // engine set is identical across both drivers, and neither profile claims a file
 // the other needs. Excludes are the opposite kind of declaration: they name
 // what packing leaves out, which includes runtime files a clean tree does not
@@ -149,7 +149,7 @@ describe("the check can fail", () => {
 // Scope is a property of a test, not of its path.
 //
 // Measured: unpacking the user artifact and running its own suite gave 143 pass
-// and 19 fail. Every failure came from a suite that reaches outside the driver —
+// and 19 fail. Every failure came from a suite that reaches outside the driver,
 // one reads the frozen build, one the provider tree, one the repo's profiles, one
 // an absolute path to this machine's live tree. Those are repo checks: they hold
 // for the repository and are false inside a shipped copy, so shipping them ships

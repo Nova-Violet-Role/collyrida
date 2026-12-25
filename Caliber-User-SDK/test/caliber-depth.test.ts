@@ -10,13 +10,13 @@ import type { CaliberConfig, CaliberDepths } from "../src/caliber/types"
 // The law: the user declares how deep each class may go.
 //
 // The reference is `C:/SDC-Perfect/src/Complexdnscrypt/DnsEngine/CakeScheduler.cs`:
-// `TIN_MAX_DEPTH = { 4, 8, 16 }` per class, and at `:385` — after dequeuing, if the
+// `TIN_MAX_DEPTH = { 4, 8, 16 }` per class, and at `:385`, after dequeuing, if the
 // class's remaining depth still exceeds its limit, the item is DROPPED rather than
 // served. A shed, not a delay.
 //
 // Our engine paces flows rather than queueing probes, so the mapping is: a class
 // may hold at most `depth` flows that receive a share. Flows beyond the depth are
-// not served — the rate floor then turns that into a hard defer rather than a
+// not served, the rate floor then turns that into a hard defer rather than a
 // stall. The OLDEST flows keep their share; a fresh burst must not evict the
 // session it was supposed to leave alone.
 

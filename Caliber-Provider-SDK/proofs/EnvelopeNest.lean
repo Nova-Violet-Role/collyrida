@@ -14,13 +14,13 @@ Written from the TypeScript, not from the previous Lean cover.
 
 ## Scope
 
-In: the nesting function itself — an envelope can only tighten, one
+In: the nesting function itself, an envelope can only tighten, one
 above the fence changes nothing, nesting is idempotent and composes,
-patience is the same law read at the hard cap — and the composition
+patience is the same law read at the hard cap, and the composition
 the feature exists for: fair shares computed at a nested pool are
 still bounded by the fence (fragment 2's bound at the nested pool).
 Out: which fields a config carries beyond the two the envelope
-touches, and declaration hygiene as such — see below.
+touches, and declaration hygiene as such, see below.
 
 Counterexample found by the probe before modelling, fixed in the code
 first (2026-12-25): the original `tighten` was a bare `Math.min`, so a
@@ -29,8 +29,8 @@ computed to zero (pacing silently dead under a declared envelope),
 and a negative declaration nested to negative pools and patience.
 The code now treats a non-finite declaration as no declaration and a
 negative one as zero, the same discipline as weights and depths. The
-model is therefore over `Nat` declarations — exactly what the clamp
-delivers — with absence as `none`. The fence itself is assumed a
+model is therefore over `Nat` declarations, exactly what the clamp
+delivers, with absence as `none`. The fence itself is assumed a
 sane configuration; validating it belongs to the config schema, not
 to this law.
 
