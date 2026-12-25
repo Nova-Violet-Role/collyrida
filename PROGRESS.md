@@ -24,10 +24,10 @@ fix, never a weakened test or proof.
        generator script plus CI drift check (branch p0/truth-counts;
        the CI workflow landed with step 3 fragment 1 — see log)
 3. [ ] Lean: whole feature algebra formalised from scratch, ported back
-       (fragments 1-5 done: YeAH window law, bucket + fair shares,
-       CoDel + Welford, queue + stride + cluster, envelope;
-       remaining: settlement — then the legacy cover roots are
-       retired fragment by fragment)
+       (fragments 1-6 done: YeAH window law, bucket + fair shares,
+       CoDel + Welford, queue + stride + cluster, envelope,
+       settlement; remaining: retire the legacy cover roots the
+       fragments supersede)
 4. [ ] P1: installs (provider INSTALL and AI-INSTALL), quickstart tutorials,
        package and engines parity, CI on push, governance files, API pages
 5. [ ] P2: translations stamped, internal pointers restated, licence
@@ -254,3 +254,14 @@ fails with missing `effect` / `@awesome-agent/agent-core`.
   nest_of_user_exceeds, idempotence, composition, monotonicity, and
   envelope_shares_le_fence by composing with fragment 2. Receipt:
   643 prints, 48 roots.
+- 2026-12-25: Lean fragment 6 on lean/settlement. COUNTEREXAMPLE by
+  probe, fixed first: a NaN bill charged NaN into chargedTokens
+  permanently, an infinite bill charged Infinity (Math.max/min pass
+  NaN through; billedTokensOf's halves had no finiteness check). The
+  governor now admits only usable counts at pace/settle/forgive and
+  an unusable bill is no report; regression tests added (user suite
+  801 -> 804). Settlement.lean: pending-charge state machine with
+  the pending ≤ charged invariant, turn_charge = max(estimate,
+  billed) (the settle comment in governor.ts corrected to say so),
+  forgive exact under the invariant, the four defer laws, and the
+  billed read order. Receipt: 663 prints, 49 roots.
