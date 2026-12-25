@@ -197,7 +197,7 @@ Read this before quoting anything above.
   for a 15 000 budget and stayed 3 750 for a 9 000 000 one, with every arm still
   charged exactly 604 (`eval/caliber-envelope-probe.mjs`).
 - The proof site builds under Lean 4.36.0 with Lake 5.0.0; its axiom receipt
-  was last measured 2026-12-25 at 663 prints over 49 roots. No `sorry`, no
+  was last measured 2026-12-25 at 556 prints over 38 roots. No `sorry`, no
   custom axiom (R-4 recovery theorems; full build green, 18336 jobs).
   Re-run `lake build` with the receipt scripts before quoting the base.
 

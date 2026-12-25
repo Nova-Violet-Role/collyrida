@@ -301,7 +301,7 @@ Deze tien doen het stille werk. Elk is getest, meerdere zijn in Lean bewezen, en
 
 ## Wat dit bestand niet dekt (met opzet)
 
-- **De bewijzen zelf**: 663 zinnen over 49 wortels, met kwijting. Begin in `Caliber-Provider-SDK/proofs/METHOD.md`, lees dan de Lean-bestanden die de registerregels noemen. Deze Noob vertelt wat elke bekwaamheid *doet*; de bewijzen vertellen dat ze het *moet*.
+- **De bewijzen zelf**: 556 zinnen over 38 wortels, met kwijting. Begin in `Caliber-Provider-SDK/proofs/METHOD.md`, lees dan de Lean-bestanden die de registerregels noemen. Deze Noob vertelt wat elke bekwaamheid *doet*; de bewijzen vertellen dat ze het *moet*.
 - **Het geldargument**: waarom vormen echt geld bespaart. Dat is het verhaal van het hoofd-README (het Midas-bank-raam), en dit bestand weigert het tot één alinea te persen.
 - **Productietuning**: de zeven instellingswaarden en hun afleidingen wonen in `TUNING_DERIVATION` (`types.ts`) met één afleiding per veld. Kopieer niets blind.
 

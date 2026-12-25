@@ -23,11 +23,9 @@ fix, never a weakened test or proof.
 2. [x] P0: counts, versions, live-tree row aligned to measured truth;
        generator script plus CI drift check (branch p0/truth-counts;
        the CI workflow landed with step 3 fragment 1 — see log)
-3. [ ] Lean: whole feature algebra formalised from scratch, ported back
-       (fragments 1-6 done: YeAH window law, bucket + fair shares,
-       CoDel + Welford, queue + stride + cluster, envelope,
-       settlement; remaining: retire the legacy cover roots the
-       fragments supersede)
+3. [x] Lean: whole feature algebra formalised from scratch, ported back
+       (six fragments; superseded legacy roots retired; peripheral
+       legacy cover kept where the new formalisation does not reach)
 4. [ ] P1: installs (provider INSTALL and AI-INSTALL), quickstart tutorials,
        package and engines parity, CI on push, governance files, API pages
 5. [ ] P2: translations stamped, internal pointers restated, licence
@@ -265,3 +263,16 @@ fails with missing `effect` / `@awesome-agent/agent-core`.
   billed) (the settle comment in governor.ts corrected to say so),
   forgive exact under the invariant, the four defer laws, and the
   billed read order. Receipt: 663 prints, 49 roots.
+- 2026-12-25: retirement on lean/retire-superseded, closing step 3.
+  The eleven legacy roots the fragments supersede (Caliber,
+  CaliberActuator, CaliberGovernor, CaliberAdapter, CaliberCluster,
+  CaliberEnvelope, CaliberWeights, CaliberWelford, CaliberStride,
+  CaliberDepth, CaliberDefer) are removed with their receipt lines,
+  after every TypeScript citation of them (types.ts tuning notes
+  included) was re-pointed at the new theorems; the interactive
+  exemption gained its two small theorems in Settlement so no claim
+  lost its proof. Remaining legacy roots cover the peripheral
+  modules (stores, parsing, retry, loop/hook machinery) and are
+  named as such in METHOD.md §9. Receipt after retirement: 556
+  prints over 38 roots, standard axioms only. The count went DOWN
+  by design: one claim now has one model.

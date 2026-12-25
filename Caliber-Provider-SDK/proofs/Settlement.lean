@@ -205,6 +205,18 @@ public theorem defer_never_lengthens :
   unfold decide
   by_cases h : patience < uncapped <;> simp [h]
 
+/-- The interactive exemption, as `pace` applies it after the drain:
+an exempt send's wait is zero whatever the signals computed (the
+charge still stands; only the wait is waived). -/
+public def applyExempt (exempt : Bool) (delay : Nat) : Nat :=
+  if exempt then 0 else delay
+
+public theorem exempt_never_waits : applyExempt true delay = 0 := by
+  simp [applyExempt]
+
+public theorem not_exempt_keeps : applyExempt false delay = delay := by
+  simp [applyExempt]
+
 /-! ## The billed count's read order -/
 
 /-- `billedTokensOf`: the wire total first, then the two halves (both

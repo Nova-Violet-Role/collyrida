@@ -41,7 +41,7 @@ import type { Tin } from "../types"
  * predicate reads `.status` and `.statusCode` because the default
  * message matcher never fires on real adapter errors (RRD-5-AMENDED),
  * either listed field retries (`isRetryableNew_iff` in
- * `lean-cover/CaliberGovernedAdapter.lean`), and the retry set is the
+ * `proofs/CaliberGovernedAdapter.lean`), and the retry set is the
  * union of the governor's loss set and the adapter's 500 (RRD-6).
  *
  * Every other loop service is caller-supplied with awesome defaults
