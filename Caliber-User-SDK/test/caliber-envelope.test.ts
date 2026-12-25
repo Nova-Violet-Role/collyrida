@@ -5,7 +5,7 @@
 import { describe, expect, test } from "bun:test"
 import { Governor } from "../src/caliber/governor"
 import { fairShare } from "../src/caliber/cake"
-import { nestEnvelope } from "../src/caliber/envelope"
+import { nestEnvelope, patienceOf } from "../src/caliber/envelope"
 import { DEFAULT_CALIBER_CONFIG } from "../src/caliber/types"
 import type { CaliberEnvelope } from "../src/caliber/types"
 
@@ -94,5 +94,29 @@ describe("the envelope is a partition, not a new instrument", () => {
     const shares = fairShare(flows, nested)
     const sum = [...shares.values()].reduce((total, share) => total + share.sustainable, 0)
     expect(sum).toBeLessThanOrEqual(nested.sustainableTokensPerMin)
+  })
+})
+
+describe("an unusable declaration cannot switch pacing off", () => {
+  // Counterexamples from the fragment-5 probe (2026-12-25): an unclamped
+  // Math.min let a NaN budget nest to NaN, after which every pace delay
+  // computed to zero — pacing silently dead under a declared envelope —
+  // and a negative declaration nested to a negative pool and patience.
+  test("a NaN budget is ignored: the fence stands and pacing stays alive", () => {
+    const deep = { ...fence, burstAllowanceTokens: 0 }
+    const governor = new Governor(deep, () => 0, { budgetTokensPerMin: Number.NaN })
+    expect(governor.paceDelayMs("scope", "bulk", 1_000_000, "flow")).toBe(10_000)
+  })
+
+  test("a negative budget tightens to zero, never below it", () => {
+    const nested = nestEnvelope(fence, { budgetTokensPerMin: -5, burstAllowanceTokens: -5 })
+    expect(nested.sustainableTokensPerMin).toBe(0)
+    expect(nested.burstAllowanceTokens).toBe(0)
+  })
+
+  test("unusable patience falls back to the hard cap or zero, never NaN or negative", () => {
+    expect(patienceOf({ patienceMs: Number.NaN }, 10_000)).toBe(10_000)
+    expect(patienceOf({ patienceMs: Number.POSITIVE_INFINITY }, 10_000)).toBe(10_000)
+    expect(patienceOf({ patienceMs: -5 }, 10_000)).toBe(0)
   })
 })
