@@ -59,6 +59,23 @@ describe("cluster: one ceiling over many endpoints", () => {
     expect(Cluster.split(60_000, [100])[0]).toBe(60_000)
   })
 
+  test("a negative weight cannot make a slice larger than the whole budget", () => {
+    // Counterexample from the fragment-4 probe (2026-12-25): with the raw
+    // weights [100, -50] the total is 50, so the first slice came out at
+    // 120_000 — twice the global budget it must never exceed.
+    const slices = Cluster.split(60_000, [100, -50])
+    for (const s of slices) {
+      expect(s).toBeGreaterThanOrEqual(0)
+      expect(s).toBeLessThanOrEqual(60_000)
+    }
+    expect(slices.reduce((a, b) => a + b, 0)).toBeLessThanOrEqual(60_000)
+  })
+
+  test("a non-finite weight yields a dead slice, never NaN", () => {
+    const slices = Cluster.split(60_000, [100, Number.NaN])
+    for (const s of slices) expect(Number.isFinite(s)).toBe(true)
+  })
+
   test("an empty split is empty", () => {
     expect(Cluster.split(60_000, [])).toEqual([])
   })
