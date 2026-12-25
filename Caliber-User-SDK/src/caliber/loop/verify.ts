@@ -1,6 +1,6 @@
-import type { FinishReason } from "../llm/types.js"
-import { HookEvent } from "../hook/types.js"
-import type { LoopConfig } from "./types.js"
+import type { FinishReason } from "../llm/types.ts"
+import { HookEvent } from "../hook/types.ts"
+import type { LoopConfig } from "./types.ts"
 
 export async function verifyPhase(
   config: LoopConfig,

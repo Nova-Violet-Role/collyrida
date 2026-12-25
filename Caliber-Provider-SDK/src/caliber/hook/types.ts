@@ -2,8 +2,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 
-import type { LLMRequest, Usage, FinishReason } from "../llm/types.js"
-import type { ToolCall, ToolResult } from "../tool/types.js"
+import type { LLMRequest, Usage, FinishReason } from "../llm/types.ts"
+import type { ToolCall, ToolResult } from "../tool/types.ts"
 
 export enum HookEvent {
   SessionStart = "session:start",

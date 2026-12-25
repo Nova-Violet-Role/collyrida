@@ -1,4 +1,4 @@
-import type { MCPMessage } from "./types.js";
+import type { MCPMessage } from "./types.ts";
 export declare const JSONRPC_VERSION: "2.0";
 export interface PendingRequest {
     readonly resolve: (result: unknown) => void;

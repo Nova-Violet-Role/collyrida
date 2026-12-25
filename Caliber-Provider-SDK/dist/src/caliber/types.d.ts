@@ -1,4 +1,6 @@
+/** A traffic class: interactive (the human turn), bulk (background work), probe (cheap checks). */
 export type Tin = "interactive" | "bulk" | "probe";
+/** Why a send counts as loss: rate-limit (429), overload (503/504/529), or context-overflow. */
 export type LossSignal = "rate-limit" | "overload" | "context-overflow";
 /**
  * Faithful constants from the reference YeAH controller
@@ -46,7 +48,9 @@ export type CaliberWeights = Partial<Record<Tin, number>>;
  * serves none), `weightClamp_nonpos`, `shares_sum_le_pool`.
  */
 export type CaliberDepths = Partial<Record<Tin, number>>;
+/** How many flows each class serves at once by default; beyond depth, the newest flows shed. */
 export declare const TIN_MAX_DEPTH: Record<Tin, number>;
+/** Per-scope counters: window, mode, last RTT, pace and loss counts, flow rate, tokens charged. */
 export interface CaliberStats {
     readonly cwnd: number;
     readonly mode: string;
@@ -61,6 +65,7 @@ export interface CaliberStats {
      * cluster's shared budget twice. */
     readonly chargedTokens: number;
 }
+/** The provider fence: the seven tuned bounds every scope is governed by (see TUNING_DERIVATION). */
 export interface CaliberConfig {
     readonly sustainableTokensPerMin: number;
     readonly burstAllowanceTokens: number;
@@ -70,6 +75,7 @@ export interface CaliberConfig {
     readonly toolSizing: boolean;
     readonly interactiveNeverPaced: boolean;
 }
+/** The default fence, from the measured 604-token turn: 60 000/min sustained, 20 000 burst. */
 export declare const DEFAULT_CALIBER_CONFIG: CaliberConfig;
 /**
  * The tuning block: every configurable value with the derivation that earns it.
@@ -87,6 +93,7 @@ export interface TuningDerivation {
     readonly source: "measured" | "proved" | "unmeasured";
     readonly note: string;
 }
+/** Every configurable value with the derivation that earns it: measured, proved, or honestly unmeasured. */
 export declare const TUNING_DERIVATION: Record<keyof CaliberConfig, TuningDerivation>;
 /**
  * The user's own envelope: a second, tighter set of the same kinds of bound the

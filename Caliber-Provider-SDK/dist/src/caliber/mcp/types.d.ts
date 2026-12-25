@@ -1,4 +1,4 @@
-import type { JsonSchema } from "../schema/types.js";
+import type { JsonSchema } from "../schema/types.ts";
 export interface MCPMessage {
     readonly jsonrpc: "2.0";
     readonly id?: string | number;

@@ -1,4 +1,4 @@
-import type { MCPClient, MCPToolDefinition, MCPToolCallResult } from "./types.js";
+import type { MCPClient, MCPToolDefinition, MCPToolCallResult } from "./types.ts";
 export interface StdioMCPClientConfig {
     readonly id: string;
     readonly name: string;

@@ -1,5 +1,6 @@
 import { Context, Effect, Layer } from "effect";
-import type { CaliberConfig, CaliberEnvelope, CaliberStats, LossSignal, Tin } from "./types.js";
+import type { CaliberConfig, CaliberEnvelope, CaliberStats, LossSignal, Tin } from "./types.ts";
+/** The Effect service surface: pace, settle, forgive, observe, loss, window, stats. */
 export interface Interface {
     readonly paceDelayMs: (scope: string, tin: Tin, costTokens?: number, flow?: string) => Effect.Effect<number>;
     readonly settle: (scope: string, flow: string, billedTokens: number) => Effect.Effect<void>;
@@ -12,8 +13,14 @@ export interface Interface {
     readonly stats: (scope: string) => Effect.Effect<CaliberStats | undefined>;
     readonly scopes: () => Effect.Effect<string[]>;
 }
-declare const Service_base: Context.ServiceClass<Service, "@opencode/LLM/Caliber", Interface>;
-export declare class Service extends Service_base {
+declare const ServiceBase: Context.ServiceClass<Service, "@opencode/LLM/Caliber", Interface>;
+/**
+ * The Caliber service tag: how Effect code asks for the governor.
+ *
+ * The base is extracted into a variable because a call in the extends
+ * clause is opaque to fast type checking (JSR slow types).
+ */
+export declare class Service extends ServiceBase {
 }
 /**
  * The governor's numeric knobs, read from the environment AT USE TIME.
@@ -29,10 +36,14 @@ export declare class Service extends Service_base {
  * `Config` reading, so a caller that supplies these gets the live values.
  */
 export declare function resolveCaliberConfig(env?: NodeJS.ProcessEnv): Partial<CaliberConfig>;
-export declare const layer: Layer.Layer<Service, never, never>;
+/** The service layer built from OPENCODE_CALIBER_* configuration. */
+export declare const layer: Layer.Layer<Service>;
+/** The service layer with explicit overrides and an optional user envelope. */
 export declare const layerWith: (overrides?: Partial<CaliberConfig> & {
     enabled?: boolean;
-}, envelope?: CaliberEnvelope) => Layer.Layer<Service, never, never>;
+}, envelope?: CaliberEnvelope) => Layer.Layer<Service>;
+/** The default wiring under its other name: the same layer as `layer`. */
 export declare const defaultLayer: Layer.Layer<Service, never, never>;
-export * as Caliber from "./service.js";
+/** The Caliber service namespace, for hosts that address the service as Caliber.Service. */
+export * as Caliber from "./service.ts";
 //# sourceMappingURL=service.d.ts.map

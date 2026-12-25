@@ -1,13 +1,13 @@
-import type { ToolCall, ToolResult, ToolContext, ToolProgressData } from "./types.js"
+import type { ToolCall, ToolResult, ToolContext, ToolProgressData } from "./types.ts"
 import type {
   ToolRegistry,
   ToolExecutor,
   ToolExecutionResult,
   ToolError,
   OnToolProgress,
-} from "./executor-types.js"
-import type { ToolMiddlewarePipeline } from "./middleware-types.js"
-import { ToolExecutionError } from "../errors.js"
+} from "./executor-types.ts"
+import type { ToolMiddlewarePipeline } from "./middleware-types.ts"
+import { ToolExecutionError } from "../errors.ts"
 
 export class DefaultToolExecutor implements ToolExecutor {
   constructor(

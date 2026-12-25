@@ -1,8 +1,10 @@
-import type { LossSignal } from "./types.js"
-import { YEAH } from "./types.js"
+import type { LossSignal } from "./types.ts"
+import { YEAH } from "./types.ts"
 
+/** The window law regime: slow-start, yeah, competing, or recovery after loss. */
 export type YeahMode = "slow-start" | "yeah" | "competing" | "recovery"
 
+/** The window law full state for one scope. */
 export interface YeahState {
   readonly cwnd: number
   readonly mode: YeahMode

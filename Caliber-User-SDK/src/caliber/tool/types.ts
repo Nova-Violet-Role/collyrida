@@ -1,5 +1,5 @@
 // Core tool data types.
-import type { JsonSchema } from "../schema/types.js"
+import type { JsonSchema } from "../schema/types.ts"
 
 export interface Tool {
   readonly name: string

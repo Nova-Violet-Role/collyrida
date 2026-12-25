@@ -20,6 +20,8 @@ import { createCaliber } from "./provider.js";
  *     "options": { "apiKey": "{env:OPENAI_API_KEY}" },
  *     "models": { "gpt-4o": {} }
  *   }
+ *
+ * @module
  */
 const upstream = (() => {
     const entry = Object.entries(openaiModule).find(([key]) => key.startsWith("create"));
@@ -27,6 +29,7 @@ const upstream = (() => {
         throw new Error("caliber provider-openai: the SDK exposes no export starting with `create`");
     return entry[1];
 })();
+/** Build an OpenAI provider governed by Caliber. The jsonc loader target. */
 export function createCaliberProvider(options) {
     return createCaliber({ ...options, upstream });
 }

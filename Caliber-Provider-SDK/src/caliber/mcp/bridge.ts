@@ -2,10 +2,10 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 
-import type { Tool, ToolResult } from "../tool/types.js"
-import type { ToolRegistry } from "../tool/executor-types.js"
-import { globMatch } from "../agent/permissions.js"
-import type { MCPClient, MCPToolDefinition } from "./types.js"
+import type { Tool, ToolResult } from "../tool/types.ts"
+import type { ToolRegistry } from "../tool/executor-types.ts"
+import { globMatch } from "../agent/permissions.ts"
+import type { MCPClient, MCPToolDefinition } from "./types.ts"
 
 export interface MCPBridgeOptions {
   readonly toolPrefix?: string

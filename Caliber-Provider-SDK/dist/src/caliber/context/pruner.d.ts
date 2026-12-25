@@ -1,5 +1,5 @@
-import type { Message } from "../llm/types.js";
-import type { Pruner, PruneConfig, TokenEstimator } from "./types.js";
+import type { Message } from "../llm/types.ts";
+import type { Pruner, PruneConfig, TokenEstimator } from "./types.ts";
 export declare class DefaultPruner implements Pruner {
     private readonly estimator;
     constructor(estimator?: TokenEstimator);

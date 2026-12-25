@@ -1,5 +1,5 @@
-import { HookEvent } from "./types.js";
-import type { Hook, HookManager, HookPayloadMap, HookResult } from "./types.js";
+import { HookEvent } from "./types.ts";
+import type { Hook, HookManager, HookPayloadMap, HookResult } from "./types.ts";
 export declare class DefaultHookManager implements HookManager {
     private readonly hooksByName;
     private readonly hooksByEvent;

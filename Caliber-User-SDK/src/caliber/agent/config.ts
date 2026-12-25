@@ -1,6 +1,6 @@
 // AgentConfig builder, single responsibility: build + validate
-import type { AgentConfig, PermissionRule } from "./types.js"
-import { ConfigError } from "../errors.js"
+import type { AgentConfig, PermissionRule } from "./types.ts"
+import { ConfigError } from "../errors.ts"
 
 const DEFAULTS = {
   temperature: 0.7,

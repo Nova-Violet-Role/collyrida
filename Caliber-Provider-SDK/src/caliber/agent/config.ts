@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 
 // AgentConfig builder, single responsibility: build + validate
-import type { AgentConfig, PermissionRule } from "./types.js"
-import { ConfigError } from "../errors.js"
+import type { AgentConfig, PermissionRule } from "./types.ts"
+import { ConfigError } from "../errors.ts"
 
 const DEFAULTS = {
   temperature: 0.7,

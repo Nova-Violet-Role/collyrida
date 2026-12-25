@@ -1,5 +1,5 @@
 // LLM communication protocol types.
-import type { JsonSchema } from "../schema/types.js"
+import type { JsonSchema } from "../schema/types.ts"
 
 export interface TextContent {
   readonly type: "text"

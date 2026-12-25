@@ -1,4 +1,4 @@
-import type { LossSignal, Tin } from "../types.js";
+import type { LossSignal, Tin } from "../types.ts";
 /**
  * The governed LLM seam for the awesome-agent-sdk merge.
  *
@@ -21,16 +21,20 @@ import type { LossSignal, Tin } from "../types.js";
  * `max(sum(estimates), bill)` (`turnCharge_eq_max`, witnessed by
  * `retry_excess_witness` at 800 vs 604); a forgiven one ends exactly at the
  * bill (`forgive_turn`, pinned at 604 for 400+604).
+ *
+ * @module
  */
 export interface GovernedUsage {
     readonly inputTokens: number;
     readonly outputTokens: number;
 }
+/** A governed stream: async parts plus the usage and finish reason as promises. */
 export interface GovernedStream {
     [Symbol.asyncIterator](): AsyncIterator<unknown>;
     readonly usage: Promise<GovernedUsage>;
     readonly finishReason: Promise<unknown>;
 }
+/** The inner adapter the governed seam wraps: it streams; the seam governs. */
 export interface GovernedInner {
     stream(request: unknown): Promise<GovernedStream>;
 }
@@ -42,6 +46,7 @@ export interface GovernedCaliber {
     settle(scope: string, flow: string, billedTokens: number): Promise<void>;
     forgive(scope: string, flow: string, costTokens: number): Promise<void>;
 }
+/** Options for the governed adapter: which governor, scope and flow to charge. */
 export interface GovernedLLMOptions {
     readonly caliber: GovernedCaliber;
     readonly scope: string;
@@ -50,6 +55,7 @@ export interface GovernedLLMOptions {
     /** Request size estimate when the caller knows better than the seam. */
     readonly estimateCost?: number;
 }
+/** The governed LLM adapter: pace, stream, observe, settle on the bill, forgive failures. */
 export declare class GovernedLLMAdapter {
     private readonly inner;
     private readonly options;

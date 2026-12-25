@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 
-import { Welford } from "./welford.js"
+import { Welford } from "./welford.ts"
 
 /**
  * CoDel-inspired early signal (reference: CakeScheduler.cs COBALT AQM,

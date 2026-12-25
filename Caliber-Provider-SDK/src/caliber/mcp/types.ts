@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 
-import type { JsonSchema } from "../schema/types.js"
+import type { JsonSchema } from "../schema/types.ts"
 
 export interface MCPMessage {
   readonly jsonrpc: "2.0"

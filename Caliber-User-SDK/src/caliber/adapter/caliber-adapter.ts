@@ -20,15 +20,17 @@
  * at send time. They are deleted before the request leaves, because the provider
  * has no use for them. A binding that forgets to set them is not broken, it
  * simply paces every request as `bulk`, which is the safe direction.
+ *
+ * @module
  */
-import { Caliber } from "../service.js"
-import type { LossSignal, Tin } from "../types.js"
-import { parseRetryAfterMs } from "../errors.js"
-import { RETRYABLE_STATUSES as RETRY_SET, retryDelayMs } from "../llm/retry-adapter.js"
+import { Caliber } from "../service.ts"
+import type { LossSignal, Tin } from "../types.ts"
+import { parseRetryAfterMs } from "../errors.ts"
+import { RETRYABLE_STATUSES as RETRY_SET, retryDelayMs } from "../llm/retry-adapter.ts"
 import { Effect } from "effect"
 
 /** Statuses the governor treats as a loss signal. */
-export const RETRYABLE_STATUS = new Set([429, 503, 504, 529])
+export const RETRYABLE_STATUS: ReadonlySet<number> = new Set([429, 503, 504, 529])
 
 /** Request header carrying the traffic class. */
 export const TIN_HEADER = "x-caliber-tin"

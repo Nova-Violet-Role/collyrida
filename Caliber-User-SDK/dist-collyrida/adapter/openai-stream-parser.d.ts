@@ -1,4 +1,4 @@
-import type { StreamEvent } from "../llm/types.js";
+import type { StreamEvent } from "../llm/types.ts";
 export declare class OpenAIStreamParser {
     parse(body: ReadableStream<Uint8Array>): AsyncIterable<StreamEvent>;
     private processChunkDelta;

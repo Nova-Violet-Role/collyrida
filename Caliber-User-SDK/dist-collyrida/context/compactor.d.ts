@@ -1,5 +1,5 @@
-import type { Message, LLMAdapter } from "../llm/types.js";
-import type { Compactor } from "./types.js";
+import type { Message, LLMAdapter } from "../llm/types.ts";
+import type { Compactor } from "./types.ts";
 export interface CompactorConfig {
     readonly model?: string;
     readonly preserveLastN?: number;

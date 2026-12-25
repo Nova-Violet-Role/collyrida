@@ -1,6 +1,6 @@
 {
   "name": "caliber-provider-sdk",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "private": true,
   "type": "module",
   "description": "The provider driver of Collyrida: a server library that bounds every token arriving through a provider. A faithful YeAH + CAKE + CoDel port with a fleet ceiling, failover routing and a scrapeable report.",

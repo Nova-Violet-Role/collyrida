@@ -3,8 +3,14 @@
     "target": "ESNext",
     "module": "ESNext",
     "moduleResolution": "bundler",
-    "lib": ["ESNext", "DOM", "DOM.Iterable"],
-    "types": ["node"],
+    "lib": [
+      "ESNext",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "types": [
+      "node"
+    ],
     "strict": true,
     "noUncheckedIndexedAccess": false,
     "declaration": true,
@@ -12,8 +18,17 @@
     "outDir": "dist-collyrida",
     "rootDir": "src/caliber",
     "skipLibCheck": true,
-    "verbatimModuleSyntax": true
+    "verbatimModuleSyntax": true,
+    "allowImportingTsExtensions": true,
+    "rewriteRelativeImportExtensions": true
   },
-  "include": ["src/caliber/**/*.ts"],
-  "exclude": ["node_modules", "dist-caliber", "dist-collyrida", "test"]
+  "include": [
+    "src/caliber/**/*.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist-caliber",
+    "dist-collyrida",
+    "test"
+  ]
 }

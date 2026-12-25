@@ -1,4 +1,4 @@
-import type { PermissionRule } from "./types.js";
+import type { PermissionRule } from "./types.ts";
 /** Match a tool+action against permission rules. First matching rule wins. Default: "ask". */
 export declare function matchPermission(rules: readonly PermissionRule[], toolName: string, action: string): "allow" | "deny" | "ask";
 /** Simple glob match, supports * (any run) and ? (single char).

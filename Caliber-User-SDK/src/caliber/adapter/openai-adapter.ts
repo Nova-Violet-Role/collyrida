@@ -6,10 +6,10 @@ import type {
   LLMStream,
   LLMToolDefinition,
   UserContentPart,
-} from "../llm/types.js"
-import { DefaultLLMStream } from "../llm/stream.js"
-import { LLMRequestError, LLMStreamError, parseRetryAfterMs } from "../errors.js"
-import { OpenAIStreamParser } from "./openai-stream-parser.js"
+} from "../llm/types.ts"
+import { DefaultLLMStream } from "../llm/stream.ts"
+import { LLMRequestError, LLMStreamError, parseRetryAfterMs } from "../errors.ts"
+import { OpenAIStreamParser } from "./openai-stream-parser.ts"
 
 export interface OpenAIAdapterConfig {
   readonly baseURL: string

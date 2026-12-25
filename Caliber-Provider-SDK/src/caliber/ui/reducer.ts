@@ -14,8 +14,8 @@ import type {
   ToolContentBlock,
   CustomPart,
   PartResolver,
-} from "./types.js"
-import { generateId } from "./generate-id.js"
+} from "./types.ts"
+import { generateId } from "./generate-id.ts"
 
 export type ChatAction =
   | { readonly type: "send"; readonly userMessage: UIMessage }

@@ -1,5 +1,5 @@
-import type { ToolResult } from "./types.js";
-import type { Middleware, MiddlewareContext, MiddlewareResult, ToolMiddlewarePipeline } from "./middleware-types.js";
+import type { ToolResult } from "./types.ts";
+import type { Middleware, MiddlewareContext, MiddlewareResult, ToolMiddlewarePipeline } from "./middleware-types.ts";
 export declare class MiddlewarePipeline implements ToolMiddlewarePipeline {
     private readonly middlewares;
     add(middleware: Middleware): void;

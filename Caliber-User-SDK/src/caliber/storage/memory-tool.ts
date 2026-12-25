@@ -1,8 +1,8 @@
 // Built-in memory tools, persistent knowledge across conversations
 // Each operation is a separate tool (ISP) to avoid LLM filling irrelevant parameters
-import type { Tool } from "../tool/types.js"
-import type { StorageBackend } from "./types.js"
-import { slugOf } from "../memory/slug.js"
+import type { Tool } from "../tool/types.ts"
+import type { StorageBackend } from "./types.ts"
+import { slugOf } from "../memory/slug.ts"
 
 const COLLECTION = "memories"
 

@@ -3,9 +3,9 @@
 // SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 
 // Shared search logic for memory store adapters, avoids duplication across implementations.
-import type { MemoryEntry, MemorySearchOptions, MemorySearchResult } from "./types.js"
-import { scoreRelevance } from "./relevance.js"
-import { DEFAULT_MEMORY_MAX_RESULTS, DEFAULT_MEMORY_THRESHOLD } from "./utils.js"
+import type { MemoryEntry, MemorySearchOptions, MemorySearchResult } from "./types.ts"
+import { scoreRelevance } from "./relevance.ts"
+import { DEFAULT_MEMORY_MAX_RESULTS, DEFAULT_MEMORY_THRESHOLD } from "./utils.ts"
 
 /**
  * Score, filter, sort, and slice memory entries against a text query.

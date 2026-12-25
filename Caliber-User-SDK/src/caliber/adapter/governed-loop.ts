@@ -1,3 +1,10 @@
+/**
+ * The governed agentic loop: the loop runtime with every turn
+ * paced, observed and settled by the governor.
+ *
+ * @module
+ */
+
 import {
   AgenticLoop,
   DefaultContextBuilder,
@@ -24,9 +31,9 @@ import {
   type ToolExecutor,
   type ToolRegistry,
 } from "@awesome-agent/agent-core"
-import { GovernedLLMAdapter, type GovernedCaliber } from "./governed-llm-adapter.js"
-import { RETRYABLE_STATUSES, RetryLLMAdapter } from "../llm/retry-adapter.js"
-import type { Tin } from "../types.js"
+import { GovernedLLMAdapter, type GovernedCaliber } from "./governed-llm-adapter.ts"
+import { RETRYABLE_STATUSES, RetryLLMAdapter } from "../llm/retry-adapter.ts"
+import type { Tin } from "../types.ts"
 
 /**
  * The loop composition for the awesome-agent-sdk merge (RRD-12).
@@ -123,6 +130,7 @@ class GovernedLoopLLMAdapter implements LLMAdapter {
   }
 }
 
+/** Assemble the governed agentic loop: every turn paced, observed and settled. */
 export function createGovernedLoop(options: GovernedLoopOptions): RunnableLoop {
   const {
     inner,

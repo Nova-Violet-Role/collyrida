@@ -1,4 +1,4 @@
-import type { Report } from "./report.js";
+import type { Report } from "./report.ts";
 /**
  * Render the report. Families are emitted only when they have at least one
  * sample, so an absent measurement leaves no line at all.

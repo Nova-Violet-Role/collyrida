@@ -1,4 +1,4 @@
-import type { Middleware, MiddlewareContext, MiddlewareResult } from "./middleware-types.js"
+import type { Middleware, MiddlewareContext, MiddlewareResult } from "./middleware-types.ts"
 
 export class WhitelistMiddleware implements Middleware {
   readonly name = "whitelist"

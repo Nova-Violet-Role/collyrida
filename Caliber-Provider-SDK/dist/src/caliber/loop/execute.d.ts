@@ -1,6 +1,6 @@
-import type { Message } from "../llm/types.js";
-import type { ToolCall } from "../tool/types.js";
-import type { LoopConfig, LoopEvent, ToolCallLog } from "./types.js";
+import type { Message } from "../llm/types.ts";
+import type { ToolCall } from "../tool/types.ts";
+import type { LoopConfig, LoopEvent, ToolCallLog } from "./types.ts";
 export interface ExecuteResult {
     readonly blocked: boolean;
 }

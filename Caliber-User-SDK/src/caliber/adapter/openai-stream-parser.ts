@@ -1,7 +1,7 @@
 // Parses OpenAI-compatible SSE stream chunks into StreamEvents
-import type { StreamEvent, FinishReason } from "../llm/types.js"
-import { parseSSEStream } from "../llm/sse-parser.js"
-import { LLMStreamError } from "../errors.js"
+import type { StreamEvent, FinishReason } from "../llm/types.ts"
+import { parseSSEStream } from "../llm/sse-parser.ts"
+import { LLMStreamError } from "../errors.ts"
 
 interface OpenAIStreamChunk {
   readonly error?: string | { readonly message?: string } | null

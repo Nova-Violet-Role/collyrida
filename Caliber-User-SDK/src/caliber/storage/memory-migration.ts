@@ -1,7 +1,7 @@
 // Slug migration pass, re-keys legacy records (stored under raw names)
 // to the slug ids the memory tools read by.
-import type { StorageBackend } from "./types.js"
-import { slugOf } from "../memory/slug.js"
+import type { StorageBackend } from "./types.ts"
+import { slugOf } from "../memory/slug.ts"
 
 export interface SlugMigrationReport {
   readonly migrated: readonly string[]

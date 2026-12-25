@@ -52,13 +52,13 @@ test('own LICENSE matches the triple cover (Slim:54-67)', () => {
 test('package manifest declares the triple license (Slim:54-55)', () => {
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
   assert.equal(pkg.name, 'regile');
-  assert.equal(pkg.version, '0.1.0');
+  assert.equal(pkg.version, '0.1.2');
   assert.equal(pkg.license, TRIPLE);
 });
 
-test('plugin manifest names regile 0.1.0 (fresh helper lineage)', () => {
+test('plugin manifest names regile 0.1.2 (fresh helper lineage)', () => {
   const plug = JSON.parse(fs.readFileSync(path.join(ROOT, 'plugin.json'), 'utf8'));
   assert.equal(plug.name, 'regile');
-  assert.equal(plug.version, '0.1.0');
+  assert.equal(plug.version, '0.1.2');
   assert.ok(plug.description && plug.description.length > 20, 'description present');
 });

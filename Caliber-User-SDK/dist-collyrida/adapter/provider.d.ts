@@ -1,6 +1,12 @@
-import { Caliber } from "../service.js";
-import type { CaliberOptions, StreamSample } from "./caliber-adapter.js";
-import type { CaliberEnvelope } from "../types.js";
+/**
+ * The provider factory seam: build a governed provider from any
+ * upstream factory, with the adapter seam wired in.
+ *
+ * @module
+ */
+import { Caliber } from "../service.ts";
+import type { CaliberOptions, StreamSample } from "./caliber-adapter.ts";
+import type { CaliberEnvelope } from "../types.ts";
 /** The subset of an AI SDK provider this factory reads and wraps. */
 export interface GovernableProvider {
     readonly specificationVersion?: string;
@@ -13,6 +19,7 @@ export interface GovernableProvider {
 }
 /** A provider factory, as the AI SDK packages export them. */
 export type UpstreamFactory = (settings: any) => GovernableProvider;
+/** Options for a governed provider: upstream settings plus the Caliber options. */
 export interface CaliberProviderOptions extends CaliberOptions {
     /** The provider name; the loader passes `model.providerID` here. */
     readonly name: string;
@@ -65,8 +72,9 @@ export interface CaliberProviderOptions extends CaliberOptions {
  * to the provider, and the governor sits between it and the wire.
  */
 export declare function createCaliber(options: CaliberProviderOptions): GovernableProvider;
+/** A ready Caliber service over a fresh governor, optionally inside an envelope. */
 export declare function caliberService(envelope?: CaliberEnvelope): Caliber.Interface;
 /** Reset the cached service. Tests only. */
 export declare function resetCaliberService(): void;
-export { caliberFetch, governedModel, governedModelFor, FlowQueue, TIN_HEADER, FLOW_HEADER, MODEL_SCOPE, RETRYABLE_STATUS } from "./caliber-adapter.js";
-export type { CaliberOptions, GovernableModel } from "./caliber-adapter.js";
+export { caliberFetch, governedModel, governedModelFor, FlowQueue, TIN_HEADER, FLOW_HEADER, MODEL_SCOPE, RETRYABLE_STATUS } from "./caliber-adapter.ts";
+export type { CaliberOptions, GovernableModel } from "./caliber-adapter.ts";

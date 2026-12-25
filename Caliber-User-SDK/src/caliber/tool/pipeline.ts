@@ -1,10 +1,10 @@
-import type { ToolResult } from "./types.js"
+import type { ToolResult } from "./types.ts"
 import type {
   Middleware,
   MiddlewareContext,
   MiddlewareResult,
   ToolMiddlewarePipeline,
-} from "./middleware-types.js"
+} from "./middleware-types.ts"
 
 export class MiddlewarePipeline implements ToolMiddlewarePipeline {
   private readonly middlewares: Middleware[] = []

@@ -1,6 +1,6 @@
-import type { ToolCall, ToolContext } from "./types.js";
-import type { ToolRegistry, ToolExecutor, ToolExecutionResult, OnToolProgress } from "./executor-types.js";
-import type { ToolMiddlewarePipeline } from "./middleware-types.js";
+import type { ToolCall, ToolContext } from "./types.ts";
+import type { ToolRegistry, ToolExecutor, ToolExecutionResult, OnToolProgress } from "./executor-types.ts";
+import type { ToolMiddlewarePipeline } from "./middleware-types.ts";
 export declare class DefaultToolExecutor implements ToolExecutor {
     private readonly registry;
     private readonly pipeline?;

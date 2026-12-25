@@ -1,6 +1,6 @@
 import * as openaiModule from "@ai-sdk/openai"
-import { createCaliber } from "./provider.js"
-import type { CaliberProviderOptions, UpstreamFactory } from "./provider.js"
+import { createCaliber } from "./provider.ts"
+import type { CaliberProviderOptions, GovernableProvider, UpstreamFactory } from "./provider.ts"
 
 /**
  * The jsonc target for an OpenAI provider governed by Caliber.
@@ -22,6 +22,8 @@ import type { CaliberProviderOptions, UpstreamFactory } from "./provider.js"
  *     "options": { "apiKey": "{env:OPENAI_API_KEY}" },
  *     "models": { "gpt-4o": {} }
  *   }
+ *
+ * @module
  */
 const upstream = ((): UpstreamFactory => {
   const entry = Object.entries(openaiModule).find(([key]) => key.startsWith("create"))
@@ -29,7 +31,8 @@ const upstream = ((): UpstreamFactory => {
   return entry[1] as UpstreamFactory
 })()
 
-export function createCaliberProvider(options: CaliberProviderOptions) {
+/** Build an OpenAI provider governed by Caliber. The jsonc loader target. */
+export function createCaliberProvider(options: CaliberProviderOptions): GovernableProvider {
   return createCaliber({ ...options, upstream })
 }
 

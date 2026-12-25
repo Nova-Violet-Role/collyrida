@@ -1,6 +1,6 @@
-import type { Tool } from "../tool/types.js";
-import type { ToolRegistry } from "../tool/executor-types.js";
-import type { MCPClient } from "./types.js";
+import type { Tool } from "../tool/types.ts";
+import type { ToolRegistry } from "../tool/executor-types.ts";
+import type { MCPClient } from "./types.ts";
 export interface MCPBridgeOptions {
     readonly toolPrefix?: string;
     readonly includeFilter?: readonly string[];

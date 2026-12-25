@@ -1,6 +1,6 @@
-import type { Message, LLMAdapter } from "../llm/types.js"
-import type { Compactor } from "./types.js"
-import { buildTranscript } from "./transcript.js"
+import type { Message, LLMAdapter } from "../llm/types.ts"
+import type { Compactor } from "./types.ts"
+import { buildTranscript } from "./transcript.ts"
 
 const DEFAULT_PRESERVE_LAST_N = 6
 const DEFAULT_MAX_SUMMARY_TOKENS = 1024

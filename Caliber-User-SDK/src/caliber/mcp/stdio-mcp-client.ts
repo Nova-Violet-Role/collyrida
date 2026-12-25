@@ -2,14 +2,14 @@
 import { spawn } from "node:child_process"
 import type { ChildProcess } from "node:child_process"
 import { createInterface } from "node:readline"
-import { MCPConnectionError, MCPTimeoutError } from "./errors.js"
+import { MCPConnectionError, MCPTimeoutError } from "./errors.ts"
 import type {
   MCPClient,
   MCPMessage,
   MCPToolDefinition,
   MCPToolCallResult,
-} from "./types.js"
-import { JsonRpcClient, JSONRPC_VERSION } from "./json-rpc.js"
+} from "./types.ts"
+import { JsonRpcClient, JSONRPC_VERSION } from "./json-rpc.ts"
 
 export interface StdioMCPClientConfig {
   readonly id: string

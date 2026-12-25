@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 
 // Parses Anthropic SSE stream events into StreamEvents
-import type { StreamEvent, FinishReason } from "../llm/types.js"
-import { parseSSEStream } from "../llm/sse-parser.js"
+import type { StreamEvent, FinishReason } from "../llm/types.ts"
+import { parseSSEStream } from "../llm/sse-parser.ts"
 
 interface AnthropicEvent {
   readonly type: string

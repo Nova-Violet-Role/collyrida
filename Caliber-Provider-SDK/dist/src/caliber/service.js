@@ -4,7 +4,14 @@
 import { Config, Context, Effect, Layer } from "effect";
 import { Governor } from "./governor.js";
 import { DEFAULT_CALIBER_CONFIG } from "./types.js";
-export class Service extends Context.Service()("@opencode/LLM/Caliber") {
+const ServiceBase = Context.Service()("@opencode/LLM/Caliber");
+/**
+ * The Caliber service tag: how Effect code asks for the governor.
+ *
+ * The base is extracted into a variable because a call in the extends
+ * clause is opaque to fast type checking (JSR slow types).
+ */
+export class Service extends ServiceBase {
 }
 const caliberConfig = Config.all({
     sustainableTokensPerMin: Config.number("OPENCODE_CALIBER_SUSTAINABLE_TPM").pipe(Config.withDefault(DEFAULT_CALIBER_CONFIG.sustainableTokensPerMin)),
@@ -102,15 +109,19 @@ const makeService = (cfg, enabledOverride, envelope) => {
         scopes: () => Effect.sync(() => (enabled() ? governor.scopes() : [])),
     });
 };
+/** The service layer built from OPENCODE_CALIBER_* configuration. */
 export const layer = Layer.effect(Service, Effect.gen(function* () {
     const cfg = yield* caliberConfig.pipe(Effect.orDie);
     return makeService({ ...DEFAULT_CALIBER_CONFIG, ...cfg });
 }));
+/** The service layer with explicit overrides and an optional user envelope. */
 export const layerWith = (overrides = {}, envelope) => Layer.effect(Service, Effect.gen(function* () {
     const cfg = yield* caliberConfig.pipe(Effect.orDie);
     const { enabled, ...rest } = overrides;
     return makeService({ ...DEFAULT_CALIBER_CONFIG, ...cfg, ...rest }, enabled, envelope);
 }));
+/** The default wiring under its other name: the same layer as `layer`. */
 export const defaultLayer = layer;
+/** The Caliber service namespace, for hosts that address the service as Caliber.Service. */
 export * as Caliber from "./service.js";
 //# sourceMappingURL=service.js.map

@@ -30,11 +30,13 @@ export const TIN_WEIGHT = {
     bulk: 50,
     probe: 12,
 };
+/** How many flows each class serves at once by default; beyond depth, the newest flows shed. */
 export const TIN_MAX_DEPTH = {
     interactive: 4,
     bulk: 8,
     probe: 16,
 };
+/** The default fence, from the measured 604-token turn: 60 000/min sustained, 20 000 burst. */
 export const DEFAULT_CALIBER_CONFIG = {
     sustainableTokensPerMin: 60_000,
     burstAllowanceTokens: 20_000,
@@ -44,6 +46,7 @@ export const DEFAULT_CALIBER_CONFIG = {
     toolSizing: false,
     interactiveNeverPaced: true,
 };
+/** Every configurable value with the derivation that earns it: measured, proved, or honestly unmeasured. */
 export const TUNING_DERIVATION = {
     sustainableTokensPerMin: {
         source: "measured",

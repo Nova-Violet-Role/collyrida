@@ -34,6 +34,21 @@ turn from the other side; both read one engine.
 - **Verify:** `bun test` for the suites; `bun eval/caliber-prov-verify.mjs`
   for the figures. Exit codes read directly.
 
+## Use
+
+```ts
+import { Cluster, DEFAULT_CALIBER_CONFIG } from "@nova-violet-role/caliber-provider-sdk"
+
+const cluster = new Cluster(DEFAULT_CALIBER_CONFIG, () => Date.now())
+
+// Per arriving send, on whichever endpoint it lands: the delay drops
+// neither the scope's own verdict nor the shared root's.
+const waitMs = cluster.delayMs("https://eu.example.com/v1", "bulk", 8_000, "tenant-a")
+```
+
+Across processes, `Cluster.split(60_000, [100, 50, 12])` hands each
+process a slice that cannot sum past the whole.
+
 ## Licence
 
 `AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2`, the same grant as the

@@ -1,5 +1,5 @@
-import type { Tool } from "./types.js";
-import type { ToolRegistry } from "./executor-types.js";
+import type { Tool } from "./types.ts";
+import type { ToolRegistry } from "./executor-types.ts";
 export declare class DefaultToolRegistry implements ToolRegistry {
     private readonly tools;
     register(tool: Tool): void;

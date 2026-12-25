@@ -1,4 +1,4 @@
-import type { Message } from "../llm/types.js";
+import type { Message } from "../llm/types.ts";
 /** Additive estimate inputs the message list cannot carry. */
 export interface EstimateExtras {
     readonly systemChars?: number;

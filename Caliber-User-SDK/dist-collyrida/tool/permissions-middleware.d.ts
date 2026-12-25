@@ -1,5 +1,5 @@
-import type { PermissionRule } from "../agent/types.js";
-import type { Middleware, MiddlewareContext, MiddlewareResult } from "./middleware-types.js";
+import type { PermissionRule } from "../agent/types.ts";
+import type { Middleware, MiddlewareContext, MiddlewareResult } from "./middleware-types.ts";
 export declare class PermissionsMiddleware implements Middleware {
     private readonly rules;
     readonly name = "permissions";

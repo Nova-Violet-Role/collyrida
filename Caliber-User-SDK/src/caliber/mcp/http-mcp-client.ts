@@ -4,9 +4,9 @@ import type {
   MCPMessage,
   MCPToolDefinition,
   MCPToolCallResult,
-} from "./types.js"
-import { MCPConnectionError, MCPTimeoutError, MCPRequestError } from "./errors.js"
-import { JSONRPC_VERSION } from "./json-rpc.js"
+} from "./types.ts"
+import { MCPConnectionError, MCPTimeoutError, MCPRequestError } from "./errors.ts"
+import { JSONRPC_VERSION } from "./json-rpc.ts"
 
 export interface HttpMCPClientConfig {
   readonly id: string

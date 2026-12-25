@@ -49,3 +49,27 @@ jobs:
           extra=$(grep "depends on axioms:" audit.txt | grep -vE "\[(propext|Classical\.choice|Quot\.sound)(, (propext|Classical\.choice|Quot\.sound))*\]" || true)
           if [ -n "$extra" ]; then echo "non-standard axioms:"; echo "$extra"; exit 1; fi
           grep -c "depends on axioms\|does not depend" audit.txt
+  deno:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+      # The Deno gate: dependency install from each package manifest,
+      # then the publish dry run, which type-checks every declared
+      # entrypoint and refuses slow types. This is the same check JSR
+      # scoring reads, run on every push instead of at release time.
+      - name: User driver, install and JSR dry run
+        working-directory: Caliber-User-SDK
+        run: |
+          deno install
+          deno publish --dry-run
+      - name: Provider driver, install and JSR dry run
+        working-directory: Caliber-Provider-SDK
+        run: |
+          deno install
+          deno publish --dry-run
+      - name: Regile, install and JSR dry run
+        working-directory: regile
+        run: |
+          deno install
+          deno publish --dry-run

@@ -8,11 +8,11 @@ import type {
   LLMToolDefinition,
   Usage,
   FinishReason,
-} from "../llm/types.js"
-import type { ToolCall } from "../tool/types.js"
-import { HookEvent } from "../hook/types.js"
-import { LLMBlockedError } from "../errors.js"
-import type { LoopConfig, LoopEvent, LoopState } from "./types.js"
+} from "../llm/types.ts"
+import type { ToolCall } from "../tool/types.ts"
+import { HookEvent } from "../hook/types.ts"
+import { LLMBlockedError } from "../errors.ts"
+import type { LoopConfig, LoopEvent, LoopState } from "./types.ts"
 
 export interface ThinkResult {
   readonly text: string

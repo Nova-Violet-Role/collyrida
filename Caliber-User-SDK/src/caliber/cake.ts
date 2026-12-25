@@ -1,6 +1,7 @@
-import type { CaliberConfig, CaliberDepths, CaliberWeights, Tin } from "./types.js"
-import { TIN_MAX_DEPTH, TIN_WEIGHT } from "./types.js"
+import type { CaliberConfig, CaliberDepths, CaliberWeights, Tin } from "./types.ts"
+import { TIN_MAX_DEPTH, TIN_WEIGHT } from "./types.ts"
 
+/** One flow asking for a share: an id, its traffic class, and when it was last seen. */
 export interface Flow {
   readonly id: string
   readonly tin: Tin
@@ -9,6 +10,7 @@ export interface Flow {
   readonly ageMs?: number
 }
 
+/** One flow slice of the pool: its sustainable rate and its burst, by weight. */
 export interface FlowShare {
   readonly sustainable: number
   readonly burst: number

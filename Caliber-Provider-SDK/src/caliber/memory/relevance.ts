@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 
 // Shared relevance scoring for memory search, used by all memory store adapters.
-import type { MemoryEntry } from "./types.js"
+import type { MemoryEntry } from "./types.ts"
 
 // ─── Scoring Constants ───────────────────────────────────────
 

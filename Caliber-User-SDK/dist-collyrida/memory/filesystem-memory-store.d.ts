@@ -1,4 +1,4 @@
-import type { MemoryStore, MemoryEntry, MemoryFilter, MemorySearchOptions, MemorySearchResult } from "./types.js";
+import type { MemoryStore, MemoryEntry, MemoryFilter, MemorySearchOptions, MemorySearchResult } from "./types.ts";
 export interface FileSystemMemoryStoreConfig {
     /** Directory to store memory files. Created automatically if missing. */
     readonly directory: string;
