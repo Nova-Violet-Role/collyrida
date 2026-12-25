@@ -215,10 +215,9 @@ cd ../Caliber-Provider-SDK && bun test ; echo "exit=$?"
 # figures: render from measurement JSON, then hold every number to its source
 cd Caliber-User-SDK && bun eval/caliber-eval-render.mjs && bun eval/caliber-eval-verify.mjs
 cd ../Caliber-Provider-SDK && bun eval/caliber-prov-render.mjs && bun eval/caliber-prov-verify.mjs
-
-# locks: every structural claim on this page, re-checked
-cd .. && node scripts/check-lock.mjs TODO.lock.json && node scripts/check-lock.mjs ROADMAP.lock.json
 ```
+
+> The structural locks that re-check every count on this page run locally against the working list and plan, which stay unpublished; everything above runs from this tree alone.
 
 A green that cannot go red is decoration. The locks fail on a stale count,
 the verifiers fail on an untraced number, and the suites fail on a broken
