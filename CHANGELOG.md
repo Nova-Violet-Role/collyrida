@@ -7,7 +7,26 @@ All notable changes to Collyrida are recorded here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow
 semantic versioning. Both drivers version together.
 
-## [Unreleased]: 1.0.2 in preparation
+## [Unreleased]
+
+## [1.0.2]: 2026-12-25
+
+### Added
+
+- Real package exports maps and JSR manifests for both drivers
+  (`@nova-violet-role/caliber-user-sdk`,
+  `@nova-violet-role/caliber-provider-sdk`) plus `@nova-violet-role/regile`
+  at its own 0.1.0. The built output is measured running on Node 20+,
+  Bun 1+ and Deno 2; before this release it used extensionless module
+  specifiers only Bun could resolve.
+- Provider `INSTALL.md` and `AI-INSTALL.md`, quickstarts for both
+  drivers (`docs/quickstart-*.md`, every snippet executed before
+  printing), a generated API reference (`docs/api-*.md`), `CHANGELOG.md`,
+  `SECURITY.md`, `CONTRIBUTING.md`, issue templates, and CI gates for
+  typechecking, the Lean proof site and its axiom base.
+- The public surface is defined by the declared entry points:
+  44 runtime names, measured against the profile by a test that runs
+  everywhere.
 
 ### Fixed
 
@@ -48,6 +67,7 @@ semantic versioning. Both drivers version together.
   measured evaluation, and the Lean proof cover with its axiom
   receipt.
 
-[Unreleased]: https://github.com/Nova-Violet-Role/collyrida/compare/caliber-user-sdk-v1.0.1...HEAD
+[Unreleased]: https://github.com/Nova-Violet-Role/collyrida/compare/caliber-user-sdk-v1.0.2...HEAD
+[1.0.2]: https://github.com/Nova-Violet-Role/collyrida/releases/tag/caliber-user-sdk-v1.0.2
 [1.0.1]: https://github.com/Nova-Violet-Role/collyrida/releases/tag/caliber-user-sdk-v1.0.1
 [1.0.0]: https://github.com/Nova-Violet-Role/collyrida/releases/tag/caliber-user-sdk-v1.0.0
