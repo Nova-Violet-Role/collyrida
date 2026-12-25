@@ -2,7 +2,7 @@ module
 
 namespace CaliberTransport
 
-/-- Drop leading whitespace (space, tab, CR — TS trim semantics). -/
+/-- Drop leading whitespace (space, tab, CR, TS trim semantics). -/
 public def dropLeading : List Char → List Char
   | ' ' :: cs => dropLeading cs
   | '\t' :: cs => dropLeading cs

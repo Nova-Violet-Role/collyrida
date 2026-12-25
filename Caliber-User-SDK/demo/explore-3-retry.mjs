@@ -71,7 +71,7 @@ const drain = async (model) => {
   if (out.attempts !== 2 || out.threw) {
     fail("factory-retries", "2 attempts, answers", `${out.attempts} attempts threw=${out.threw} status=${out.status}`)
   }
-  note("factory-429-then-200", "2 attempts, answers — the seam retries sends")
+  note("factory-429-then-200", "2 attempts, answers, the seam retries sends")
 }
 
 // E2 factory path, 500 always: shape of the error, attempts bounded.
@@ -159,7 +159,7 @@ const drain = async (model) => {
     threw = true
   }
   if (!threw || calls !== 1) fail("retry-400", "throws after 1", `threw=${threw} calls=${calls}`)
-  note("retry-400", "throws after 1 call — no retry")
+  note("retry-400", "throws after 1 call, no retry")
 }
 
 // E6 Retry-After parsing: seconds, HTTP-date, garbage.

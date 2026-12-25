@@ -5,8 +5,8 @@
 // Provider evaluation: the two ledgers, through the provider seam.
 //
 // One question, one instrument: does every settled turn charge exactly the
-// provider's bill? Six turns run through a bare Governor — pace on a deliberate
-// under-estimate, settle on the bill — and the charged delta per turn must
+// provider's bill? Six turns run through a bare Governor, pace on a deliberate
+// under-estimate, settle on the bill, and the charged delta per turn must
 // equal that turn's bill. Same six bills as the user side's figure, so the two
 // are comparable arms of one figure. The pre-fix turn is pinned at 604 billed
 // / 628 charged (the Nov 28 user billing snapshot, recorded double charge),

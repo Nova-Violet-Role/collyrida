@@ -14,7 +14,7 @@ import { Welford } from "../src/caliber/welford"
 //
 // The reference is a running implementation, not a textbook:
 // `C:/SDC-Perfect/src/Complexdnscrypt/DnsEngine/WelfordAccumulator.cs`, whose own
-// comment pins the exact sequence and states the sample form explicitly —
+// comment pins the exact sequence and states the sample form explicitly,
 // `sqrt(m2 / (n - 1))`, reported only once `n >= 2`, zero before that.
 //
 // Two things must hold, and the second is the whole reason Welford exists:

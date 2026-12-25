@@ -1,0 +1,21 @@
+{
+  "name": "@nova-violet-role/regile",
+  "version": "0.1.0",
+  "license": "AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2",
+  "exports": {
+    ".": "./.opencode/plugins/regile.mjs",
+    "./plugin": "./.opencode/plugins/regile.mjs",
+    "./server": "./.opencode/plugins/regile.mjs"
+  },
+  "publish": {
+    "include": [
+      ".opencode/**",
+      "commands/**",
+      "hooks/**",
+      "scripts/**",
+      "skills/**",
+      "README.md",
+      "plugin.json"
+    ]
+  }
+}

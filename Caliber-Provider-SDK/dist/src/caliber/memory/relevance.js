@@ -24,7 +24,7 @@ export function scoreRelevance(entry, lowerQuery) {
     // Name contains query
     if (name.includes(lowerQuery))
         return NAME_CONTAINS_SCORE;
-    // Content contains query — score by density
+    // Content contains query, score by density
     if (content.includes(lowerQuery)) {
         const density = lowerQuery.length / content.length;
         return Math.min(MAX_CONTENT_SCORE, BASE_CONTENT_SCORE + density * DENSITY_MULTIPLIER);

@@ -10,14 +10,17 @@ import { join } from "node:path"
 //
 // One source tree, two artifacts. The split is a declared profile, not a code
 // fork, because the moment the two drivers hold different engine files they are
-// no longer one SDK with two drivers — they are two products that happen to look
+// no longer one SDK with two drivers, they are two products that happen to look
 // alike. That is the drift this file exists to refuse.
 //
 // What a profile declares: which driver it is, the engine it carries, how it
 // builds, what it ships, and the defaults it starts from. What this test checks
-// is that the declaration is TRUE of the tree — every path it names exists, the
+// is that the declaration is TRUE of the tree, every path it ships exists, the
 // engine set is identical across both drivers, and neither profile claims a file
-// the other needs.
+// the other needs. Excludes are the opposite kind of declaration: they name
+// what packing leaves out, which includes runtime files a clean tree does not
+// have yet (demo/live-collyrida.log is gitignored output), so an exclude is
+// never required to exist.
 
 const REPO = join(import.meta.dir, "..", "..")
 const PROFILES = join(REPO, "profiles")
@@ -64,12 +67,11 @@ describe("the axis holds: one engine, carried by both", () => {
   })
 })
 
-describe("every path a profile names is a path that exists", () => {
+describe("every path a profile ships is a path that exists", () => {
   const paths = (p: any): string[] => [
     p.engine.source,
     p.build.config,
     ...(p.includes ?? []),
-    ...(p.excludes ?? []).filter((e: string) => !e.includes("*")),
     ...Object.values(p.entryPoints ?? {}).flatMap((e: any) => (typeof e === "string" ? [e] : Object.values(e))),
   ]
 
@@ -133,12 +135,21 @@ describe("the check can fail", () => {
     const missing = declared.filter((rel: string) => !existsSync(join(REPO, rel)))
     expect(missing).toEqual(["no/such/path/anywhere"])
   })
+
+  test("an exclude may name a runtime file a clean tree does not have", () => {
+    const p = load(USER)
+    // The control: the excluded demo log is runtime output (*.log is
+    // gitignored), so it is absent from a clean checkout and the existence
+    // check above must not demand it. If excludes ever re-enter the
+    // must-exist list, this suite goes red on every clean clone.
+    expect(p.excludes).toContain("Caliber-User-SDK/demo/live-collyrida.log")
+  })
 })
 
 // Scope is a property of a test, not of its path.
 //
 // Measured: unpacking the user artifact and running its own suite gave 143 pass
-// and 19 fail. Every failure came from a suite that reaches outside the driver —
+// and 19 fail. Every failure came from a suite that reaches outside the driver,
 // one reads the frozen build, one the provider tree, one the repo's profiles, one
 // an absolute path to this machine's live tree. Those are repo checks: they hold
 // for the repository and are false inside a shipped copy, so shipping them ships

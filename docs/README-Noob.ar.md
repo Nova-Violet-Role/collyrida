@@ -6,6 +6,8 @@ SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 
 # Caliber README-Noob (العربية)
 
+*Translation of [README-Noob.md](README-Noob.md). The numbers on this page were re-measured 2026-12-25; where this page and the English guide disagree, the English guide is canonical.*
+
 ![Caliber cover](cover/svg/caliber-cover.svg)
 
 *الشعار: «من يمسك الدفّة لا يدفع ثمن العاصفة.»*
@@ -38,13 +40,13 @@ bun demo/live-collyrida.mjs
 bun test
 ```
 
-توقّع `806 pass / 0 fail`. ثم مشغّل المزوّد:
+توقّع `810 pass / 0 fail`. ثم مشغّل المزوّد:
 
 ```bash
 cd ../Caliber-Provider-SDK && bun test
 ```
 
-توقّع `129 pass / 0 fail`.
+توقّع `128 pass / 0 fail`.
 
 **الخطوة 3. شغّل بطارية إثبات العمل للمزوّد (دون اتصال).**
 
@@ -301,7 +303,7 @@ bun demo/live-collyrida.mjs
 
 ## ما لا يغطيه هذا الملف (عمدا)
 
-- **البراهين نفسها**: 578 نظرية فوق 43 جذر، بإيصال. ابدأ من `Caliber-Provider-SDK/proofs/METHOD.md` ثم اقرأ ملفات Lean التي تسمّيها سطور السجلّ. هذا الـNoob يخبرك ماذا *تفعل* كل قدرة، والبراهين تخبرك أنها *يجب* أن تفعل.
+- **البراهين نفسها**: 556 نظرية فوق 38 جذر، بإيصال. ابدأ من `Caliber-Provider-SDK/proofs/METHOD.md` ثم اقرأ ملفات Lean التي تسمّيها سطور السجلّ. هذا الـNoob يخبرك ماذا *تفعل* كل قدرة، والبراهين تخبرك أنها *يجب* أن تفعل.
 - **حجّة المال**: لماذا يوفّر التشكيل مالا حقيقيا. تلك قصة الـREADME الرئيسي (إطار مصرف ميداس)، وهذا الملف يرفض ضغطها في فقرة.
 - **ضبط الإنتاج**: قيم الضبط السبع واشتقاقاتها تسكن `TUNING_DERIVATION` (`types.ts`) باشتقاق لكل حقل. لا تنسخ شيئا عميانا.
 

@@ -10,7 +10,7 @@ import { engineGaps, describeBuild, FROZEN_BUILD, BUILD_UNDER_TEST } from "../ev
 
 // The comparison harness must measure the engine under test, not the frozen
 // build. The frozen build is the lane that must never move, so a comparison
-// pointed at it can never observe a fix — it reports on an engine we do not
+// pointed at it can never observe a fix, it reports on an engine we do not
 // ship. These tests hold that line without needing a provider.
 //
 // Every fixture here is written to a temp directory, so the test says nothing

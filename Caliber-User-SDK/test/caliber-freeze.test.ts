@@ -22,13 +22,13 @@ import { join, relative, sep } from "node:path"
 //
 // The manifest `caliber-freeze.json` records the sha256 of every file in the
 // frozen build. When the main provider is deliberately updated, the manifest is
-// updated in the same commit — a visible act, not a side effect of an import.
+// updated in the same commit, a visible act, not a side effect of an import.
 //
 // The control bites on purpose: if the frozen build is rebuilt by accident,
 // this test fails and names the files that changed.
 //
-// The file runs in two homes — the live package and the repository's fork
-// tree — so the roots are resolved by what exists, not by where the file sits.
+// The file runs in two homes, the live package and the repository's fork
+// tree, so the roots are resolved by what exists, not by where the file sits.
 
 // The manifest lives INSIDE the tree it locks, so it travels with its subject:
 // copy the build and the lock goes with it, and no package-level file can

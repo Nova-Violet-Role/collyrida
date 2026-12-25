@@ -6,6 +6,8 @@ SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 
 # Caliber README-Noob (Belgisch-Nederlands)
 
+*Translation of [README-Noob.md](README-Noob.md). The numbers on this page were re-measured 2026-12-25; where this page and the English guide disagree, the English guide is canonical.*
+
 ![Caliber cover](cover/svg/caliber-cover.svg)
 
 *Motto: «Wie het roer vasthoudt, betaalt de storm niet.»*
@@ -38,13 +40,13 @@ Dit start de speelgoedbatterij: acht bekwaamheden, elk getoetst aan een vooraf b
 bun test
 ```
 
-Verwacht `806 pass / 0 fail`. Dan de aanbiederdriver:
+Verwacht `810 pass / 0 fail`. Dan de aanbiederdriver:
 
 ```bash
 cd ../Caliber-Provider-SDK && bun test
 ```
 
-Verwacht `129 pass / 0 fail`.
+Verwacht `128 pass / 0 fail`.
 
 **Stap 3. Laat de proof-of-work-batterij van de aanbieder lopen (offline).**
 
@@ -301,7 +303,7 @@ Deze tien doen het stille werk. Elk is getest, meerdere zijn in Lean bewezen, en
 
 ## Wat dit bestand niet dekt (met opzet)
 
-- **De bewijzen zelf**: 578 zinnen over 43 wortels, met kwijting. Begin in `Caliber-Provider-SDK/proofs/METHOD.md`, lees dan de Lean-bestanden die de registerregels noemen. Deze Noob vertelt wat elke bekwaamheid *doet*; de bewijzen vertellen dat ze het *moet*.
+- **De bewijzen zelf**: 556 zinnen over 38 wortels, met kwijting. Begin in `Caliber-Provider-SDK/proofs/METHOD.md`, lees dan de Lean-bestanden die de registerregels noemen. Deze Noob vertelt wat elke bekwaamheid *doet*; de bewijzen vertellen dat ze het *moet*.
 - **Het geldargument**: waarom vormen echt geld bespaart. Dat is het verhaal van het hoofd-README (het Midas-bank-raam), en dit bestand weigert het tot één alinea te persen.
 - **Productietuning**: de zeven instellingswaarden en hun afleidingen wonen in `TUNING_DERIVATION` (`types.ts`) met één afleiding per veld. Kopieer niets blind.
 

@@ -22,14 +22,14 @@ export interface PoolOptions {
  *
  * The congestion law already knows how to collapse its window when an endpoint
  * fails. What it cannot do is decide WHERE the next request goes. That is
- * routing, and its safety property is not about congestion at all — it is about
+ * routing, and its safety property is not about congestion at all, it is about
  * never running out of places to send.
  *
  * Two rules, both proved in proofs/CaliberPool.lean:
  *
- *   1. `pick_mem` — the chosen endpoint is one of the pool's. Routing never
+ *   1. `pick_mem`, the chosen endpoint is one of the pool's. Routing never
  *      invents an endpoint that does not exist.
- *   2. `pick_exists` — a non-empty pool ALWAYS yields an endpoint, and
+ *   2. `pick_exists`, a non-empty pool ALWAYS yields an endpoint, and
  *      `last_healthy_survives` says the final healthy endpoint is never demoted
  *      away. A pool that demotes eagerly is worse than no pool: it converts one
  *      endpoint's bad day into a total outage.
@@ -55,7 +55,7 @@ export declare class EndpointPool {
      * TIE-BREAK inside the healthy set, never an override of demotion: the user
      * chooses which of their working endpoints carries a flow, and the pool keeps
      * deciding what is working. A preference for a demoted endpoint, or for one the
-     * pool does not hold, is ignored rather than refused — the pool's law is
+     * pool does not hold, is ignored rather than refused, the pool's law is
      * "always yield a place to send", and a typo must not break it.
      *
      * Falls back to the whole pool when every endpoint is demoted, because
@@ -67,7 +67,7 @@ export declare class EndpointPool {
     /** A success clears the endpoint's failure count and returns it to service. */
     reportSuccess(id: string): void;
     /**
-     * A loss counts against the endpoint and may demote it — but never the last
+     * A loss counts against the endpoint and may demote it, but never the last
      * healthy one. Demoting the final endpoint would leave nowhere to send, so the
      * pool keeps it and lets `state()` report the problem instead.
      */

@@ -1,4 +1,4 @@
-// Memory system — persistent knowledge across conversations.
+// Memory system, persistent knowledge across conversations.
 
 // ─── Memory Entry ───────────────────────────────────────────
 

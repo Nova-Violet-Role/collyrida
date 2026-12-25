@@ -1,4 +1,4 @@
-import type { LossSignal } from "./types";
+import type { LossSignal } from "./types.js";
 export type YeahMode = "slow-start" | "yeah" | "competing" | "recovery";
 export interface YeahState {
     readonly cwnd: number;
@@ -15,7 +15,7 @@ export interface YeahState {
  * Faithful port of the canonical YeAH brain (DnsEngine/YeahController.cs,
  * ApplyCanonical + ApplyTimeoutPenaltyLocked + ApplyFailoverPenalty).
  *
- * The window cwnd is a small integer 1..16 — a flow multiplier, never an
+ * The window cwnd is a small integer 1..16, a flow multiplier, never an
  * output cap. The model's max output tokens and effort are untouched by this
  * law; the window only scales how much of the fair-share rate a session may
  * flow.
@@ -49,7 +49,7 @@ export declare class YeahLaw {
     /**
      * Map the window to a token rate: cwnd = MAX_WINDOW gives the full
      * fair-share sustainable rate; cwnd = 1 gives 1/16 of it. This is the
-     * only place the window touches a rate — it never touches output caps.
+     * only place the window touches a rate, it never touches output caps.
      */
     rateFor(fairShareSustainable: number): number;
 }

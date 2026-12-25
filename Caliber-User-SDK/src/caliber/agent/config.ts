@@ -1,4 +1,4 @@
-// AgentConfig builder — single responsibility: build + validate
+// AgentConfig builder, single responsibility: build + validate
 import type { AgentConfig, PermissionRule } from "./types.js"
 import { ConfigError } from "../errors.js"
 

@@ -1,6 +1,6 @@
-import { Caliber } from "../service";
-import type { CaliberOptions, StreamSample } from "./caliber-adapter";
-import type { CaliberEnvelope } from "../types";
+import { Caliber } from "../service.js";
+import type { CaliberOptions, StreamSample } from "./caliber-adapter.js";
+import type { CaliberEnvelope } from "../types.js";
 /** The subset of an AI SDK provider this factory reads and wraps. */
 export interface GovernableProvider {
     readonly specificationVersion?: string;
@@ -18,7 +18,7 @@ export interface CaliberProviderOptions extends CaliberOptions {
     readonly name: string;
     /**
      * The provider to govern: a factory, or an imported module namespace whose
-     * `create*` export is used. NOT a package name — the loader calls this factory
+     * `create*` export is used. NOT a package name, the loader calls this factory
      * without awaiting, so a runtime import would hand back a promise. For a jsonc
      * entry, point at `adapter/provider-openai` or
      * `adapter/provider-openai-compatible`, which import their SDK statically.
@@ -29,7 +29,7 @@ export interface CaliberProviderOptions extends CaliberOptions {
      *
      * The factory builds the fetch its traffic actually uses, so the tap has to be
      * an option here: a wrapper created outside is bypassed. Cost is zero when
-     * absent — the body is handed back exactly as it arrived.
+     * absent, the body is handed back exactly as it arrived.
      */
     readonly onStream?: (sample: StreamSample) => void;
     /**
@@ -39,10 +39,10 @@ export interface CaliberProviderOptions extends CaliberOptions {
     readonly collect?: boolean;
     /**
      * The user's own envelope: their own budget, burst and patience, nested
-     * inside the provider's window. An envelope can only tighten — a value above
+     * inside the provider's window. An envelope can only tighten, a value above
      * the window changes nothing.
      *
-     * Proved in `lean-cover/CaliberEnvelope.lean`.
+     * Proved in `proofs/EnvelopeNest.lean`.
      */
     readonly envelope?: CaliberEnvelope;
     /** Anything else is passed to the upstream factory untouched. */
@@ -68,5 +68,5 @@ export declare function createCaliber(options: CaliberProviderOptions): Governab
 export declare function caliberService(envelope?: CaliberEnvelope): Caliber.Interface;
 /** Reset the cached service. Tests only. */
 export declare function resetCaliberService(): void;
-export { caliberFetch, governedModel, governedModelFor, FlowQueue, TIN_HEADER, FLOW_HEADER, MODEL_SCOPE, RETRYABLE_STATUS } from "./caliber-adapter";
-export type { CaliberOptions, GovernableModel } from "./caliber-adapter";
+export { caliberFetch, governedModel, governedModelFor, FlowQueue, TIN_HEADER, FLOW_HEADER, MODEL_SCOPE, RETRYABLE_STATUS } from "./caliber-adapter.js";
+export type { CaliberOptions, GovernableModel } from "./caliber-adapter.js";

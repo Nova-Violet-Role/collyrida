@@ -80,7 +80,7 @@ export class HttpMCPClient {
     /**
      * One call with exactly one recovery: on a 404 with a session id, the
      * server forgot the session, so reconnect once and replay once; anything
-     * else — including a second 404 — throws. Proved in
+     * else, including a second 404, throws. Proved in
      * `CaliberMCP` (`classify_*`: only 404-with-session recovers, never 401;
      * `attempts_le_two`; `recover_*`). The handshake itself never recovers:
      * failing `initialize` means the endpoint is wrong, and by the model a

@@ -1,4 +1,4 @@
-// LLMStream helper — wraps async event source, resolves usage/finishReason promises
+// LLMStream helper, wraps async event source, resolves usage/finishReason promises
 import type { LLMStream, StreamEvent, Usage, FinishReason } from "./types.js"
 
 export class DefaultLLMStream implements LLMStream {

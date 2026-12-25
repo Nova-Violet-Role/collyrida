@@ -49,8 +49,8 @@ describe("cake fairShare (reference weights 100/50/12)", () => {
 
   test("the shares of any flow mix never sum past the pool", () => {
     // The partition law: concurrency DIVIDES the rate, it never multiplies it.
-    // Proved for every weight list whose weights sum to the total —
-    // CaliberGovernor.share_sum_le_pool — so this sweeps the mixes rather than
+    // Proved for every weight list whose weights sum to the total,
+    // CaliberGovernor.share_sum_le_pool, so this sweeps the mixes rather than
     // pinning one.
     const tins = ["interactive", "bulk", "probe"] as const
     for (const pool of [0, 1, 7, 10, 60_000, 999_983]) {
@@ -165,9 +165,9 @@ describe("yeah faithful port (canonical brain)", () => {
 
   test("a congested sample below the shed divisor still reduces the window", () => {
     // `cwnd >> 3` is zero for every window under 8, so the shed branch used to
-    // increment renoCount and flip the mode while removing nothing — the flow
+    // increment renoCount and flip the mode while removing nothing, the flow
     // stayed at its rate through congestion. The branch must always shed at
-    // least one window unit (proved: CaliberActuator.shed_fixed_pos).
+    // least one window unit (proved: YeahWindow.shedAmt_pos, YeahWindow.shed_shrinks).
     const law = new YeahLaw()
     growToEight(law) // ends at 8
     law.onSample(500) // shed: 8 → 7
@@ -192,7 +192,7 @@ describe("yeah faithful port (canonical brain)", () => {
     growToEight(law)
     // Sustained congestion drives renoCount past RHO. The window now sheds on
     // every one of those samples (it used to stall at 7), so the assertion names
-    // the rule — a full halve floored at MIN — instead of a frozen number that
+    // the rule, a full halve floored at MIN, instead of a frozen number that
     // only held while the shed was inert.
     for (let i = 0; i < YEAH.RHO; i++) law.onSample(500)
     expect(law.renoCount).toBeGreaterThan(YEAH.RHO)
@@ -243,8 +243,8 @@ describe("governor token bucket", () => {
   })
 
   test("a burst debt is floored, so a quiet flow recovers", () => {
-    // The debt is deliberately allowed to go negative — that IS the
-    // backpressure — but an unbounded debt is never repaid: the probe measured a
+    // The debt is deliberately allowed to go negative, that IS the
+    // backpressure, but an unbounded debt is never repaid: the probe measured a
     // 20-request burst at a low share never recovering in 1000 simulated
     // minutes. The debt is floored at what the pace cap can repay, so history
     // older than the cap cannot keep the flow throttled.

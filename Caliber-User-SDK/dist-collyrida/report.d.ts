@@ -1,6 +1,6 @@
-import type { Cluster } from "./cluster";
-import type { EndpointPool } from "./pool";
-import type { Caliber } from "./service";
+import type { Cluster } from "./cluster.js";
+import type { EndpointPool } from "./pool.js";
+import type { Caliber } from "./service.js";
 /** One endpoint's line in the report. */
 export interface EndpointReport {
     /** The endpoint's scope (origin + path), as the governor keys it. */
@@ -45,8 +45,8 @@ export interface ReportInput {
  *
  * A provider running a fleet needs to answer three questions without reading
  * logs: is the fleet at its ceiling, which endpoints are backing off, and which
- * are unhealthy. Each layer answers one — `Cluster.state()` the ceiling, the
- * governor's stats the windows, `EndpointPool.state()` the health — and this
+ * are unhealthy. Each layer answers one, `Cluster.state()` the ceiling, the
+ * governor's stats the windows, `EndpointPool.state()` the health, and this
  * joins them into a single JSON-serialisable object.
  *
  * Every field is `number | null`, never `number`. A missing layer contributes

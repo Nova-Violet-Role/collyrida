@@ -6,6 +6,8 @@ SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 
 # Caliber README-Noob (Österreichisches Deutsch)
 
+*Translation of [README-Noob.md](README-Noob.md). The numbers on this page were re-measured 2026-12-25; where this page and the English guide disagree, the English guide is canonical.*
+
 ![Caliber cover](cover/svg/caliber-cover.svg)
 
 *Motto: «Wer das Steuer in der Hand hat, zahlt für den Sturm nichts.»*
@@ -38,13 +40,13 @@ Das startet die Spielzeugbatterie: acht Fähigkeiten, jede gegen eine vorab beka
 bun test
 ```
 
-Erwarte `806 pass / 0 fail`. Dann der Anbietertreiber:
+Erwarte `810 pass / 0 fail`. Dann der Anbietertreiber:
 
 ```bash
 cd ../Caliber-Provider-SDK && bun test
 ```
 
-Erwarte `129 pass / 0 fail`.
+Erwarte `128 pass / 0 fail`.
 
 **Schritt 3. Lass die Arbeitsnachweis-Batterie des Anbieters laufen (offline).**
 
@@ -301,7 +303,7 @@ Diese zehn tun die stille Arbeit. Jedes ist getestet, mehrere sind in Lean bewie
 
 ## Was diese Datei nicht abdeckt (mit Absicht)
 
-- **Die Beweise selbst**: 578 Sätze über 43 Wurzeln, mit Quittung. Beginn in `Caliber-Provider-SDK/proofs/METHOD.md`, lies dann die Lean-Dateien, die die Registerzeilen nennen. Dieser Noob erzählt, was jede Fähigkeit *tut*; die Beweise erzählen, dass sie es *muss*.
+- **Die Beweise selbst**: 556 Sätze über 38 Wurzeln, mit Quittung. Beginn in `Caliber-Provider-SDK/proofs/METHOD.md`, lies dann die Lean-Dateien, die die Registerzeilen nennen. Dieser Noob erzählt, was jede Fähigkeit *tut*; die Beweise erzählen, dass sie es *muss*.
 - **Das Geldargument**: warum Formen echtes Geld spart. Das ist die Geschichte des Haupt-README (der Midas-Bank-Rahmen), und diese Datei weigert sich, sie auf einen Absatz zu pressen.
 - **Produktionstuning**: die sieben Einstellungswerte und ihre Herleitungen wohnen in `TUNING_DERIVATION` (`types.ts`) mit einer Herleitung pro Feld. Kopier nichts blind.
 

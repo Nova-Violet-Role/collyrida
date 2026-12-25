@@ -38,7 +38,7 @@ describe("report: one aggregate view", () => {
     expect(snap.root.ratePerMin).toBeGreaterThan(0)
     expect(snap.endpoints.length).toBe(2)
     // The service is a fresh instance with no traffic, so stats exist but the
-    // counts are measured zeros — a `number` here is the distinction from the
+    // counts are measured zeros, a `number` here is the distinction from the
     // `null` case below, where nothing measured anything.
     expect(typeof snap.endpoints[0].paced).toBe("number")
     expect(typeof snap.endpoints[0].losses).toBe("number")
@@ -73,7 +73,7 @@ describe("report: one aggregate view", () => {
   })
 
   test("every reported scope came from a source that holds it", async () => {
-    // Proved: CaliberReport.report_mem — the report never invents a scope.
+    // Proved: CaliberReport.report_mem, the report never invents a scope.
     const cluster = new Cluster(cfg, () => 0)
     cluster.delayMs("https://eu/v1", "bulk", 1_000, "fa")
     cluster.delayMs("https://us/v1", "bulk", 1_000, "fb")

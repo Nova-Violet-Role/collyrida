@@ -1,0 +1,27 @@
+{
+  "name": "@nova-violet-role/caliber-provider-sdk",
+  "version": "1.0.2",
+  "license": "AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2",
+  "exports": {
+    ".": "./dist/src/caliber/index.js",
+    "./adapter": "./dist/src/caliber/adapter/caliber-adapter.js",
+    "./adapter/provider": "./dist/src/caliber/adapter/provider.js",
+    "./adapter/provider-openai": "./dist/src/caliber/adapter/provider-openai.js",
+    "./adapter/provider-openai-compatible": "./dist/src/caliber/adapter/provider-openai-compatible.js",
+    "./adapter/governed-loop": "./dist/src/caliber/adapter/governed-loop.js",
+    "./adapter/governed-llm-adapter": "./dist/src/caliber/adapter/governed-llm-adapter.js"
+  },
+  "imports": {
+    "effect": "npm:effect@4.0.0-beta.83",
+    "@awesome-agent/agent-core": "npm:@awesome-agent/agent-core@0.6.0"
+  },
+  "publish": {
+    "include": [
+      "dist/**",
+      "proofs/**",
+      "README.md",
+      "INSTALL.md",
+      "AI-INSTALL.md"
+    ]
+  }
+}

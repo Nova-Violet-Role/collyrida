@@ -1,6 +1,6 @@
 import { Config, Context, Effect, Layer } from "effect";
-import { Governor } from "./governor";
-import { DEFAULT_CALIBER_CONFIG } from "./types";
+import { Governor } from "./governor.js";
+import { DEFAULT_CALIBER_CONFIG } from "./types.js";
 export class Service extends Context.Service()("@opencode/LLM/Caliber") {
 }
 const caliberConfig = Config.all({
@@ -109,5 +109,5 @@ export const layerWith = (overrides = {}, envelope) => Layer.effect(Service, Eff
     return makeService({ ...DEFAULT_CALIBER_CONFIG, ...cfg, ...rest }, enabled, envelope);
 }));
 export const defaultLayer = layer;
-export * as Caliber from "./service";
+export * as Caliber from "./service.js";
 //# sourceMappingURL=service.js.map

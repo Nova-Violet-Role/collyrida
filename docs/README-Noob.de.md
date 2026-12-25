@@ -6,6 +6,8 @@ SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 
 # Caliber README-Noob (Deutsch)
 
+*Translation of [README-Noob.md](README-Noob.md). The numbers on this page were re-measured 2026-12-25; where this page and the English guide disagree, the English guide is canonical.*
+
 ![Caliber cover](cover/svg/caliber-cover.svg)
 
 *Leitspruch: « Wer das Steuer hält, zahlt den Sturm nicht. »*
@@ -53,13 +55,13 @@ nicht echt.
 bun test
 ```
 
-Erwarten Sie `806 pass / 0 fail`. Dann der Anbietertreiber:
+Erwarten Sie `810 pass / 0 fail`. Dann der Anbietertreiber:
 
 ```bash
 cd ../Caliber-Provider-SDK && bun test
 ```
 
-Erwarten Sie `129 pass / 0 fail`.
+Erwarten Sie `128 pass / 0 fail`.
 
 **Schritt 3. Die Anbieter-Arbeitsnachweis-Batterie starten (offline).**
 
@@ -496,7 +498,7 @@ braucht.
 
 ## Was diese Datei nicht abdeckt (mit Absicht)
 
-- **Die Beweise selbst**: 578 Sätze über 43 Wurzeln, quittiert.
+- **Die Beweise selbst**: 556 Sätze über 38 Wurzeln, quittiert.
   Beginnen Sie bei `Caliber-Provider-SDK/proofs/METHOD.md`, dann
   lesen Sie die Lean-Dateien, die die Registerzeilen nennen. Dieser
   Noob sagt Ihnen, was jede Fähigkeit *tut*; die Beweise sagen Ihnen,

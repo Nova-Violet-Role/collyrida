@@ -1,10 +1,10 @@
-import type { LossSignal, Tin } from "../types";
+import type { LossSignal, Tin } from "../types.js";
 /**
  * The governed LLM seam for the awesome-agent-sdk merge.
  *
  * The awesome loop thinks above an `LLMAdapter`; this decorator paces each
  * send through the governor, observes the headers-time, reports loss by
- * status and settles with the provider bill — without rewriting one
+ * status and settles with the provider bill, without rewriting one
  * content byte. Structural throughout: no `@awesome-agent/*` import, so
  * the seam stays usable without the SDK (the caliber-adapter.ts precedent).
  * The real `LLMAdapter` satisfies these shapes at the composition entry.
@@ -14,7 +14,7 @@ import type { LossSignal, Tin } from "../types";
  * Backoff ownership (RRD-6): the governor pace prices congestion spacing,
  * the outer retry prices failure backoff; both apply.
  *
- * Accounting (proved in `lean-cover/CaliberGovernedAdapter.lean`): each
+ * Accounting (proved in `proofs/CaliberGovernedAdapter.lean`): each
  * attempt paces its estimate; a failed attempt forgives it (`Governor.forgive`
  * reverses the pace charge, clamped, never the bucket deficit); the surviving
  * attempt settles against the bill. An unforgiven turn charges

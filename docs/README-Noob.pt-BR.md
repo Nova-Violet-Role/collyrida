@@ -6,6 +6,8 @@ SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 
 # Caliber README-Noob (português brasileiro)
 
+*Translation of [README-Noob.md](README-Noob.md). The numbers on this page were re-measured 2026-12-25; where this page and the English guide disagree, the English guide is canonical.*
+
 ![Caliber cover](cover/svg/caliber-cover.svg)
 
 *Lema: « Quem está no leme não paga a tempestade. »*
@@ -52,13 +54,13 @@ conferida contra uma resposta conhecida de antemão. Espere
 bun test
 ```
 
-Espere `806 pass / 0 fail`. Depois o controlador fornecedor:
+Espere `810 pass / 0 fail`. Depois o controlador fornecedor:
 
 ```bash
 cd ../Caliber-Provider-SDK && bun test
 ```
 
-Espere `129 pass / 0 fail`.
+Espere `128 pass / 0 fail`.
 
 **Passo 3. Rodar a bateria de provas de trabalho (offline).**
 
@@ -481,7 +483,7 @@ provados em Lean, e nenhum precisa da sua atenção até precisar.
 
 ## O que este arquivo não cobre (de propósito)
 
-- **As provas em si**: 578 teoremas sobre 43 raízes, com recibo.
+- **As provas em si**: 556 teoremas sobre 38 raízes, com recibo.
   Comece em `Caliber-Provider-SDK/proofs/METHOD.md`, depois leia os
   arquivos Lean que as linhas do registro citam. Este Noob diz o que
   cada faculdade *faz*; as provas dizem que ela *tem que fazer*.

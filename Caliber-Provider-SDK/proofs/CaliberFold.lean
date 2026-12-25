@@ -29,7 +29,7 @@ public def joinBlank : List (List Char) → List Char
   | x :: xs => x ++ ['\n', '\n'] ++ joinBlank xs
 
 /-- True when every character is ASCII whitespace (space, tab,
-    newline, CR) — the model mirror of TS `trim()` emptiness. -/
+    newline, CR), the model mirror of TS `trim()` emptiness. -/
 public def isBlank : List Char → Bool
   | [] => true
   | c :: cs =>

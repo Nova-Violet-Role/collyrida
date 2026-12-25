@@ -3,9 +3,9 @@
 // SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 
 import { Effect } from "effect"
-import type { Cluster } from "./cluster"
-import type { EndpointPool } from "./pool"
-import type { Caliber } from "./service"
+import type { Cluster } from "./cluster.js"
+import type { EndpointPool } from "./pool.js"
+import type { Caliber } from "./service.js"
 
 /** One endpoint's line in the report. */
 export interface EndpointReport {
@@ -55,8 +55,8 @@ export interface ReportInput {
  *
  * A provider running a fleet needs to answer three questions without reading
  * logs: is the fleet at its ceiling, which endpoints are backing off, and which
- * are unhealthy. Each layer answers one — `Cluster.state()` the ceiling, the
- * governor's stats the windows, `EndpointPool.state()` the health — and this
+ * are unhealthy. Each layer answers one, `Cluster.state()` the ceiling, the
+ * governor's stats the windows, `EndpointPool.state()` the health, and this
  * joins them into a single JSON-serialisable object.
  *
  * Every field is `number | null`, never `number`. A missing layer contributes
@@ -91,7 +91,7 @@ export async function snapshot(input: ReportInput): Promise<Report> {
     const health = healthOf(scope)
     // Read from the cluster when there is one: it owns the governor that
     // measured the traffic. The Effect service is a separate instance and would
-    // report zeros for scopes it never saw — a zero that looks like data.
+    // report zeros for scopes it never saw, a zero that looks like data.
     const stats = input.cluster
       ? input.cluster.statsOf(scope)
       : caliber

@@ -6,7 +6,8 @@ SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 
 # Feature exploration. Behavior, piece by piece
 
-Partner-directed battery (TODO.md exploration block, 2026-12-22): run each
+**Dated working record, 2026-12-22** (kept as measured then). A
+partner-directed battery: run each
 feature through planted scripts against the shipped build, write down what
 it does, and name the gaps before a review does. Probes in
 `Caliber-User-SDK/demo/explore-*.mjs`; every line below names its probe and

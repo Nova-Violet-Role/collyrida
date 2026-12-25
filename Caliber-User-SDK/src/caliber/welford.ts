@@ -6,7 +6,7 @@
  * observe, `codel.ts`). It has never known the variance, and variance is what
  * separates a real queue building from one noisy sample.
  *
- * The sequence is the reference's, exactly — `delta` before the mean update,
+ * The sequence is the reference's, exactly, `delta` before the mean update,
  * `delta2` after it, never reordered:
  *
  *     n++; delta = x - mean; mean += delta / n; delta2 = x - mean; m2 += delta * delta2
@@ -15,8 +15,8 @@
  * pins the order and names the sample form `sqrt(m2 / (n - 1))`, reported only
  * once `n >= 2` and zero before that.
  *
- * Proved in `lean-cover/CaliberWelford.lean`: `m2_mono`, `m2_nonneg`,
- * `fold_m2_nonneg`, `variance_nonneg`. The model is over the rationals because
+ * Proved in `proofs/CodelWelford.lean`: `wStep_m2_mono`,
+ * `fold_m2_nonneg`, `variance_nonneg`, `m2_growth_nonneg`. The model is over the rationals because
  * the reference divides in real arithmetic; a truncating integer model would
  * prove a different function.
  */

@@ -18,7 +18,7 @@ import { DEFAULT_CALIBER_CONFIG } from "../src/caliber/types"
 // promptly.
 //
 // Reference: `CakeScheduler.cs:385` drops an item rather than serving it. Same
-// shape — the item is not served — one level up, at the departure.
+// shape, the item is not served, one level up, at the departure.
 
 const deep = { ...DEFAULT_CALIBER_CONFIG, burstAllowanceTokens: 0 }
 

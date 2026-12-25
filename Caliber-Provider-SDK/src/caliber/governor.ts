@@ -2,11 +2,11 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 
-import { CoDel } from "./codel"
-import { fairShare } from "./cake"
-import { patienceOf, nestEnvelope } from "./envelope"
-import { YeahLaw } from "./yeah"
-import type { CaliberConfig, CaliberEnvelope, CaliberStats, CaliberWeights, LossSignal, Tin } from "./types"
+import { CoDel } from "./codel.js"
+import { fairShare } from "./cake.js"
+import { patienceOf, nestEnvelope } from "./envelope.js"
+import { YeahLaw } from "./yeah.js"
+import type { CaliberConfig, CaliberEnvelope, CaliberStats, CaliberWeights, LossSignal, Tin } from "./types.js"
 
 interface Entry {
   readonly law: YeahLaw
@@ -34,6 +34,15 @@ interface FlowState {
 
 const MAX_PACE_MS = 10_000
 
+/**
+ * A token count the arithmetic may use: finite and not below zero.
+ *
+ * `Math.max`/`Math.min` pass NaN through untouched, so an unclamped NaN
+ * charged NaN into `chargedTokens` permanently (fragment-6 probe,
+ * 2026-12-25). A count that is not usable is no count at all.
+ */
+const usableCount = (n: number): number => (Number.isFinite(n) ? Math.max(0, n) : 0)
+
 /** How long a quiet flow keeps its share before the others reclaim it. */
 const FLOW_TTL_MS = 60_000
 
@@ -43,7 +52,7 @@ const FLOW_TTL_MS = 60_000
  * through a token bucket per flow (a flow is a session); the bucket drains at
  * the flow's fair share of the window's rate and refills with its share of
  * the burst allowance. CoDel paces before the provider queue overflows.
- * Pure, synchronous, unit-testable — the Effect service wraps it.
+ * Pure, synchronous, unit-testable, the Effect service wraps it.
  *
  * Fair share is the CAKE half: concurrent flows split the rate by tin weight
  * (interactive 100, bulk 50, probe 12), so a compaction burst cannot starve
@@ -61,12 +70,12 @@ export class Governor {
   private readonly flows = new Map<string, Map<string, FlowState>>()
   /** The fence, nested with the user's own envelope. An envelope can only
    * tighten: `nest_le_fence` and `nest_of_user_exceeds` in
-   * `lean-cover/CaliberEnvelope.lean`. */
+   * `proofs/EnvelopeNest.lean`. */
   private readonly effective: CaliberConfig
   /** The user's patience nested inside the hard cap, so it can only shorten a
    * wait. `patience_never_increases`, same file. */
   private readonly patienceMs: number
-  /** The user's own class weights, when declared. `CaliberWeights` proves the
+  /** The user's own class weights, when declared. `BucketShare` proves the
    * clamped weight is never negative and a zero total yields a zero share. */
   private readonly weights: CaliberWeights | undefined
   /** The other half of patience: a capped send is not sent at all. */
@@ -136,7 +145,7 @@ export class Governor {
    * map that happened to miss it used to fall back to the WHOLE pool, which is
    * the most permissive answer a safety path can give. Including it makes the
    * weight total always contain the flow, so its share is never the pool by
-   * accident. Proved: CaliberGovernor.share_sum_le_pool.
+   * accident. Proved: BucketShare.shares_sum_le_pool.
    */
   private shareOf(scope: string, flow: string, tin: Tin): { sustainable: number; burst: number } {
     const flows = this.activeFlows(scope).map(([id, state]) => ({ id, tin: state.tin }))
@@ -159,10 +168,10 @@ export class Governor {
    * Charge a flow's bucket and report the resulting deficit.
    *
    * The bucket refills at the flow's share of the window's rate, capped at the
-   * burst allowance, and the charge may take it below zero — that negative
+   * burst allowance, and the charge may take it below zero, that negative
    * balance IS the backpressure. The debt is floored at what the pace cap can
    * repay, so a burst cannot hold the flow at the cap forever.
-   * Proved: CaliberGovernor.settle_ge_floor, CaliberGovernor.deficit_le_cap.
+   * Proved: BucketShare.charge_ge_floor, BucketShare.deficit_le_cap.
    */
   private drain(
     scope: string,
@@ -174,14 +183,14 @@ export class Governor {
     // A share that floors to zero tokens per minute leaves the bucket unable to
     // refill and the deficit rule silent, so the flow would send without limit.
     // One token per minute is the floor: slow, still capped by MAX_PACE_MS, and
-    // never zero. Proved in lean-cover/CaliberActuator.lean (effectiveRate_pos).
+    // never zero. Proved in proofs/BucketShare.lean (effRate_pos).
     const rate = Math.max(1, e.law.rateFor(share.sustainable)) / 60_000
     const bucket = this.bucket(scope, flow, share.burst)
     const now = this.now()
     bucket.tokens = Math.min(share.burst, bucket.tokens + Math.max(0, now - bucket.lastRefillMs) * rate)
     bucket.lastRefillMs = now
-    // The bucket's structural floor, exactly as `CaliberGovernor.debtFloor`
-    // proves it: the debt is floored at what the HARD cap can repay, not at what
+    // The bucket's structural floor, exactly as `BucketShare.charge`
+    // states it: the debt is floored at what the HARD cap can repay, not at what
     // the user's patience allows. Patience caps the WAIT; it must not silently
     // change how deep the bucket may go, or the proof would stop describing the
     // code and deferral could never fire.
@@ -208,9 +217,9 @@ export class Governor {
    * Deferral is the other half of patience: when the uncapped delay exceeds
    * patience AND the user asked for deferral, the send does not happen.
    *
-   * The law is narrow on purpose — deferral only ever removes a send that was
+   * The law is narrow on purpose, deferral only ever removes a send that was
    * ALREADY being capped, so it cannot touch a send that fits inside patience.
-   * Proved in `lean-cover/CaliberDefer.lean`: `defer_preserves_fitting`,
+   * Proved in `proofs/Settlement.lean`: `defer_preserves_fitting`,
    * `deferred_implies_capped`, `sent_delay_le_patience`, `defer_never_lengthens`.
    */
   pace(
@@ -222,7 +231,7 @@ export class Governor {
     const e = this.entry(scope)
     const state = this.touchFlow(scope, flow, tin)
     const share = this.shareOf(scope, flow, tin)
-    const cost = Math.max(0, costTokens)
+    const cost = usableCount(costTokens)
     const deficit = this.drain(scope, flow, share, cost)
     e.chargedTokens += cost
     state.pendingTokens = (state.pendingTokens ?? 0) + cost
@@ -242,11 +251,16 @@ export class Governor {
    *
    * The request estimate went in before the send; the bill comes back after
    * the response. The flow is charged the REST of the bill, so the turn ends
-   * charged exactly what the provider billed. A settlement that arrives twice
+   * charged what the provider billed when the bill covers the estimate, and
+   * the estimate itself (never refunded) when it does not, charged, in
+   * short, max(estimate, billed). A settlement that arrives twice
    * finds nothing pending and charges nothing.
-   * Proved: CaliberGovernor.turn_charge_is_billed, CaliberGovernor.owed_none_zero.
+   * Proved: Settlement.turn_charge, Settlement.settle_none_eq.
    */
   settle(scope: string, flow: string, billedTokens: number): void {
+    // A bill that is not a usable count is no report: the estimate stands
+    // and the turn stays open for a report that is one.
+    if (!Number.isFinite(billedTokens) || billedTokens < 0) return
     const e = this.entries.get(scope)
     const state = this.flows.get(scope)?.get(flow)
     if (!e || !state || state.pendingTokens === undefined) return
@@ -265,20 +279,20 @@ export class Governor {
    * pending charge and the lifetime counter together, so `chargedTokens`
    * never goes negative (`charged >= pending` holds at every pace, and
    * both move by the same forgiven amount). Forgiving finds nothing
-   * pending after a settle and charges nothing — a second settle still
+   * pending after a settle and charges nothing, a second settle still
    * finds nothing, exactly as before.
    *
    * Forgive releases the CHARGE, not the bucket deficit: failed sends
    * used the link, so future pacing stays conservative while the token
    * accounting is restored. Proved in
-   * `lean-cover/CaliberGovernedAdapter.lean`: `forgive_full`,
-   * `forgive_none`, `forgive_clamp`, `forgive_self`, `forgive_turn`.
+   * `proofs/Settlement.lean`: `forgive_full`, `forgive_none_eq`,
+   * `forgive_le`, `forgive_exact`, `turn_charge`.
    */
   forgive(scope: string, flow: string, costTokens: number): void {
     const e = this.entries.get(scope)
     const state = this.flows.get(scope)?.get(flow)
     if (!e || !state || state.pendingTokens === undefined) return
-    const forgiven = Math.min(Math.max(0, costTokens), state.pendingTokens)
+    const forgiven = Math.min(usableCount(costTokens), state.pendingTokens)
     state.pendingTokens -= forgiven
     e.chargedTokens -= forgiven
   }

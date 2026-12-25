@@ -1,4 +1,4 @@
-// Built-in task tool — plan and track work across conversations
+// Built-in task tool, plan and track work across conversations
 // Uses StorageBackend for actual storage
 import type { Tool } from "../tool/types.js"
 import type { StorageBackend } from "./types.js"

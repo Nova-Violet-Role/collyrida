@@ -1,4 +1,4 @@
-// Generic SSE (Server-Sent Events) line parser — reusable across adapters
+// Generic SSE (Server-Sent Events) line parser, reusable across adapters
 const DATA_PREFIX = "data:";
 const DONE_MARKER = "[DONE]";
 /**

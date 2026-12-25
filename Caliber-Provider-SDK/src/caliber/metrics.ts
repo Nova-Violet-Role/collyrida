@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 
-import type { Report } from "./report"
+import type { Report } from "./report.js"
 
 /**
  * Render a report as OpenMetrics text, for a Prometheus scrape.

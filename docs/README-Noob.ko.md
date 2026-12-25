@@ -6,6 +6,8 @@ SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 
 # Caliber README-Noob (한국어)
 
+*Translation of [README-Noob.md](README-Noob.md). The numbers on this page were re-measured 2026-12-25; where this page and the English guide disagree, the English guide is canonical.*
+
 ![Caliber cover](cover/svg/caliber-cover.svg)
 
 *모토: "키를 잡은 자는 폭풍에 값을 치르지 않는다."*
@@ -38,13 +40,13 @@ bun demo/live-collyrida.mjs
 bun test
 ```
 
-`806 pass / 0 fail`을 기대하세요. 다음은 공급자 드라이버입니다.
+`810 pass / 0 fail`을 기대하세요. 다음은 공급자 드라이버입니다.
 
 ```bash
 cd ../Caliber-Provider-SDK && bun test
 ```
 
-`129 pass / 0 fail`을 기대하세요.
+`128 pass / 0 fail`을 기대하세요.
 
 **3단계. 공급자 작업증명 배터리를 실행합니다(오프라인).**
 
@@ -301,7 +303,7 @@ bun demo/live-collyrida.mjs
 
 ## 이 파일이 덮지 않는 것(작정하고)
 
-- **증명 자체**:43 뿌리 위의 578 정리, 영수증 딸렸습니다. `Caliber-Provider-SDK/proofs/METHOD.md`부터 시작하고 장부 줄이 가리키는 Lean 파일을 읽으세요. 이 Noob은 각 기능이 무엇을 *하는지* 알립니다. 증명은 그것을 *해야만* 한다고 알립니다.
+- **증명 자체**:38 뿌리 위의 556 정리, 영수증 딸렸습니다. `Caliber-Provider-SDK/proofs/METHOD.md`부터 시작하고 장부 줄이 가리키는 Lean 파일을 읽으세요. 이 Noob은 각 기능이 무엇을 *하는지* 알립니다. 증명은 그것을 *해야만* 한다고 알립니다.
 - **돈 논거**:빚기가 왜 진짜 돈을 아끼는지입니다. 그것은 주 README의 이야기(Midas 은행 틀)이고 이 파일은 그것을 한 단락에 누르는 것을 거부합니다.
 - **제품 다듬기**:일곱 설정값과 그 이끌음은 `TUNING_DERIVATION`(`types.ts`)에 살고 칸마다 이끌음 하나입니다. 아무것도 눈감고 베끼지 마세요.
 

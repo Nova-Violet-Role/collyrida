@@ -1,6 +1,6 @@
 {
   "name": "caliber-user-sdk",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "private": true,
   "type": "module",
   "description": "The user driver of Collyrida: a client library that paces the user's own outgoing requests. A faithful YeAH + CAKE + CoDel port with the AI SDK adapter seam and the measurement that says what it delivers.",
@@ -31,5 +31,54 @@
     "@ai-sdk/openai-compatible": "2.0.41",
     "@types/node": "24.12.2",
     "@typescript/native-preview": "*"
-  }
+  },
+  "main": "./dist-collyrida/index.js",
+  "module": "./dist-collyrida/index.js",
+  "types": "./dist-collyrida/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist-collyrida/index.d.ts",
+      "import": "./dist-collyrida/index.js"
+    },
+    "./adapter": {
+      "types": "./dist-collyrida/adapter/caliber-adapter.d.ts",
+      "import": "./dist-collyrida/adapter/caliber-adapter.js"
+    },
+    "./adapter/provider": {
+      "types": "./dist-collyrida/adapter/provider.d.ts",
+      "import": "./dist-collyrida/adapter/provider.js"
+    },
+    "./adapter/provider-openai": {
+      "types": "./dist-collyrida/adapter/provider-openai.d.ts",
+      "import": "./dist-collyrida/adapter/provider-openai.js"
+    },
+    "./adapter/provider-openai-compatible": {
+      "types": "./dist-collyrida/adapter/provider-openai-compatible.d.ts",
+      "import": "./dist-collyrida/adapter/provider-openai-compatible.js"
+    },
+    "./adapter/governed-loop": {
+      "types": "./dist-collyrida/adapter/governed-loop.d.ts",
+      "import": "./dist-collyrida/adapter/governed-loop.js"
+    },
+    "./adapter/governed-llm-adapter": {
+      "types": "./dist-collyrida/adapter/governed-llm-adapter.d.ts",
+      "import": "./dist-collyrida/adapter/governed-llm-adapter.js"
+    },
+    "./*": {
+      "types": "./dist-collyrida/*.d.ts",
+      "import": "./dist-collyrida/*.js"
+    }
+  },
+  "engines": {
+    "node": ">=20",
+    "bun": ">=1.0",
+    "deno": ">=2.0"
+  },
+  "files": [
+    "dist-collyrida",
+    "README.md",
+    "INSTALL.md",
+    "AI-INSTALL.md"
+  ],
+  "sideEffects": false
 }

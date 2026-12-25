@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
-import { RETRYABLE_STATUS } from "./caliber-adapter";
+import { RETRYABLE_STATUS } from "./caliber-adapter.js";
 const statusOf = (error) => {
     if (typeof error !== "object" || error === null)
         return undefined;

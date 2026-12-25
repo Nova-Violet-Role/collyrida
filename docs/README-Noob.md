@@ -48,13 +48,13 @@ machine. The "provider" is a pretend one.
 bun test
 ```
 
-Expect `806 pass / 0 fail`. Then the provider driver:
+Expect `810 pass / 0 fail`. Then the provider driver:
 
 ```bash
 cd ../Caliber-Provider-SDK && bun test
 ```
 
-Expect `129 pass / 0 fail`.
+Expect `128 pass / 0 fail`.
 
 **Step 3. Run the provider proof-of-work battery (still offline).**
 
@@ -446,7 +446,7 @@ Lean, and none needs your attention until it does.
 
 ## What this file does not cover (on purpose)
 
-- **The proofs themselves**: 578 theorems over 43 roots, receipted.
+- **The proofs themselves**: 556 theorems over 38 roots, receipted.
   Start at `Caliber-Provider-SDK/proofs/METHOD.md`, then read the Lean
   files the ledger rows cite. This Noob tells you what each faculty
   *does*; the proofs tell you it *must*.

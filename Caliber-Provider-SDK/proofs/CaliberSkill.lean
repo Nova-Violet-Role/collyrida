@@ -93,7 +93,7 @@ public theorem boost_adds :
 /-- Word characters for boundary checks: ASCII letters/digits/underscore
     plus Latin-1 letters. Core `Char.isAlpha` is ASCII-only (measured:
     é/É/ï/ß all false), so the model widens explicitly; the TS scan uses
-    full Unicode `\p{L}\p{N}` — Greek/CJK neighbors are the named gap,
+    full Unicode `\p{L}\p{N}`, Greek/CJK neighbors are the named gap,
     outside every instance below. -/
 public def isWordCharU (c : Char) : Bool :=
   c.isAlpha || c.isDigit || c == '_' ||

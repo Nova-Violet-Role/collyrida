@@ -44,7 +44,7 @@ export declare function caliberCompatibleProvider<S extends {
 }, P>(factory: ProviderFactory<S, P>, settings: S | undefined, options: CompatibleOptions | undefined, caliber: Caliber.Interface): P;
 /**
  * Govern a provider instance the caller already built. See the note in
- * `adapter/openai.ts` — prefer the factory form, because at the model level the
+ * `adapter/openai.ts`, prefer the factory form, because at the model level the
  * tin and flow are not visible.
  */
 export declare function governedCompatibleProvider<P extends object>(provider: P, caliber: Caliber.Interface, options?: CompatibleOptions): P;

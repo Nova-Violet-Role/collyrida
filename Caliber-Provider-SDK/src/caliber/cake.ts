@@ -2,8 +2,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 
-import type { CaliberConfig, CaliberDepths, CaliberWeights, Tin } from "./types"
-import { TIN_MAX_DEPTH, TIN_WEIGHT } from "./types"
+import type { CaliberConfig, CaliberDepths, CaliberWeights, Tin } from "./types.js"
+import { TIN_MAX_DEPTH, TIN_WEIGHT } from "./types.js"
 
 export interface Flow {
   readonly id: string
@@ -22,7 +22,7 @@ export interface FlowShare {
  * A class's weight, declared or default, clamped at zero.
  *
  * A negative declaration is a zero declaration, never a negative budget.
- * Proved: `CaliberWeights.clamp_nonneg`, `CaliberWeights.clamp_negative`.
+ * Proved: `BucketShare.weightClamp_nonpos`, `BucketShare.weightClamp_int`.
  */
 export function weightOf(tin: Tin, weights?: CaliberWeights): number {
   const declared = weights?.[tin]
@@ -33,8 +33,8 @@ export function weightOf(tin: Tin, weights?: CaliberWeights): number {
 /**
  * A class's depth, declared or default, floored at zero.
  *
- * A negative declaration is a zero declaration — bounded and dead — never an
- * unbounded one. Proved: `CaliberDepth.depthFloor_negative`.
+ * A negative declaration is a zero declaration, bounded and dead, never an
+ * unbounded one. The clamp is `BucketShare.weightClamp_nonpos`.
  */
 export function depthOf(tin: Tin, depths?: CaliberDepths): number {
   const declared = depths?.[tin]
@@ -45,10 +45,9 @@ export function depthOf(tin: Tin, depths?: CaliberDepths): number {
 /**
  * One flow's share of a pool, with the zero divisor guarded.
  *
- * A zero total yields a zero share — bounded and dead — never `NaN`. Lean's
+ * A zero total yields a zero share, bounded and dead, never `NaN`. Lean's
  * natural division answers zero by definition; JavaScript does not, so the guard
- * is written here rather than inherited. Proved: `CaliberWeights.zero_total_no_share`
- * and `CaliberWeights.shareOf_eq_share`.
+ * is written here rather than inherited. Proved: `BucketShare.shareOf_zero_total`.
  */
 export function shareOf(pool: number, weight: number, total: number): number {
   if (total === 0) return 0
@@ -61,9 +60,9 @@ export function shareOf(pool: number, weight: number, total: number): number {
  * This is the depth rule, and it is the reference's own operation:
  * `CakeScheduler.cs:385` drops an item whose class is still over its limit after
  * dequeueing. Here the item is a flow, so a class serves at most `depthOf` of
- * its flows — the OLDEST, because a user's established flow must not be evicted
+ * its flows, the OLDEST, because a user's established flow must not be evicted
  * by their own burst.
- * Proved: `CaliberDepth.serve_le_depth`, `CaliberDepth.serve_zero`.
+ * Proved: `BucketShare.served_le_depth` (depth zero serves none).
  */
 export function servedFlows(flows: readonly Flow[], depths?: CaliberDepths): Flow[] {
   const byClass = new Map<Tin, Flow[]>()
@@ -87,11 +86,11 @@ export function servedFlows(flows: readonly Flow[], depths?: CaliberDepths): Flo
  * the smallest.
  *
  * Two things are the user's when they declare them: the weights, and how deep
- * each class may go. A flow beyond its class's depth is SHED — it gets no share
+ * each class may go. A flow beyond its class's depth is SHED, it gets no share
  * and no burst, and the rate floor turns that into a hard defer rather than a
  * stall. Declaring weights also makes a zero total reachable, so the divisor is
  * guarded and every share stays finite.
- * Proved: `CaliberWeights.declared_shares_le_pool`, `CaliberDepth.served_shares_le_pool`.
+ * Proved: `BucketShare.shares_sum_le_pool`.
  */
 export function fairShare(
   flows: readonly Flow[],
@@ -123,14 +122,14 @@ export function fairShare(
  *
  *   * an IDLE tin is RE-BASED to the current virtual time before it is
  *     considered again (`CakeScheduler.cs:279`). Without it a tin that went
- *     quiet keeps its stale low pass and wins every turn until it catches up —
+ *     quiet keeps its stale low pass and wins every turn until it catches up,
  *     a burst that starves everything else;
  *   * the stride divisor is the DECLARED weight, floored at one, so a zero or
  *     negative declaration starves its class instead of dividing by zero.
  *
- * Proved in `lean-cover/CaliberStride.lean`: `rebase_ge_vtime`,
- * `rebase_lifts_stale`, `rebase_leaves_ahead`, `rebase_no_burst`,
- * `stride_pos`, `stride_antitone`.
+ * Proved in `proofs/QueueStride.lean`: `rebase_ge_vtime`,
+ * `rebase_lifts_stale`, `rebase_leaves_ahead`, `stride_pos`,
+ * `stride_antitone`.
  */
 export class StrideScheduler {
   private pass: Record<Tin, number> = { interactive: 0, bulk: 0, probe: 0 }

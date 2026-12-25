@@ -6,6 +6,8 @@ SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 
 # Caliber README-Noob (Kiswahili)
 
+*Translation of [README-Noob.md](README-Noob.md). The numbers on this page were re-measured 2026-12-25; where this page and the English guide disagree, the English guide is canonical.*
+
 ![Caliber cover](cover/svg/caliber-cover.svg)
 
 *Kauli: «Anayeshika usukani hailipii dhoruba.»*
@@ -38,13 +40,13 @@ Hii huwasha betri ya vichezeo: uwezo nane, kila mmoja hukaguliwa dhidi ya jibu l
 bun test
 ```
 
-Tarajia `806 pass / 0 fail`. Kisha kiendeshi cha mtoa huduma:
+Tarajia `810 pass / 0 fail`. Kisha kiendeshi cha mtoa huduma:
 
 ```bash
 cd ../Caliber-Provider-SDK && bun test
 ```
 
-Tarajia `129 pass / 0 fail`.
+Tarajia `128 pass / 0 fail`.
 
 **Hatua 3. Endesha betri ya uthibitisho wa kazi ya mtoa huduma (nje ya mtandao).**
 
@@ -301,7 +303,7 @@ Hizi kumi hufanya kazi ya kimya. Kila moja imejaribiwa, chache zimethibitishwa k
 
 ## Faili hii haifunikii nini (kwa makusudi)
 
-- **Uthibitisho wenyewe**: nadharia 578 juu ya mizizi 43, na risiti. Anzia `Caliber-Provider-SDK/proofs/METHOD.md` kisha soma faili za Lean zinazotajwa na mistari ya sajili. Noob hii inakuambia kila uwezo *unafanya* nini; uthibitisho unakuambia *lazima*.
+- **Uthibitisho wenyewe**: nadharia 556 juu ya mizizi 38, na risiti. Anzia `Caliber-Provider-SDK/proofs/METHOD.md` kisha soma faili za Lean zinazotajwa na mistari ya sajili. Noob hii inakuambia kila uwezo *unafanya* nini; uthibitisho unakuambia *lazima*.
 - **Hoja ya pesa**: kwa nini kuumba huokoa pesa za kweli. Hiyo ni hadithi ya README kuu (fremu ya Benki ya Midas), na faili hii hukataa kuibana katika aya.
 - **Urekebishaji wa uzalishaji**: thamani saba za usanidi na michanganuo yake zinakaa `TUNING_DERIVATION` (`types.ts`) na mchanganuo kwa sehemu. Usinakili chochote upofu.
 

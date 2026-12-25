@@ -6,7 +6,7 @@
 //
 // The unit suite proves the re-base and the declared weights. This probe answers
 // the different question: does a caller who imports the scheduler from the
-// package get a FAIR order — no class bursting after an idle spell — and does a
+// package get a FAIR order, no class bursting after an idle spell, and does a
 // declared weight change the order rather than being ignored?
 //
 // Run: bun eval/caliber-stride-probe.mjs

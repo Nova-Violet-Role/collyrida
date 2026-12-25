@@ -74,7 +74,7 @@ for (const include of profile.includes ?? []) {
 
 // A repo check holds for the repository and is false inside a shipped copy: it
 // reads the other driver, the old era build, the proof site, or an absolute path
-// on the development machine. Shipping one ships a broken suite — measured, the
+// on the development machine. Shipping one ships a broken suite, measured, the
 // user artifact ran 143 pass / 19 fail before this narrowing existed. The
 // profile names them, so the exclusion is declared rather than silent.
 const repoChecks = new Set((profile.repoChecks ?? []).map((s) => `${s}.test.ts`))

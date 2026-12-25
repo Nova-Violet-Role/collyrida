@@ -6,6 +6,8 @@ SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 
 # Caliber README-Noob (français)
 
+*Translation of [README-Noob.md](README-Noob.md). The numbers on this page were re-measured 2026-12-25; where this page and the English guide disagree, the English guide is canonical.*
+
 ![Caliber cover](cover/svg/caliber-cover.svg)
 
 *Devise : « Qui tient le gouvernail ne paie pas la tempête. »*
@@ -51,13 +53,13 @@ Rien ne quitte votre machine. Le « fournisseur » n'est pas un vrai.
 bun test
 ```
 
-Attendez `806 pass / 0 fail`. Puis le pilote fournisseur :
+Attendez `810 pass / 0 fail`. Puis le pilote fournisseur :
 
 ```bash
 cd ../Caliber-Provider-SDK && bun test
 ```
 
-Attendez `129 pass / 0 fail`.
+Attendez `128 pass / 0 fail`.
 
 **Étape 3. Lancer la batterie de preuves fournisseur (hors ligne).**
 
@@ -499,7 +501,7 @@ qu'il en ait besoin.
 
 ## Ce que ce fichier ne couvre pas (exprès)
 
-- **Les preuves elles-mêmes**: 578 théorèmes sur 43 racines,
+- **Les preuves elles-mêmes**: 556 théorèmes sur 38 racines,
   quittancés. Commencez à
   `Caliber-Provider-SDK/proofs/METHOD.md`, puis lisez les fichiers
   Lean que les lignes du registre citent. Ce Noob vous dit ce que

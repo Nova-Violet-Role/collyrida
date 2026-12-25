@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 /**
- * Caliber adapter seam — provider-agnostic.
+ * Caliber adapter seam, provider-agnostic.
  *
  * This file knows nothing about any particular AI SDK. It wraps a `fetch` and,
  * optionally, a model object, using only structural types. That is what keeps
@@ -12,16 +12,16 @@
  *
  * Three things a governed request does:
  *
- *   1. PACES before the send — the governor returns a delay in ms, computed
+ *   1. PACES before the send, the governor returns a delay in ms, computed
  *      from the flow's token bucket and the CoDel latency signal.
- *   2. OBSERVES the round trip — the measured RTT feeds both the CoDel window
+ *   2. OBSERVES the round trip, the measured RTT feeds both the CoDel window
  *      and the YeAH congestion window.
- *   3. REPORTS LOSS — 429 is a rate limit, 503/504/529 are overload; each feeds
+ *   3. REPORTS LOSS, 429 is a rate limit, 503/504/529 are overload; each feeds
  *      the YeAH penalty.
  *
  * The tin and flow travel as request headers so the fetch wrapper can read them
  * at send time. They are deleted before the request leaves, because the provider
- * has no use for them. A binding that forgets to set them is not broken — it
+ * has no use for them. A binding that forgets to set them is not broken, it
  * simply paces every request as `bulk`, which is the safe direction.
  */
 import { Caliber } from "../src/caliber/service";
@@ -271,7 +271,7 @@ export function observeStream(response, onSample, options) {
  *   const provider = create[OI]({ apiKey, fetch: caliberFetch(fetch, caliber) })
  *
  * When the governor is switched off the wrapper still exists but returns the
- * delay `0` and does no accounting — the switch is read per request, so flipping
+ * delay `0` and does no accounting, the switch is read per request, so flipping
  * it takes effect on the next call rather than at construction.
  *
  * `onStream` turns on the measurement tap. It is opt-in and costs nothing when
@@ -281,7 +281,7 @@ export function observeStream(response, onSample, options) {
  * is the only seam attached. It does not when `governedModel` wraps the same
  * turn: this seam sees the endpoint but never the provider's bill, while the
  * model seam sees the bill and never the endpoint, so the two are different
- * axes — this one owns latency, that one owns spend. Charging here as well
+ * axes, this one owns latency, that one owns spend. Charging here as well
  * would put one turn's tokens in two scopes, and the cluster root bounds their
  * sum.
  */
@@ -333,7 +333,7 @@ const promptTokens = (options) => {
  * The AI SDK v5 counts `inputTokens.total` and `outputTokens.total`; the v4
  * SDK counts `promptTokens` and `completionTokens`; both carry the wire
  * block's own total under `raw`. The wire total is read first, then the two
- * halves — the same order the Lean model reads them in
+ * halves, the same order the Lean model reads them in
  * (`CaliberGovernor.billedOf`).
  *
  * `undefined` means the provider reported nothing, and the request estimate
@@ -401,7 +401,7 @@ const tapStreamForUsage = (source, caliber, flow) => new ReadableStream({
  *
  * A non-streaming call reports its count on the result; a streaming one
  * reports it with the stream's last part, so the stream is tapped for it.
- * When the provider reports nothing the estimate stands — the documented
+ * When the provider reports nothing the estimate stands, the documented
  * fallback.
  */
 const settleIfBilled = async (caliber, flow, result) => {
@@ -467,7 +467,7 @@ export function governedModel(model, caliber, options) {
  * A model wrapper bound to one governor.
  *
  * For call sites that wrap models where they are built, not where they are
- * called — a provider loader that selects its own model objects has no place to
+ * called, a provider loader that selects its own model objects has no place to
  * thread the service through each call. The tin and flow are fixed here for the
  * same reason they are fixed in `governedModel`: at this level the request
  * headers are gone, so the binding's default is the only honest answer.
@@ -487,7 +487,7 @@ const defaultsOf = (options) => ({
  *     withCaliber(createOpenAI, settings, options, caliber)
  *
  * The wrapper adds a `fetch` only when the caller did not supply one, and
- * composes when they did — so a caller's own instrumentation still runs, with
+ * composes when they did, so a caller's own instrumentation still runs, with
  * the governor underneath it.
  */
 export function withCaliber(factory, settings, options, caliber) {

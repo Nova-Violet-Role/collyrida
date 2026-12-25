@@ -6,6 +6,8 @@ SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 
 # Caliber README-Noob (हिन्दी)
 
+*Translation of [README-Noob.md](README-Noob.md). The numbers on this page were re-measured 2026-12-25; where this page and the English guide disagree, the English guide is canonical.*
+
 ![Caliber cover](cover/svg/caliber-cover.svg)
 
 *आदर्श वाक्य: "जो पतवार थामे है, वह तूफ़ान का दाम नहीं चुकाता।"*
@@ -38,13 +40,13 @@ bun demo/live-collyrida.mjs
 bun test
 ```
 
-`806 pass / 0 fail` की अपेक्षा करें। फिर प्रदाता ड्राइवर:
+`810 pass / 0 fail` की अपेक्षा करें। फिर प्रदाता ड्राइवर:
 
 ```bash
 cd ../Caliber-Provider-SDK && bun test
 ```
 
-`129 pass / 0 fail` की अपेक्षा करें।
+`128 pass / 0 fail` की अपेक्षा करें।
 
 **चरण 3। प्रदाता कार्य-प्रमाण बैटरी चलाएँ (ऑफ़लाइन)।**
 
@@ -301,7 +303,7 @@ bun demo/live-collyrida.mjs
 
 ## जो यह फ़ाइल नहीं ढकती (जानकर)
 
-- **प्रमाण स्वयं**: 43 मूलों पर 578 प्रमेय, रसीद सहित। `Caliber-Provider-SDK/proofs/METHOD.md` से शुरू करें, फिर बही पंक्तियों द्वारा उद्धृत Lean फ़ाइलें पढ़ें। यह Noob बताता है हर क्षमता *करती* क्या है; प्रमाण बताते हैं उसे *करना ही होगा*।
+- **प्रमाण स्वयं**: 38 मूलों पर 556 प्रमेय, रसीद सहित। `Caliber-Provider-SDK/proofs/METHOD.md` से शुरू करें, फिर बही पंक्तियों द्वारा उद्धृत Lean फ़ाइलें पढ़ें। यह Noob बताता है हर क्षमता *करती* क्या है; प्रमाण बताते हैं उसे *करना ही होगा*।
 - **धन तर्क**: सँवार क्यों असली धन बचाता है। वह मुख्य README की कहानी है (Midas बैंक का चौखटा), और यह फ़ाइल उसे एक अनुच्छेद में दबाने से इनकार करती है।
 - **उत्पादन समंजन**: सात विन्यास मान और उनकी व्युत्पत्तियाँ `TUNING_DERIVATION` (`types.ts`) में रहती हैं, हर क्षेत्र पर एक व्युत्पत्ति। कुछ भी आँख मूँदकर न उतारें।
 

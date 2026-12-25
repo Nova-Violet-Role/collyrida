@@ -4,7 +4,7 @@
 
 // Explore R-4: HTTP MCP session recovery. The server forgets the session
 // mid-conversation: the client reconnects once, replays once, and the call
-// answers. A second expiry throws — recovery is bounded, not a loop.
+// answers. A second expiry throws, recovery is bounded, not a loop.
 // Run: bun demo/explore-R4-mcp-recovery.mjs. Expect EXPLORE-R4-OK.
 import { createServer } from "node:http"
 import { HttpMCPClient } from "../src/caliber/mcp/http-mcp-client.ts"

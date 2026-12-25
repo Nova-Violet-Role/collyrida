@@ -1,4 +1,4 @@
-// OpenAI-compatible adapter — works with OpenRouter, OpenAI, Groq, Together, Ollama, etc.
+// OpenAI-compatible adapter, works with OpenRouter, OpenAI, Groq, Together, Ollama, etc.
 // Responsibility: HTTP communication + request building. Parsing delegated to OpenAIStreamParser.
 import type {
   LLMAdapter,

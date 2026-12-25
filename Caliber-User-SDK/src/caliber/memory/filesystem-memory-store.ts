@@ -1,4 +1,4 @@
-// File system memory store — each entry is a JSON file on disk
+// File system memory store, each entry is a JSON file on disk
 import { readdir, readFile, writeFile, unlink, mkdir } from "node:fs/promises"
 import { join, basename } from "node:path"
 import { generateMemoryId } from "./utils.js"
@@ -63,7 +63,7 @@ export class FileSystemMemoryStore implements MemoryStore {
       if ((err as NodeJS.ErrnoException).code !== "ENOENT") {
         throw wrapError("Failed to delete memory file", err)
       }
-      // File already gone — idempotent delete
+      // File already gone, idempotent delete
     }
   }
 

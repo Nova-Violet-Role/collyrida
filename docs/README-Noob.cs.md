@@ -6,6 +6,8 @@ SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 
 # Caliber README-Noob (čeština)
 
+*Translation of [README-Noob.md](README-Noob.md). The numbers on this page were re-measured 2026-12-25; where this page and the English guide disagree, the English guide is canonical.*
+
 ![Caliber cover](cover/svg/caliber-cover.svg)
 
 *Motto: «Kdo drží kormidlo, neplatí za bouři.»*
@@ -38,13 +40,13 @@ Tím se spouští hračková baterie: osm schopností, každá ověřená vůči
 bun test
 ```
 
-Očekávejte `806 pass / 0 fail`. Pak ovladač poskytovatele:
+Očekávejte `810 pass / 0 fail`. Pak ovladač poskytovatele:
 
 ```bash
 cd ../Caliber-Provider-SDK && bun test
 ```
 
-Očekávejte `129 pass / 0 fail`.
+Očekávejte `128 pass / 0 fail`.
 
 **Krok 3. Spusťte baterii důkazu práce poskytovatele (offline).**
 
@@ -301,7 +303,7 @@ Těchto deset dělá tichou práci. Každý je otestovaný, několik je dokázá
 
 ## Co tento soubor nepokrývá (záměrně)
 
-- **Samotné důkazy**: 578 vět nad 43 kořeny, s účtenkou. Začněte v `Caliber-Provider-SDK/proofs/METHOD.md`, pak čtěte Lean soubory, které jmenují řádky registru. Tento Noob říká, co každá schopnost *dělá*; důkazy říkají, že to *musí*.
+- **Samotné důkazy**: 556 vět nad 38 kořeny, s účtenkou. Začněte v `Caliber-Provider-SDK/proofs/METHOD.md`, pak čtěte Lean soubory, které jmenují řádky registru. Tento Noob říká, co každá schopnost *dělá*; důkazy říkají, že to *musí*.
 - **Peněžní argument**: proč tvarování šetří skutečné peníze. To je příběh hlavního README (rámec banky Midas) a tento soubor odmítá stlačit jej do jednoho odstavce.
 - **Ladění produkce**: sedm hodnot nastavení a jejich odvození bydlí v `TUNING_DERIVATION` (`types.ts`) s jedním odvozením na pole. Nic nekopírujte naslepo.
 

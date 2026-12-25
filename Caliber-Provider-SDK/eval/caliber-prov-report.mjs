@@ -5,7 +5,7 @@
 // Provider evaluation: the report and the scrape.
 //
 // One question, one instrument: can an operator trust the view? A scripted
-// episode — healthy, one demoted, last held — runs through a real Cluster and
+// episode, healthy, one demoted, last held, runs through a real Cluster and
 // a real EndpointPool while `snapshot()` and `renderPrometheus()` read the
 // live state at each checkpoint. A final empty snapshot proves omission: no
 // input renders no lines, never zeros. Virtual clock throughout.

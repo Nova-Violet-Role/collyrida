@@ -6,8 +6,10 @@ SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 
 # Provider-vs-User SDK Parity Ledger
 
-TODO-8, 2026-12-22. The official record of what each driver ships and what
-each shipped thing has behind it. Coverage and feature confirmation are
+**Dated working record, 2026-12-22** (kept as measured then; current
+numbers live in the README and are written by
+`scripts/measure-counts.mjs`). The record of what each driver ships and
+what each shipped thing has behind it. Coverage and feature confirmation are
 measured, never claimed: every cell names its evidence, and anything
 without evidence is a gap in the register at the foot, not a sentence in
 the prose.

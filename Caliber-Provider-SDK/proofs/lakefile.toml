@@ -7,7 +7,7 @@ license = "MIT"
 # `defaultTargets` must sit ABOVE the first `[[...]]` header: in TOML every key
 # after a table header belongs to that table, so placing it below `[[lean_lib]]`
 # silently made it a library field and `lake build` kept printing "no targets
-# specified" — the same silent-no-verification failure this file exists to stop.
+# specified": the same silent-no-verification failure this file exists to stop.
 defaultTargets = ["Cover"]
 
 [[require]]
@@ -23,9 +23,9 @@ rev = "v4.36.0"
 # by `Caliber` and `Precedence`, so no root can ever import them alongside the
 # cover. Repaired 2026-12-18 (`lake env lean` exit 0 on each, zero sorry;
 # Ax2's `native_decide` widened nothing and is now kernel `decide`). Verify one
-# with `lake env lean Ax2.lean` (or Ax3, Axioms) — do NOT delete them to make a
+# with `lake env lean Ax2.lean` (or Ax3, Axioms): do NOT delete them to make a
 # build pass (see TODO-11).
 [[lean_lib]]
 name = "Cover"
-roots = ["Caliber", "CaliberActuator", "CaliberGovernor", "CaliberAdapter", "CaliberCluster", "CaliberPool",
-  "CaliberReport", "CaliberProvider", "CaliberFlow", "CaliberEnvelope", "CaliberWeights", "CaliberWelford",   "CaliberStride", "CaliberDepth", "CaliberDefer", "CaliberRoute", "Precedence", "Expander", "CaliberGovernedAdapter", "CaliberErrors", "CaliberMemory", "CaliberSlug", "CaliberEstimator", "CaliberStorage", "CaliberSkill", "CaliberPermissions", "CaliberAgentConfig", "CaliberChatReducer", "CaliberTransport", "CaliberFold", "CaliberTools", "CaliberEnforcement", "CaliberLoopState", "CaliberHook", "CaliberLoopSteps", "CaliberSort", "CaliberLoopCore", "CaliberRetry", "CaliberContext", "CaliberOpenAI", "CaliberMCP", "CaliberFileStore", "CaliberPgStore"]
+roots = ["CaliberPool",
+  "CaliberReport", "CaliberProvider", "CaliberFlow",   "CaliberRoute", "Precedence", "Expander", "CaliberGovernedAdapter", "CaliberErrors", "CaliberMemory", "CaliberSlug", "CaliberEstimator", "CaliberStorage", "CaliberSkill", "CaliberPermissions", "CaliberAgentConfig", "CaliberChatReducer", "CaliberTransport", "CaliberFold", "CaliberTools", "CaliberEnforcement", "CaliberLoopState", "CaliberHook", "CaliberLoopSteps", "CaliberSort", "CaliberLoopCore", "CaliberRetry", "CaliberContext", "CaliberOpenAI", "CaliberMCP", "CaliberFileStore", "CaliberPgStore", "YeahWindow", "BucketShare", "CodelWelford", "QueueStride", "EnvelopeNest", "Settlement"]

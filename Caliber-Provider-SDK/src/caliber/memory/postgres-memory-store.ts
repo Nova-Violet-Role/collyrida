@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 
-// PostgreSQL memory store — production-ready, works with any Postgres-compatible DB
+// PostgreSQL memory store, production-ready, works with any Postgres-compatible DB
 import { wrapError } from "../errors.js"
 import { generateMemoryId } from "./utils.js"
 import { searchMemories } from "./search.js"

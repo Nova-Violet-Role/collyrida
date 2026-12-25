@@ -6,7 +6,7 @@
 //
 // Phase 0 (Lean first): runs eval/CaliberMeasure.lean under the v4.36.0 pin
 // and captures the proved numbers. Every README contrast pairs one of these
-// lines with a runtime number from the phases below — a claim with no
+// lines with a runtime number from the phases below, a claim with no
 // runtime counterpart is printed as proved-but-unmeasured, never as Real.
 //
 // Phase 1 (3.3): one governed turn per lane, same prompt, same model
@@ -15,7 +15,7 @@
 // with -s: per-turn wall time and output size.
 //
 // Lanes: cpa-gui (live Collyrida) vs refuseless (frozen caliber).
-// Bills are NOT measured here — headless `run` prints text, not usage.
+// Bills are NOT measured here, headless `run` prints text, not usage.
 // The bill column comes from the SDK-level tap (eval-adapters.json); the
 // launcher says so wherever the two are printed together.
 //

@@ -17,6 +17,16 @@ Collyrida is one SDK with two drivers, shipped from one source tree.
 
 Same engine, same numbers, same proofs. What differs is who holds the wheel.
 
+The names, so the rest of the tree reads plainly: **Collyrida** is the
+whole work, this repository, both drivers, the proofs and the
+measurement around them. **Caliber** is the engine's family name: the
+shared `src/caliber/` modules, the two packages
+(`caliber-user-sdk`, `caliber-provider-sdk` on JSR under
+`@nova-violet-role`), and the adapter seam are all Caliber. When a
+document says "the Adapter driver" it means the user SDK; "the
+Provider driver" is the provider SDK; file and package names use
+`user`/`provider` for the same distinction.
+
 Neither is a product standing alone. A user with no controller is at the mercy
 of the provider's queue. A provider with no window is at the mercy of a user who
 can reshape the model. Each half exists because the other is strong, and that
@@ -178,14 +188,18 @@ because neither has an operation the other lacks.
 
 Read this before quoting anything above.
 
-**Measured on 2026-12-22, in this repository:**
+**Measured on 2026-12-25, in this repository:**
 
 - The fourteen top-level engine modules, plus the thirteen subdirectories the
-  merge added, are hash-identical between the two SDKs, file for file.
-- The Adapter driver's suites: 799 passing, 0 failing, across 42 files.
-- The Provider driver's suites: 129 passing, 0 failing, across 14 files, with
+  merge added, are identical between the two SDKs apart from licence
+  headers (the provider copy carries them inline; diff measured 2026-12-25).
+- The Adapter driver's suites: 810 passing, 0 failing, across 42 files.
+- The Provider driver's suites: 128 passing, 0 failing, across 14 files, with
   its build exiting clean and its exports probe printing `EXPORTS-OK`.
-- The live tree's suites: 77 passing, 0 failing, across 11 files.
+- The live demo's toy phase, run in this tree without a key: `DUMMY-TOY-OK
+  faculties=8`, exit 0 (`bun demo/live-collyrida.mjs` in
+  `Caliber-User-SDK/`). Its live phase needs a provider key and is not
+  counted here.
 - One governed turn is charged exactly what the provider billed: 604 tokens
   against a bill of 604. Before the accounting repair it was 622.
 - A declared envelope tightens and one above the fence does not: through the
@@ -193,7 +207,7 @@ Read this before quoting anything above.
   for a 15 000 budget and stayed 3 750 for a 9 000 000 one, with every arm still
   charged exactly 604 (`eval/caliber-envelope-probe.mjs`).
 - The proof site builds under Lean 4.36.0 with Lake 5.0.0; its axiom receipt
-  was last measured 2026-12-22 at 578 prints over 43 roots. No `sorry`, no
+  was last measured 2026-12-25 at 556 prints over 38 roots. No `sorry`, no
   custom axiom (R-4 recovery theorems; full build green, 18336 jobs).
   Re-run `lake build` with the receipt scripts before quoting the base.
 

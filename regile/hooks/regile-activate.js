@@ -24,5 +24,5 @@ const covered = ['REUSE.toml', 'LICENSE', 'LICENSES'].some((n) => {
 });
 
 if (!covered) {
-  process.stdout.write('regile: no license cover found here — run /regile to govern this tree.\n');
+  process.stdout.write('regile: no license cover found here, run /regile to govern this tree.\n');
 }

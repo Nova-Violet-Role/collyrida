@@ -1,4 +1,4 @@
-// FileSystemStorageBackend — StorageBackend over JSON files on disk.
+// FileSystemStorageBackend, StorageBackend over JSON files on disk.
 // One directory per collection, one file per record id (URI-encoded).
 import { mkdir, readdir, readFile, unlink, writeFile } from "node:fs/promises"
 import { join } from "node:path"

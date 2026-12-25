@@ -2,9 +2,9 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 import { Effect } from "effect";
-import { Caliber } from "../service";
-import { DEFAULT_CALIBER_CONFIG } from "../types";
-import { caliberFetch, governedModel, FlowQueue, TIN_HEADER, FLOW_HEADER } from "./caliber-adapter";
+import { Caliber } from "../service.js";
+import { DEFAULT_CALIBER_CONFIG } from "../types.js";
+import { caliberFetch, governedModel, FlowQueue, TIN_HEADER, FLOW_HEADER } from "./caliber-adapter.js";
 /**
  * The provider factory the opencode loader calls.
  *
@@ -30,8 +30,8 @@ export function createCaliber(options) {
     const service = caliberService(envelope);
     const queue = new FlowQueue();
     // Compose under the caller's transport, never replace it. The loader installs
-    // its own fetch before it calls a provider factory — that is where the chunk,
-    // header and SSE timeouts live — so a governor built on `globalThis.fetch`
+    // its own fetch before it calls a provider factory, that is where the chunk,
+    // header and SSE timeouts live, so a governor built on `globalThis.fetch`
     // would silently remove every timeout the loader applied.
     const callerFetch = rest.fetch;
     const governed = caliberFetch(typeof callerFetch === "function" ? callerFetch : globalThis.fetch, service, queue, onStream ? { onStream, collect, chargeTokens: false } : { chargeTokens: false });
@@ -83,14 +83,14 @@ function resolveFactory(upstream) {
  * Built once per process from `DEFAULT_CALIBER_CONFIG`. Presence of the provider
  * entry in the config IS the switch: there is no environment variable to set,
  * and none that can turn it off. A caller that needs a governor it never feeds
- * passes its own Layer — that is the only other way off.
+ * passes its own Layer, that is the only other way off.
  */
 let service;
 /**
  * The governor service for this provider.
  *
  * A provider that declares an envelope gets its OWN service, because two
- * providers with different envelopes must not share one governor — a shared
+ * providers with different envelopes must not share one governor, a shared
  * service would silently apply the first provider's envelope to the second.
  * Cached by envelope signature so repeated lookups cost nothing.
  */
@@ -124,7 +124,7 @@ export function resetCaliberService() {
     enveloped.clear();
 }
 // The seam itself, re-exported here so a consumer that reaches this module for
-// the factory also gets the fetch and model wrappers it needs — one import path
+// the factory also gets the fetch and model wrappers it needs, one import path
 // for one adapter. A caller that only wants the seam can still take it alone.
-export { caliberFetch, governedModel, governedModelFor, FlowQueue, TIN_HEADER, FLOW_HEADER, MODEL_SCOPE, RETRYABLE_STATUS } from "./caliber-adapter";
+export { caliberFetch, governedModel, governedModelFor, FlowQueue, TIN_HEADER, FLOW_HEADER, MODEL_SCOPE, RETRYABLE_STATUS } from "./caliber-adapter.js";
 //# sourceMappingURL=provider.js.map

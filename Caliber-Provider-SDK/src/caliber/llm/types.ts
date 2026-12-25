@@ -81,14 +81,14 @@ export interface LLMToolDefinition {
   readonly parameters: JsonSchema
 }
 
-/** Streamable LLM response — iterate for events, await for final result */
+/** Streamable LLM response, iterate for events, await for final result */
 export interface LLMStream {
   [Symbol.asyncIterator](): AsyncIterator<StreamEvent>
   readonly usage: Promise<Usage>
   readonly finishReason: Promise<FinishReason>
 }
 
-/** Provider-agnostic LLM adapter — implement per provider */
+/** Provider-agnostic LLM adapter, implement per provider */
 export interface LLMAdapter {
   stream(request: LLMRequest): Promise<LLMStream>
 }

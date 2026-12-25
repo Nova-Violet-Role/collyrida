@@ -5,7 +5,7 @@
 // Cover builder: renders the triple-license distribution cover.
 //
 // Input: owner line, remote fingerprint, and seed string. Output: the three
-// cover artifacts — README block, REUSE.toml block, and LICENSE text —
+// cover artifacts, README block, REUSE.toml block, and LICENSE text,
 // with the conjunctive expression and the NDATA egg baked in.
 
 const TRIPLE = 'AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2';
@@ -34,7 +34,7 @@ function buildCover({ copyright, fingerprint, seed }) {
     `# NDATA-EGG NDATA-BINDER NDATA-DIFFERENTIATOR seed=${sd}`,
     'version = 1',
     '',
-    '# COVER — project-level SPDX declaration',
+    '# COVER, project-level SPDX declaration',
     '[[annotations]]',
     'path = ["*", "**/*"]',
     `SPDX-FileCopyrightText = "${owner}"`,

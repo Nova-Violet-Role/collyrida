@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 
-// Shared relevance scoring for memory search — used by all memory store adapters.
+// Shared relevance scoring for memory search, used by all memory store adapters.
 import type { MemoryEntry } from "./types.js"
 
 // ─── Scoring Constants ───────────────────────────────────────
@@ -28,7 +28,7 @@ export function scoreRelevance(entry: MemoryEntry, lowerQuery: string): number {
   if (name === lowerQuery) return EXACT_NAME_SCORE
   // Name contains query
   if (name.includes(lowerQuery)) return NAME_CONTAINS_SCORE
-  // Content contains query — score by density
+  // Content contains query, score by density
   if (content.includes(lowerQuery)) {
     const density = lowerQuery.length / content.length
     return Math.min(MAX_CONTENT_SCORE, BASE_CONTENT_SCORE + density * DENSITY_MULTIPLIER)

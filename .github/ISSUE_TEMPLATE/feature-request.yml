@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+#
+# SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
+
+name: Feature request
+description: A behavior the drivers do not have yet
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What do you need to do?
+      description: The behavior, in plain terms, what should be paced, charged, or reported differently
+    validations:
+      required: true
+  - type: textarea
+    id: measure
+    attributes:
+      label: How would you measure that you got it?
+      description: The number or observable behavior that would convince you it works
+    validations:
+      required: true

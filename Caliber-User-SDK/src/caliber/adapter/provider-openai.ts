@@ -1,12 +1,12 @@
 import * as openaiModule from "@ai-sdk/openai"
-import { createCaliber } from "./provider"
-import type { CaliberProviderOptions, UpstreamFactory } from "./provider"
+import { createCaliber } from "./provider.js"
+import type { CaliberProviderOptions, UpstreamFactory } from "./provider.js"
 
 /**
  * The jsonc target for an OpenAI provider governed by Caliber.
  *
  * The fork's loader imports this module, finds the first export whose name
- * starts with `create` — `createCaliberProvider` — and calls it with ONE object.
+ * starts with `create`, `createCaliberProvider`, and calls it with ONE object.
  * That is why this file exists separately from `provider.ts`: the upstream SDK
  * is imported STATICALLY here, because the loader does not await, so a package
  * name resolved at runtime would hand back a promise where a provider is

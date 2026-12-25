@@ -8,12 +8,12 @@
  *
  * The wire test proves spacing against a local server. The CLI run proves the
  * config entry loads. Neither proves the governor is in the path of a real call
- * — the request could be answered with the governor absent and nothing would
+ *, the request could be answered with the governor absent and nothing would
  * notice. So this probe asks the governor itself, in a fixed order:
  *
- *   1. CONTROL — one call through the raw SDK. The governor must have no scope
+ *   1. CONTROL, one call through the raw SDK. The governor must have no scope
  *      afterwards, because nothing told it to look.
- *   2. GOVERNED — one call through the adapter. The governor must have the
+ *   2. GOVERNED, one call through the adapter. The governor must have the
  *      endpoint's scope, a measured round trip, and at least one paced send.
  *
  * The knobs are set low and burst is zero so the pace is a real wait rather than

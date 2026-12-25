@@ -9,7 +9,7 @@ import type { CaliberConfig, CaliberWeights } from "../src/caliber/types"
 
 // The user declares the weights.
 //
-// `tin` already names a class, and the class already carries a weight — 100 for
+// `tin` already names a class, and the class already carries a weight, 100 for
 // interactive, 50 for bulk, 12 for probe. What a user could not do is say that
 // their own bulk traffic deserves more than the default. That is the declaration
 // this file asks for: the weight operation, made the user's rather than the
@@ -18,7 +18,7 @@ import type { CaliberConfig, CaliberWeights } from "../src/caliber/types"
 // Freezing the weights in a const made one thing unreachable: a zero total. With
 // the const, every flow contributes at least 12, so the divisor in `fairShare`
 // is never zero. The moment the weights are declarable, a user can declare every
-// class zero — and `0 / 0` is `NaN`, which then flows into the rate, the bucket
+// class zero, and `0 / 0` is `NaN`, which then flows into the rate, the bucket
 // and the ledger. That is the defect this fragment must not ship.
 
 const cfg: CaliberConfig = { ...DEFAULT_CALIBER_CONFIG, sustainableTokensPerMin: 120_000, burstAllowanceTokens: 40_000 }
@@ -66,7 +66,7 @@ describe("the class weights are the user's to declare", () => {
 
   test("every class declared zero yields zero shares, never NaN", () => {
     // The defect a frozen const made unreachable. A zero total must produce a
-    // zero share — bounded and dead — rather than an undefined one that spreads
+    // zero share, bounded and dead, rather than an undefined one that spreads
     // through the rate, the bucket and the ledger.
     const declared: CaliberWeights = { interactive: 0, bulk: 0, probe: 0 }
     const shares = fairShare(flows, cfg, declared)

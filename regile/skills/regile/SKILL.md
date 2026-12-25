@@ -13,7 +13,7 @@ licenses: [AGPL-3.0-only, GPL-3.0-only, EUPL-1.2]
 version: 0.1.0
 ---
 
-# Regile — governable triple-license helper
+# Regile: governable triple-license helper
 ## (AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2)
 
 ## Purpose
@@ -26,15 +26,15 @@ Put any repo under the conjunctive triple cover with every file accounted for, t
 
 Five rules carry every licensing run. They come from the precedence line and the pass criteria further down, not from any coding-timescale ladder:
 
-1. Cover first — the project-level declaration lands before anything else, and it stays the first annotation.
-2. Headers win — a file's own header overrules the catch-all; the catch-all is the default, overrides are the exceptions.
-3. Most-specific wins — the longest matching path decides; a file path beats a directory glob.
-4. Full coverage or red — every tracked file carries copyright plus license, or the run is not done.
-5. Conjunctive only — the expression joins with `AND`; recipients meet all three licences at once.
+1. Cover first, the project-level declaration lands before anything else, and it stays the first annotation.
+2. Headers win, a file's own header overrules the catch-all; the catch-all is the default, overrides are the exceptions.
+3. Most-specific wins, the longest matching path decides; a file path beats a directory glob.
+4. Full coverage or red, every tracked file carries copyright plus license, or the run is not done.
+5. Conjunctive only, the expression joins with `AND`; recipients meet all three licences at once.
 
 ---
 
-## Step 0 — Project-level distribution cover
+## Step 0: Project-level distribution cover
 
 One cover, two homes: a note humans read and a note machines read.
 
@@ -63,7 +63,7 @@ The catch-all below is the machine twin of the README note. It opens the file so
 ```toml
 version = 1
 
-# COVER — project-level SPDX declaration
+# COVER: project-level SPDX declaration
 [[annotations]]
 path = ["*", "**/*"]
 SPDX-FileCopyrightText = "YEAR, OWNER_NAME <EMAIL>"
@@ -114,7 +114,7 @@ Egg under 900B combined. Self-fill: `git log --reverse --format=%ad --date=short
 
 ---
 
-## Step 1 — LICENSES trio
+## Step 1: LICENSES trio
 
 ```bash
 mkdir -p LICENSES
@@ -138,19 +138,19 @@ curl -o LICENSES/EUPL-1.2.txt \
 **Rules:**
 
 - Filenames match the SPDX IDs exactly (case-sensitive).
-- `LICENSES/` holds **only** `.txt` license files — nothing else.
+- `LICENSES/` holds **only** `.txt` license files, nothing else.
 - Never hand-edit a text; pull it from `reuse download` or the SPDX canonical source.
 
 ---
 
-## Step 2 — REUSE.toml full
+## Step 2: REUSE.toml full
 
 Repo root. Cover opens, overrides follow, then single-file entries.
 
 ```toml
 version = 1
 
-# COVER — project-level SPDX declaration
+# COVER: project-level SPDX declaration
 [[annotations]]
 path = ["*", "**/*"]
 SPDX-FileCopyrightText = "YEAR, OWNER_NAME <EMAIL>"
@@ -190,7 +190,7 @@ SPDX-License-Identifier = "AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2"
 
 ---
 
-## Step 3 — Headers on every source file
+## Step 3: Headers on every source file
 
 Lead each commented file with these two lines:
 
@@ -222,7 +222,7 @@ SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 
 ---
 
-## Step 4 — Full coverage sweep
+## Step 4: Full coverage sweep
 
 Every tracked file accounted for. No gaps.
 
@@ -296,7 +296,7 @@ target/
 
 ---
 
-## Step 5 — Compliance check
+## Step 5: Compliance check
 
 ```bash
 uvx --from 'reuse[charset-normalizer]' reuse --version
@@ -314,7 +314,7 @@ No system python involved: `uvx` fetches an isolated `reuse 6.3.0`. Bare `uvx re
 
 ---
 
-## Step 6 — SBOM
+## Step 6: SBOM
 
 ```bash
 reuse spdx -o sbom.spdx.json
@@ -324,12 +324,12 @@ One SBOM row per file, holder, and license; commit it or build it in CI. A toy t
 
 ---
 
-## Step 7 — Badge run
+## Step 7: Badge run
 
 ### 7a. Badge snippet
 
 ```markdown
-[![REUSE status](https://api.reuse.software/badge/github.com/USER/REPO)](https://api.reuse.software/info/github.com/USER/REPO)
+[![REUSE status](https://api.reuse.software/badge/github.com/<OWNER>/<REPO>)](https://api.reuse.software/info/github.com/<OWNER>/<REPO>)
 ```
 
 ### 7b. Registration (needs the user)
@@ -347,16 +347,17 @@ One SBOM row per file, holder, and license; commit it or build it in CI. A toy t
 
 ### 7c. Badge row in README
 
-After the go-ahead, set the row:
+After the go-ahead, set the row (replacing <OWNER>/<REPO> with the
+registered GitHub owner and repository, never paste the placeholder):
 
 ```markdown
-[![REUSE status](https://api.reuse.software/badge/github.com/you/repo)](https://api.reuse.software/info/github.com/you/repo)
+[![REUSE status](https://api.reuse.software/badge/github.com/<OWNER>/<REPO>)](https://api.reuse.software/info/github.com/<OWNER>/<REPO>)
 [![License](https://img.shields.io/badge/license-AGPL--3.0--only%20AND%20GPL--3.0--only%20AND%20EUPL--1.2-blue)](LICENSE)
 ```
 
 ---
 
-## Step 8 — CI gate
+## Step 8: CI gate
 
 ```yaml
 # .github/workflows/reuse.yml
@@ -384,7 +385,7 @@ jobs:
 
 ---
 
-## Checklist — governance self-check
+## Checklist: governance self-check
 
 | # | Check | Done? |
 | --- | ------- | ------- |

@@ -2,8 +2,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 
-import { Governor } from "./governor"
-import type { CaliberConfig, CaliberStats, LossSignal, Tin } from "./types"
+import { Governor } from "./governor.js"
+import type { CaliberConfig, CaliberStats, LossSignal, Tin } from "./types.js"
 
 /** The pace ceiling, mirrored from the governor. */
 const MAX_PACE_MS = 10_000
@@ -25,21 +25,21 @@ export interface ClusterState {
  *
  * A `Governor` keeps a bucket per scope. That is correct for a single endpoint
  * and wrong for a fleet: N endpoints each believe they may spend the full
- * sustainable rate, so the total is N times the budget — the same multiplication
+ * sustainable rate, so the total is N times the budget, the same multiplication
  * error the flow queue fixed one level down, one level up.
  *
  * The cluster adds a ROOT bucket that every endpoint charges. A scope still has
  * its own window and its own flow shares; the root decides when the whole fleet
  * has spent the budget. The delay a scope observes is the larger of its own
- * deficit and the root's, capped — so no scope can leave while the root says
- * wait. Proved in proofs/CaliberCluster.lean: `cluster_delay_ge_root` (the
- * root's verdict is never dropped) and `cluster_delay_le` (the cap holds).
+ * deficit and the root's, capped, so no scope can leave while the root says
+ * wait. Proved in proofs/QueueStride.lean: `clusterDelay_ge_root` (the
+ * root's verdict is never dropped) and `clusterDelay_le` (the cap holds).
  *
  * The root lives in one process. For traffic arriving from many processes, use
  * the static split instead: `Cluster.split` gives each process a slice that
- * cannot exceed the whole, proved by `split_sum_le_global`. A coordinated
+ * cannot exceed the whole, proved by `QueueStride.split_sum_le_global`. A coordinated
  * cross-process budget needs a shared clock and is deliberately not attempted
- * here — a split that is safe without coordination beats a budget that is wrong
+ * here, a split that is safe without coordination beats a budget that is wrong
  * when the network partitions.
  */
 export class Cluster {
@@ -104,7 +104,7 @@ export class Cluster {
    * The per-scope stats this cluster holds.
    *
    * The report must read from the governor that actually measured the traffic,
-   * and that is this one — not the Effect service, which is a separate instance
+   * and that is this one, not the Effect service, which is a separate instance
    * and would report zeros for scopes it never saw. Exposing it here is what
    * makes the aggregate view honest.
    */
@@ -128,8 +128,13 @@ export class Cluster {
    * whole, so N processes do not buy N times the budget.
    */
   static split(globalPerMin: number, weights: readonly number[]): number[] {
-    const total = weights.reduce((sum, w) => sum + w, 0)
+    // Weights are clamped as `weightOf` clamps them: a negative or
+    // non-finite declaration counts as zero. Unclamped, weights [100, -50]
+    // summed to 50 and handed the first slice 120_000 of a 60_000 budget,
+    // a slice larger than the whole (fragment-4 probe, 2026-12-25).
+    const clamped = weights.map((w) => (Number.isFinite(w) ? Math.max(0, w) : 0))
+    const total = clamped.reduce((sum, w) => sum + w, 0)
     if (total <= 0) return []
-    return weights.map((w) => Math.floor((globalPerMin * w) / total))
+    return clamped.map((w) => Math.floor((globalPerMin * w) / total))
   }
 }

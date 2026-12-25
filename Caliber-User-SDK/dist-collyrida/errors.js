@@ -1,4 +1,4 @@
-// Typed error hierarchy — catch by class, not by message string.
+// Typed error hierarchy, catch by class, not by message string.
 //
 // Message formats are load-bearing: the retry tests pin the paren
 // shape, so every string below is exact.
@@ -39,9 +39,9 @@ export function parseRetryAfterMs(value, now = Date.now()) {
         return undefined;
     return Math.max(0, dateMs - now);
 }
-/** LLM response body is null — streaming not supported. */
+/** LLM response body is null, streaming not supported. */
 export class LLMStreamError extends AgentError {
-    constructor(message = "Response body is null — streaming not supported") {
+    constructor(message = "Response body is null, streaming not supported") {
         super(message);
         this.name = "LLMStreamError";
     }

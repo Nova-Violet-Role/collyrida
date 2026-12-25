@@ -10,7 +10,7 @@ import { Governor } from "../src/caliber/governor"
 //
 // Three families share the engine, and each needs a knob a preset can turn:
 // control (speed) has the CoDel target and the patience, money (flow) has the
-// budget and the weights, and congestion (shape) has the window ceiling —
+// budget and the weights, and congestion (shape) has the window ceiling,
 // `YeahLaw`'s only parameter, which the Governor never passed.
 //
 // A smaller ceiling means the law cannot open as far, so the rate it offers is

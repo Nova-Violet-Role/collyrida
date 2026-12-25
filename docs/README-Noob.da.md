@@ -6,6 +6,8 @@ SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 
 # Caliber README-Noob (dansk)
 
+*Translation of [README-Noob.md](README-Noob.md). The numbers on this page were re-measured 2026-12-25; where this page and the English guide disagree, the English guide is canonical.*
+
 ![Caliber cover](cover/svg/caliber-cover.svg)
 
 *Motto: «Den, der holder roret, betaler ikke for stormen.»*
@@ -38,13 +40,13 @@ Dette starter legetøjsbatteriet: otte evner, hver afprøvet mod et på forhånd
 bun test
 ```
 
-Forvent `806 pass / 0 fail`. Så udbyderdriveren:
+Forvent `810 pass / 0 fail`. Så udbyderdriveren:
 
 ```bash
 cd ../Caliber-Provider-SDK && bun test
 ```
 
-Forvent `129 pass / 0 fail`.
+Forvent `128 pass / 0 fail`.
 
 **Trin 3. Kør udbyderens proof-of-work-batteri (offline).**
 
@@ -301,7 +303,7 @@ Disse ti gør det stille arbejde. Hver er testet, flere er bevist i Lean, og ing
 
 ## Hvad denne fil ikke dækker (med vilje)
 
-- **Beviserne selv**: 578 sætninger over 43 rødder, med kvittering. Begynd i `Caliber-Provider-SDK/proofs/METHOD.md`, læs så de Lean-filer, som registers linjer nævner. Denne Noob fortæller, hvad hver evne *gør*; beviserne fortæller, at den *skal*.
+- **Beviserne selv**: 556 sætninger over 38 rødder, med kvittering. Begynd i `Caliber-Provider-SDK/proofs/METHOD.md`, læs så de Lean-filer, som registers linjer nævner. Denne Noob fortæller, hvad hver evne *gør*; beviserne fortæller, at den *skal*.
 - **Pengeargumentet**: hvorfor støbning sparer ægte penge. Det er hoved-README'ens historie (Midas-bankens ramme), og denne fil nægter at presse den ned i ét afsnit.
 - **Produktionstuning**: de syv opsætningsværdier og deres udledninger bor i `TUNING_DERIVATION` (`types.ts`) med én udledning per felt. Kopiér intet blindt.
 

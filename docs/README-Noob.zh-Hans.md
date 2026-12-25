@@ -6,6 +6,8 @@ SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 
 # Caliber README-Noob (简体中文)
 
+*Translation of [README-Noob.md](README-Noob.md). The numbers on this page were re-measured 2026-12-25; where this page and the English guide disagree, the English guide is canonical.*
+
 ![Caliber cover](cover/svg/caliber-cover.svg)
 
 *座右铭:「握舵者，不为风暴买单。」*
@@ -38,13 +40,13 @@ bun demo/live-collyrida.mjs
 bun test
 ```
 
-期待看到 `806 pass / 0 fail`。然后是供应商驱动:
+期待看到 `810 pass / 0 fail`。然后是供应商驱动:
 
 ```bash
 cd ../Caliber-Provider-SDK && bun test
 ```
 
-期待看到 `129 pass / 0 fail`。
+期待看到 `128 pass / 0 fail`。
 
 **第 3 步。跑供应商工作量证明测试组(离线)。**
 
@@ -301,7 +303,7 @@ bun demo/live-collyrida.mjs
 
 ## 本文件不覆盖的(故意的)
 
-- **证明本身**:43 根上 578 定理，有收据。从 `Caliber-Provider-SDK/proofs/METHOD.md` 起，再读台帐行所引 Lean 文件。本 Noob 告诉你每个功能*做*什么;证明告诉你它*必须*。
+- **证明本身**:38 根上 556 定理，有收据。从 `Caliber-Provider-SDK/proofs/METHOD.md` 起，再读台帐行所引 Lean 文件。本 Noob 告诉你每个功能*做*什么;证明告诉你它*必须*。
 - **金钱论据**:塑形为何真省钱。那是主 README 的故事(Midas 银行之框)，本文件拒绝把它压成一段。
 - **生产调参**:七个配置值及其推导住在 `TUNING_DERIVATION`(`types.ts`)，一栏一推导。别盲抄任何东西。
 

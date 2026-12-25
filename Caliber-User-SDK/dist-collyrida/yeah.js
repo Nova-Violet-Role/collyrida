@@ -1,4 +1,4 @@
-import { YEAH } from "./types";
+import { YEAH } from "./types.js";
 const fresh = () => ({
     cwnd: YEAH.MIN_WINDOW,
     mode: "slow-start",
@@ -15,7 +15,7 @@ const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
  * Faithful port of the canonical YeAH brain (DnsEngine/YeahController.cs,
  * ApplyCanonical + ApplyTimeoutPenaltyLocked + ApplyFailoverPenalty).
  *
- * The window cwnd is a small integer 1..16 — a flow multiplier, never an
+ * The window cwnd is a small integer 1..16, a flow multiplier, never an
  * output cap. The model's max output tokens and effort are untouched by this
  * law; the window only scales how much of the fair-share rate a session may
  * flow.
@@ -120,8 +120,8 @@ export class YeahLaw {
             // branch spend a congestion signal and remove nothing. The window is a
             // 1..16 multiplier here, not the reference's packet count, so the shed is
             // floored at one unit: it always bites, and above 8 it is exactly
-            // cwnd/8. Proved in lean-cover/CaliberActuator.lean (shed_fixed_pos,
-            // shed_fixed_eq_of_le).
+            // cwnd/8. Proved in proofs/YeahWindow.lean (shedAmt_pos,
+            // shed_shrinks, step_inv).
             const shed = Math.max(1, Math.min(q / YEAH.GAMMA, s.cwnd >> YEAH.EPSILON_SHIFT));
             this.s = {
                 ...s,
@@ -173,7 +173,7 @@ export class YeahLaw {
     /**
      * Map the window to a token rate: cwnd = MAX_WINDOW gives the full
      * fair-share sustainable rate; cwnd = 1 gives 1/16 of it. This is the
-     * only place the window touches a rate — it never touches output caps.
+     * only place the window touches a rate, it never touches output caps.
      */
     rateFor(fairShareSustainable) {
         return Math.floor((fairShareSustainable * this.s.cwnd) / YEAH.MAX_WINDOW);
