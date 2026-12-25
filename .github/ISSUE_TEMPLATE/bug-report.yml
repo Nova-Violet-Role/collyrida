@@ -1,0 +1,39 @@
+# SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+#
+# SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
+
+name: Bug report
+description: Something behaves contrary to what the drivers document or prove
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: driver
+    attributes:
+      label: Driver
+      options:
+        - Caliber-User-SDK
+        - Caliber-Provider-SDK
+        - Both / not sure
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The package version or commit you measured on
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Measured reproduction
+      description: The smallest code or commands that show it, with the actual output and exit code
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should happen instead
+      description: Cite the document or proof that says so, if one does
+    validations:
+      required: true
