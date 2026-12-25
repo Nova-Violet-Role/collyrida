@@ -19,7 +19,9 @@
     "include": [
       "dist/**",
       "proofs/**",
-      "README.md"
+      "README.md",
+      "INSTALL.md",
+      "AI-INSTALL.md"
     ]
   }
 }
