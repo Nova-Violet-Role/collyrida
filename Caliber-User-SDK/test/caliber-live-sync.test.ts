@@ -22,10 +22,16 @@ import { join, relative, sep } from "node:path"
 // The evolving source is called `src/collyrida` in the live package and
 // `src/caliber` in the repository's fork tree; the roots are resolved by what
 // exists, so one file serves both homes.
+//
+// The cross-tree comparison is opt-in (CALIBER_REPO_FORK_DIR names the other
+// copy): the published suite must be green on a machine with no second
+// checkout, so without the variable the comparison reports itself skipped
+// rather than failed. The billing-settlement check below reads only this
+// tree and always runs.
 
 const LIVE = existsSync("src/collyrida") ? "src/collyrida" : "src/caliber"
-const REPO =
-  process.env.CALIBER_REPO_FORK_DIR ?? "D:/OPENCODE-SRC/collyrida/Caliber-User-SDK/src/caliber"
+const REPO = process.env.CALIBER_REPO_FORK_DIR
+const forkTest = REPO === undefined ? test.skip : test
 
 const sha256 = (file: string): string => createHash("sha256").update(readFileSync(file)).digest("hex")
 
@@ -45,19 +51,19 @@ const relativeFiles = (root: string): string[] =>
     .sort()
 
 describe("the live collyrida copy matches the repository's", () => {
-  test("both copies exist", () => {
+  forkTest("both copies exist", () => {
     expect(existsSync(LIVE)).toBe(true)
-    expect(existsSync(REPO)).toBe(true)
+    expect(existsSync(REPO!)).toBe(true)
   })
 
-  test("the file lists agree", () => {
-    expect(relativeFiles(LIVE)).toEqual(relativeFiles(REPO))
+  forkTest("the file lists agree", () => {
+    expect(relativeFiles(LIVE)).toEqual(relativeFiles(REPO!))
   })
 
-  test("every file has the same bytes", () => {
+  forkTest("every file has the same bytes", () => {
     const differing: string[] = []
     for (const file of relativeFiles(LIVE)) {
-      if (sha256(join(LIVE, file)) !== sha256(join(REPO, file))) differing.push(file)
+      if (sha256(join(LIVE, file)) !== sha256(join(REPO!, file))) differing.push(file)
     }
     expect(differing).toEqual([])
   })

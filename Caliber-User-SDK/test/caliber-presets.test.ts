@@ -22,11 +22,13 @@ import { join } from "node:path"
 //
 // So a preset selects from three families only, and each family gets four
 // settings from the most restrained to the most permissive. Every key is checked
-// against the real types read from the linked build, because that build runs.
+// against the real types read from this driver's own tracked build
+// (dist-collyrida), because that build is what ships. CALIBER_LINKED_BUILD
+// can point the same check at a build linked into another tree.
 
 const REPO = join(import.meta.dir, "..", "..")
 const PROFILE = join(REPO, "profiles", "caliber-user-sdk.profile.json")
-const LINKED = process.env.CALIBER_LINKED_BUILD ?? "D:/OPENCODE-SRC/opencode-dev/packages/llm/dist-collyrida"
+const LINKED = process.env.CALIBER_LINKED_BUILD ?? join(import.meta.dir, "..", "dist-collyrida")
 
 type Family = "control" | "money" | "congestion"
 
@@ -181,7 +183,7 @@ describe("the check can fail", () => {
     expect(new Set(ENVELOPE_FIELDS).has("patienceSeconds")).toBe(false)
   })
 
-  test("the linked build is the authority, and it exists", () => {
+  test("the build that is the authority exists", () => {
     expect(existsSync(join(LINKED, "types.d.ts"))).toBe(true)
   })
 })
