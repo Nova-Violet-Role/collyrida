@@ -29,10 +29,17 @@ fix, never a weakened test or proof.
 4. [x] P1: installs (provider INSTALL and AI-INSTALL), quickstart tutorials,
        package and engines parity, CI on push, governance files, API pages
        (PRs #9-#12; three engines measured; JSR dry runs green)
-5. [ ] P2: translations stamped, internal pointers restated, licence
+5. [x] P2: translations stamped, internal pointers restated, licence
        sentence, regile package, per-directory dist verdicts, Spine, naming
-6. [ ] Main README rewritten last, blueprint order, final numbers
-7. [ ] Massive final test including clean-clone stranger test
+       (PR #13; regile probe bug fixed on the way)
+6. [x] Main README rewritten last, blueprint order, final numbers (PR #14)
+7. [x] Massive final test including clean-clone stranger test
+       (2026-12-25 at 0e98edb: suites 810/128/regile 24, tsgo x3,
+       fresh lake build 18326 jobs + receipt 556 standard-only,
+       figures rendered+verified, 8 probes + 3-engine probe, both
+       demos, counts check; stranger clone from GitHub installed,
+       built, tested, ran the quickstart turn under Bun and Node,
+       and passed counts + all three JSR dry runs. All green.)
 8. [ ] Release 1.0.2: merge, JSR publish, GitHub release, branches deleted
 
 ## Audit findings
