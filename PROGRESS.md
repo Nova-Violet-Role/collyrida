@@ -24,10 +24,10 @@ fix, never a weakened test or proof.
        generator script plus CI drift check (branch p0/truth-counts;
        the CI workflow landed with step 3 fragment 1 — see log)
 3. [ ] Lean: whole feature algebra formalised from scratch, ported back
-       (fragments 1-4 done: YeAH window law, bucket + fair shares,
-       CoDel + Welford, queue + stride + cluster; remaining:
-       envelope, settlement — then the legacy cover roots are retired
-       fragment by fragment)
+       (fragments 1-5 done: YeAH window law, bucket + fair shares,
+       CoDel + Welford, queue + stride + cluster, envelope;
+       remaining: settlement — then the legacy cover roots are
+       retired fragment by fragment)
 4. [ ] P1: installs (provider INSTALL and AI-INSTALL), quickstart tutorials,
        package and engines parity, CI on push, governance files, API pages
 5. [ ] P2: translations stamped, internal pointers restated, licence
@@ -243,3 +243,14 @@ fails with missing `effect` / `@awesome-agent/agent-core`.
   bounds, split bounds reusing fragment 2. stride_pos carries the
   weight ≤ unit hypothesis openly (larger declared weights give a
   zero stride in the code). Receipt: 631 prints, 47 roots.
+- 2026-12-25: Lean fragment 5 on lean/envelope. COUNTEREXAMPLE found
+  by probe and fixed first: a NaN envelope budget nested to a NaN
+  pool and every pace delay then computed to zero (pacing silently
+  dead; measured: 50 sends of 100 000 tokens, delay always 0), and
+  negative declarations nested below zero. tighten/patienceOf now
+  treat a non-finite declaration as no declaration and a negative
+  one as zero; three regression tests (user suite 798 -> 801 pass).
+  EnvelopeNest.lean over Option Nat: nest_le_fence,
+  nest_of_user_exceeds, idempotence, composition, monotonicity, and
+  envelope_shares_le_fence by composing with fragment 2. Receipt:
+  643 prints, 48 roots.

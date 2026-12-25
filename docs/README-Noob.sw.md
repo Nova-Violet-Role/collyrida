@@ -38,7 +38,7 @@ Hii huwasha betri ya vichezeo: uwezo nane, kila mmoja hukaguliwa dhidi ya jibu l
 bun test
 ```
 
-Tarajia `798 pass / 0 fail`. Kisha kiendeshi cha mtoa huduma:
+Tarajia `801 pass / 0 fail`. Kisha kiendeshi cha mtoa huduma:
 
 ```bash
 cd ../Caliber-Provider-SDK && bun test
@@ -301,7 +301,7 @@ Hizi kumi hufanya kazi ya kimya. Kila moja imejaribiwa, chache zimethibitishwa k
 
 ## Faili hii haifunikii nini (kwa makusudi)
 
-- **Uthibitisho wenyewe**: nadharia 631 juu ya mizizi 47, na risiti. Anzia `Caliber-Provider-SDK/proofs/METHOD.md` kisha soma faili za Lean zinazotajwa na mistari ya sajili. Noob hii inakuambia kila uwezo *unafanya* nini; uthibitisho unakuambia *lazima*.
+- **Uthibitisho wenyewe**: nadharia 643 juu ya mizizi 48, na risiti. Anzia `Caliber-Provider-SDK/proofs/METHOD.md` kisha soma faili za Lean zinazotajwa na mistari ya sajili. Noob hii inakuambia kila uwezo *unafanya* nini; uthibitisho unakuambia *lazima*.
 - **Hoja ya pesa**: kwa nini kuumba huokoa pesa za kweli. Hiyo ni hadithi ya README kuu (fremu ya Benki ya Midas), na faili hii hukataa kuibana katika aya.
 - **Urekebishaji wa uzalishaji**: thamani saba za usanidi na michanganuo yake zinakaa `TUNING_DERIVATION` (`types.ts`) na mchanganuo kwa sehemu. Usinakili chochote upofu.
 

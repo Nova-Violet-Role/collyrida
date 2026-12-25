@@ -38,7 +38,7 @@ bun demo/live-collyrida.mjs
 bun test
 ```
 
-`798 pass / 0 fail` を期待してください。次にプロバイダードライバーです。
+`801 pass / 0 fail` を期待してください。次にプロバイダードライバーです。
 
 ```bash
 cd ../Caliber-Provider-SDK && bun test
@@ -301,7 +301,7 @@ bun demo/live-collyrida.mjs
 
 ## このファイルが覆わないこと(わざと)
 
-- **証明そのもの**:47 の根の上の 631 定理、受領済みです。`Caliber-Provider-SDK/proofs/METHOD.md` から始め、台帳行が挙げる Lean ファイルを読んでください。この Noob は各機能が何を*する*かを告げます。証明はそれを*せねばならない*と告げます。
+- **証明そのもの**:48 の根の上の 643 定理、受領済みです。`Caliber-Provider-SDK/proofs/METHOD.md` から始め、台帳行が挙げる Lean ファイルを読んでください。この Noob は各機能が何を*する*かを告げます。証明はそれを*せねばならない*と告げます。
 - **お金の論拠**:整形がなぜ本物のお金を節約するかです。それは主 README の物語(マイダス銀行の額)であり、このファイルはそれを 1 段落に圧すのを拒みます。
 - **製品調整**:7 つの設定値とその導出は `TUNING_DERIVATION`(`types.ts`)に住み、欄ごとに 1 導出があります。何も盲目に写さないでください。
 
