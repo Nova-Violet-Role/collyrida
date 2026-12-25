@@ -178,14 +178,17 @@ because neither has an operation the other lacks.
 
 Read this before quoting anything above.
 
-**Measured on 2026-12-22, in this repository:**
+**Measured on 2026-12-25, in this repository:**
 
 - The fourteen top-level engine modules, plus the thirteen subdirectories the
   merge added, are hash-identical between the two SDKs, file for file.
-- The Adapter driver's suites: 799 passing, 0 failing, across 42 files.
+- The Adapter driver's suites: 807 passing, 0 failing, across 42 files.
 - The Provider driver's suites: 129 passing, 0 failing, across 14 files, with
   its build exiting clean and its exports probe printing `EXPORTS-OK`.
-- The live tree's suites: 77 passing, 0 failing, across 11 files.
+- The live demo's toy phase, run in this tree without a key: `DUMMY-TOY-OK
+  faculties=8`, exit 0 (`bun demo/live-collyrida.mjs` in
+  `Caliber-User-SDK/`). Its live phase needs a provider key and is not
+  counted here.
 - One governed turn is charged exactly what the provider billed: 604 tokens
   against a bill of 604. Before the accounting repair it was 622.
 - A declared envelope tightens and one above the fence does not: through the
@@ -193,7 +196,7 @@ Read this before quoting anything above.
   for a 15 000 budget and stayed 3 750 for a 9 000 000 one, with every arm still
   charged exactly 604 (`eval/caliber-envelope-probe.mjs`).
 - The proof site builds under Lean 4.36.0 with Lake 5.0.0; its axiom receipt
-  was last measured 2026-12-22 at 578 prints over 43 roots. No `sorry`, no
+  was last measured 2026-12-25 at 578 prints over 43 roots. No `sorry`, no
   custom axiom (R-4 recovery theorems; full build green, 18336 jobs).
   Re-run `lake build` with the receipt scripts before quoting the base.
 

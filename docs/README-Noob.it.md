@@ -52,7 +52,7 @@ verificata contro una risposta nota in anticipo. Aspettatevi
 bun test
 ```
 
-Aspettatevi `806 pass / 0 fail`. Poi il pilota fornitore:
+Aspettatevi `807 pass / 0 fail`. Poi il pilota fornitore:
 
 ```bash
 cd ../Caliber-Provider-SDK && bun test

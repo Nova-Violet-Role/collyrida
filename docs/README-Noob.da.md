@@ -38,7 +38,7 @@ Dette starter legetøjsbatteriet: otte evner, hver afprøvet mod et på forhånd
 bun test
 ```
 
-Forvent `806 pass / 0 fail`. Så udbyderdriveren:
+Forvent `807 pass / 0 fail`. Så udbyderdriveren:
 
 ```bash
 cd ../Caliber-Provider-SDK && bun test

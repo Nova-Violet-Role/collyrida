@@ -38,7 +38,7 @@ bun demo/live-collyrida.mjs
 bun test
 ```
 
-`806 pass / 0 fail`을 기대하세요. 다음은 공급자 드라이버입니다.
+`807 pass / 0 fail`을 기대하세요. 다음은 공급자 드라이버입니다.
 
 ```bash
 cd ../Caliber-Provider-SDK && bun test

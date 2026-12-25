@@ -51,7 +51,7 @@ Rien ne quitte votre machine. Le « fournisseur » n'est pas un vrai.
 bun test
 ```
 
-Attendez `806 pass / 0 fail`. Puis le pilote fournisseur :
+Attendez `807 pass / 0 fail`. Puis le pilote fournisseur :
 
 ```bash
 cd ../Caliber-Provider-SDK && bun test

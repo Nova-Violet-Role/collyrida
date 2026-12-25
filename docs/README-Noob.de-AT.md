@@ -38,7 +38,7 @@ Das startet die Spielzeugbatterie: acht Fähigkeiten, jede gegen eine vorab beka
 bun test
 ```
 
-Erwarte `806 pass / 0 fail`. Dann der Anbietertreiber:
+Erwarte `807 pass / 0 fail`. Dann der Anbietertreiber:
 
 ```bash
 cd ../Caliber-Provider-SDK && bun test
