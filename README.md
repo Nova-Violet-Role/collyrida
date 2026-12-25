@@ -341,28 +341,6 @@ carry forward.
 
 ---
 
-## ⚖️ What this is NOT verified to do
-
-Stated here so nobody has to discover them by disappointment:
-
-- **No session-level saving is claimed. And none was found.** Five growing
-  turns bill 1.016x governed over raw, within reasoning variance
-  (`eval-session.json`, Dec 22; `TODO.md [3.4]`). The multiplier is ~1.0x:
-  the pace costs wall time, not tokens.
-- **The refuseless-lane baseline is unmeasured** (`TODO.md [0.2]`): the key
-  for that lane was never in hand this session.
-- **An aborted request keeps its slot**: measured 242 ms against an 82 ms
-  solo baseline on the live engine, Dec 22. Not fixed; the cost is latency,
-  one pace deep.
-- **The December live runs are small samples** (2–3 repeats per arm). Every
-  table states its n; treat the spreads as what they are.
-- **The proof receipt is dated Dec 20.** Re-run `lake build` with the receipt
-  scripts before quoting the base.
-- **Model weights in the fiber is the horizon, not the shipment.** The 5%
-  above paces; it does not relocate a single weight.
-
----
-
 <div align="center">
 
 ### 🌊 Collyrida
