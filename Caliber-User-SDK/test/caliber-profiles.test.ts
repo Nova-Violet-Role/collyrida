@@ -15,9 +15,12 @@ import { join } from "node:path"
 //
 // What a profile declares: which driver it is, the engine it carries, how it
 // builds, what it ships, and the defaults it starts from. What this test checks
-// is that the declaration is TRUE of the tree — every path it names exists, the
+// is that the declaration is TRUE of the tree — every path it ships exists, the
 // engine set is identical across both drivers, and neither profile claims a file
-// the other needs.
+// the other needs. Excludes are the opposite kind of declaration: they name
+// what packing leaves out, which includes runtime files a clean tree does not
+// have yet (demo/live-collyrida.log is gitignored output), so an exclude is
+// never required to exist.
 
 const REPO = join(import.meta.dir, "..", "..")
 const PROFILES = join(REPO, "profiles")
@@ -64,12 +67,11 @@ describe("the axis holds: one engine, carried by both", () => {
   })
 })
 
-describe("every path a profile names is a path that exists", () => {
+describe("every path a profile ships is a path that exists", () => {
   const paths = (p: any): string[] => [
     p.engine.source,
     p.build.config,
     ...(p.includes ?? []),
-    ...(p.excludes ?? []).filter((e: string) => !e.includes("*")),
     ...Object.values(p.entryPoints ?? {}).flatMap((e: any) => (typeof e === "string" ? [e] : Object.values(e))),
   ]
 
@@ -132,6 +134,15 @@ describe("the check can fail", () => {
     const declared = [...p.includes, "no/such/path/anywhere"]
     const missing = declared.filter((rel: string) => !existsSync(join(REPO, rel)))
     expect(missing).toEqual(["no/such/path/anywhere"])
+  })
+
+  test("an exclude may name a runtime file a clean tree does not have", () => {
+    const p = load(USER)
+    // The control: the excluded demo log is runtime output (*.log is
+    // gitignored), so it is absent from a clean checkout and the existence
+    // check above must not demand it. If excludes ever re-enter the
+    // must-exist list, this suite goes red on every clean clone.
+    expect(p.excludes).toContain("Caliber-User-SDK/demo/live-collyrida.log")
   })
 })
 
