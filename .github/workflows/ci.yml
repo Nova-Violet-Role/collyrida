@@ -1,0 +1,51 @@
+# SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+#
+# SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
+
+# Typecheck and proofs on every push and pull request. The suites run
+# in counts.yml (the count script measures them); this workflow holds
+# the other two gates a reader is asked to trust: the types compile,
+# and the proof site builds with its axiom base exactly as printed.
+name: CI
+on: [push, pull_request]
+jobs:
+  typecheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - name: Install the user driver
+        run: bun install --cwd Caliber-User-SDK
+      - name: Install the provider driver
+        run: bun install --cwd Caliber-Provider-SDK
+      - name: Typecheck the user driver (collyrida)
+        run: bunx tsgo -p tsconfig.collyrida.json --noEmit
+        working-directory: Caliber-User-SDK
+      - name: Typecheck the user driver (caliber)
+        run: bunx tsgo -p tsconfig.caliber.json --noEmit
+        working-directory: Caliber-User-SDK
+      - name: Typecheck the provider driver
+        run: bunx tsgo -p tsconfig.build.json --noEmit
+        working-directory: Caliber-Provider-SDK
+  lean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch the Mathlib cache
+        run: lake exe cache get
+        working-directory: Caliber-Provider-SDK/proofs
+      - name: Build the proof site
+        run: lake build
+        working-directory: Caliber-Provider-SDK/proofs
+      - name: The axiom base is exactly the standard three
+        working-directory: Caliber-Provider-SDK/proofs
+        run: |
+          lake env lean AxiomAudit.lean > audit.txt 2>&1
+          if grep -q "sorryAx" audit.txt; then echo "sorryAx in the receipt"; exit 1; fi
+          extra=$(grep "depends on axioms:" audit.txt | grep -vE "\[(propext|Classical\.choice|Quot\.sound)(, (propext|Classical\.choice|Quot\.sound))*\]" || true)
+          if [ -n "$extra" ]; then echo "non-standard axioms:"; echo "$extra"; exit 1; fi
+          grep -c "depends on axioms\|does not depend" audit.txt
