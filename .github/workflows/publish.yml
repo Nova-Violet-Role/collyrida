@@ -30,6 +30,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: denoland/setup-deno@v2
+      - name: Install dependencies
+        run: deno install
+        working-directory: Caliber-User-SDK
       - name: Publish caliber-user-sdk
         run: deno publish
         working-directory: Caliber-User-SDK
@@ -40,6 +43,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: denoland/setup-deno@v2
+      - name: Install dependencies
+        run: deno install
+        working-directory: Caliber-Provider-SDK
       - name: Publish caliber-provider-sdk
         run: deno publish
         working-directory: Caliber-Provider-SDK
@@ -50,6 +56,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: denoland/setup-deno@v2
+      - name: Install dependencies
+        run: deno install
+        working-directory: regile
       - name: Publish regile
         run: deno publish
         working-directory: regile

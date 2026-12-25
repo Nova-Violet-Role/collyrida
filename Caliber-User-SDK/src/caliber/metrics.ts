@@ -1,4 +1,4 @@
-import type { Report } from "./report.js"
+import type { Report } from "./report.ts"
 
 /**
  * Render a report as OpenMetrics text, for a Prometheus scrape.

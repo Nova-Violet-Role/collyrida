@@ -1,7 +1,7 @@
-import type { UserContent } from "../llm/types.js"
-import type { MemorySection } from "../context/types.js"
-import { MEMORY_SYSTEM_PROMPT } from "../storage/memory-tool.js"
-import type { LoopConfig } from "./types.js"
+import type { UserContent } from "../llm/types.ts"
+import type { MemorySection } from "../context/types.ts"
+import { MEMORY_SYSTEM_PROMPT } from "../storage/memory-tool.ts"
+import type { LoopConfig } from "./types.ts"
 
 const DEFAULT_MEMORY_MAX_RESULTS = 10
 

@@ -1,6 +1,6 @@
-import type { Message, Usage, FinishReason } from "../llm/types.js";
-import type { ToolCall } from "../tool/types.js";
-import type { LoopConfig, LoopEvent, LoopState } from "./types.js";
+import type { Message, Usage, FinishReason } from "../llm/types.ts";
+import type { ToolCall } from "../tool/types.ts";
+import type { LoopConfig, LoopEvent, LoopState } from "./types.ts";
 export interface ThinkResult {
     readonly text: string;
     readonly toolCalls: ToolCall[];

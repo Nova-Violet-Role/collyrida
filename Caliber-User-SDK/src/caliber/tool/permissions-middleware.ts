@@ -1,6 +1,6 @@
-import type { PermissionRule } from "../agent/types.js"
-import { globMatch, matchPermission } from "../agent/permissions.js"
-import type { Middleware, MiddlewareContext, MiddlewareResult } from "./middleware-types.js"
+import type { PermissionRule } from "../agent/types.ts"
+import { globMatch, matchPermission } from "../agent/permissions.ts"
+import type { Middleware, MiddlewareContext, MiddlewareResult } from "./middleware-types.ts"
 
 export class PermissionsMiddleware implements Middleware {
   readonly name = "permissions"

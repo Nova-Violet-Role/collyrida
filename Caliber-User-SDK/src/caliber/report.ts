@@ -1,7 +1,7 @@
 import { Effect } from "effect"
-import type { Cluster } from "./cluster.js"
-import type { EndpointPool } from "./pool.js"
-import type { Caliber } from "./service.js"
+import type { Cluster } from "./cluster.ts"
+import type { EndpointPool } from "./pool.ts"
+import type { Caliber } from "./service.ts"
 
 /** One endpoint's line in the report. */
 export interface EndpointReport {
@@ -39,6 +39,7 @@ export interface Report {
   readonly endpoints: readonly EndpointReport[]
 }
 
+/** What a report aggregates: optionally a cluster, a pool, and the Effect service. */
 export interface ReportInput {
   readonly cluster?: Cluster
   readonly pool?: EndpointPool

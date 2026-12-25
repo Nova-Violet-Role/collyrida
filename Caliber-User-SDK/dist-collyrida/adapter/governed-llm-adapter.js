@@ -40,6 +40,7 @@ const isFinishWithUsage = (event) => typeof event === "object" &&
     event.type === "finish" &&
     "usage" in event;
 const sleep = (ms) => ms <= 0 ? Promise.resolve() : new Promise((resolve) => setTimeout(resolve, ms));
+/** The governed LLM adapter: pace, stream, observe, settle on the bill, forgive failures. */
 export class GovernedLLMAdapter {
     inner;
     options;

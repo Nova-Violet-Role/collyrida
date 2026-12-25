@@ -1,6 +1,6 @@
 {
   "name": "@nova-violet-role/regile",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "license": "AGPL-3.0-only",
   "exports": {
     ".": "./.opencode/plugins/regile.mjs",
@@ -17,5 +17,8 @@
       "README.md",
       "plugin.json"
     ]
+  },
+  "imports": {
+    "@types/node": "npm:@types/node@^24"
   }
 }

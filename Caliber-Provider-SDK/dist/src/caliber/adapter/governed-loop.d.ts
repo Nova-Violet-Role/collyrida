@@ -1,6 +1,12 @@
+/**
+ * The governed agentic loop: the loop runtime with every turn
+ * paced, observed and settled by the governor.
+ *
+ * @module
+ */
 import { type AgentConfig, type Compactor, type ContextBuilder, type HookManager, type LLMAdapter, type LoopEvent, type MCPClient, type MemoryStore, type Pruner, type RunnableLoop, type SkillDetector, type SkillLoader, type SkillRegistry, type StorageBackend, type SubagentRunner, type TokenEstimator, type ToolExecutor, type ToolRegistry } from "@awesome-agent/agent-core";
-import { type GovernedCaliber } from "./governed-llm-adapter.js";
-import type { Tin } from "../types.js";
+import { type GovernedCaliber } from "./governed-llm-adapter.ts";
+import type { Tin } from "../types.ts";
 /**
  * The loop composition for the awesome-agent-sdk merge (RRD-12).
  *
@@ -54,5 +60,6 @@ export interface GovernedLoopOptions {
     readonly toolExtensions?: Readonly<Record<string, unknown>>;
     readonly onEvent?: (event: LoopEvent) => void;
 }
+/** Assemble the governed agentic loop: every turn paced, observed and settled. */
 export declare function createGovernedLoop(options: GovernedLoopOptions): RunnableLoop;
 //# sourceMappingURL=governed-loop.d.ts.map

@@ -1,4 +1,4 @@
-import type { Tool, ToolCall, ToolResult, ToolContext } from "./types.js";
+import type { Tool, ToolCall, ToolResult, ToolContext } from "./types.ts";
 export interface MiddlewareContext {
     readonly toolCall: ToolCall;
     readonly tool: Tool;

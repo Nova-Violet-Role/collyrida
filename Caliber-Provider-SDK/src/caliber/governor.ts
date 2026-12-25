@@ -2,11 +2,11 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 
-import { CoDel } from "./codel.js"
-import { fairShare } from "./cake.js"
-import { patienceOf, nestEnvelope } from "./envelope.js"
-import { YeahLaw } from "./yeah.js"
-import type { CaliberConfig, CaliberEnvelope, CaliberStats, CaliberWeights, LossSignal, Tin } from "./types.js"
+import { CoDel } from "./codel.ts"
+import { fairShare } from "./cake.ts"
+import { patienceOf, nestEnvelope } from "./envelope.ts"
+import { YeahLaw } from "./yeah.ts"
+import type { CaliberConfig, CaliberEnvelope, CaliberStats, CaliberWeights, LossSignal, Tin } from "./types.ts"
 
 interface Entry {
   readonly law: YeahLaw

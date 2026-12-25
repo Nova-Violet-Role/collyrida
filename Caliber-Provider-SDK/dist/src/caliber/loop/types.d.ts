@@ -1,13 +1,13 @@
-import type { LLMAdapter, Message, UserContent } from "../llm/types.js";
-import type { ToolRegistry, ToolExecutor } from "../tool/executor-types.js";
-import type { ToolContentBlock } from "../tool/types.js";
-import type { HookManager } from "../hook/types.js";
-import type { ContextBuilder, Pruner, Compactor, TokenEstimator } from "../context/types.js";
-import type { SkillRegistry, SkillDetector, SkillLoader } from "../skill/types.js";
-import type { AgentConfig, SubagentRunner } from "../agent/types.js";
-import type { MemoryStore } from "../memory/types.js";
-import type { MCPClient } from "../mcp/types.js";
-import type { StorageBackend } from "../storage/types.js";
+import type { LLMAdapter, Message, UserContent } from "../llm/types.ts";
+import type { ToolRegistry, ToolExecutor } from "../tool/executor-types.ts";
+import type { ToolContentBlock } from "../tool/types.ts";
+import type { HookManager } from "../hook/types.ts";
+import type { ContextBuilder, Pruner, Compactor, TokenEstimator } from "../context/types.ts";
+import type { SkillRegistry, SkillDetector, SkillLoader } from "../skill/types.ts";
+import type { AgentConfig, SubagentRunner } from "../agent/types.ts";
+import type { MemoryStore } from "../memory/types.ts";
+import type { MCPClient } from "../mcp/types.ts";
+import type { StorageBackend } from "../storage/types.ts";
 export declare enum LoopPhase {
     Idle = "idle",
     Gathering = "gathering",

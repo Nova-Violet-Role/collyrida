@@ -1,5 +1,5 @@
-import type { LLMRequest, Usage, FinishReason } from "../llm/types.js";
-import type { ToolCall, ToolResult } from "../tool/types.js";
+import type { LLMRequest, Usage, FinishReason } from "../llm/types.ts";
+import type { ToolCall, ToolResult } from "../tool/types.ts";
 export declare enum HookEvent {
     SessionStart = "session:start",
     SessionEnd = "session:end",

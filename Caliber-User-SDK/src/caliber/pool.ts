@@ -1,3 +1,4 @@
+/** One endpoint record: failures so far and whether it is demoted out of service. */
 export interface EndpointHealth {
   readonly id: string
   readonly failures: number
@@ -5,12 +6,14 @@ export interface EndpointHealth {
   readonly demotedAtMs: number
 }
 
+/** The pool as an operator sees it: every endpoint, the healthy, the demoted. */
 export interface PoolState {
   readonly endpoints: readonly EndpointHealth[]
   readonly healthy: readonly string[]
   readonly demoted: readonly string[]
 }
 
+/** Pool policy: failures before demotion and the cooldown before a retry. */
 export interface PoolOptions {
   /** Consecutive failures before an endpoint is taken out of service. */
   readonly failuresToDemote?: number

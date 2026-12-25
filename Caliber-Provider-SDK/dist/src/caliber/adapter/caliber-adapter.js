@@ -23,6 +23,8 @@
  * at send time. They are deleted before the request leaves, because the provider
  * has no use for them. A binding that forgets to set them is not broken, it
  * simply paces every request as `bulk`, which is the safe direction.
+ *
+ * @module
  */
 import { Caliber } from "../service.js";
 import { parseRetryAfterMs } from "../errors.js";

@@ -3,9 +3,9 @@
 // SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 
 // PostgreSQL memory store, production-ready, works with any Postgres-compatible DB
-import { wrapError } from "../errors.js"
-import { generateMemoryId } from "./utils.js"
-import { searchMemories } from "./search.js"
+import { wrapError } from "../errors.ts"
+import { generateMemoryId } from "./utils.ts"
+import { searchMemories } from "./search.ts"
 import type {
   MemoryStore,
   MemoryEntry,
@@ -13,7 +13,7 @@ import type {
   MemorySearchOptions,
   MemorySearchResult,
   MemoryType,
-} from "./types.js"
+} from "./types.ts"
 
 export interface PgClient {
   query<T extends Record<string, unknown> = Record<string, unknown>>(

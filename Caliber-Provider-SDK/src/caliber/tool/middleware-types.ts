@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 
-import type { Tool, ToolCall, ToolResult, ToolContext } from "./types.js"
+import type { Tool, ToolCall, ToolResult, ToolContext } from "./types.ts"
 
 export interface MiddlewareContext {
   readonly toolCall: ToolCall

@@ -1,16 +1,16 @@
 // File system memory store, each entry is a JSON file on disk
 import { readdir, readFile, writeFile, unlink, mkdir } from "node:fs/promises"
 import { join, basename } from "node:path"
-import { generateMemoryId } from "./utils.js"
-import { searchMemories } from "./search.js"
-import { wrapError } from "../errors.js"
+import { generateMemoryId } from "./utils.ts"
+import { searchMemories } from "./search.ts"
+import { wrapError } from "../errors.ts"
 import type {
   MemoryStore,
   MemoryEntry,
   MemoryFilter,
   MemorySearchOptions,
   MemorySearchResult,
-} from "./types.js"
+} from "./types.ts"
 
 export interface FileSystemMemoryStoreConfig {
   /** Directory to store memory files. Created automatically if missing. */

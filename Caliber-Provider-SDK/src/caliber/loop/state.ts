@@ -2,8 +2,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 
-import { LoopPhase } from "./types.js"
-import type { LoopState, StateAction } from "./types.js"
+import { LoopPhase } from "./types.ts"
+import type { LoopState, StateAction } from "./types.ts"
 
 export function createInitialState(maxIterations: number): LoopState {
   return {

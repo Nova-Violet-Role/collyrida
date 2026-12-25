@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 
-import type { CaliberConfig, CaliberEnvelope } from "./types.js"
+import type { CaliberConfig, CaliberEnvelope } from "./types.ts"
 
 /**
  * The user's envelope, nested inside the provider's fence.

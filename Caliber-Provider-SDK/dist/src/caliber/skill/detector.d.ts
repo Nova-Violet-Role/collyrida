@@ -1,4 +1,4 @@
-import type { Skill, SkillMatch, SkillDetector, DetectorContext } from "./types.js";
+import type { Skill, SkillMatch, SkillDetector, DetectorContext } from "./types.ts";
 export interface DetectorConfig {
     readonly keywordExactScore?: number;
     readonly keywordPartialScore?: number;

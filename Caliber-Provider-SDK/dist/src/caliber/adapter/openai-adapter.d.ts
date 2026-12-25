@@ -1,4 +1,4 @@
-import type { LLMAdapter, LLMRequest, LLMStream } from "../llm/types.js";
+import type { LLMAdapter, LLMRequest, LLMStream } from "../llm/types.ts";
 export interface OpenAIAdapterConfig {
     readonly baseURL: string;
     readonly apiKey?: string;

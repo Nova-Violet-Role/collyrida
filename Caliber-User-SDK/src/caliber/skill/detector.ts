@@ -5,7 +5,7 @@ import type {
   SkillDetector,
   SkillTrigger,
   DetectorContext,
-} from "./types.js"
+} from "./types.ts"
 
 export interface DetectorConfig {
   readonly keywordExactScore?: number

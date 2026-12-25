@@ -34,6 +34,25 @@ engine.
 - **Verify:** `bun test` for the suites; `bun eval/caliber-eval-verify.mjs`
   for the figures. Exit codes read directly.
 
+## Use
+
+```ts
+import { Governor, DEFAULT_CALIBER_CONFIG } from "@nova-violet-role/caliber-user-sdk"
+
+const governor = new Governor(DEFAULT_CALIBER_CONFIG, () => Date.now())
+const scope = "https://api.example.com/v1"
+
+const waitMs = governor.paceDelayMs(scope, "bulk", 400, "my-session")
+// …wait waitMs, send, then settle against the provider's own bill:
+governor.observe(scope, 850)
+governor.settle(scope, "my-session", 604)
+console.log(governor.stats(scope)?.chargedTokens) // 604: the bill, not the estimate
+```
+
+Or skip the wiring entirely with the adapter:
+`createCaliberProvider` from
+`@nova-violet-role/caliber-user-sdk/adapter/provider-openai`.
+
 ## 🥚 Dedica
 
 This driver ships under **Symbiogen-005 Immunitas**: the fifth Symbiogen,

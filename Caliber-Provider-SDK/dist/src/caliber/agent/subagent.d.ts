@@ -1,5 +1,5 @@
-import type { SubagentConfig, SubagentResult, SubagentRunner } from "./types.js";
-import type { RunnableLoop } from "../loop/types.js";
+import type { SubagentConfig, SubagentResult, SubagentRunner } from "./types.ts";
+import type { RunnableLoop } from "../loop/types.ts";
 export type LoopFactory = (config: SubagentConfig) => RunnableLoop;
 export declare class DefaultSubagentRunner implements SubagentRunner {
     private readonly createLoop;

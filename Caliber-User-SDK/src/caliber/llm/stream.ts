@@ -1,5 +1,5 @@
 // LLMStream helper, wraps async event source, resolves usage/finishReason promises
-import type { LLMStream, StreamEvent, Usage, FinishReason } from "./types.js"
+import type { LLMStream, StreamEvent, Usage, FinishReason } from "./types.ts"
 
 export class DefaultLLMStream implements LLMStream {
   readonly usage: Promise<Usage>

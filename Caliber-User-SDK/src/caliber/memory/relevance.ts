@@ -1,5 +1,5 @@
 // Shared relevance scoring for memory search, used by all memory store adapters.
-import type { MemoryEntry } from "./types.js"
+import type { MemoryEntry } from "./types.ts"
 
 // ─── Scoring Constants ───────────────────────────────────────
 

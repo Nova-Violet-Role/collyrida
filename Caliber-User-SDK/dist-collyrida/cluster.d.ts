@@ -1,4 +1,5 @@
-import type { CaliberConfig, CaliberStats, LossSignal, Tin } from "./types.js";
+import type { CaliberConfig, CaliberStats, LossSignal, Tin } from "./types.ts";
+/** The root bucket as an operator sees it: tokens, burst, rate, governed scopes. */
 export interface ClusterState {
     readonly tokens: number;
     readonly burst: number;

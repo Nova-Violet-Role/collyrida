@@ -6,8 +6,8 @@
 // One directory per collection, one file per record id (URI-encoded).
 import { mkdir, readdir, readFile, unlink, writeFile } from "node:fs/promises"
 import { join } from "node:path"
-import { wrapError } from "../errors.js"
-import type { StorageBackend, StorageRecord } from "./types.js"
+import { wrapError } from "../errors.ts"
+import type { StorageBackend, StorageRecord } from "./types.ts"
 
 export interface FileSystemStorageBackendConfig {
   readonly directory: string

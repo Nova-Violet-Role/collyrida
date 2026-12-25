@@ -1,6 +1,6 @@
 import * as compatibleModule from "@ai-sdk/openai-compatible"
-import { createCaliber } from "./provider.js"
-import type { CaliberProviderOptions, UpstreamFactory } from "./provider.js"
+import { createCaliber } from "./provider.ts"
+import type { CaliberProviderOptions, GovernableProvider, UpstreamFactory } from "./provider.ts"
 
 /**
  * The jsonc target for an openai-compatible provider governed by Caliber.
@@ -18,6 +18,8 @@ import type { CaliberProviderOptions, UpstreamFactory } from "./provider.js"
  *     "options": { "name": "eu-1", "baseURL": "https://eu.example.com/v1", "apiKey": "{env:KEY}" },
  *     "models": { "my-model": {} }
  *   }
+ *
+ * @module
  */
 const upstream = ((): UpstreamFactory => {
   const entry = Object.entries(compatibleModule).find(([key]) => key.startsWith("create"))
@@ -26,7 +28,8 @@ const upstream = ((): UpstreamFactory => {
   return entry[1] as UpstreamFactory
 })()
 
-export function createCaliberCompatibleProvider(options: CaliberProviderOptions) {
+/** Build an OpenAI-compatible provider governed by Caliber. The jsonc loader target. */
+export function createCaliberCompatibleProvider(options: CaliberProviderOptions): GovernableProvider {
   // The provider's own count is what the governor must charge: without it the
   // adapter can only estimate the request, and the estimate is a fraction of
   // the bill. A compatible gateway reports the count when it is asked, so the

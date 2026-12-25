@@ -1,4 +1,4 @@
-import type { CaliberConfig, CaliberEnvelope, CaliberStats, LossSignal, Tin } from "./types.js";
+import type { CaliberConfig, CaliberEnvelope, CaliberStats, LossSignal, Tin } from "./types.ts";
 /**
  * Per-scope governor: one YeAH law + one CoDel early-signal tracker per
  * scope (a scope is a provider endpoint). The law's window scales the flow

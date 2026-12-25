@@ -5,4 +5,4 @@ export type {
   MemorySearchResult,
   MemoryFilter,
   MemoryStore,
-} from "./types.js"
+} from "./types.ts"

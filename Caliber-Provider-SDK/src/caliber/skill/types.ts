@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 
-import type { Message } from "../llm/types.js"
+import type { Message } from "../llm/types.ts"
 
 export interface Skill {
   readonly name: string

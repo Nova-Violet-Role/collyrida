@@ -1,4 +1,4 @@
-import type { Message } from "../llm/types.js"
+import type { Message } from "../llm/types.ts"
 
 export function buildTranscript(messages: readonly Message[]): string {
   return messages

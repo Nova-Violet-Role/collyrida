@@ -13,5 +13,6 @@ export * from "./pool.js";
 export * from "./report.js";
 export * from "./metrics.js";
 export * from "./service.js";
+/** The Caliber service namespace, for hosts that address the service as Caliber.Service. */
 export * as Caliber from "./index.js";
 //# sourceMappingURL=index.js.map

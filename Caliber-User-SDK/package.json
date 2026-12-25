@@ -1,6 +1,6 @@
 {
   "name": "caliber-user-sdk",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "private": true,
   "type": "module",
   "description": "The user driver of Collyrida: a client library that paces the user's own outgoing requests. A faithful YeAH + CAKE + CoDel port with the AI SDK adapter seam and the measurement that says what it delivers.",

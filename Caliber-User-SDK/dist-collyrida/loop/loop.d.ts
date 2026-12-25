@@ -1,5 +1,5 @@
-import type { UserContent } from "../llm/types.js";
-import type { LoopConfig, LoopResult, RunOptions, RunnableLoop } from "./types.js";
+import type { UserContent } from "../llm/types.ts";
+import type { LoopConfig, LoopResult, RunOptions, RunnableLoop } from "./types.ts";
 export declare class AgenticLoop implements RunnableLoop {
     private readonly config;
     private initialized;

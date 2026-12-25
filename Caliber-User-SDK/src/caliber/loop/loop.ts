@@ -1,8 +1,8 @@
-import type { Message, ContentPart, Usage, UserContent } from "../llm/types.js"
-import { HookEvent } from "../hook/types.js"
-import { MCPToolBridge } from "../mcp/bridge.js"
-import { createMemoryTools } from "../storage/memory-tool.js"
-import { LoopPhase } from "./types.js"
+import type { Message, ContentPart, Usage, UserContent } from "../llm/types.ts"
+import { HookEvent } from "../hook/types.ts"
+import { MCPToolBridge } from "../mcp/bridge.ts"
+import { createMemoryTools } from "../storage/memory-tool.ts"
+import { LoopPhase } from "./types.ts"
 import type {
   LoopConfig,
   LoopEvent,
@@ -11,12 +11,12 @@ import type {
   RunOptions,
   RunnableLoop,
   ToolCallLog,
-} from "./types.js"
-import { createInitialState, transition } from "./state.js"
-import { gatherPhase } from "./gather.js"
-import { thinkPhase } from "./think.js"
-import { executePhase } from "./execute.js"
-import { verifyPhase } from "./verify.js"
+} from "./types.ts"
+import { createInitialState, transition } from "./state.ts"
+import { gatherPhase } from "./gather.ts"
+import { thinkPhase } from "./think.ts"
+import { executePhase } from "./execute.ts"
+import { verifyPhase } from "./verify.ts"
 
 const DEFAULT_MAX_ITERATIONS = 50
 const DEFAULT_MAX_CONTEXT_TOKENS = 128_000

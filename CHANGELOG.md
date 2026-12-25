@@ -9,6 +9,25 @@ semantic versioning. Both drivers version together.
 
 ## [Unreleased]
 
+## [1.0.3]: 2026-12-25
+
+Registry and documentation release; no behavior change.
+
+- JSR packages now publish the TypeScript sources (sources import
+  with `.ts` specifiers; the builds rewrite them to `.js` via
+  `rewriteRelativeImportExtensions`, so dist output is unchanged).
+  Six slow-type gaps were annotated, every entrypoint gained a
+  module doc, and symbol documentation went from 70% to 100%.
+- Registry licence metadata names `AGPL-3.0-only`, the strictest
+  component, because JSR cannot express a conjunctive grant; the
+  triple in the file headers and `LICENSING.md` is the actual
+  licence, and each package README now says so.
+- CI gained the Deno gate: dependency install plus
+  `deno publish --dry-run` (type check and slow-types refusal) for
+  all three packages on every push.
+- Regile 0.1.2 aligns its manifests and gains a typed entrypoint
+  declaration.
+
 ## [1.0.2]: 2026-12-25
 
 ### Added

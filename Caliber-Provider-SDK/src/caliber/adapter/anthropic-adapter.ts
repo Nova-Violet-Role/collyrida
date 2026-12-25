@@ -10,10 +10,10 @@ import type {
   LLMStream,
   LLMToolDefinition,
   Message,
-} from "../llm/types.js"
-import { DefaultLLMStream } from "../llm/stream.js"
-import { LLMRequestError, LLMStreamError, parseRetryAfterMs } from "../errors.js"
-import { AnthropicStreamParser } from "./anthropic-stream-parser.js"
+} from "../llm/types.ts"
+import { DefaultLLMStream } from "../llm/stream.ts"
+import { LLMRequestError, LLMStreamError, parseRetryAfterMs } from "../errors.ts"
+import { AnthropicStreamParser } from "./anthropic-stream-parser.ts"
 
 export interface AnthropicAdapterConfig {
   readonly apiKey: string

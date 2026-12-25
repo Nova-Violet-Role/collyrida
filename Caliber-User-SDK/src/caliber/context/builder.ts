@@ -1,4 +1,4 @@
-import type { ContextBuilder, SystemPromptConfig } from "./types.js"
+import type { ContextBuilder, SystemPromptConfig } from "./types.ts"
 
 const DEFAULT_SKILL_PRIORITY = 100
 

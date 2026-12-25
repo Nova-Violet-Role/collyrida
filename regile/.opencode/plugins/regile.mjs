@@ -2,6 +2,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 
+// @ts-self-types="./regile.d.ts"
 // Regile entry: registers the /regile command, nothing else.
 //
 // On-demand by construction: the only hook below is `config`, which reads

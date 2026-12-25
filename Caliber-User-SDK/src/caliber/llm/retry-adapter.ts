@@ -1,5 +1,5 @@
-import type { LLMAdapter, LLMRequest, LLMStream } from "./types.js"
-import { LLMRequestError } from "../errors.js"
+import type { LLMAdapter, LLMRequest, LLMStream } from "./types.ts"
+import { LLMRequestError } from "../errors.ts"
 
 export interface RetryConfig {
   readonly maxRetries?: number

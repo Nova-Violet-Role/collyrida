@@ -1,4 +1,4 @@
-import type { LLMStream, StreamEvent, Usage, FinishReason } from "./types.js";
+import type { LLMStream, StreamEvent, Usage, FinishReason } from "./types.ts";
 export declare class DefaultLLMStream implements LLMStream {
     readonly usage: Promise<Usage>;
     readonly finishReason: Promise<FinishReason>;

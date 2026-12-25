@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 
 // Core tool data types.
-import type { JsonSchema } from "../schema/types.js"
+import type { JsonSchema } from "../schema/types.ts"
 
 export interface Tool {
   readonly name: string

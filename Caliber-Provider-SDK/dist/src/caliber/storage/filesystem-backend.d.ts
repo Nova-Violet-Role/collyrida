@@ -1,4 +1,4 @@
-import type { StorageBackend, StorageRecord } from "./types.js";
+import type { StorageBackend, StorageRecord } from "./types.ts";
 export interface FileSystemStorageBackendConfig {
     readonly directory: string;
 }

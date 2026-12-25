@@ -1,5 +1,5 @@
-import type { Message } from "../llm/types.js";
-import type { EstimateExtras, TokenEstimator } from "./types.js";
+import type { Message } from "../llm/types.ts";
+import type { EstimateExtras, TokenEstimator } from "./types.ts";
 export declare const DEFAULT_CHARS_PER_TOKEN = 4;
 /** Simple heuristic: total characters / charsPerToken */
 export declare class CharBasedEstimator implements TokenEstimator {

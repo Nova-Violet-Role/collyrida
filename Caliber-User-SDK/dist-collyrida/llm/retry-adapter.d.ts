@@ -1,4 +1,4 @@
-import type { LLMAdapter, LLMRequest, LLMStream } from "./types.js";
+import type { LLMAdapter, LLMRequest, LLMStream } from "./types.ts";
 export interface RetryConfig {
     readonly maxRetries?: number;
     readonly baseDelay?: number;

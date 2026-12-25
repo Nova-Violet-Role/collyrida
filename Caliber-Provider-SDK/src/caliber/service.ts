@@ -3,10 +3,11 @@
 // SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 
 import { Config, Context, Effect, Layer } from "effect"
-import { Governor } from "./governor.js"
-import type { CaliberConfig, CaliberEnvelope, CaliberStats, LossSignal, Tin } from "./types.js"
-import { DEFAULT_CALIBER_CONFIG } from "./types.js"
+import { Governor } from "./governor.ts"
+import type { CaliberConfig, CaliberEnvelope, CaliberStats, LossSignal, Tin } from "./types.ts"
+import { DEFAULT_CALIBER_CONFIG } from "./types.ts"
 
+/** The Effect service surface: pace, settle, forgive, observe, loss, window, stats. */
 export interface Interface {
   readonly paceDelayMs: (scope: string, tin: Tin, costTokens?: number, flow?: string) => Effect.Effect<number>
   readonly settle: (scope: string, flow: string, billedTokens: number) => Effect.Effect<void>
@@ -20,7 +21,15 @@ export interface Interface {
   readonly scopes: () => Effect.Effect<string[]>
 }
 
-export class Service extends Context.Service<Service, Interface>()("@opencode/LLM/Caliber") {}
+const ServiceBase: Context.ServiceClass<Service, "@opencode/LLM/Caliber", Interface> = Context.Service<Service, Interface>()("@opencode/LLM/Caliber")
+
+/**
+ * The Caliber service tag: how Effect code asks for the governor.
+ *
+ * The base is extracted into a variable because a call in the extends
+ * clause is opaque to fast type checking (JSR slow types).
+ */
+export class Service extends ServiceBase {}
 
 const caliberConfig = Config.all({
   sustainableTokensPerMin: Config.number("OPENCODE_CALIBER_SUSTAINABLE_TPM").pipe(
@@ -142,18 +151,22 @@ const makeService = (cfg: CaliberConfig, enabledOverride?: boolean, envelope?: C
   })
 }
 
-export const layer = Layer.effect(Service, Effect.gen(function* () {
+/** The service layer built from OPENCODE_CALIBER_* configuration. */
+export const layer: Layer.Layer<Service> = Layer.effect(Service, Effect.gen(function* () {
   const cfg = yield* caliberConfig.pipe(Effect.orDie)
   return makeService({ ...DEFAULT_CALIBER_CONFIG, ...cfg })
 }))
 
-export const layerWith = (overrides: Partial<CaliberConfig> & { enabled?: boolean } = {}, envelope?: CaliberEnvelope) =>
+/** The service layer with explicit overrides and an optional user envelope. */
+export const layerWith = (overrides: Partial<CaliberConfig> & { enabled?: boolean } = {}, envelope?: CaliberEnvelope): Layer.Layer<Service> =>
   Layer.effect(Service, Effect.gen(function* () {
     const cfg = yield* caliberConfig.pipe(Effect.orDie)
     const { enabled, ...rest } = overrides
     return makeService({ ...DEFAULT_CALIBER_CONFIG, ...cfg, ...rest }, enabled, envelope)
   }))
 
+/** The default wiring under its other name: the same layer as `layer`. */
 export const defaultLayer = layer
 
-export * as Caliber from "./service.js"
+/** The Caliber service namespace, for hosts that address the service as Caliber.Service. */
+export * as Caliber from "./service.ts"

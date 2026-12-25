@@ -2,7 +2,7 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 
-import type { ContextBuilder, SystemPromptConfig } from "./types.js"
+import type { ContextBuilder, SystemPromptConfig } from "./types.ts"
 
 const DEFAULT_SKILL_PRIORITY = 100
 

@@ -1,4 +1,4 @@
-import type { ChatState, LoopEvent, UIMessage, PartResolver } from "./types.js";
+import type { ChatState, LoopEvent, UIMessage, PartResolver } from "./types.ts";
 export type ChatAction = {
     readonly type: "send";
     readonly userMessage: UIMessage;

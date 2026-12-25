@@ -1,5 +1,7 @@
+/** A traffic class: interactive (the human turn), bulk (background work), probe (cheap checks). */
 export type Tin = "interactive" | "bulk" | "probe"
 
+/** Why a send counts as loss: rate-limit (429), overload (503/504/529), or context-overflow. */
 export type LossSignal = "rate-limit" | "overload" | "context-overflow"
 
 /**
@@ -56,12 +58,14 @@ export type CaliberWeights = Partial<Record<Tin, number>>
  */
 export type CaliberDepths = Partial<Record<Tin, number>>
 
+/** How many flows each class serves at once by default; beyond depth, the newest flows shed. */
 export const TIN_MAX_DEPTH: Record<Tin, number> = {
   interactive: 4,
   bulk: 8,
   probe: 16,
 }
 
+/** Per-scope counters: window, mode, last RTT, pace and loss counts, flow rate, tokens charged. */
 export interface CaliberStats {
   readonly cwnd: number
   readonly mode: string
@@ -77,6 +81,7 @@ export interface CaliberStats {
   readonly chargedTokens: number
 }
 
+/** The provider fence: the seven tuned bounds every scope is governed by (see TUNING_DERIVATION). */
 export interface CaliberConfig {
   readonly sustainableTokensPerMin: number
   readonly burstAllowanceTokens: number
@@ -87,6 +92,7 @@ export interface CaliberConfig {
   readonly interactiveNeverPaced: boolean
 }
 
+/** The default fence, from the measured 604-token turn: 60 000/min sustained, 20 000 burst. */
 export const DEFAULT_CALIBER_CONFIG: CaliberConfig = {
   sustainableTokensPerMin: 60_000,
   burstAllowanceTokens: 20_000,
@@ -114,6 +120,7 @@ export interface TuningDerivation {
   readonly note: string
 }
 
+/** Every configurable value with the derivation that earns it: measured, proved, or honestly unmeasured. */
 export const TUNING_DERIVATION: Record<keyof CaliberConfig, TuningDerivation> = {
   sustainableTokensPerMin: {
     source: "measured",

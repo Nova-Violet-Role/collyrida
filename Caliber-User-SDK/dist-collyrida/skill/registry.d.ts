@@ -1,4 +1,4 @@
-import type { Skill, SkillRegistry, SkillDescription } from "./types.js";
+import type { Skill, SkillRegistry, SkillDescription } from "./types.ts";
 export declare class DefaultSkillRegistry implements SkillRegistry {
     private readonly skills;
     register(skill: Skill): void;

@@ -3,8 +3,8 @@ import type {
   Skill,
   SkillRegistry,
   SkillDescription,
-} from "./types.js"
-import { DuplicateRegistrationError } from "../errors.js"
+} from "./types.ts"
+import { DuplicateRegistrationError } from "../errors.ts"
 
 export class DefaultSkillRegistry implements SkillRegistry {
   private readonly skills = new Map<string, Skill>()

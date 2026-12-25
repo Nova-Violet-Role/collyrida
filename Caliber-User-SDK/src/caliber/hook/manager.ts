@@ -1,12 +1,12 @@
-import { HookEvent } from "./types.js"
+import { HookEvent } from "./types.ts"
 import type {
   Hook,
   HookManager,
   HookPayload,
   HookPayloadMap,
   HookResult,
-} from "./types.js"
-import { DuplicateRegistrationError } from "../errors.js"
+} from "./types.ts"
+import { DuplicateRegistrationError } from "../errors.ts"
 
 const DEFAULT_HOOK_PRIORITY = 100
 

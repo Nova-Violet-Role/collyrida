@@ -1,6 +1,6 @@
 // Token estimation strategies, from simple heuristic to adaptive learning
-import type { Message } from "../llm/types.js"
-import type { EstimateExtras, TokenEstimator } from "./types.js"
+import type { Message } from "../llm/types.ts"
+import type { EstimateExtras, TokenEstimator } from "./types.ts"
 
 function countChars(messages: readonly Message[]): number {
   let chars = 0

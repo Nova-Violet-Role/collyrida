@@ -1,3 +1,9 @@
+/**
+ * The provider factory seam: build a governed provider from any
+ * upstream factory, with the adapter seam wired in.
+ *
+ * @module
+ */
 import { Effect } from "effect";
 import { Caliber } from "../service.js";
 import { DEFAULT_CALIBER_CONFIG } from "../types.js";
@@ -92,6 +98,7 @@ let service;
  * Cached by envelope signature so repeated lookups cost nothing.
  */
 const enveloped = new Map();
+/** A ready Caliber service over a fresh governor, optionally inside an envelope. */
 export function caliberService(envelope) {
     if (envelope) {
         const key = JSON.stringify([

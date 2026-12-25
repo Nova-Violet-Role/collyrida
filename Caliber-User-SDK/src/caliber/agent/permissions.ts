@@ -1,5 +1,5 @@
 // Permission rule matching, separated from config builder (SRP)
-import type { PermissionRule } from "./types.js"
+import type { PermissionRule } from "./types.ts"
 
 /** Match a tool+action against permission rules. First matching rule wins. Default: "ask". */
 export function matchPermission(

@@ -1,6 +1,12 @@
 // SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
+/**
+ * The governed agentic loop: the loop runtime with every turn
+ * paced, observed and settled by the governor.
+ *
+ * @module
+ */
 import { AgenticLoop, DefaultContextBuilder, DefaultHookManager, DefaultToolExecutor, DefaultToolRegistry, } from "@awesome-agent/agent-core";
 import { GovernedLLMAdapter } from "./governed-llm-adapter.js";
 import { RETRYABLE_STATUSES, RetryLLMAdapter } from "../llm/retry-adapter.js";
@@ -37,6 +43,7 @@ class GovernedLoopLLMAdapter {
         return (await this.governed.stream(request));
     }
 }
+/** Assemble the governed agentic loop: every turn paced, observed and settled. */
 export function createGovernedLoop(options) {
     const { inner, caliber, scope, flow, agent, tin = "bulk", estimateCost, maxRetries = 3, tools = new DefaultToolRegistry(), executor = new DefaultToolExecutor(tools), hooks = new DefaultHookManager(), context = new DefaultContextBuilder(), pruner, compactor, skills, skillDetector, skillLoader, subagentRunner, memory, storage, mcpClients, tokenEstimator, maxContextTokens, prunePreserveLastN, memoryMaxResults, planMode, approvedPlan, toolExtensions, onEvent, } = options;
     const governed = new GovernedLLMAdapter(inner, { caliber, scope, flow, tin, estimateCost });

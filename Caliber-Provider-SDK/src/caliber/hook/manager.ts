@@ -2,15 +2,15 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 
-import { HookEvent } from "./types.js"
+import { HookEvent } from "./types.ts"
 import type {
   Hook,
   HookManager,
   HookPayload,
   HookPayloadMap,
   HookResult,
-} from "./types.js"
-import { DuplicateRegistrationError } from "../errors.js"
+} from "./types.ts"
+import { DuplicateRegistrationError } from "../errors.ts"
 
 const DEFAULT_HOOK_PRIORITY = 100
 

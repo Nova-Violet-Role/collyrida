@@ -1,4 +1,4 @@
-import type { AgentConfig, PermissionRule } from "./types.js";
+import type { AgentConfig, PermissionRule } from "./types.ts";
 export declare class AgentConfigBuilder {
     private partial;
     id(id: string): this;

@@ -2,13 +2,13 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 
-import type { ToolResult } from "./types.js"
+import type { ToolResult } from "./types.ts"
 import type {
   Middleware,
   MiddlewareContext,
   MiddlewareResult,
   ToolMiddlewarePipeline,
-} from "./middleware-types.js"
+} from "./middleware-types.ts"
 
 export class MiddlewarePipeline implements ToolMiddlewarePipeline {
   private readonly middlewares: Middleware[] = []

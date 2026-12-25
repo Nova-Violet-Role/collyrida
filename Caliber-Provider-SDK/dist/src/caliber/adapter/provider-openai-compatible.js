@@ -19,6 +19,8 @@ import { createCaliber } from "./provider.js";
  *     "options": { "name": "eu-1", "baseURL": "https://eu.example.com/v1", "apiKey": "{env:KEY}" },
  *     "models": { "my-model": {} }
  *   }
+ *
+ * @module
  */
 const upstream = (() => {
     const entry = Object.entries(compatibleModule).find(([key]) => key.startsWith("create"));
@@ -26,6 +28,7 @@ const upstream = (() => {
         throw new Error("caliber provider-openai-compatible: the SDK exposes no export starting with `create`");
     return entry[1];
 })();
+/** Build an OpenAI-compatible provider governed by Caliber. The jsonc loader target. */
 export function createCaliberCompatibleProvider(options) {
     // The provider's own count is what the governor must charge: without it the
     // adapter can only estimate the request, and the estimate is a fraction of

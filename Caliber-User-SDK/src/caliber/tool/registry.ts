@@ -1,6 +1,6 @@
-import type { Tool } from "./types.js"
-import type { ToolRegistry } from "./executor-types.js"
-import { DuplicateRegistrationError } from "../errors.js"
+import type { Tool } from "./types.ts"
+import type { ToolRegistry } from "./executor-types.ts"
+import { DuplicateRegistrationError } from "../errors.ts"
 
 export class DefaultToolRegistry implements ToolRegistry {
   private readonly tools = new Map<string, Tool>()

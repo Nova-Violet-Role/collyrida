@@ -1,27 +1,30 @@
 {
   "name": "@nova-violet-role/caliber-provider-sdk",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "license": "AGPL-3.0-only",
   "exports": {
-    ".": "./dist/src/caliber/index.js",
-    "./adapter": "./dist/src/caliber/adapter/caliber-adapter.js",
-    "./adapter/provider": "./dist/src/caliber/adapter/provider.js",
-    "./adapter/provider-openai": "./dist/src/caliber/adapter/provider-openai.js",
-    "./adapter/provider-openai-compatible": "./dist/src/caliber/adapter/provider-openai-compatible.js",
-    "./adapter/governed-loop": "./dist/src/caliber/adapter/governed-loop.js",
-    "./adapter/governed-llm-adapter": "./dist/src/caliber/adapter/governed-llm-adapter.js"
+    ".": "./src/caliber/index.ts",
+    "./adapter": "./src/caliber/adapter/caliber-adapter.ts",
+    "./adapter/provider": "./src/caliber/adapter/provider.ts",
+    "./adapter/provider-openai": "./src/caliber/adapter/provider-openai.ts",
+    "./adapter/provider-openai-compatible": "./src/caliber/adapter/provider-openai-compatible.ts",
+    "./adapter/governed-loop": "./src/caliber/adapter/governed-loop.ts",
+    "./adapter/governed-llm-adapter": "./src/caliber/adapter/governed-llm-adapter.ts"
   },
   "imports": {
     "effect": "npm:effect@4.0.0-beta.83",
-    "@awesome-agent/agent-core": "npm:@awesome-agent/agent-core@0.6.0"
+    "@awesome-agent/agent-core": "npm:@awesome-agent/agent-core@0.6.0",
+    "@ai-sdk/openai": "npm:@ai-sdk/openai@^3.0.88",
+    "@ai-sdk/openai-compatible": "npm:@ai-sdk/openai-compatible@^2.0.41"
   },
   "publish": {
     "include": [
-      "dist/**",
+      "src/**",
       "proofs/**",
       "README.md",
       "INSTALL.md",
-      "AI-INSTALL.md"
+      "AI-INSTALL.md",
+      "jsr.json"
     ]
   }
 }

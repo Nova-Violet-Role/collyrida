@@ -1,9 +1,16 @@
+/**
+ * The provider factory seam: build a governed provider from any
+ * upstream factory, with the adapter seam wired in.
+ *
+ * @module
+ */
+
 import { Effect } from "effect"
-import { Caliber } from "../service.js"
-import { DEFAULT_CALIBER_CONFIG } from "../types.js"
-import { caliberFetch, governedModel, FlowQueue, TIN_HEADER, FLOW_HEADER } from "./caliber-adapter.js"
-import type { CaliberOptions, StreamSample } from "./caliber-adapter.js"
-import type { CaliberEnvelope, Tin } from "../types.js"
+import { Caliber } from "../service.ts"
+import { DEFAULT_CALIBER_CONFIG } from "../types.ts"
+import { caliberFetch, governedModel, FlowQueue, TIN_HEADER, FLOW_HEADER } from "./caliber-adapter.ts"
+import type { CaliberOptions, StreamSample } from "./caliber-adapter.ts"
+import type { CaliberEnvelope, Tin } from "../types.ts"
 
 /** The subset of an AI SDK provider this factory reads and wraps. */
 export interface GovernableProvider {
@@ -19,6 +26,7 @@ export interface GovernableProvider {
 /** A provider factory, as the AI SDK packages export them. */
 export type UpstreamFactory = (settings: any) => GovernableProvider
 
+/** Options for a governed provider: upstream settings plus the Caliber options. */
 export interface CaliberProviderOptions extends CaliberOptions {
   /** The provider name; the loader passes `model.providerID` here. */
   readonly name: string
@@ -154,6 +162,7 @@ let service: Caliber.Interface | undefined
  */
 const enveloped = new Map<string, Caliber.Interface>()
 
+/** A ready Caliber service over a fresh governor, optionally inside an envelope. */
 export function caliberService(envelope?: CaliberEnvelope): Caliber.Interface {
   if (envelope) {
     const key = JSON.stringify([
@@ -189,5 +198,5 @@ export function resetCaliberService(): void {
 // The seam itself, re-exported here so a consumer that reaches this module for
 // the factory also gets the fetch and model wrappers it needs, one import path
 // for one adapter. A caller that only wants the seam can still take it alone.
-export { caliberFetch, governedModel, governedModelFor, FlowQueue, TIN_HEADER, FLOW_HEADER, MODEL_SCOPE, RETRYABLE_STATUS } from "./caliber-adapter.js"
-export type { CaliberOptions, GovernableModel } from "./caliber-adapter.js"
+export { caliberFetch, governedModel, governedModelFor, FlowQueue, TIN_HEADER, FLOW_HEADER, MODEL_SCOPE, RETRYABLE_STATUS } from "./caliber-adapter.ts"
+export type { CaliberOptions, GovernableModel } from "./caliber-adapter.ts"

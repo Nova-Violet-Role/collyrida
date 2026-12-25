@@ -1,6 +1,6 @@
-import type { Message } from "../llm/types.js"
-import type { Pruner, PruneConfig, TokenEstimator } from "./types.js"
-import { CharBasedEstimator } from "./estimator.js"
+import type { Message } from "../llm/types.ts"
+import type { Pruner, PruneConfig, TokenEstimator } from "./types.ts"
+import { CharBasedEstimator } from "./estimator.ts"
 
 const DEFAULT_PRUNE_PRESERVE_LAST_N = 4
 

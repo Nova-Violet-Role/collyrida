@@ -1,4 +1,4 @@
-import type { Tool, ToolCall, ToolResult, ToolContext, ToolProgressData } from "./types.js";
+import type { Tool, ToolCall, ToolResult, ToolContext, ToolProgressData } from "./types.ts";
 export interface ToolRegistry {
     register(tool: Tool): void;
     get(name: string): Tool | undefined;

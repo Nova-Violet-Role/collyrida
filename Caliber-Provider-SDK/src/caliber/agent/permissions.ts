@@ -3,7 +3,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 
 // Permission rule matching, separated from config builder (SRP)
-import type { PermissionRule } from "./types.js"
+import type { PermissionRule } from "./types.ts"
 
 /** Match a tool+action against permission rules. First matching rule wins. Default: "ask". */
 export function matchPermission(
