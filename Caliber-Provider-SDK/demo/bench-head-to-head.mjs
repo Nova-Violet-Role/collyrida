@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+//
+// SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
+
 // Head-to-head: the same traffic through an ungoverned client and a Caliber
 // governed one, against one simulated provider. This is the instrument behind
 // the claim "better than the SDK it adapts".

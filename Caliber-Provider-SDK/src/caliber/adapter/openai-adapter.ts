@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+//
+// SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
+
 // OpenAI-compatible adapter — works with OpenRouter, OpenAI, Groq, Together, Ollama, etc.
 // Responsibility: HTTP communication + request building. Parsing delegated to OpenAIStreamParser.
 import type {

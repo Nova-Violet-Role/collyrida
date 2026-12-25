@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+//
+// SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
+
 // Which engine a measurement is measuring.
 //
 // The live scripts used to bind the FROZEN build (`dist-caliber`), which is the

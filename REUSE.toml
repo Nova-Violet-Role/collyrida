@@ -1,0 +1,8 @@
+# NDATA-EGG NDATA-BINDER NDATA-DIFFERENTIATOR seed=2987d21
+version = 1
+
+# COVER: project-level SPDX declaration
+[[annotations]]
+path = ["*", "**/*"]
+SPDX-FileCopyrightText = "2026, Saimono <saimonflor@gmail.com>"
+SPDX-License-Identifier = "AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2"

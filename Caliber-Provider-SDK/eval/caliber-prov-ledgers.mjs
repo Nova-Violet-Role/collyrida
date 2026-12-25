@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+//
+// SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
+
 // Provider evaluation: the two ledgers, through the provider seam.
 //
 // One question, one instrument: does every settled turn charge exactly the

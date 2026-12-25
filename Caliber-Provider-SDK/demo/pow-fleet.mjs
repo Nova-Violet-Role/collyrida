@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+//
+// SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
+
 // T8-2 PoW: cluster/pool/report through the PROVIDER shipped build.
 // Run: bun demo/pow-fleet.mjs (from Caliber-Provider-SDK). Expect POW-FLEET-OK.
 import { EndpointPool } from "../dist/src/caliber/pool.js"

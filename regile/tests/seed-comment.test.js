@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+//
+// SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
+
 // Lean seed R3 (RED): the toml check must ignore commented identifiers.
 // Launch with node --test. R3a and R3b fail until the comment-aware port-back lands; R3c guards kept behavior.
 const { test } = require('node:test');

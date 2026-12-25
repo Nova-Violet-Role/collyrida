@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+//
+// SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
+
 // Counterexample hunt for deferral, in the target language.
 //
 // The Lean model is proved (`lake build CaliberDefer`, 18 251 jobs). What a proof

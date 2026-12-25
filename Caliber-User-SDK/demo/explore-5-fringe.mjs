@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+//
+// SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
+
 // Explore X-5: the fringe — ui ids, anthropic smoke, stdio MCP under noise,
 // HTTP MCP sessions incl. expiry. Localhost + spawned fixture only.
 // Run: bun demo/explore-5-fringe.mjs. Expect EXPLORE-5-OK.

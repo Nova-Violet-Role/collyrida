@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+//
+// SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
+
 // Provider evaluation: what the window costs a fleet over a long run.
 //
 // One question, one instrument: a fleet of sessions with growing context runs

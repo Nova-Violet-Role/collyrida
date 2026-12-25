@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+//
+// SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
+
 import { MockLLMAdapter } from "./mock-adapter.js"
 import { DefaultHookManager } from "../../src/caliber/hook/manager.js"
 import { DefaultToolRegistry } from "../../src/caliber/tool/registry.js"

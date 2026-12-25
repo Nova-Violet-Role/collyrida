@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+//
+// SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
+
 // T8-2 PoW: governor + envelope + queue through the PROVIDER shipped build.
 // Run: bun demo/pow-governor.mjs (from Caliber-Provider-SDK). Expect POW-GOVERNOR-OK.
 import { Governor } from "../dist/src/caliber/governor.js"

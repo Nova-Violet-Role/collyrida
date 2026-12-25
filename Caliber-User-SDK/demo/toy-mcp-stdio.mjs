@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+//
+// SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
+
 // Fixture for explore-5-fringe: a toy MCP server over stdio. Speaks
 // initialize / tools/list / tools/call for one `add` tool, and misbehaves
 // exactly twice: a startup noise line plus a valid-JSON non-message, and 50

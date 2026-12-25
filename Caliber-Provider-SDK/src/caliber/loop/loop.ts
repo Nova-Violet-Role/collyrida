@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+//
+// SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
+
 import type { Message, ContentPart, Usage, UserContent } from "../llm/types.js"
 import { HookEvent } from "../hook/types.js"
 import { MCPToolBridge } from "../mcp/bridge.js"

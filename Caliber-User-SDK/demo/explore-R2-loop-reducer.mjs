@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+//
+// SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
+
 // Explore R-2: close the loop — run a real governed loop, capture every event
 // it emits, fold them through chatReducer, and assert the final ChatState.
 // Run: bun demo/explore-R2-loop-reducer.mjs. Expect EXPLORE-R2-OK.

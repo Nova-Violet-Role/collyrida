@@ -42,8 +42,11 @@
     "profiles/caliber-user-sdk.profile.json": true,
     "profiles/caliber-provider-sdk.profile.json": true,
     ".github/workflows/release.yml": true,
-    "LICENSE-AGPL-3.0": true,
-    "LICENSE-EUPL-1.2": true,
+    "LICENSE": true,
+    "LICENSES/AGPL-3.0-only.txt": true,
+    "LICENSES/GPL-3.0-only.txt": true,
+    "LICENSES/EUPL-1.2.txt": true,
+    "REUSE.toml": true,
     "LICENSING.md": true
   },
   "counts": {

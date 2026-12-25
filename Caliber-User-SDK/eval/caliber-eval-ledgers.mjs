@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+//
+// SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
+
 // The two ledgers: what the governor charged against what the provider billed.
 //
 // One question, one instrument: does every governed turn report exactly the

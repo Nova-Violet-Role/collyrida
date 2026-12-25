@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+//
+// SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
+
 // Parses Anthropic SSE stream events into StreamEvents
 import type { StreamEvent, FinishReason } from "../llm/types.js"
 import { parseSSEStream } from "../llm/sse-parser.js"

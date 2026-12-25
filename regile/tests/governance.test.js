@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+//
+// SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
+
 // Governance checks for the regile licensing helper.
 // Launch with node --test. Each check names the Slim line it guards.
 const { test } = require('node:test');

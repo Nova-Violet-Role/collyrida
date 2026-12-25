@@ -43,8 +43,11 @@
     "docs/the-wheel.md": false,
     "Caliber-Provider-SDK/README.md": true,
     "Caliber-User-SDK/README.md": true,
-    "LICENSE-AGPL-3.0": true,
-    "LICENSE-EUPL-1.2": true,
+    "LICENSE": true,
+    "LICENSES/AGPL-3.0-only.txt": true,
+    "LICENSES/GPL-3.0-only.txt": true,
+    "LICENSES/EUPL-1.2.txt": true,
+    "REUSE.toml": true,
     "LICENSING.md": true,
     ".github/workflows/release.yml": true,
     "Caliber-User-SDK/package.json": true,
@@ -159,6 +162,11 @@
       "command": ["bun", "eval/caliber-prov-verify.mjs"],
       "cwd": "Caliber-Provider-SDK",
       "expect": "PROV-SVG-VERIFY OK"
+    },
+    {
+      "label": "the triple-license cover is exact, not widened (Regile probe)",
+      "command": ["node", "-e", "const r=require('./regile/scripts/probe-compliance.js').checkDir('.');console.log('PROBE-OK ok='+r.ok)"],
+      "expect": "PROBE-OK ok=true"
     }
   ]
 }

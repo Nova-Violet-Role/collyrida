@@ -1,3 +1,9 @@
+<!--
+SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+
+SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
+-->
+
 # Provider-vs-User SDK Parity Ledger
 
 TODO-8, 2026-12-22. The official record of what each driver ships and what

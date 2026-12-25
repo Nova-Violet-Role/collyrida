@@ -58,8 +58,10 @@
     "Caliber-User-SDK/demo",
     "docs/the-two-drivers.md",
     "profiles/caliber-user-sdk.profile.json",
-    "LICENSE-AGPL-3.0",
-    "LICENSE-EUPL-1.2",
+    "LICENSE",
+    "LICENSES/AGPL-3.0-only.txt",
+    "LICENSES/GPL-3.0-only.txt",
+    "LICENSES/EUPL-1.2.txt",
     "LICENSING.md"
   ],
   "excludes": [

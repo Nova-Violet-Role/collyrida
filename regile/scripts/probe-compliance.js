@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+//
+// SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
+
 // Compliance probe: checks one directory for the triple-license cover.
 //
 // Reports { ok, missing }: ok is true only when the LICENSES trio, a

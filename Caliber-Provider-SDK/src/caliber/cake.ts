@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+//
+// SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
+
 import type { CaliberConfig, CaliberDepths, CaliberWeights, Tin } from "./types"
 import { TIN_MAX_DEPTH, TIN_WEIGHT } from "./types"
 

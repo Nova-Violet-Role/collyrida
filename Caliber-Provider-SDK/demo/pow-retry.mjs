@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+//
+// SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
+
 // T8-2 PoW: seam retry + loop retry through the PROVIDER shipped build.
 // Localhost stubs only. Run: bun demo/pow-retry.mjs. Expect POW-RETRY-OK.
 import { createServer } from "node:http"

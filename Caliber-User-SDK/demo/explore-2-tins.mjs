@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+//
+// SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
+
 // Explore X-2: tin classes across pace/settle, the interactive exemption both
 // ways, and envelope edge cases — against the shipped build.
 // Run: bun demo/explore-2-tins.mjs. Expect EXPLORE-2-OK.

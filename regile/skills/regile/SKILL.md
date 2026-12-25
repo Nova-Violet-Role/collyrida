@@ -1,4 +1,8 @@
 ---
+# SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+#
+# SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
+
 name: regile
 description: >
   On-demand REUSE 3.3 triple-license governance for any repo: conjunctive

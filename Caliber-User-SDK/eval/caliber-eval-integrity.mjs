@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+//
+// SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
+
 // Integrity: does the adapter carry what the provider sent?
 //
 // Everything else measures timing. This measures DELIVERY — whether the bytes

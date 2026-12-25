@@ -1,3 +1,9 @@
+<!--
+SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+
+SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
+-->
+
 # Welcome, co-worker. The state of Collyrida as of 2026-11-30
 
 You are picking this up from a partner who has been patient with me and precise

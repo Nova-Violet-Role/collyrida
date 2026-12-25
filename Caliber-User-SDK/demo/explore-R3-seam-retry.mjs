@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+//
+// SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
+
 // Explore R-3: the factory path retries sends. Stub 429-then-200 answers;
 // persistent 429 throws after 3 attempts; Retry-After is honored.
 // Run: bun demo/explore-R3-seam-retry.mjs. Expect EXPLORE-R3-OK.

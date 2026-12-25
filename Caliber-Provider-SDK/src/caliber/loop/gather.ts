@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+//
+// SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
+
 import type { UserContent } from "../llm/types.js"
 import type { MemorySection } from "../context/types.js"
 import { MEMORY_SYSTEM_PROMPT } from "../storage/memory-tool.js"

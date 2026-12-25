@@ -1,3 +1,9 @@
+<!--
+SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+
+SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
+-->
+
 # Install: caliber-user-sdk
 
 The user driver of Collyrida, installed from this zip. Three commands,
@@ -61,5 +67,5 @@ is retried, what fails fast). The Noob tour for every faculty is
 
 ## Licence
 
-AGPL-3.0 OR EUPL-1.2, per file headers and the companion
-`LICENSING.md`. See the source tree for the full texts.
+`AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2`, per file headers and
+the companion `LICENSING.md`. Full texts in `LICENSES/`.

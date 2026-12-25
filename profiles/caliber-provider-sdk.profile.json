@@ -60,8 +60,10 @@
     "Caliber-Provider-SDK/tsconfig.build.json",
     "Caliber-Provider-SDK/package.json",
     "Caliber-Provider-SDK/README.md",
-    "LICENSE-AGPL-3.0",
-    "LICENSE-EUPL-1.2",
+    "LICENSE",
+    "LICENSES/AGPL-3.0-only.txt",
+    "LICENSES/GPL-3.0-only.txt",
+    "LICENSES/EUPL-1.2.txt",
     "LICENSING.md"
   ],
   "excludes": [

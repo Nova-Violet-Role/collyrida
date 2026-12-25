@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+//
+// SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
+
 // Live dummy: every faculty the shipped root README declares, exercised as a
 // consumer meets them — toy-first with planted values and known answers, then
 // live through the User-SDK on the cpagui lane.

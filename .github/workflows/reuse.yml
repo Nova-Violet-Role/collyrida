@@ -1,0 +1,26 @@
+# SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+#
+# SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
+
+# Regile step 8: the REUSE gate. Every push and PR re-lints the cover;
+# a file without copyright plus license fails the run.
+name: REUSE Compliance
+on: [push, pull_request]
+jobs:
+  reuse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install reuse-tool
+      - name: Lint
+        run: reuse lint
+      - name: Generate SBOM
+        run: reuse spdx -o sbom.spdx
+      - name: Upload SBOM
+        uses: actions/upload-artifact@v4
+        with:
+          name: sbom
+          path: sbom.spdx

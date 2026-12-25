@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+//
+// SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
+
 // JSON-RPC 2.0 client — sends requests, matches responses by ID
 import type { MCPMessage } from "./types.js"
 import { MCPRequestError, MCPConnectionError } from "./errors.js"

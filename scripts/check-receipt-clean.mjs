@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+//
+// SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
+
 // Asserts the axiom receipt is present AND clean.
 //
 // `lake env lean AxiomAudit.lean` prints one `depends on axioms: [...]` line

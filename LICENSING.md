@@ -1,23 +1,32 @@
+<!--
+SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+
+SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
+-->
+
 # Licensing
 
-Copyright (c) Saimonokuma. Nova-Violet-Role org on GitHub.
+Copyright (c) 2026 Saimono (Saimonokuma). Nova-Violet-Role org on GitHub.
 
 ## The grant
 
-The shared Collyrida engine, every module both drivers carry, is
-dual-licensed **AGPL-3.0-or-later OR EUPL-1.2**, at your option:
+Changed 2026-12-25 by partner decision: was dual-licensed
+**AGPL-3.0-or-later OR EUPL-1.2** with per-artifact defaults (that
+grant covers v1.0.0 and dies with it). The shared Collyrida engine,
+every module both drivers carry, is now distributed under the
+conjunctive expression:
 
-- `LICENSE-AGPL-3.0`. The GNU Affero General Public License, version 3.
-- `LICENSE-EUPL-1.2`. The European Union Public Licence, version 1.2.
+`AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2`
 
-One source tree with two profiles cannot carry two exclusive licences
-without contradiction, so it carries a dual grant and each release
-artifact names the licence it ships under as its default:
+Recipients must comply with all three licences simultaneously. The
+full texts ship in `LICENSES/`:
 
-| artifact | default licence | why |
-|---|---|---|
-| `caliber-user-sdk` | `LICENSE-AGPL-3.0` | It closes the network gap: a provider running the user's controller as a service must publish its changes. |
-| `caliber-provider-sdk` | `LICENSE-EUPL-1.2` | The EU-compatible copyleft a provider can adopt without a procurement fight. |
+- `LICENSES/AGPL-3.0-only.txt`. The GNU Affero General Public License, version 3.
+- `LICENSES/GPL-3.0-only.txt`. The GNU General Public License, version 3.
+- `LICENSES/EUPL-1.2.txt`. The European Union Public Licence, version 1.2.
+
+Both release artifacts ship under this same expression. There are no
+per-artifact defaults anymore: one tree, one grant, stated once.
 
 ## What is not covered by this grant
 
@@ -29,5 +38,4 @@ Nothing here re-licenses it.
 ## What this statement does not do
 
 It does not replace the licence texts. In any conflict between this
-page and `LICENSE-AGPL-3.0` or `LICENSE-EUPL-1.2`, the licence text
-wins for the licence you chose.
+page and a text in `LICENSES/`, the licence text wins.

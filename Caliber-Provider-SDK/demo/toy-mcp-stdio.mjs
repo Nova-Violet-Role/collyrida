@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+//
+// SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
+
 // Fixture for pow-mcp (provider-local copy of the user-side toy): a toy MCP
 // server over stdio. Kept per-driver so each demo/ runs standalone. Speaks
 // initialize / tools/list / tools/call for one `add` tool, and misbehaves

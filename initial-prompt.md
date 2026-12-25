@@ -1,3 +1,9 @@
+<!--
+SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+
+SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
+-->
+
 # Collyrida. The build prompt
 
 Paste this whole file as the first message to the agent that builds collyrida.

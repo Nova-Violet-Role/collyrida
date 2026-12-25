@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+#
+# SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
+
 # Lane 9 runner: two zips from one tree by profile, two separate Releases.
 #
 # Dispatch with a tag (e.g. v1.0.0); the workflow packs both drivers from
@@ -100,7 +104,7 @@ jobs:
           gh release create "caliber-user-sdk-${{ inputs.tag }}" \
             caliber-user-sdk.zip caliber-user-sdk.json \
             --title "caliber-user-sdk ${{ inputs.tag }}" \
-            --notes "The user driver of Collyrida: paced fetch, envelopes, streamed settlement. ${FILES}. sha256 ${SHA}. Unpacked proof: suites green, DUMMY-TOY-OK faculties=8. Install: see INSTALL.md in the zip; AI setup: see AI-INSTALL.md. Licence: AGPL-3.0 OR EUPL-1.2."
+            --notes "The user driver of Collyrida: paced fetch, envelopes, streamed settlement. ${FILES}. sha256 ${SHA}. Unpacked proof: suites green, DUMMY-TOY-OK faculties=8. Install: see INSTALL.md in the zip; AI setup: see AI-INSTALL.md. Licence: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2."
       - name: Cut the provider release
         if: needs.pack-provider.result == 'success'
         env:
@@ -112,4 +116,4 @@ jobs:
           gh release create "caliber-provider-sdk-${{ inputs.tag }}" \
             caliber-provider-sdk.zip caliber-provider-sdk.json \
             --title "caliber-provider-sdk ${{ inputs.tag }}" \
-            --notes "The provider driver of Collyrida: the same turn accounted from the other side, with proofs. ${FILES}. sha256 ${SHA}. Unpacked proof: suites green, POW-GOVERNOR-OK, EXPORTS-OK. Licence: AGPL-3.0 OR EUPL-1.2."
+            --notes "The provider driver of Collyrida: the same turn accounted from the other side, with proofs. ${FILES}. sha256 ${SHA}. Unpacked proof: suites green, POW-GOVERNOR-OK, EXPORTS-OK. Licence: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2."

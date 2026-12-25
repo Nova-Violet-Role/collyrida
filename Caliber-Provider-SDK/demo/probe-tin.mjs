@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+//
+// SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
+
 // T8-0 step zero: the tin faculty, resolved by tree search and pinned.
 // interactive = foreground (weight 100, depth 4, pace-exemptible, the
 // provider factories' default); bulk = background (50, 8, always paced, the

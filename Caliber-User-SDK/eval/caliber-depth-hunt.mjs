@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+//
+// SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
+
 // Counterexample hunt for the class depth, in the target language.
 //
 // The Lean model is proved (`lake build CaliberDepth`, 18 253 jobs, receipt

@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+//
+// SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
+
 // Explore R-1: which retry adapter runs inside the governed loop? The inner
 // fails once with a 3000 ms retry-after hint, then answers. Ours honors the
 // hint (wall >= 2900 ms); agent-core's ignores it (~1000 ms base delay).

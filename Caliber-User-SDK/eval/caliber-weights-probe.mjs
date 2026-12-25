@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+//
+// SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
+
 // The declared weights, met as a consumer meets them.
 //
 // The unit suite proves `fairShare` honours declared weights and guards the zero

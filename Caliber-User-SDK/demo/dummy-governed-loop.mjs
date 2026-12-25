@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+//
+// SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
+
 // Dummy: the governed loop through the SHIPPED artifact, not src.
 //
 // Loads createGovernedLoop and Governor from dist-collyrida (what a

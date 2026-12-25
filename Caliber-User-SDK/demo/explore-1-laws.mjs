@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+//
+// SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
+
 // Explore X-1: the congestion laws through planted scripts, against the
 // shipped build. Reports observed behavior; asserts only the bounds that
 // must hold everywhere (window in range, paces finite, shares suming).

@@ -1,6 +1,17 @@
+<!-- NDATA-EGG NDATA-FINGERPRINT:github.com/Nova-Violet-Role/collyrida NDATA-SEED:2987d21 -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2 -->
+<!-- SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com> -->
+
 <div align="center">
 
 # 🌊 Collyrida
+
+> **Distribution licence:**
+> `AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2`
+>
+> This entire repository, as distributed, is governed by the
+> conjunctive expression above. Recipients must comply with all
+> three licences simultaneously. See `LICENSES/` for full texts.
 
 ![Caliber cover](docs/cover/svg/caliber-cover.svg)
 
@@ -11,7 +22,8 @@ measured on the wire, proved in Lean 4*
 
 [![Ko-fi](https://img.shields.io/badge/Support-Ko--fi-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/saimonokuma)
 [![Nova-Violet Role](https://img.shields.io/badge/Nova--Violet-Role-9b59b6?style=for-the-badge)](https://github.com/Nova-Violet-Role)
-[![License](https://img.shields.io/badge/License-AGPL--3.0_OR_EUPL--1.2-764ba2?style=for-the-badge)](#-licence)
+[![License](https://img.shields.io/badge/license-AGPL--3.0--only%20AND%20GPL--3.0--only%20AND%20EUPL--1.2-blue?style=for-the-badge)](#-licence)
+[![REUSE status](https://api.reuse.software/badge/github.com/Nova-Violet-Role/collyrida)](https://api.reuse.software/info/github.com/Nova-Violet-Role/collyrida)
 
 [![Tests](https://img.shields.io/badge/tests-799_passing-27ae60?style=flat-square)](#-verify-it-yourself)
 [![Figures](https://img.shields.io/badge/figures-13_%2B_7_verified-27ae60?style=flat-square)](#-measured-dec-22)
@@ -316,9 +328,10 @@ not already proven in the open. Five percent today; the bench announces the rest
 
 ## 📄 Licence
 
-The shared engine is dual-licensed **AGPL-3.0-or-later OR EUPL-1.2**, at your
-option. See [LICENSING.md](LICENSING.md), which also names each artifact's
-default (AGPL for the user SDK, EUPL for the provider SDK). These are
+The shared engine is distributed under **AGPL-3.0-only AND GPL-3.0-only
+AND EUPL-1.2**: recipients comply with all three at once. See
+[LICENSING.md](LICENSING.md) for the grant and its history (dual until
+v1.0.0, triple from the partner's 2026-12-25 decision). These are
 **copyleft** licences, chosen deliberately over permissive ones: what is
 shared here cannot be enclosed later, by anyone, including us. If this project
 ever goes quiet, the code, the measurements and the history remain yours to

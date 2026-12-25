@@ -1,3 +1,9 @@
+<!--
+SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+
+SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
+-->
+
 # Collyrida. The roadmap
 
 Written after the work drifted and was stopped, then re-derived from the tree on
@@ -684,10 +690,10 @@ collyrida/
 ├── ROADMAP.md                    this file
 ├── TODO.md                       the working list
 ├── initial-prompt.md             the build brief
-├── LICENSE-AGPL-3.0              the user side's default
-├── LICENSE-EUPL-1.2              the provider side's default
-├── LICENSING.md                  the dual-licensing stated once, per
-│                                 directory, so no document contradicts it
+├── LICENSE                     the triple grant, stated once
+├── LICENSES/                   the three canonical texts
+├── LICENSING.md                  the grant and its history, so no
+│                                 document contradicts it
 ├── docs/
 │   ├── the-two-drivers.md        the axis, stated for both sides
 │   ├── the-window.md             what the provider sets, and why each bound
@@ -1081,16 +1087,13 @@ user-side; every number traced, both verifiers exit 0.
 - **Settle the licences.** `Caliber-Provider-SDK/README.md:578` reads *"Private
   distribution. No licence attached; all rights reserved by the author."* That
   line and a public zip cannot both stand.
-  - `LICENSE-AGPL-3.0`. The user side's default. It closes the network gap: a
-    provider running the user's controller as a service must publish its
-    changes.
-  - `LICENSE-EUPL-1.2`. The provider side's default. The EU-compatible
-    copyleft a provider can adopt without a procurement fight.
-  - `LICENSING.md`. The shared engine is dual-licensed
-    **AGPL-3.0-or-later OR EUPL-1.2**; each release artifact names the licence
-    it ships under as its default. One source tree with two profiles cannot
-    carry two exclusive licences without contradiction, so it carries a dual
-    grant and each artifact declares its own default.
+  - `LICENSE` + `LICENSES/`. Changed 2026-12-25 by partner decision
+    (was dual AGPL OR EUPL with per-artifact defaults): the whole
+    tree is now distributed under `AGPL-3.0-only AND GPL-3.0-only
+    AND EUPL-1.2`, recipients complying with all three at once.
+  - `LICENSING.md`. Carries the grant and its history. One tree, one
+    grant, stated once; both artifacts ship under the same
+    expression.
 - The figure worth adding to both sides: the two ledgers over turns. What the
   governor charged against what the provider billed, before and after the
   accounting fix.

@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+//
+// SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
+
 import { describe, expect, test } from "bun:test"
 import { Effect, Layer } from "effect"
 import { Caliber } from "../src/caliber/service"

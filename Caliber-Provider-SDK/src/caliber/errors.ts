@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+//
+// SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
+
 // Typed error hierarchy — catch by class, not by message string.
 //
 // Message formats are load-bearing: the retry tests pin the paren

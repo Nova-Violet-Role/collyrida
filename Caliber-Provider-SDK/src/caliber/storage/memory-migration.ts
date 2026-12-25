@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+//
+// SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
+
 // Slug migration pass — re-keys legacy records (stored under raw names)
 // to the slug ids the memory tools read by.
 import type { StorageBackend } from "./types.js"

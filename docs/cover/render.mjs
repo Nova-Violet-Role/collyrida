@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+//
+// SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
+
 // T10-1 cover renderer. Medals first (faculty x38, victory, milestone),
 // then the Caliber rendered as cover in the C Control theme.
 //

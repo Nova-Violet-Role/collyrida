@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+//
+// SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
+
 // Renders the provider evaluation as separate figures, one per claim.
 //
 // Same rule as the user side: a figure is of the numbers. Every value drawn is

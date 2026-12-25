@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+//
+// SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
+
 // Dummy: the Caliber token-flow governor (faithful CAKE + YeAH port) against a
 // simulated provider whose latency rises with sustained rate and overloads
 // past a threshold. A naive client at max rate overloads constantly; the

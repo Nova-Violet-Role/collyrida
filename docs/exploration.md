@@ -1,3 +1,9 @@
+<!--
+SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+
+SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
+-->
+
 # Feature exploration. Behavior, piece by piece
 
 Partner-directed battery (TODO.md exploration block, 2026-12-22): run each

@@ -1,3 +1,7 @@
+// SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+//
+// SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
+
 // Explore R-4: HTTP MCP session recovery. The server forgets the session
 // mid-conversation: the client reconnects once, replays once, and the call
 // answers. A second expiry throws — recovery is bounded, not a loop.

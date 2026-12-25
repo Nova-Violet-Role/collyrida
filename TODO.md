@@ -1,3 +1,9 @@
+<!--
+SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+
+SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
+-->
+
 # Collyrida. The working list
 
 Ordered. Each item names its lane in `ROADMAP.md` and closes on its own done-when.
@@ -666,6 +672,11 @@ ko-fi exact, licences settled with per-artifact defaults.
       B/`d89615fd…` (eval/ added for [9.2]'s own figures),
       unpacked 98/0 (11) + POW-GOVERNOR-OK + EXPORTS-OK +
       OUTSIDE-PROBE-OK.
+      **RE-PROVED 2026-12-25** (triple licence): profiles carry
+      `LICENSE` + `LICENSES/` trio; sidecars ship under eval/.
+      User 231f/1 802 240 B/`b6a8a1b1…`, unpacked 741/0 (36) +
+      DUMMY-TOY-OK faculties=8; provider 205f/1 105 920
+      B/`bd420fed…`, unpacked 98/0 (11) + POW-GOVERNOR-OK.
 
 - [x] **`[9.4]` Enable on GitHub only on an explicit go in the moment.**
       No push, no workflow enablement, no repository creation without it.
@@ -1206,23 +1217,34 @@ TODO-9/10 transcription order kept as-is. No reorder performed.
       user left, malus bank right, Caliber beam, 21 speech chips);
       all 41 XML-valid; cover embedded atop all 22 READMEs (21 Noob +
       root). Locks untouched (no locked paths/counts under docs/).
-- [ ] **`[T10-2]` Reuse badge via Regile, then theme spread.** Badge
+- [x] **`[T10-2]` Reuse badge via Regile, then theme spread.** Badge
       first, then diagrams, then Lean plates. Regile = plugin covering
       Reuse + Licences (EUPL + AGPL); source at the partner's backup
       path, to be adapted like `.claude/plugins` (2 variants already
       installed there; same base, different functions). Partner provides
       the git key for Nova-Violet-Role ORG publishing (changed key;
       handle by name only, never print or persist).
-      **PARTIAL 2026-12-24 (runnable done, badge gated):** plugin
-      vendored 1:1 to `regile/` + Claude adaptation (marketplace +
-      plugin manifests, hooks.json, /regile command, install notes);
-      tests 22 pass / 2 fail identical at source (pre-existing
-      seed-comment precedence failures); probe measured read-only
-      (missing LICENSES trio, REUSE.toml, LICENSE); diagrams
-      re-themed to C Control (13 user + 7 provider, both verifiers
-      green); 7 Lean plates rendered + XML-valid. **Gated on the
-      partner:** the cover expression (Regile ships the conjunctive
-      triple; the repo settled AGPL OR EUPL: narrowing needs a
-      decision), owner name + email, the repo URL (CLEARED
-      2026-12-24: `Nova-Violet-Role/collyrida` is public with two
-      releases), the badge registration go, and the git key.
+      **DONE 2026-12-25.** Adaptation: plugin vendored 1:1 to
+      `regile/` + Claude layer (marketplace + plugin manifests,
+      hooks.json, /regile command, install notes); tests 22 pass / 2
+      fail identical at source (pre-existing seed-comment precedence
+      failures, untouched). Theme spread: 13 user + 7 provider
+      diagrams re-themed to C Control (both verifiers green); 7 Lean
+      plates rendered + XML-valid. Badge run (partner answers
+      2026-12-25: adopt the triple, git-config identity, go to
+      register): triple cover landed (`LICENSE`, `LICENSES/` trio via
+      `reuse download`, `REUSE.toml`, README quote + NDATA egg
+      fingerprint github.com/Nova-Violet-Role/collyrida seed
+      2987d21); old dual files removed; all licence statements
+      rewritten (3 READMEs, LICENSING.md, INSTALL.md, release notes,
+      dedica, ROADMAP tree); headers on 262 tracked files + 107
+      sidecars (year-doubling from annotate fixed; byte-mirrors
+      deliberately headerless: user src, proofs, dists, covered by
+      the catch-all); `reuse lint` 1199/1199 REUSE 3.3; SBOM
+      `sbom.spdx` (1198 files, triple split into 3594 rows);
+      registration submitted ("Registration successful"); badge row
+      in README; `reuse.yml` CI gate added. Probe exact
+      (PROBE-OK ok=true) and locked in TODO.lock. Badge flips green
+      after the partner clicks the email confirmation link (their
+      inbox, not a task). Zips repacked under the triple and
+      re-proved (see [9.3]); v1.0.1 cut.

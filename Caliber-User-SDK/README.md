@@ -1,3 +1,9 @@
+<!--
+SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+
+SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
+-->
+
 <div align="center">
 
 # Caliber User SDK
@@ -8,7 +14,7 @@
 
 [![Ko-fi](https://img.shields.io/badge/Support-Ko--fi-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/saimonokuma)
 [![Nova-Violet Role](https://img.shields.io/badge/Nova--Violet-Role-9b59b6?style=for-the-badge)](https://github.com/Nova-Violet-Role)
-[![License](https://img.shields.io/badge/License-AGPL--3.0_OR_EUPL--1.2-764ba2?style=for-the-badge)](../LICENSING.md)
+[![License](https://img.shields.io/badge/license-AGPL--3.0--only%20AND%20GPL--3.0--only%20AND%20EUPL--1.2-blue?style=for-the-badge)](../LICENSING.md)
 
 </div>
 
@@ -41,8 +47,8 @@ in [`../media/dedica.svg`](../media/dedica.svg).
 
 ## Licence
 
-Default: **AGPL-3.0-or-later**: it closes the network gap. Or EUPL-1.2 at
-your option. See [`../LICENSING.md`](../LICENSING.md).
+`AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2`, the same grant as the
+whole tree. See [`../LICENSING.md`](../LICENSING.md).
 
 ---
 
