@@ -3,9 +3,9 @@
 // SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 
 import { Effect } from "effect"
-import type { Cluster } from "./cluster"
-import type { EndpointPool } from "./pool"
-import type { Caliber } from "./service"
+import type { Cluster } from "./cluster.js"
+import type { EndpointPool } from "./pool.js"
+import type { Caliber } from "./service.js"
 
 /** One endpoint's line in the report. */
 export interface EndpointReport {

@@ -276,3 +276,22 @@ fails with missing `effect` / `@awesome-agent/agent-core`.
   named as such in METHOD.md §9. Receipt after retirement: 556
   prints over 38 roots, standard axioms only. The count went DOWN
   by design: one claim now has one model.
+- 2026-12-25: P1 governance + CI + package parity. CHANGELOG,
+  SECURITY, CONTRIBUTING and issue templates added (none existed).
+  ci.yml typechecks all three tsgo configs and builds the proof
+  site on GitHub, asserting the axiom base (measured: 18 326 jobs,
+  556 receipt lines, 1m49s). Package parity found the built JS used
+  extensionless specifiers — Bun-only in practice. All 108 relative
+  specifiers in both source trees now carry .js; dists rebuilt
+  (dist-caliber restored untouched: it is the frozen build);
+  exports maps and jsr.json written for both drivers
+  (@nova-violet-role/caliber-user-sdk, .../caliber-provider-sdk);
+  engines node>=20, bun>=1, deno>=2. Measured: built entry imports
+  and governs under Node, Bun and Deno (Deno via the npm:effect
+  mapping jsr.json declares); `deno publish --dry-run` succeeds for
+  both packages. The 59-vs-43 surface question is settled by
+  declaration: the seven declared entry points export 44 runtime
+  names (the profile's 43 plus the Caliber namespace), and
+  caliber-surface.test.ts now measures exactly that set by default
+  (user suite 810 pass / 3 skip). The provider profile's 125-name
+  engine catalog keeps its own semantics and test.

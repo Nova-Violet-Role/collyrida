@@ -38,7 +38,7 @@ bun demo/live-collyrida.mjs
 bun test
 ```
 
-`804 pass / 0 fail` की अपेक्षा करें। फिर प्रदाता ड्राइवर:
+`810 pass / 0 fail` की अपेक्षा करें। फिर प्रदाता ड्राइवर:
 
 ```bash
 cd ../Caliber-Provider-SDK && bun test

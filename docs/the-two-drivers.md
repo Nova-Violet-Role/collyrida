@@ -183,7 +183,7 @@ Read this before quoting anything above.
 - The fourteen top-level engine modules, plus the thirteen subdirectories the
   merge added, are identical between the two SDKs apart from licence
   headers (the provider copy carries them inline; diff measured 2026-12-25).
-- The Adapter driver's suites: 804 passing, 0 failing, across 42 files.
+- The Adapter driver's suites: 810 passing, 0 failing, across 42 files.
 - The Provider driver's suites: 128 passing, 0 failing, across 14 files, with
   its build exiting clean and its exports probe printing `EXPORTS-OK`.
 - The live demo's toy phase, run in this tree without a key: `DUMMY-TOY-OK

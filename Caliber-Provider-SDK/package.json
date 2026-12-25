@@ -11,44 +11,37 @@
       "import": "./dist/src/caliber/index.js"
     },
     "./adapter": {
-      "types": "./dist/adapter/caliber-adapter.d.ts",
-      "import": "./dist/adapter/caliber-adapter.js"
-    },
-    "./adapter/openai": {
-      "types": "./dist/adapter/openai.d.ts",
-      "import": "./dist/adapter/openai.js"
-    },
-    "./adapter/openai-compatible": {
-      "types": "./dist/adapter/openai-compatible.d.ts",
-      "import": "./dist/adapter/openai-compatible.js"
+      "types": "./dist/src/caliber/adapter/caliber-adapter.d.ts",
+      "import": "./dist/src/caliber/adapter/caliber-adapter.js"
     },
     "./adapter/provider": {
-      "types": "./dist/adapter/provider.d.ts",
-      "import": "./dist/adapter/provider.js"
+      "types": "./dist/src/caliber/adapter/provider.d.ts",
+      "import": "./dist/src/caliber/adapter/provider.js"
     },
     "./adapter/provider-openai": {
-      "types": "./dist/adapter/provider-openai.d.ts",
-      "import": "./dist/adapter/provider-openai.js"
+      "types": "./dist/src/caliber/adapter/provider-openai.d.ts",
+      "import": "./dist/src/caliber/adapter/provider-openai.js"
     },
     "./adapter/provider-openai-compatible": {
-      "types": "./dist/adapter/provider-openai-compatible.d.ts",
-      "import": "./dist/adapter/provider-openai-compatible.js"
+      "types": "./dist/src/caliber/adapter/provider-openai-compatible.d.ts",
+      "import": "./dist/src/caliber/adapter/provider-openai-compatible.js"
+    },
+    "./adapter/governed-loop": {
+      "types": "./dist/src/caliber/adapter/governed-loop.d.ts",
+      "import": "./dist/src/caliber/adapter/governed-loop.js"
     },
     "./adapter/governed-llm-adapter": {
       "types": "./dist/src/caliber/adapter/governed-llm-adapter.d.ts",
       "import": "./dist/src/caliber/adapter/governed-llm-adapter.js"
     },
-    "./adapter/governed-loop": {
-      "types": "./dist/src/caliber/adapter/governed-loop.d.ts",
-      "import": "./dist/src/caliber/adapter/governed-loop.js"
+    "./*": {
+      "types": "./dist/src/caliber/*.d.ts",
+      "import": "./dist/src/caliber/*.js"
     }
   },
   "files": [
     "dist",
-    "src",
-    "adapter",
     "proofs",
-    "demo",
     "README.md"
   ],
   "scripts": {
@@ -80,5 +73,13 @@
     "@ai-sdk/openai-compatible": "2.0.41",
     "@types/node": "24.12.2",
     "@typescript/native-preview": "*"
-  }
+  },
+  "main": "./dist/src/caliber/index.js",
+  "module": "./dist/src/caliber/index.js",
+  "engines": {
+    "node": ">=20",
+    "bun": ">=1.0",
+    "deno": ">=2.0"
+  },
+  "sideEffects": false
 }

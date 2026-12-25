@@ -2,8 +2,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 
-import { Governor } from "./governor"
-import type { CaliberConfig, CaliberStats, LossSignal, Tin } from "./types"
+import { Governor } from "./governor.js"
+import type { CaliberConfig, CaliberStats, LossSignal, Tin } from "./types.js"
 
 /** The pace ceiling, mirrored from the governor. */
 const MAX_PACE_MS = 10_000

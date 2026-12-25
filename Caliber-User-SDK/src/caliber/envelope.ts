@@ -1,4 +1,4 @@
-import type { CaliberConfig, CaliberEnvelope } from "./types"
+import type { CaliberConfig, CaliberEnvelope } from "./types.js"
 
 /**
  * The user's envelope, nested inside the provider's fence.

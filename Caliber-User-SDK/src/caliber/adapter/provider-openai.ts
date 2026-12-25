@@ -1,6 +1,6 @@
 import * as openaiModule from "@ai-sdk/openai"
-import { createCaliber } from "./provider"
-import type { CaliberProviderOptions, UpstreamFactory } from "./provider"
+import { createCaliber } from "./provider.js"
+import type { CaliberProviderOptions, UpstreamFactory } from "./provider.js"
 
 /**
  * The jsonc target for an OpenAI provider governed by Caliber.

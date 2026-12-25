@@ -1,4 +1,4 @@
-import type { CaliberConfig, CaliberEnvelope, CaliberStats, LossSignal, Tin } from "./types";
+import type { CaliberConfig, CaliberEnvelope, CaliberStats, LossSignal, Tin } from "./types.js";
 /**
  * Per-scope governor: one YeAH law + one CoDel early-signal tracker per
  * scope (a scope is a provider endpoint). The law's window scales the flow
@@ -25,12 +25,12 @@ export declare class Governor {
     private readonly flows;
     /** The fence, nested with the user's own envelope. An envelope can only
      * tighten: `nest_le_fence` and `nest_of_user_exceeds` in
-     * `lean-cover/CaliberEnvelope.lean`. */
+     * `proofs/EnvelopeNest.lean`. */
     private readonly effective;
     /** The user's patience nested inside the hard cap, so it can only shorten a
      * wait. `patience_never_increases`, same file. */
     private readonly patienceMs;
-    /** The user's own class weights, when declared. `CaliberWeights` proves the
+    /** The user's own class weights, when declared. `BucketShare` proves the
      * clamped weight is never negative and a zero total yields a zero share. */
     private readonly weights;
     /** The other half of patience: a capped send is not sent at all. */
@@ -46,7 +46,7 @@ export declare class Governor {
      * map that happened to miss it used to fall back to the WHOLE pool, which is
      * the most permissive answer a safety path can give. Including it makes the
      * weight total always contain the flow, so its share is never the pool by
-     * accident. Proved: CaliberGovernor.share_sum_le_pool.
+     * accident. Proved: BucketShare.shares_sum_le_pool.
      */
     private shareOf;
     private bucket;
@@ -57,7 +57,7 @@ export declare class Governor {
      * burst allowance, and the charge may take it below zero — that negative
      * balance IS the backpressure. The debt is floored at what the pace cap can
      * repay, so a burst cannot hold the flow at the cap forever.
-     * Proved: CaliberGovernor.settle_ge_floor, CaliberGovernor.deficit_le_cap.
+     * Proved: BucketShare.charge_ge_floor, BucketShare.deficit_le_cap.
      */
     private drain;
     /**
@@ -77,7 +77,7 @@ export declare class Governor {
      *
      * The law is narrow on purpose — deferral only ever removes a send that was
      * ALREADY being capped, so it cannot touch a send that fits inside patience.
-     * Proved in `lean-cover/CaliberDefer.lean`: `defer_preserves_fitting`,
+     * Proved in `proofs/Settlement.lean`: `defer_preserves_fitting`,
      * `deferred_implies_capped`, `sent_delay_le_patience`, `defer_never_lengthens`.
      */
     pace(scope: string, tin: Tin, costTokens?: number, flow?: string): {
@@ -90,9 +90,11 @@ export declare class Governor {
      *
      * The request estimate went in before the send; the bill comes back after
      * the response. The flow is charged the REST of the bill, so the turn ends
-     * charged exactly what the provider billed. A settlement that arrives twice
+     * charged what the provider billed when the bill covers the estimate, and
+     * the estimate itself (never refunded) when it does not — charged, in
+     * short, max(estimate, billed). A settlement that arrives twice
      * finds nothing pending and charges nothing.
-     * Proved: CaliberGovernor.turn_charge_is_billed, CaliberGovernor.owed_none_zero.
+     * Proved: Settlement.turn_charge, Settlement.settle_none_eq.
      */
     settle(scope: string, flow: string, billedTokens: number): void;
     /**
@@ -108,8 +110,8 @@ export declare class Governor {
      * Forgive releases the CHARGE, not the bucket deficit: failed sends
      * used the link, so future pacing stays conservative while the token
      * accounting is restored. Proved in
-     * `lean-cover/CaliberGovernedAdapter.lean`: `forgive_full`,
-     * `forgive_none`, `forgive_clamp`, `forgive_self`, `forgive_turn`.
+     * `proofs/Settlement.lean`: `forgive_full`, `forgive_none_eq`,
+     * `forgive_le`, `forgive_exact`, `turn_charge`.
      */
     forgive(scope: string, flow: string, costTokens: number): void;
     observe(scope: string, rttMs: number): void;

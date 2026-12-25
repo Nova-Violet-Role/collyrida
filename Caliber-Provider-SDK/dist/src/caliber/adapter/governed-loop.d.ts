@@ -1,6 +1,6 @@
 import { type AgentConfig, type Compactor, type ContextBuilder, type HookManager, type LLMAdapter, type LoopEvent, type MCPClient, type MemoryStore, type Pruner, type RunnableLoop, type SkillDetector, type SkillLoader, type SkillRegistry, type StorageBackend, type SubagentRunner, type TokenEstimator, type ToolExecutor, type ToolRegistry } from "@awesome-agent/agent-core";
-import { type GovernedCaliber } from "./governed-llm-adapter";
-import type { Tin } from "../types";
+import { type GovernedCaliber } from "./governed-llm-adapter.js";
+import type { Tin } from "../types.js";
 /**
  * The loop composition for the awesome-agent-sdk merge (RRD-12).
  *
@@ -10,7 +10,7 @@ import type { Tin } from "../types";
  * predicate reads `.status` and `.statusCode` because the default
  * message matcher never fires on real adapter errors (RRD-5-AMENDED),
  * either listed field retries (`isRetryableNew_iff` in
- * `lean-cover/CaliberGovernedAdapter.lean`), and the retry set is the
+ * `proofs/CaliberGovernedAdapter.lean`), and the retry set is the
  * union of the governor's loss set and the adapter's 500 (RRD-6).
  *
  * Every other loop service is caller-supplied with awesome defaults

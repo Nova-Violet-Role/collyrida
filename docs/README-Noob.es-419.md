@@ -51,7 +51,7 @@ faculties=8`. Nada sale de tu máquina. El «proveedor» es de mentiras.
 bun test
 ```
 
-Espera `804 pass / 0 fail`. Luego el controlador proveedor:
+Espera `810 pass / 0 fail`. Luego el controlador proveedor:
 
 ```bash
 cd ../Caliber-Provider-SDK && bun test

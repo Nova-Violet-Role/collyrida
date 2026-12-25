@@ -51,7 +51,7 @@ no es real.
 bun test
 ```
 
-Espere `804 pass / 0 fail`. Luego el controlador proveedor:
+Espere `810 pass / 0 fail`. Luego el controlador proveedor:
 
 ```bash
 cd ../Caliber-Provider-SDK && bun test

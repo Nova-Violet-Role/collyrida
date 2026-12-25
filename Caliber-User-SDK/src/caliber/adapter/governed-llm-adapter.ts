@@ -1,5 +1,5 @@
-import { RETRYABLE_STATUS } from "./caliber-adapter"
-import type { LossSignal, Tin } from "../types"
+import { RETRYABLE_STATUS } from "./caliber-adapter.js"
+import type { LossSignal, Tin } from "../types.js"
 
 /**
  * The governed LLM seam for the awesome-agent-sdk merge.

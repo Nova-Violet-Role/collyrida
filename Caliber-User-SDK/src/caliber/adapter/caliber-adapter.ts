@@ -21,10 +21,10 @@
  * has no use for them. A binding that forgets to set them is not broken — it
  * simply paces every request as `bulk`, which is the safe direction.
  */
-import { Caliber } from "../service"
-import type { LossSignal, Tin } from "../types"
-import { parseRetryAfterMs } from "../errors"
-import { RETRYABLE_STATUSES as RETRY_SET, retryDelayMs } from "../llm/retry-adapter"
+import { Caliber } from "../service.js"
+import type { LossSignal, Tin } from "../types.js"
+import { parseRetryAfterMs } from "../errors.js"
+import { RETRYABLE_STATUSES as RETRY_SET, retryDelayMs } from "../llm/retry-adapter.js"
 import { Effect } from "effect"
 
 /** Statuses the governor treats as a loss signal. */

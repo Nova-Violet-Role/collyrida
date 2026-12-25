@@ -3,11 +3,11 @@
 // SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 
 import { Effect } from "effect"
-import { Caliber } from "../service"
-import { DEFAULT_CALIBER_CONFIG } from "../types"
-import { caliberFetch, governedModel, FlowQueue, TIN_HEADER, FLOW_HEADER } from "./caliber-adapter"
-import type { CaliberOptions, StreamSample } from "./caliber-adapter"
-import type { CaliberEnvelope, Tin } from "../types"
+import { Caliber } from "../service.js"
+import { DEFAULT_CALIBER_CONFIG } from "../types.js"
+import { caliberFetch, governedModel, FlowQueue, TIN_HEADER, FLOW_HEADER } from "./caliber-adapter.js"
+import type { CaliberOptions, StreamSample } from "./caliber-adapter.js"
+import type { CaliberEnvelope, Tin } from "../types.js"
 
 /** The subset of an AI SDK provider this factory reads and wraps. */
 export interface GovernableProvider {
@@ -193,5 +193,5 @@ export function resetCaliberService(): void {
 // The seam itself, re-exported here so a consumer that reaches this module for
 // the factory also gets the fetch and model wrappers it needs — one import path
 // for one adapter. A caller that only wants the seam can still take it alone.
-export { caliberFetch, governedModel, governedModelFor, FlowQueue, TIN_HEADER, FLOW_HEADER, MODEL_SCOPE, RETRYABLE_STATUS } from "./caliber-adapter"
-export type { CaliberOptions, GovernableModel } from "./caliber-adapter"
+export { caliberFetch, governedModel, governedModelFor, FlowQueue, TIN_HEADER, FLOW_HEADER, MODEL_SCOPE, RETRYABLE_STATUS } from "./caliber-adapter.js"
+export type { CaliberOptions, GovernableModel } from "./caliber-adapter.js"

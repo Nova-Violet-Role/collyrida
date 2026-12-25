@@ -1,4 +1,4 @@
-import { RETRYABLE_STATUS } from "./caliber-adapter";
+import { RETRYABLE_STATUS } from "./caliber-adapter.js";
 const statusOf = (error) => {
     if (typeof error !== "object" || error === null)
         return undefined;

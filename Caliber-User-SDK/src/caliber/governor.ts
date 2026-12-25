@@ -1,8 +1,8 @@
-import { CoDel } from "./codel"
-import { fairShare } from "./cake"
-import { patienceOf, nestEnvelope } from "./envelope"
-import { YeahLaw } from "./yeah"
-import type { CaliberConfig, CaliberEnvelope, CaliberStats, CaliberWeights, LossSignal, Tin } from "./types"
+import { CoDel } from "./codel.js"
+import { fairShare } from "./cake.js"
+import { patienceOf, nestEnvelope } from "./envelope.js"
+import { YeahLaw } from "./yeah.js"
+import type { CaliberConfig, CaliberEnvelope, CaliberStats, CaliberWeights, LossSignal, Tin } from "./types.js"
 
 interface Entry {
   readonly law: YeahLaw

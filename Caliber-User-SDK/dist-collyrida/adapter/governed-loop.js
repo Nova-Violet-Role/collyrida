@@ -1,6 +1,6 @@
 import { AgenticLoop, DefaultContextBuilder, DefaultHookManager, DefaultToolExecutor, DefaultToolRegistry, } from "@awesome-agent/agent-core";
-import { GovernedLLMAdapter } from "./governed-llm-adapter";
-import { RETRYABLE_STATUSES, RetryLLMAdapter } from "../llm/retry-adapter";
+import { GovernedLLMAdapter } from "./governed-llm-adapter.js";
+import { RETRYABLE_STATUSES, RetryLLMAdapter } from "../llm/retry-adapter.js";
 /** Retryable statuses: the shared set — the governor's loss set plus the adapter's 500. */
 const RETRYABLE = new Set(RETRYABLE_STATUSES);
 const isRetryable = (error) => {

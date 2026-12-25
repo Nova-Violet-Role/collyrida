@@ -52,7 +52,7 @@ conferida contra uma resposta conhecida de antemão. Espere
 bun test
 ```
 
-Espere `804 pass / 0 fail`. Depois o controlador fornecedor:
+Espere `810 pass / 0 fail`. Depois o controlador fornecedor:
 
 ```bash
 cd ../Caliber-Provider-SDK && bun test

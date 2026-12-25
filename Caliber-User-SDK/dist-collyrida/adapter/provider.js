@@ -1,7 +1,7 @@
 import { Effect } from "effect";
-import { Caliber } from "../service";
-import { DEFAULT_CALIBER_CONFIG } from "../types";
-import { caliberFetch, governedModel, FlowQueue, TIN_HEADER, FLOW_HEADER } from "./caliber-adapter";
+import { Caliber } from "../service.js";
+import { DEFAULT_CALIBER_CONFIG } from "../types.js";
+import { caliberFetch, governedModel, FlowQueue, TIN_HEADER, FLOW_HEADER } from "./caliber-adapter.js";
 /**
  * The provider factory the opencode loader calls.
  *
@@ -123,5 +123,5 @@ export function resetCaliberService() {
 // The seam itself, re-exported here so a consumer that reaches this module for
 // the factory also gets the fetch and model wrappers it needs — one import path
 // for one adapter. A caller that only wants the seam can still take it alone.
-export { caliberFetch, governedModel, governedModelFor, FlowQueue, TIN_HEADER, FLOW_HEADER, MODEL_SCOPE, RETRYABLE_STATUS } from "./caliber-adapter";
+export { caliberFetch, governedModel, governedModelFor, FlowQueue, TIN_HEADER, FLOW_HEADER, MODEL_SCOPE, RETRYABLE_STATUS } from "./caliber-adapter.js";
 //# sourceMappingURL=provider.js.map

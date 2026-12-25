@@ -2,8 +2,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 
-import type { LossSignal } from "./types"
-import { YEAH } from "./types"
+import type { LossSignal } from "./types.js"
+import { YEAH } from "./types.js"
 
 export type YeahMode = "slow-start" | "yeah" | "competing" | "recovery"
 

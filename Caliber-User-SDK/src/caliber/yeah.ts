@@ -1,5 +1,5 @@
-import type { LossSignal } from "./types"
-import { YEAH } from "./types"
+import type { LossSignal } from "./types.js"
+import { YEAH } from "./types.js"
 
 export type YeahMode = "slow-start" | "yeah" | "competing" | "recovery"
 
