@@ -3,7 +3,7 @@
 
 # regile
 
-Governable triple-license help for any tree, on request. Regile walks a repo through the conjunctive `AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2` cover: distribution cover, license texts, REUSE.toml, headers, full coverage sweep, SBOM, badge run, and CI gate. It answers `/regile` and licensing questions, and stays quiet the rest of the time.
+Governable triple-license help for any tree, on request. Regile walks a repo through the conjunctive `AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2` cover (JSR registry metadata names the strictest component, AGPL-3.0-only, because the registry cannot express a conjunctive grant; the triple in the file headers is the actual licence): distribution cover, license texts, REUSE.toml, headers, full coverage sweep, SBOM, badge run, and CI gate. It answers `/regile` and licensing questions, and stays quiet the rest of the time.
 
 ## Use
 

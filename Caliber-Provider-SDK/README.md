@@ -39,6 +39,11 @@ turn from the other side; both read one engine.
 `AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2`, the same grant as the
 whole tree. See [`../LICENSING.md`](../LICENSING.md).
 
+Registry note: JSR metadata cannot express a conjunctive licence, so
+the registry record names `AGPL-3.0-only`, the strictest of the
+three. The actual grant is the triple in every file header and in
+`LICENSING.md`; all three apply at once.
+
 ---
 
-© 2026 Nova-Violet Role · Non-Profit Organization. EUPL-1.2 default, AGPL-3.0-or-later at your option
+© 2026 Nova-Violet Role · Non-Profit Organization
