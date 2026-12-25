@@ -458,7 +458,7 @@ const promptTokens = (options: { prompt?: unknown }): number => {
  * SDK counts `promptTokens` and `completionTokens`; both carry the wire
  * block's own total under `raw`. The wire total is read first, then the two
  * halves — the same order the Lean model reads them in
- * (`CaliberGovernor.billedOf`).
+ * (`Settlement.billedOf`).
  *
  * `undefined` means the provider reported nothing, and the request estimate
  * stands: that is the documented fallback, and it is why the binding asks
@@ -476,10 +476,10 @@ const billedTokensOf = (usage: unknown): number | undefined => {
   const output = report.outputTokens
   const inputTotal = input && typeof input === "object" ? (input as Record<string, unknown>).total : undefined
   const outputTotal = output && typeof output === "object" ? (output as Record<string, unknown>).total : undefined
-  if (typeof inputTotal === "number" && typeof outputTotal === "number") return inputTotal + outputTotal
+  if (typeof inputTotal === "number" && Number.isFinite(inputTotal) && typeof outputTotal === "number" && Number.isFinite(outputTotal)) return inputTotal + outputTotal
   const prompt = report.promptTokens
   const completion = report.completionTokens
-  if (typeof prompt === "number" && typeof completion === "number") return prompt + completion
+  if (typeof prompt === "number" && Number.isFinite(prompt) && typeof completion === "number" && Number.isFinite(completion)) return prompt + completion
   return undefined
 }
 
