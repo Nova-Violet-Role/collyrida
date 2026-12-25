@@ -13,7 +13,7 @@
  * changes nothing. There is no value a user can declare that buys past the
  * provider's edge.
  *
- * Proved in `lean-cover/CaliberEnvelope.lean`: `nest_le_fence`,
+ * Proved in `proofs/EnvelopeNest.lean`: `nest_le_fence`,
  * `nest_of_user_exceeds`, `nest_idem`, `nest_nest`, and
  * `envelope_shares_le_fence` — the partition law reused at the nested pool and
  * still bounded by the fence.
@@ -36,9 +36,17 @@ export function nestEnvelope(fence, envelope) {
  */
 export function patienceOf(envelope, hardCapMs) {
     const declared = envelope?.patienceMs;
-    if (declared === undefined)
+    if (declared === undefined || !Number.isFinite(declared))
         return hardCapMs;
-    return Math.min(hardCapMs, declared);
+    return Math.min(hardCapMs, Math.max(0, declared));
 }
-const tighten = (fence, declared) => declared === undefined ? fence : Math.min(fence, declared);
+// A declaration must be usable before it may tighten anything: Math.min is
+// not defensive, and an unclamped NaN nested to a NaN pool after which every
+// pace delay computed to zero — pacing silently dead under a declared
+// envelope (fragment-5 probe, 2026-12-25). A non-finite declaration is no
+// declaration; a negative one tightens to zero, bounded and dead, exactly
+// as a negative weight or depth does.
+const tighten = (fence, declared) => declared === undefined || !Number.isFinite(declared)
+    ? fence
+    : Math.min(fence, Math.max(0, declared));
 //# sourceMappingURL=envelope.js.map

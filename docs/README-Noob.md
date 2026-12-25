@@ -48,7 +48,7 @@ machine. The "provider" is a pretend one.
 bun test
 ```
 
-Expect `804 pass / 0 fail`. Then the provider driver:
+Expect `810 pass / 0 fail`. Then the provider driver:
 
 ```bash
 cd ../Caliber-Provider-SDK && bun test

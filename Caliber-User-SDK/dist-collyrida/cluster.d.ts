@@ -1,4 +1,4 @@
-import type { CaliberConfig, CaliberStats, LossSignal, Tin } from "./types";
+import type { CaliberConfig, CaliberStats, LossSignal, Tin } from "./types.js";
 export interface ClusterState {
     readonly tokens: number;
     readonly burst: number;
@@ -17,12 +17,12 @@ export interface ClusterState {
  * its own window and its own flow shares; the root decides when the whole fleet
  * has spent the budget. The delay a scope observes is the larger of its own
  * deficit and the root's, capped — so no scope can leave while the root says
- * wait. Proved in proofs/CaliberCluster.lean: `cluster_delay_ge_root` (the
- * root's verdict is never dropped) and `cluster_delay_le` (the cap holds).
+ * wait. Proved in proofs/QueueStride.lean: `clusterDelay_ge_root` (the
+ * root's verdict is never dropped) and `clusterDelay_le` (the cap holds).
  *
  * The root lives in one process. For traffic arriving from many processes, use
  * the static split instead: `Cluster.split` gives each process a slice that
- * cannot exceed the whole, proved by `split_sum_le_global`. A coordinated
+ * cannot exceed the whole, proved by `QueueStride.split_sum_le_global`. A coordinated
  * cross-process budget needs a shared clock and is deliberately not attempted
  * here — a split that is safe without coordination beats a budget that is wrong
  * when the network partitions.

@@ -1,12 +1,12 @@
 // SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
-import { TIN_MAX_DEPTH, TIN_WEIGHT } from "./types";
+import { TIN_MAX_DEPTH, TIN_WEIGHT } from "./types.js";
 /**
  * A class's weight, declared or default, clamped at zero.
  *
  * A negative declaration is a zero declaration, never a negative budget.
- * Proved: `CaliberWeights.clamp_nonneg`, `CaliberWeights.clamp_negative`.
+ * Proved: `BucketShare.weightClamp_nonpos`, `BucketShare.weightClamp_int`.
  */
 export function weightOf(tin, weights) {
     const declared = weights?.[tin];
@@ -17,7 +17,7 @@ export function weightOf(tin, weights) {
  * A class's depth, declared or default, floored at zero.
  *
  * A negative declaration is a zero declaration — bounded and dead — never an
- * unbounded one. Proved: `CaliberDepth.depthFloor_negative`.
+ * unbounded one. The clamp is `BucketShare.weightClamp_nonpos`.
  */
 export function depthOf(tin, depths) {
     const declared = depths?.[tin];
@@ -29,8 +29,7 @@ export function depthOf(tin, depths) {
  *
  * A zero total yields a zero share — bounded and dead — never `NaN`. Lean's
  * natural division answers zero by definition; JavaScript does not, so the guard
- * is written here rather than inherited. Proved: `CaliberWeights.zero_total_no_share`
- * and `CaliberWeights.shareOf_eq_share`.
+ * is written here rather than inherited. Proved: `BucketShare.shareOf_zero_total`.
  */
 export function shareOf(pool, weight, total) {
     if (total === 0)
@@ -45,7 +44,7 @@ export function shareOf(pool, weight, total) {
  * dequeueing. Here the item is a flow, so a class serves at most `depthOf` of
  * its flows — the OLDEST, because a user's established flow must not be evicted
  * by their own burst.
- * Proved: `CaliberDepth.serve_le_depth`, `CaliberDepth.serve_zero`.
+ * Proved: `BucketShare.served_le_depth` (depth zero serves none).
  */
 export function servedFlows(flows, depths) {
     const byClass = new Map();
@@ -74,7 +73,7 @@ export function servedFlows(flows, depths) {
  * and no burst, and the rate floor turns that into a hard defer rather than a
  * stall. Declaring weights also makes a zero total reachable, so the divisor is
  * guarded and every share stays finite.
- * Proved: `CaliberWeights.declared_shares_le_pool`, `CaliberDepth.served_shares_le_pool`.
+ * Proved: `BucketShare.shares_sum_le_pool`.
  */
 export function fairShare(flows, cfg, weights, depths) {
     const out = new Map();
@@ -106,9 +105,9 @@ export function fairShare(flows, cfg, weights, depths) {
  *   * the stride divisor is the DECLARED weight, floored at one, so a zero or
  *     negative declaration starves its class instead of dividing by zero.
  *
- * Proved in `lean-cover/CaliberStride.lean`: `rebase_ge_vtime`,
- * `rebase_lifts_stale`, `rebase_leaves_ahead`, `rebase_no_burst`,
- * `stride_pos`, `stride_antitone`.
+ * Proved in `proofs/QueueStride.lean`: `rebase_ge_vtime`,
+ * `rebase_lifts_stale`, `rebase_leaves_ahead`, `stride_pos`,
+ * `stride_antitone`.
  */
 export class StrideScheduler {
     unit;

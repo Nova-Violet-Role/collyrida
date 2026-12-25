@@ -38,7 +38,7 @@ bun demo/live-collyrida.mjs
 bun test
 ```
 
-ელოდეთ `804 pass / 0 fail`. შემდეგ მომწოდებლის დრაივერი:
+ელოდეთ `810 pass / 0 fail`. შემდეგ მომწოდებლის დრაივერი:
 
 ```bash
 cd ../Caliber-Provider-SDK && bun test

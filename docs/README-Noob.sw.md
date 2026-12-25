@@ -38,7 +38,7 @@ Hii huwasha betri ya vichezeo: uwezo nane, kila mmoja hukaguliwa dhidi ya jibu l
 bun test
 ```
 
-Tarajia `804 pass / 0 fail`. Kisha kiendeshi cha mtoa huduma:
+Tarajia `810 pass / 0 fail`. Kisha kiendeshi cha mtoa huduma:
 
 ```bash
 cd ../Caliber-Provider-SDK && bun test

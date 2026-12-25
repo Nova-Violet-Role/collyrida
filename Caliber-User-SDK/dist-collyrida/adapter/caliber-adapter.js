@@ -21,9 +21,9 @@
  * has no use for them. A binding that forgets to set them is not broken — it
  * simply paces every request as `bulk`, which is the safe direction.
  */
-import { Caliber } from "../service";
-import { parseRetryAfterMs } from "../errors";
-import { RETRYABLE_STATUSES as RETRY_SET, retryDelayMs } from "../llm/retry-adapter";
+import { Caliber } from "../service.js";
+import { parseRetryAfterMs } from "../errors.js";
+import { RETRYABLE_STATUSES as RETRY_SET, retryDelayMs } from "../llm/retry-adapter.js";
 import { Effect } from "effect";
 /** Statuses the governor treats as a loss signal. */
 export const RETRYABLE_STATUS = new Set([429, 503, 504, 529]);
@@ -44,8 +44,8 @@ export const MODEL_SCOPE = "caliber://model";
  *
  * The queue makes the delay a reservation. A caller claims the next departure
  * slot before it sleeps, so the next caller's slot starts after it. Proved in
- * proofs/CaliberAdapter.lean: `queued_vs_concurrent` (the queue spends k·d where
- * concurrency spends d) and `queued_strict_mono` (with a positive delay every
+ * proofs/QueueStride.lean: `fold_slot_ge` (queued sends spend at least the
+ * sum of their delays) and `slot_strict` (with a positive delay every
  * send departs strictly after the one before).
  *
  * Flows are independent: two tenants do not serialise against each other, only
@@ -359,7 +359,7 @@ const promptTokens = (options) => {
  * SDK counts `promptTokens` and `completionTokens`; both carry the wire
  * block's own total under `raw`. The wire total is read first, then the two
  * halves — the same order the Lean model reads them in
- * (`CaliberGovernor.billedOf`).
+ * (`Settlement.billedOf`).
  *
  * `undefined` means the provider reported nothing, and the request estimate
  * stands: that is the documented fallback, and it is why the binding asks
@@ -379,11 +379,11 @@ const billedTokensOf = (usage) => {
     const output = report.outputTokens;
     const inputTotal = input && typeof input === "object" ? input.total : undefined;
     const outputTotal = output && typeof output === "object" ? output.total : undefined;
-    if (typeof inputTotal === "number" && typeof outputTotal === "number")
+    if (typeof inputTotal === "number" && Number.isFinite(inputTotal) && typeof outputTotal === "number" && Number.isFinite(outputTotal))
         return inputTotal + outputTotal;
     const prompt = report.promptTokens;
     const completion = report.completionTokens;
-    if (typeof prompt === "number" && typeof completion === "number")
+    if (typeof prompt === "number" && Number.isFinite(prompt) && typeof completion === "number" && Number.isFinite(completion))
         return prompt + completion;
     return undefined;
 };

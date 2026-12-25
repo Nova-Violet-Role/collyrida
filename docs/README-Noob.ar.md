@@ -38,7 +38,7 @@ bun demo/live-collyrida.mjs
 bun test
 ```
 
-توقّع `804 pass / 0 fail`. ثم مشغّل المزوّد:
+توقّع `810 pass / 0 fail`. ثم مشغّل المزوّد:
 
 ```bash
 cd ../Caliber-Provider-SDK && bun test

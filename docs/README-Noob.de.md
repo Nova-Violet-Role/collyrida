@@ -53,7 +53,7 @@ nicht echt.
 bun test
 ```
 
-Erwarten Sie `804 pass / 0 fail`. Dann der Anbietertreiber:
+Erwarten Sie `810 pass / 0 fail`. Dann der Anbietertreiber:
 
 ```bash
 cd ../Caliber-Provider-SDK && bun test

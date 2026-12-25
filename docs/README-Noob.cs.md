@@ -38,7 +38,7 @@ Tím se spouští hračková baterie: osm schopností, každá ověřená vůči
 bun test
 ```
 
-Očekávejte `804 pass / 0 fail`. Pak ovladač poskytovatele:
+Očekávejte `810 pass / 0 fail`. Pak ovladač poskytovatele:
 
 ```bash
 cd ../Caliber-Provider-SDK && bun test

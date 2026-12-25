@@ -1,5 +1,5 @@
 import * as compatibleModule from "@ai-sdk/openai-compatible";
-import { createCaliber } from "./provider";
+import { createCaliber } from "./provider.js";
 /**
  * The jsonc target for an openai-compatible provider governed by Caliber.
  *

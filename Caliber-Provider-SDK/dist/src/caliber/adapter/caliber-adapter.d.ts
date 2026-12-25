@@ -21,8 +21,8 @@
  * has no use for them. A binding that forgets to set them is not broken — it
  * simply paces every request as `bulk`, which is the safe direction.
  */
-import { Caliber } from "../service";
-import type { Tin } from "../types";
+import { Caliber } from "../service.js";
+import type { Tin } from "../types.js";
 /** Statuses the governor treats as a loss signal. */
 export declare const RETRYABLE_STATUS: Set<number>;
 /** Request header carrying the traffic class. */
@@ -42,8 +42,8 @@ export declare const MODEL_SCOPE = "caliber://model";
  *
  * The queue makes the delay a reservation. A caller claims the next departure
  * slot before it sleeps, so the next caller's slot starts after it. Proved in
- * proofs/CaliberAdapter.lean: `queued_vs_concurrent` (the queue spends k·d where
- * concurrency spends d) and `queued_strict_mono` (with a positive delay every
+ * proofs/QueueStride.lean: `fold_slot_ge` (queued sends spend at least the
+ * sum of their delays) and `slot_strict` (with a positive delay every
  * send departs strictly after the one before).
  *
  * Flows are independent: two tenants do not serialise against each other, only

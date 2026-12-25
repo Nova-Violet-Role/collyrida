@@ -29,11 +29,11 @@ its exit code alone:
 ```bash
 bun install             # expect: lockfile resolved, no errors
 bun run build:collyrida # expect: tsgo emits dist-collyrida/
-bun test                # expect: 804 pass / 0 fail
+bun test                # expect: 810 pass / 0 fail
 bun demo/live-collyrida.mjs  # expect: DUMMY-TOY-OK faculties=8
 ```
 
-If `bun test` disagrees with 804/0, stop: the tree is not the
+If `bun test` disagrees with 810/0, stop: the tree is not the
 released one. Do not "fix" suites to make the count match.
 
 ## 2. Governed use (the ten second adoption)

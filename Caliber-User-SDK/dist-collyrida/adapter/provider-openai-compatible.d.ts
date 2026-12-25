@@ -1,3 +1,3 @@
-import type { CaliberProviderOptions } from "./provider";
-export declare function createCaliberCompatibleProvider(options: CaliberProviderOptions): import("./provider").GovernableProvider;
+import type { CaliberProviderOptions } from "./provider.js";
+export declare function createCaliberCompatibleProvider(options: CaliberProviderOptions): import("./provider.js").GovernableProvider;
 export type { CaliberProviderOptions };

@@ -38,7 +38,7 @@ bun demo/live-collyrida.mjs
 bun test
 ```
 
-`804 pass / 0 fail` を期待してください。次にプロバイダードライバーです。
+`810 pass / 0 fail` を期待してください。次にプロバイダードライバーです。
 
 ```bash
 cd ../Caliber-Provider-SDK && bun test

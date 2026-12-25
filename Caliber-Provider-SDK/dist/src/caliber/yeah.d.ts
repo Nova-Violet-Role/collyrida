@@ -1,4 +1,4 @@
-import type { LossSignal } from "./types";
+import type { LossSignal } from "./types.js";
 export type YeahMode = "slow-start" | "yeah" | "competing" | "recovery";
 export interface YeahState {
     readonly cwnd: number;

@@ -38,7 +38,7 @@ Detta startar leksaksbatteriet: åtta förmågor, var och en prövad mot ett på
 bun test
 ```
 
-Förvänta `804 pass / 0 fail`. Sedan leverantörsdrivern:
+Förvänta `810 pass / 0 fail`. Sedan leverantörsdrivern:
 
 ```bash
 cd ../Caliber-Provider-SDK && bun test
