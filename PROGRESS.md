@@ -40,7 +40,20 @@ fix, never a weakened test or proof.
        demos, counts check; stranger clone from GitHub installed,
        built, tested, ran the quickstart turn under Bun and Node,
        and passed counts + all three JSR dry runs. All green.)
-8. [ ] Release 1.0.2: merge, JSR publish, GitHub release, branches deleted
+8. [~] Release 1.0.2: merged to main (PR #17, 38a7714), GitHub
+       releases cut by the Release workflow (caliber-user-sdk-v1.0.2,
+       caliber-provider-sdk-v1.0.2, both zips re-proved unpacked in
+       CI), all 17 topic branches deleted local and remote.
+       REMAINING: JSR publish x3, blocked on partner-held input:
+       the @nova-violet-role scope does not exist on jsr.io yet
+       (api/scopes/nova-violet-role = 404) and no JSR token is in
+       the environment (deno publish: "No means to authenticate").
+       Dry runs succeed for all three packages; once the scope
+       exists and a token is available it is three commands:
+       deno publish in Caliber-User-SDK/, Caliber-Provider-SDK/,
+       regile/ (or with --token). Live-key measurements
+       (CALIBER_EVAL_KEY live turns, DeepSeek figures) likewise
+       await a provider key from the partner.
 
 ## Audit findings
 
