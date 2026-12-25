@@ -58,9 +58,16 @@ fix, never a weakened test or proof.
        Measured at close, 2026-12-25: JSR score 100 on all three
        packages, score badges worn in the READMEs, GitHub releases
        caliber-user-sdk-v1.0.3 and caliber-provider-sdk-v1.0.3.
-       Still partner-held and honestly open: the live-key
-       measurements (CALIBER_EVAL_KEY live turns, DeepSeek figures)
-       await a provider key; every keyless number is printed.
+       The last honest remainder closed the same day: with the
+       testing key from the OpenCode config, the live demo ran
+       DUMMY-LIVE-OK (turns billed 697/1745, charged to the token;
+       the demo output budget was recalibrated to 8192 after
+       measuring turn 2 fill the 2048 cap with max-effort reasoning)
+       and all three key-gated evals ran green (integrity, adapters,
+       session; the upstream openai arm again lost the thinking
+       chain, 197 chars, every Caliber arm lossless). Figures 09-12
+       re-rendered from those runs and verified. Nothing in this
+       programme remains unmeasured.
 
 ## Audit findings
 

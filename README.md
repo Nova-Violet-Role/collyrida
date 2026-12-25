@@ -130,7 +130,7 @@ number drifts from the suites.)
 |:--|:--|---|
 | user suites | **810 passing, 0 failing**, 42 files | `bun test` in `Caliber-User-SDK/` |
 | provider suites | **128 passing, 0 failing**, 14 files | `bun test` in `Caliber-Provider-SDK/` |
-| live demo, toy phase (no key) | **DUMMY-TOY-OK faculties=8**, exit 0; the live phase needs a provider key and is not counted here | `bun demo/live-collyrida.mjs` in `Caliber-User-SDK/` |
+| live demo (toy + live) | **DUMMY-TOY-OK faculties=8** without a key; **DUMMY-LIVE-OK turns=2 bill-matched chain-whole** with one (2026-12-25, bills 697 and 1745, charged to the token) | `bun demo/live-collyrida.mjs` in `Caliber-User-SDK/` |
 | adapter cost, same model/prompt | Caliber **1.03x–1.17x** the compatible path; the cheapest arm drops the thinking chain | `bun eval/caliber-eval-integrity.mjs` with a key |
 | one governed turn | charged **604 against a bill of 604** | `bun eval/caliber-eval-ledgers.mjs` |
 | thinking chain | `openai` path delivers **0 of 2**, compatible and Caliber whole | `eval/README.md` §1 |

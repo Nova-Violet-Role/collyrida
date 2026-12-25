@@ -196,10 +196,13 @@ Read this before quoting anything above.
 - The Adapter driver's suites: 810 passing, 0 failing, across 42 files.
 - The Provider driver's suites: 128 passing, 0 failing, across 14 files, with
   its build exiting clean and its exports probe printing `EXPORTS-OK`.
-- The live demo's toy phase, run in this tree without a key: `DUMMY-TOY-OK
-  faculties=8`, exit 0 (`bun demo/live-collyrida.mjs` in
-  `Caliber-User-SDK/`). Its live phase needs a provider key and is not
-  counted here.
+- The live demo, both phases (2026-12-25): `DUMMY-TOY-OK faculties=8`
+  without a key, and `DUMMY-LIVE-OK turns=2 bill-matched chain-whole`
+  with one (two governed turns billed 697 and 1745 and charged to the
+  token; `bun demo/live-collyrida.mjs` in `Caliber-User-SDK/`). The
+  live arms of the figure set (integrity, adapters, session) ran the
+  same day against muse-spark-1.3-contributor; figures 09-12 below
+  are rendered from those runs.
 - One governed turn is charged exactly what the provider billed: 604 tokens
   against a bill of 604. Before the accounting repair it was 622.
 - A declared envelope tightens and one above the fence does not: through the
