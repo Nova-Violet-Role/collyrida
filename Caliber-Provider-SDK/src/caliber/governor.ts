@@ -61,7 +61,7 @@ export class Governor {
   private readonly flows = new Map<string, Map<string, FlowState>>()
   /** The fence, nested with the user's own envelope. An envelope can only
    * tighten: `nest_le_fence` and `nest_of_user_exceeds` in
-   * `lean-cover/CaliberEnvelope.lean`. */
+   * `proofs/EnvelopeNest.lean`. */
   private readonly effective: CaliberConfig
   /** The user's patience nested inside the hard cap, so it can only shorten a
    * wait. `patience_never_increases`, same file. */

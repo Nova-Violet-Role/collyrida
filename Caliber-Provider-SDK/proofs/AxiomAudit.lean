@@ -46,6 +46,7 @@ public import YeahWindow
 public import BucketShare
 public import CodelWelford
 public import QueueStride
+public import EnvelopeNest
 
 #print axioms CaliberGovernor.deficit_le_cap
 #print axioms CaliberGovernor.settle_deficit_le_cap
@@ -699,3 +700,15 @@ public import QueueStride
 #print axioms QueueStride.clusterDelay_ge_scope
 #print axioms QueueStride.split_sum_le_global
 #print axioms QueueStride.split_le_global
+#print axioms EnvelopeNest.nest_le_fence
+#print axioms EnvelopeNest.nest_of_user_exceeds
+#print axioms EnvelopeNest.nest_none
+#print axioms EnvelopeNest.nest_idem
+#print axioms EnvelopeNest.nest_nest
+#print axioms EnvelopeNest.nest_comm
+#print axioms EnvelopeNest.nest_mono_fence
+#print axioms EnvelopeNest.nest_mono_declared
+#print axioms EnvelopeNest.nestPool_le_fence
+#print axioms EnvelopeNest.patience_never_increases
+#print axioms EnvelopeNest.patience_of_user_exceeds
+#print axioms EnvelopeNest.envelope_shares_le_fence
