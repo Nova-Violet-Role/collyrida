@@ -62,7 +62,7 @@ export class Governor {
   /** The user's patience nested inside the hard cap, so it can only shorten a
    * wait. `patience_never_increases`, same file. */
   private readonly patienceMs: number
-  /** The user's own class weights, when declared. `CaliberWeights` proves the
+  /** The user's own class weights, when declared. `BucketShare` proves the
    * clamped weight is never negative and a zero total yields a zero share. */
   private readonly weights: CaliberWeights | undefined
   /** The other half of patience: a capped send is not sent at all. */
@@ -132,7 +132,7 @@ export class Governor {
    * map that happened to miss it used to fall back to the WHOLE pool, which is
    * the most permissive answer a safety path can give. Including it makes the
    * weight total always contain the flow, so its share is never the pool by
-   * accident. Proved: CaliberGovernor.share_sum_le_pool.
+   * accident. Proved: BucketShare.shares_sum_le_pool.
    */
   private shareOf(scope: string, flow: string, tin: Tin): { sustainable: number; burst: number } {
     const flows = this.activeFlows(scope).map(([id, state]) => ({ id, tin: state.tin }))
@@ -158,7 +158,7 @@ export class Governor {
    * burst allowance, and the charge may take it below zero — that negative
    * balance IS the backpressure. The debt is floored at what the pace cap can
    * repay, so a burst cannot hold the flow at the cap forever.
-   * Proved: CaliberGovernor.settle_ge_floor, CaliberGovernor.deficit_le_cap.
+   * Proved: BucketShare.charge_ge_floor, BucketShare.deficit_le_cap.
    */
   private drain(
     scope: string,
@@ -170,14 +170,14 @@ export class Governor {
     // A share that floors to zero tokens per minute leaves the bucket unable to
     // refill and the deficit rule silent, so the flow would send without limit.
     // One token per minute is the floor: slow, still capped by MAX_PACE_MS, and
-    // never zero. Proved in lean-cover/CaliberActuator.lean (effectiveRate_pos).
+    // never zero. Proved in proofs/BucketShare.lean (effRate_pos).
     const rate = Math.max(1, e.law.rateFor(share.sustainable)) / 60_000
     const bucket = this.bucket(scope, flow, share.burst)
     const now = this.now()
     bucket.tokens = Math.min(share.burst, bucket.tokens + Math.max(0, now - bucket.lastRefillMs) * rate)
     bucket.lastRefillMs = now
-    // The bucket's structural floor, exactly as `CaliberGovernor.debtFloor`
-    // proves it: the debt is floored at what the HARD cap can repay, not at what
+    // The bucket's structural floor, exactly as `BucketShare.charge`
+    // states it: the debt is floored at what the HARD cap can repay, not at what
     // the user's patience allows. Patience caps the WAIT; it must not silently
     // change how deep the bucket may go, or the proof would stop describing the
     // code and deferral could never fire.
