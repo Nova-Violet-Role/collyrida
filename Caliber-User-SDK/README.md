@@ -50,6 +50,11 @@ in [`../media/dedica.svg`](../media/dedica.svg).
 `AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2`, the same grant as the
 whole tree. See [`../LICENSING.md`](../LICENSING.md).
 
+Registry note: JSR metadata cannot express a conjunctive licence, so
+the registry record names `AGPL-3.0-only`, the strictest of the
+three. The actual grant is the triple in every file header and in
+`LICENSING.md`; all three apply at once.
+
 ---
 
-© 2026 Nova-Violet Role · Non-Profit Organization. AGPL-3.0-or-later default, EUPL-1.2 at your option
+© 2026 Nova-Violet Role · Non-Profit Organization

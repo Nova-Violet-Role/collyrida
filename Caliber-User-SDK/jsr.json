@@ -1,7 +1,7 @@
 {
   "name": "@nova-violet-role/caliber-user-sdk",
   "version": "1.0.2",
-  "license": "AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2",
+  "license": "AGPL-3.0-only",
   "exports": {
     ".": "./dist-collyrida/index.js",
     "./adapter": "./dist-collyrida/adapter/caliber-adapter.js",

@@ -1,8 +1,15 @@
 {
   "name": "regile",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "On-demand triple-license helper: governs any tree with the AGPL/GPL/EUPL conjunctive cover, full REUSE 3.3 steps, and a compliance probe.",
-  "keywords": ["opencode-plugin", "opencode", "regile", "reuse", "spdx", "licensing"],
+  "keywords": [
+    "opencode-plugin",
+    "opencode",
+    "regile",
+    "reuse",
+    "spdx",
+    "licensing"
+  ],
   "license": "AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2",
   "main": "./.opencode/plugins/regile.mjs",
   "exports": {
