@@ -2,32 +2,32 @@
 <rect x="0" y="0" width="980" height="620" fill="#0d0b08"/>
 <text x="32" y="40" font-size="21" font-weight="700" fill="#f2e9d8">10 · The cost of shaping</text>
 <text x="32" y="64" font-size="13" fill="#8a7f68">measured live: time to first byte against the configured rate</text>
-<polyline points="788,124.87932707861535 788,102 78,162.77321255257198 610.5,134.60304108702684 752.5,130.02717567130378" fill="none" stroke="#2fbf71" stroke-width="2.8" stroke-linejoin="round"/>
-<circle cx="788" cy="124.87932707861535" r="4" fill="#e05555"/>
-<text x="788" y="112.87932707861535" font-size="11" text-anchor="middle" fill="#f2e9d8">2931 ms</text>
+<polyline points="788,120.75048206710375 788,119.04589278827615 78,102 610.5,134.72811415349014 752.5,135.23949093713844" fill="none" stroke="#2fbf71" stroke-width="2.8" stroke-linejoin="round"/>
+<circle cx="788" cy="120.75048206710375" r="4" fill="#e05555"/>
+<text x="788" y="108.75048206710375" font-size="11" text-anchor="middle" fill="#f2e9d8">2483 ms</text>
 <text x="788" y="564" font-size="11" text-anchor="middle" fill="#8a7f68">openai</text>
-<circle cx="788" cy="102" r="4" fill="#e05555"/>
-<text x="788" y="90" font-size="11" text-anchor="middle" fill="#f2e9d8">3091 ms</text>
+<circle cx="788" cy="119.04589278827615" r="4" fill="#e05555"/>
+<text x="788" y="107.04589278827615" font-size="11" text-anchor="middle" fill="#f2e9d8">2493 ms</text>
 <text x="788" y="564" font-size="11" text-anchor="middle" fill="#8a7f68">openai-compatible</text>
-<circle cx="78" cy="162.77321255257198" r="4" fill="#2fbf71"/>
-<text x="78" y="150.77321255257198" font-size="11" text-anchor="middle" fill="#f2e9d8">2666 ms</text>
+<circle cx="78" cy="102" r="4" fill="#2fbf71"/>
+<text x="78" y="90" font-size="11" text-anchor="middle" fill="#f2e9d8">2593 ms</text>
 <text x="78" y="564" font-size="11" text-anchor="middle" fill="#8a7f68">240k</text>
-<circle cx="610.5" cy="134.60304108702684" r="4" fill="#2fbf71"/>
-<text x="610.5" y="122.60304108702684" font-size="11" text-anchor="middle" fill="#f2e9d8">2863 ms</text>
+<circle cx="610.5" cy="134.72811415349014" r="4" fill="#2fbf71"/>
+<text x="610.5" y="122.72811415349014" font-size="11" text-anchor="middle" fill="#f2e9d8">2401 ms</text>
 <text x="610.5" y="564" font-size="11" text-anchor="middle" fill="#8a7f68">60k</text>
-<circle cx="752.5" cy="130.02717567130378" r="4" fill="#2fbf71"/>
-<text x="752.5" y="118.02717567130378" font-size="11" text-anchor="middle" fill="#f2e9d8">2895 ms</text>
+<circle cx="752.5" cy="135.23949093713844" r="4" fill="#2fbf71"/>
+<text x="752.5" y="123.23949093713844" font-size="11" text-anchor="middle" fill="#f2e9d8">2398 ms</text>
 <text x="752.5" y="564" font-size="11" text-anchor="middle" fill="#8a7f68">12k</text>
 <line class="axis" x1="78" y1="544" x2="788" y2="544" stroke="#2a2418" stroke-width="1"/>
 <text x="68" y="548" font-size="11" text-anchor="end" fill="#8a7f68">0</text>
 <line class="axis" x1="78" y1="433.5" x2="788" y2="433.5" stroke="#2a2418" stroke-width="1"/>
-<text x="68" y="437.5" font-size="11" text-anchor="end" fill="#8a7f68">773</text>
+<text x="68" y="437.5" font-size="11" text-anchor="end" fill="#8a7f68">648</text>
 <line class="axis" x1="78" y1="323" x2="788" y2="323" stroke="#2a2418" stroke-width="1"/>
-<text x="68" y="327" font-size="11" text-anchor="end" fill="#8a7f68">1546</text>
+<text x="68" y="327" font-size="11" text-anchor="end" fill="#8a7f68">1297</text>
 <line class="axis" x1="78" y1="212.5" x2="788" y2="212.5" stroke="#2a2418" stroke-width="1"/>
-<text x="68" y="216.5" font-size="11" text-anchor="end" fill="#8a7f68">2318</text>
+<text x="68" y="216.5" font-size="11" text-anchor="end" fill="#8a7f68">1945</text>
 <line class="axis" x1="78" y1="102" x2="788" y2="102" stroke="#2a2418" stroke-width="1"/>
-<text x="68" y="106" font-size="11" text-anchor="end" fill="#8a7f68">3091</text>
+<text x="68" y="106" font-size="11" text-anchor="end" fill="#8a7f68">2593</text>
 <line class="axis" x1="78" y1="544" x2="788" y2="544" stroke="#f2e9d8" stroke-width="1.5"/>
 <line class="axis" x1="78" y1="102" x2="78" y2="544" stroke="#f2e9d8" stroke-width="1.5"/>
 <text x="433" y="590" font-size="12" text-anchor="middle" fill="#f2e9d8">configured sustainable rate, tokens/min, lower is more shaping</text>
