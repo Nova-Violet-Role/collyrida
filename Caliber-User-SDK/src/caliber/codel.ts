@@ -20,7 +20,8 @@ import { Welford } from "./welford"
  * O(n) time and O(n) memory for a statistic that needs neither. Welford cannot
  * supply the minimum, so the array is gone and the floor is O(1).
  *
- * Proved in `lean-cover/CaliberWelford.lean`: `m2_nonneg`, `variance_nonneg`.
+ * Proved in `proofs/CodelWelford.lean`: `fold_m2_nonneg`,
+ * `variance_nonneg`, `floorStep_pos`, `paceDelay_le`.
  */
 export class CoDel {
   private readonly rtt = new Welford()

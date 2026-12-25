@@ -44,6 +44,7 @@ public import CaliberFileStore
 public import CaliberPgStore
 public import YeahWindow
 public import BucketShare
+public import CodelWelford
 
 #print axioms CaliberGovernor.deficit_le_cap
 #print axioms CaliberGovernor.settle_deficit_le_cap
@@ -669,3 +670,15 @@ public import BucketShare
 #print axioms BucketShare.charge_le_burst
 #print axioms BucketShare.deficit_le_cap
 #print axioms BucketShare.drain_bounds
+#print axioms CodelWelford.delta2_eq
+#print axioms CodelWelford.m2_growth_nonneg
+#print axioms CodelWelford.wStep_m2_nonneg
+#print axioms CodelWelford.wStep_m2_mono
+#print axioms CodelWelford.fold_m2_nonneg
+#print axioms CodelWelford.fold_count
+#print axioms CodelWelford.variance_nonneg
+#print axioms CodelWelford.floorStep_pos
+#print axioms CodelWelford.target_between
+#print axioms CodelWelford.target_nonneg
+#print axioms CodelWelford.paceDelay_le
+#print axioms CodelWelford.paceDelay_zero_of_no_excess
