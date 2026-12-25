@@ -184,7 +184,7 @@ Read this before quoting anything above.
   merge added, are identical between the two SDKs apart from licence
   headers (the provider copy carries them inline; diff measured 2026-12-25).
 - The Adapter driver's suites: 798 passing, 0 failing, across 42 files.
-- The Provider driver's suites: 126 passing, 0 failing, across 14 files, with
+- The Provider driver's suites: 128 passing, 0 failing, across 14 files, with
   its build exiting clean and its exports probe printing `EXPORTS-OK`.
 - The live demo's toy phase, run in this tree without a key: `DUMMY-TOY-OK
   faculties=8`, exit 0 (`bun demo/live-collyrida.mjs` in
@@ -197,7 +197,7 @@ Read this before quoting anything above.
   for a 15 000 budget and stayed 3 750 for a 9 000 000 one, with every arm still
   charged exactly 604 (`eval/caliber-envelope-probe.mjs`).
 - The proof site builds under Lean 4.36.0 with Lake 5.0.0; its axiom receipt
-  was last measured 2026-12-25 at 615 prints over 46 roots. No `sorry`, no
+  was last measured 2026-12-25 at 631 prints over 47 roots. No `sorry`, no
   custom axiom (R-4 recovery theorems; full build green, 18336 jobs).
   Re-run `lake build` with the receipt scripts before quoting the base.
 
