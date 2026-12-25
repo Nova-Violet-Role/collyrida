@@ -28,7 +28,7 @@ and holds the last healthy, the YeahLaw window, the Prometheus scrape that
 omits rather than zero-fills. Its companion, the user driver, paces the same
 turn from the other side; both read one engine.
 
-- **Measured:** 126 passing over 14 suites; 7 figures rendered from the real
+- **Measured:** 128 passing over 14 suites; 7 figures rendered from the real
   modules. See [`eval/README.md`](eval/README.md), the record this driver
   stands on.
 - **Verify:** `bun test` for the suites; `bun eval/caliber-prov-verify.mjs`

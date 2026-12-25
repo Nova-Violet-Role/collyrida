@@ -24,8 +24,8 @@ fix, never a weakened test or proof.
        generator script plus CI drift check (branch p0/truth-counts;
        the CI workflow landed with step 3 fragment 1 — see log)
 3. [ ] Lean: whole feature algebra formalised from scratch, ported back
-       (fragments 1-3 done: YeAH window law, bucket + fair shares,
-       CoDel + Welford; remaining: queue + stride incl. cluster,
+       (fragments 1-4 done: YeAH window law, bucket + fair shares,
+       CoDel + Welford, queue + stride + cluster; remaining:
        envelope, settlement — then the legacy cover roots are retired
        fragment by fragment)
 4. [ ] P1: installs (provider INSTALL and AI-INSTALL), quickstart tutorials,
@@ -232,3 +232,14 @@ fails with missing `effect` / `@awesome-agent/agent-core`.
   Probe first: Welford matched naive two-pass variance; CoDel held
   all bounds with unusable readings mixed in. Port-back: both files
   cite CodelWelford in both copies. Receipt: 615 prints, 46 roots.
+- 2026-12-25: Lean fragment 4 on lean/queue-stride. COUNTEREXAMPLE
+  found by probe and fixed before modelling: Cluster.split(60_000,
+  [100, -50]) returned [120_000, -60_000] (a slice twice the whole
+  budget, contradicting the printed claim) and NaN weights yielded
+  NaN slices; split now clamps weights as weightOf does, with two
+  regression tests (provider suite 126 -> 128). QueueStride.lean:
+  slot laws + fold_slot_ge (queued sends spend at least the sum of
+  delays), stride positivity/antitone, re-base laws, combined-delay
+  bounds, split bounds reusing fragment 2. stride_pos carries the
+  weight ≤ unit hypothesis openly (larger declared weights give a
+  zero stride in the code). Receipt: 631 prints, 47 roots.

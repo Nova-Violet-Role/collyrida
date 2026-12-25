@@ -58,7 +58,7 @@ Aspettatevi `798 pass / 0 fail`. Poi il pilota fornitore:
 cd ../Caliber-Provider-SDK && bun test
 ```
 
-Aspettatevi `126 pass / 0 fail`.
+Aspettatevi `128 pass / 0 fail`.
 
 **Passo 3. Lanciare la batteria di prove di lavoro (offline).**
 
@@ -485,7 +485,7 @@ finché non ne ha bisogno.
 
 ## Cosa questo file non copre (apposta)
 
-- **Le prove stesse**: 615 teoremi su 46 radici, con ricevuta.
+- **Le prove stesse**: 631 teoremi su 47 radici, con ricevuta.
   Cominciate da `Caliber-Provider-SDK/proofs/METHOD.md`, poi leggete
   i file Lean che citano le righe del registro. Questo Noob vi dice
   cosa ogni facoltà *fa*; le prove vi dicono che lo *deve*.

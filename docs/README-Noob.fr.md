@@ -57,7 +57,7 @@ Attendez `798 pass / 0 fail`. Puis le pilote fournisseur :
 cd ../Caliber-Provider-SDK && bun test
 ```
 
-Attendez `126 pass / 0 fail`.
+Attendez `128 pass / 0 fail`.
 
 **Étape 3. Lancer la batterie de preuves fournisseur (hors ligne).**
 
@@ -499,7 +499,7 @@ qu'il en ait besoin.
 
 ## Ce que ce fichier ne couvre pas (exprès)
 
-- **Les preuves elles-mêmes**: 615 théorèmes sur 46 racines,
+- **Les preuves elles-mêmes**: 631 théorèmes sur 47 racines,
   quittancés. Commencez à
   `Caliber-Provider-SDK/proofs/METHOD.md`, puis lisez les fichiers
   Lean que les lignes du registre citent. Ce Noob vous dit ce que

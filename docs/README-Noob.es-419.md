@@ -57,7 +57,7 @@ Espera `798 pass / 0 fail`. Luego el controlador proveedor:
 cd ../Caliber-Provider-SDK && bun test
 ```
 
-Espera `126 pass / 0 fail`.
+Espera `128 pass / 0 fail`.
 
 **Paso 3. Correr la batería de pruebas de trabajo (sin conexión).**
 
@@ -479,7 +479,7 @@ necesite.
 
 ## Lo que este archivo no cubre (a propósito)
 
-- **Las pruebas mismas**: 615 teoremas sobre 46 raíces, con recibo.
+- **Las pruebas mismas**: 631 teoremas sobre 47 raíces, con recibo.
   Empieza en `Caliber-Provider-SDK/proofs/METHOD.md`, luego lee los
   archivos Lean que citan las filas del registro. Este Noob te dice
   lo que cada facultad *hace*; las pruebas te dicen que lo *debe*.

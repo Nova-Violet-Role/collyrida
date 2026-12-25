@@ -32,12 +32,12 @@ export interface ClusterState {
  * its own window and its own flow shares; the root decides when the whole fleet
  * has spent the budget. The delay a scope observes is the larger of its own
  * deficit and the root's, capped — so no scope can leave while the root says
- * wait. Proved in proofs/CaliberCluster.lean: `cluster_delay_ge_root` (the
- * root's verdict is never dropped) and `cluster_delay_le` (the cap holds).
+ * wait. Proved in proofs/QueueStride.lean: `clusterDelay_ge_root` (the
+ * root's verdict is never dropped) and `clusterDelay_le` (the cap holds).
  *
  * The root lives in one process. For traffic arriving from many processes, use
  * the static split instead: `Cluster.split` gives each process a slice that
- * cannot exceed the whole, proved by `split_sum_le_global`. A coordinated
+ * cannot exceed the whole, proved by `QueueStride.split_sum_le_global`. A coordinated
  * cross-process budget needs a shared clock and is deliberately not attempted
  * here — a split that is safe without coordination beats a budget that is wrong
  * when the network partitions.
@@ -128,8 +128,13 @@ export class Cluster {
    * whole, so N processes do not buy N times the budget.
    */
   static split(globalPerMin: number, weights: readonly number[]): number[] {
-    const total = weights.reduce((sum, w) => sum + w, 0)
+    // Weights are clamped as `weightOf` clamps them: a negative or
+    // non-finite declaration counts as zero. Unclamped, weights [100, -50]
+    // summed to 50 and handed the first slice 120_000 of a 60_000 budget —
+    // a slice larger than the whole (fragment-4 probe, 2026-12-25).
+    const clamped = weights.map((w) => (Number.isFinite(w) ? Math.max(0, w) : 0))
+    const total = clamped.reduce((sum, w) => sum + w, 0)
     if (total <= 0) return []
-    return weights.map((w) => Math.floor((globalPerMin * w) / total))
+    return clamped.map((w) => Math.floor((globalPerMin * w) / total))
   }
 }

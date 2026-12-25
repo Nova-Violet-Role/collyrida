@@ -44,7 +44,7 @@ Förvänta `798 pass / 0 fail`. Sedan leverantörsdrivern:
 cd ../Caliber-Provider-SDK && bun test
 ```
 
-Förvänta `126 pass / 0 fail`.
+Förvänta `128 pass / 0 fail`.
 
 **Steg 3. Kör leverantörens proof-of-work-batteri (offline).**
 
@@ -301,7 +301,7 @@ Dessa tio gör det tysta arbetet. Varje är testat, flera är bevisade i Lean, o
 
 ## Vad denna fil inte täcker (med vilje)
 
-- **Bevisen själva**: 615 satser över 46 rötter, med kvitto. Börja i `Caliber-Provider-SDK/proofs/METHOD.md`, läs sedan de Lean-filer som registrets rader nämner. Denna Noob berättar vad varje förmåga *gör*; bevisen berättar att den *måste*.
+- **Bevisen själva**: 631 satser över 47 rötter, med kvitto. Börja i `Caliber-Provider-SDK/proofs/METHOD.md`, läs sedan de Lean-filer som registrets rader nämner. Denna Noob berättar vad varje förmåga *gör*; bevisen berättar att den *måste*.
 - **Pengargumentet**: varför formning sparar äkta pengar. Det är huvud-README:ns historia (Midasbankens ram), och denna fil vägrar pressa den till ett stycke.
 - **Produktionstuning**: de sju inställningsvärdena och deras härledningar bor i `TUNING_DERIVATION` (`types.ts`) med en härledning per fält. Kopiera inget blint.
 
