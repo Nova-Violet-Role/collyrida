@@ -1,7 +1,7 @@
 import { Config, Context, Effect, Layer } from "effect"
-import { Governor } from "./governor"
-import type { CaliberConfig, CaliberEnvelope, CaliberStats, LossSignal, Tin } from "./types"
-import { DEFAULT_CALIBER_CONFIG } from "./types"
+import { Governor } from "./governor.js"
+import type { CaliberConfig, CaliberEnvelope, CaliberStats, LossSignal, Tin } from "./types.js"
+import { DEFAULT_CALIBER_CONFIG } from "./types.js"
 
 export interface Interface {
   readonly paceDelayMs: (scope: string, tin: Tin, costTokens?: number, flow?: string) => Effect.Effect<number>
@@ -152,4 +152,4 @@ export const layerWith = (overrides: Partial<CaliberConfig> & { enabled?: boolea
 
 export const defaultLayer = layer
 
-export * as Caliber from "./service"
+export * as Caliber from "./service.js"

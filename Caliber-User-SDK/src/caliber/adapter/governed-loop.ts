@@ -24,9 +24,9 @@ import {
   type ToolExecutor,
   type ToolRegistry,
 } from "@awesome-agent/agent-core"
-import { GovernedLLMAdapter, type GovernedCaliber } from "./governed-llm-adapter"
-import { RETRYABLE_STATUSES, RetryLLMAdapter } from "../llm/retry-adapter"
-import type { Tin } from "../types"
+import { GovernedLLMAdapter, type GovernedCaliber } from "./governed-llm-adapter.js"
+import { RETRYABLE_STATUSES, RetryLLMAdapter } from "../llm/retry-adapter.js"
+import type { Tin } from "../types.js"
 
 /**
  * The loop composition for the awesome-agent-sdk merge (RRD-12).

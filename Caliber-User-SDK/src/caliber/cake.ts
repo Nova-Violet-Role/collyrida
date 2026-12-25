@@ -1,5 +1,5 @@
-import type { CaliberConfig, CaliberDepths, CaliberWeights, Tin } from "./types"
-import { TIN_MAX_DEPTH, TIN_WEIGHT } from "./types"
+import type { CaliberConfig, CaliberDepths, CaliberWeights, Tin } from "./types.js"
+import { TIN_MAX_DEPTH, TIN_WEIGHT } from "./types.js"
 
 export interface Flow {
   readonly id: string

@@ -355,7 +355,8 @@
       "DEFAULT_CALIBER_CONFIG",
       "TUNING_DERIVATION",
       "GovernedLLMAdapter",
-      "createGovernedLoop"
+      "createGovernedLoop",
+      "Caliber"
     ],
     "options": {
       "CaliberOptions": [

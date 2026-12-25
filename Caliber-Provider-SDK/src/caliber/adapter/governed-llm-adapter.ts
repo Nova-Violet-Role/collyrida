@@ -2,8 +2,8 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 
-import { RETRYABLE_STATUS } from "./caliber-adapter"
-import type { LossSignal, Tin } from "../types"
+import { RETRYABLE_STATUS } from "./caliber-adapter.js"
+import type { LossSignal, Tin } from "../types.js"
 
 /**
  * The governed LLM seam for the awesome-agent-sdk merge.

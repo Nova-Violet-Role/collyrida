@@ -1,4 +1,4 @@
-import { Welford } from "./welford"
+import { Welford } from "./welford.js"
 
 /**
  * CoDel-inspired early signal (reference: CakeScheduler.cs COBALT AQM —

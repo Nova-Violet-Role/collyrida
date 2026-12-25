@@ -3,8 +3,8 @@
 // SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 
 import * as compatibleModule from "@ai-sdk/openai-compatible"
-import { createCaliber } from "./provider"
-import type { CaliberProviderOptions, UpstreamFactory } from "./provider"
+import { createCaliber } from "./provider.js"
+import type { CaliberProviderOptions, UpstreamFactory } from "./provider.js"
 
 /**
  * The jsonc target for an openai-compatible provider governed by Caliber.
