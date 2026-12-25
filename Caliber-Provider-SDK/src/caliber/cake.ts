@@ -22,7 +22,7 @@ export interface FlowShare {
  * A class's weight, declared or default, clamped at zero.
  *
  * A negative declaration is a zero declaration, never a negative budget.
- * Proved: `CaliberWeights.clamp_nonneg`, `CaliberWeights.clamp_negative`.
+ * Proved: `BucketShare.weightClamp_nonpos`, `BucketShare.weightClamp_int`.
  */
 export function weightOf(tin: Tin, weights?: CaliberWeights): number {
   const declared = weights?.[tin]
@@ -34,7 +34,7 @@ export function weightOf(tin: Tin, weights?: CaliberWeights): number {
  * A class's depth, declared or default, floored at zero.
  *
  * A negative declaration is a zero declaration — bounded and dead — never an
- * unbounded one. Proved: `CaliberDepth.depthFloor_negative`.
+ * unbounded one. The clamp is `BucketShare.weightClamp_nonpos`.
  */
 export function depthOf(tin: Tin, depths?: CaliberDepths): number {
   const declared = depths?.[tin]
@@ -47,8 +47,7 @@ export function depthOf(tin: Tin, depths?: CaliberDepths): number {
  *
  * A zero total yields a zero share — bounded and dead — never `NaN`. Lean's
  * natural division answers zero by definition; JavaScript does not, so the guard
- * is written here rather than inherited. Proved: `CaliberWeights.zero_total_no_share`
- * and `CaliberWeights.shareOf_eq_share`.
+ * is written here rather than inherited. Proved: `BucketShare.shareOf_zero_total`.
  */
 export function shareOf(pool: number, weight: number, total: number): number {
   if (total === 0) return 0
@@ -63,7 +62,7 @@ export function shareOf(pool: number, weight: number, total: number): number {
  * dequeueing. Here the item is a flow, so a class serves at most `depthOf` of
  * its flows — the OLDEST, because a user's established flow must not be evicted
  * by their own burst.
- * Proved: `CaliberDepth.serve_le_depth`, `CaliberDepth.serve_zero`.
+ * Proved: `BucketShare.served_le_depth` (depth zero serves none).
  */
 export function servedFlows(flows: readonly Flow[], depths?: CaliberDepths): Flow[] {
   const byClass = new Map<Tin, Flow[]>()
@@ -91,7 +90,7 @@ export function servedFlows(flows: readonly Flow[], depths?: CaliberDepths): Flo
  * and no burst, and the rate floor turns that into a hard defer rather than a
  * stall. Declaring weights also makes a zero total reachable, so the divisor is
  * guarded and every share stays finite.
- * Proved: `CaliberWeights.declared_shares_le_pool`, `CaliberDepth.served_shares_le_pool`.
+ * Proved: `BucketShare.shares_sum_le_pool`.
  */
 export function fairShare(
   flows: readonly Flow[],

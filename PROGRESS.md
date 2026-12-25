@@ -24,9 +24,9 @@ fix, never a weakened test or proof.
        generator script plus CI drift check (branch p0/truth-counts;
        the CI workflow landed with step 3 fragment 1 — see log)
 3. [ ] Lean: whole feature algebra formalised from scratch, ported back
-       (fragment 1 of the sequence done: YeAH window law; remaining:
-       bucket/fair-share, CoDel, queue, envelope, settlement — then the
-       legacy cover roots are retired fragment by fragment)
+       (fragments 1-2 done: YeAH window law, bucket + fair shares;
+       remaining: CoDel, queue + stride, envelope, settlement — then
+       the legacy cover roots are retired fragment by fragment)
 4. [ ] P1: installs (provider INSTALL and AI-INSTALL), quickstart tutorials,
        package and engines parity, CI on push, governance files, API pages
 5. [ ] P2: translations stamped, internal pointers restated, licence
@@ -211,3 +211,14 @@ fails with missing `effect` / `@awesome-agent/agent-core`.
   API-reference decision; (b) the two engines are identical apart from
   licence headers (82/82 files differ by header only, diff measured),
   so the printed "hash-identical" sentence was corrected.
+- 2026-12-25: Lean fragment 2 on lean/bucket-fairshare. BucketShare.lean
+  from cake.ts + governor.ts drain: shares_sum_le_pool (served shares
+  never exceed the pool, by cancel-the-total), shareOf bounds and
+  zero-total, weight clamp, served count bound, and the bucket step
+  over ℚ (refill cap, debt floor at -10 000 * rate, deficit ≤ 10 000,
+  effRate > 0). Probe first: 300 seeded fairShare configurations and
+  2 000 pace calls, zero breaks, cap reached exactly. Port-back:
+  cake.ts and governor.ts cite BucketShare by name in both copies.
+  Receipt: 603 prints over 45 roots, standard axioms only.
+  Noted for the queue/fleet fragment: cluster.ts carries a second
+  bucket under the same floor law.

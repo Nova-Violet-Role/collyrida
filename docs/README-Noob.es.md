@@ -490,7 +490,7 @@ que la necesite.
 
 ## Lo que este archivo no cubre (a propósito)
 
-- **Las pruebas mismas**: 590 teoremas sobre 44 raíces, con recibo.
+- **Las pruebas mismas**: 603 teoremas sobre 45 raíces, con recibo.
   Empiece en `Caliber-Provider-SDK/proofs/METHOD.md`, luego lea los
   archivos Lean que citan las filas del registro. Este Noob le dice
   lo que cada facultad *hace*; las pruebas le dicen que lo *debe*.

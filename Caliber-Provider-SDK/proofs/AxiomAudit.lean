@@ -43,6 +43,7 @@ public import CaliberMCP
 public import CaliberFileStore
 public import CaliberPgStore
 public import YeahWindow
+public import BucketShare
 
 #print axioms CaliberGovernor.deficit_le_cap
 #print axioms CaliberGovernor.settle_deficit_le_cap
@@ -655,3 +656,16 @@ public import YeahWindow
 #print axioms YeahWindow.rateFor_le
 #print axioms YeahWindow.rateFor_mono
 #print axioms YeahWindow.rateFor_full
+#print axioms BucketShare.weightClamp_nonpos
+#print axioms BucketShare.weightClamp_int
+#print axioms BucketShare.shareOf_zero_total
+#print axioms BucketShare.shareOf_le_pool
+#print axioms BucketShare.sum_share_mul_le
+#print axioms BucketShare.shares_sum_le_pool
+#print axioms BucketShare.served_le_depth
+#print axioms BucketShare.effRate_pos
+#print axioms BucketShare.refill_le_burst
+#print axioms BucketShare.charge_ge_floor
+#print axioms BucketShare.charge_le_burst
+#print axioms BucketShare.deficit_le_cap
+#print axioms BucketShare.drain_bounds
