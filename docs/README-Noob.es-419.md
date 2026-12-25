@@ -51,7 +51,7 @@ faculties=8`. Nada sale de tu máquina. El «proveedor» es de mentiras.
 bun test
 ```
 
-Espera `798 pass / 0 fail`. Luego el controlador proveedor:
+Espera `801 pass / 0 fail`. Luego el controlador proveedor:
 
 ```bash
 cd ../Caliber-Provider-SDK && bun test
@@ -479,7 +479,7 @@ necesite.
 
 ## Lo que este archivo no cubre (a propósito)
 
-- **Las pruebas mismas**: 631 teoremas sobre 47 raíces, con recibo.
+- **Las pruebas mismas**: 643 teoremas sobre 48 raíces, con recibo.
   Empieza en `Caliber-Provider-SDK/proofs/METHOD.md`, luego lee los
   archivos Lean que citan las filas del registro. Este Noob te dice
   lo que cada facultad *hace*; las pruebas te dicen que lo *debe*.

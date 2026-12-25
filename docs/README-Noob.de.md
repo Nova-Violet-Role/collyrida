@@ -53,7 +53,7 @@ nicht echt.
 bun test
 ```
 
-Erwarten Sie `798 pass / 0 fail`. Dann der Anbietertreiber:
+Erwarten Sie `801 pass / 0 fail`. Dann der Anbietertreiber:
 
 ```bash
 cd ../Caliber-Provider-SDK && bun test
@@ -496,7 +496,7 @@ braucht.
 
 ## Was diese Datei nicht abdeckt (mit Absicht)
 
-- **Die Beweise selbst**: 631 Sätze über 47 Wurzeln, quittiert.
+- **Die Beweise selbst**: 643 Sätze über 48 Wurzeln, quittiert.
   Beginnen Sie bei `Caliber-Provider-SDK/proofs/METHOD.md`, dann
   lesen Sie die Lean-Dateien, die die Registerzeilen nennen. Dieser
   Noob sagt Ihnen, was jede Fähigkeit *tut*; die Beweise sagen Ihnen,

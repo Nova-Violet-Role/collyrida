@@ -51,7 +51,7 @@ no es real.
 bun test
 ```
 
-Espere `798 pass / 0 fail`. Luego el controlador proveedor:
+Espere `801 pass / 0 fail`. Luego el controlador proveedor:
 
 ```bash
 cd ../Caliber-Provider-SDK && bun test
@@ -490,7 +490,7 @@ que la necesite.
 
 ## Lo que este archivo no cubre (a propósito)
 
-- **Las pruebas mismas**: 631 teoremas sobre 47 raíces, con recibo.
+- **Las pruebas mismas**: 643 teoremas sobre 48 raíces, con recibo.
   Empiece en `Caliber-Provider-SDK/proofs/METHOD.md`, luego lea los
   archivos Lean que citan las filas del registro. Este Noob le dice
   lo que cada facultad *hace*; las pruebas le dicen que lo *debe*.

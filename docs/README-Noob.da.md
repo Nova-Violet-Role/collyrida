@@ -38,7 +38,7 @@ Dette starter legetøjsbatteriet: otte evner, hver afprøvet mod et på forhånd
 bun test
 ```
 
-Forvent `798 pass / 0 fail`. Så udbyderdriveren:
+Forvent `801 pass / 0 fail`. Så udbyderdriveren:
 
 ```bash
 cd ../Caliber-Provider-SDK && bun test
@@ -301,7 +301,7 @@ Disse ti gør det stille arbejde. Hver er testet, flere er bevist i Lean, og ing
 
 ## Hvad denne fil ikke dækker (med vilje)
 
-- **Beviserne selv**: 631 sætninger over 47 rødder, med kvittering. Begynd i `Caliber-Provider-SDK/proofs/METHOD.md`, læs så de Lean-filer, som registers linjer nævner. Denne Noob fortæller, hvad hver evne *gør*; beviserne fortæller, at den *skal*.
+- **Beviserne selv**: 643 sætninger over 48 rødder, med kvittering. Begynd i `Caliber-Provider-SDK/proofs/METHOD.md`, læs så de Lean-filer, som registers linjer nævner. Denne Noob fortæller, hvad hver evne *gør*; beviserne fortæller, at den *skal*.
 - **Pengeargumentet**: hvorfor støbning sparer ægte penge. Det er hoved-README'ens historie (Midas-bankens ramme), og denne fil nægter at presse den ned i ét afsnit.
 - **Produktionstuning**: de syv opsætningsværdier og deres udledninger bor i `TUNING_DERIVATION` (`types.ts`) med én udledning per felt. Kopiér intet blindt.
 
