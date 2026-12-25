@@ -301,7 +301,7 @@ bun demo/live-collyrida.mjs
 
 ## 本文件不覆盖的(故意的)
 
-- **证明本身**:44 根上 590 定理，有收据。从 `Caliber-Provider-SDK/proofs/METHOD.md` 起，再读台帐行所引 Lean 文件。本 Noob 告诉你每个功能*做*什么;证明告诉你它*必须*。
+- **证明本身**:45 根上 603 定理，有收据。从 `Caliber-Provider-SDK/proofs/METHOD.md` 起，再读台帐行所引 Lean 文件。本 Noob 告诉你每个功能*做*什么;证明告诉你它*必须*。
 - **金钱论据**:塑形为何真省钱。那是主 README 的故事(Midas 银行之框)，本文件拒绝把它压成一段。
 - **生产调参**:七个配置值及其推导住在 `TUNING_DERIVATION`(`types.ts`)，一栏一推导。别盲抄任何东西。
 
