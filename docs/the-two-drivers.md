@@ -17,6 +17,16 @@ Collyrida is one SDK with two drivers, shipped from one source tree.
 
 Same engine, same numbers, same proofs. What differs is who holds the wheel.
 
+The names, so the rest of the tree reads plainly: **Collyrida** is the
+whole work — this repository, both drivers, the proofs and the
+measurement around them. **Caliber** is the engine's family name: the
+shared `src/caliber/` modules, the two packages
+(`caliber-user-sdk`, `caliber-provider-sdk` on JSR under
+`@nova-violet-role`), and the adapter seam are all Caliber. When a
+document says "the Adapter driver" it means the user SDK; "the
+Provider driver" is the provider SDK; file and package names use
+`user`/`provider` for the same distinction.
+
 Neither is a product standing alone. A user with no controller is at the mercy
 of the provider's queue. A provider with no window is at the mercy of a user who
 can reshape the model. Each half exists because the other is strong, and that

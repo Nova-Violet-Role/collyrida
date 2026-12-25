@@ -329,7 +329,7 @@ One SBOM row per file, holder, and license; commit it or build it in CI. A toy t
 ### 7a. Badge snippet
 
 ```markdown
-[![REUSE status](https://api.reuse.software/badge/github.com/USER/REPO)](https://api.reuse.software/info/github.com/USER/REPO)
+[![REUSE status](https://api.reuse.software/badge/github.com/<OWNER>/<REPO>)](https://api.reuse.software/info/github.com/<OWNER>/<REPO>)
 ```
 
 ### 7b. Registration (needs the user)
@@ -347,10 +347,11 @@ One SBOM row per file, holder, and license; commit it or build it in CI. A toy t
 
 ### 7c. Badge row in README
 
-After the go-ahead, set the row:
+After the go-ahead, set the row (replacing <OWNER>/<REPO> with the
+registered GitHub owner and repository — never paste the placeholder):
 
 ```markdown
-[![REUSE status](https://api.reuse.software/badge/github.com/you/repo)](https://api.reuse.software/info/github.com/you/repo)
+[![REUSE status](https://api.reuse.software/badge/github.com/<OWNER>/<REPO>)](https://api.reuse.software/info/github.com/<OWNER>/<REPO>)
 [![License](https://img.shields.io/badge/license-AGPL--3.0--only%20AND%20GPL--3.0--only%20AND%20EUPL--1.2-blue)](LICENSE)
 ```
 

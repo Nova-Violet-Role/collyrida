@@ -26,8 +26,9 @@ fix, never a weakened test or proof.
 3. [x] Lean: whole feature algebra formalised from scratch, ported back
        (six fragments; superseded legacy roots retired; peripheral
        legacy cover kept where the new formalisation does not reach)
-4. [ ] P1: installs (provider INSTALL and AI-INSTALL), quickstart tutorials,
+4. [x] P1: installs (provider INSTALL and AI-INSTALL), quickstart tutorials,
        package and engines parity, CI on push, governance files, API pages
+       (PRs #9-#12; three engines measured; JSR dry runs green)
 5. [ ] P2: translations stamped, internal pointers restated, licence
        sentence, regile package, per-directory dist verdicts, Spine, naming
 6. [ ] Main README rewritten last, blueprint order, final numbers

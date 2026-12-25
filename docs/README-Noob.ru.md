@@ -1,5 +1,7 @@
 # Caliber README-Noob (русский)
 
+*Translation of [README-Noob.md](README-Noob.md). The numbers on this page were re-measured 2026-12-25; where this page and the English guide disagree, the English guide is canonical.*
+
 ![Caliber cover](cover/svg/caliber-cover.svg)
 
 *Девиз: «Кто держит руль, тот за бурю не платит.»*
