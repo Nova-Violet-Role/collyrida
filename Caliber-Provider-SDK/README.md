@@ -15,6 +15,7 @@ SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 [![Ko-fi](https://img.shields.io/badge/Support-Ko--fi-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/saimonokuma)
 [![Nova-Violet Role](https://img.shields.io/badge/Nova--Violet-Role-9b59b6?style=for-the-badge)](https://github.com/Nova-Violet-Role)
 [![License](https://img.shields.io/badge/license-AGPL--3.0--only%20AND%20GPL--3.0--only%20AND%20EUPL--1.2-blue?style=for-the-badge)](../LICENSING.md)
+[![JSR](https://jsr.io/badges/@nova-violet-role/caliber-provider-sdk)](https://jsr.io/@nova-violet-role/caliber-provider-sdk) [![JSR Score](https://jsr.io/badges/@nova-violet-role/caliber-provider-sdk/score)](https://jsr.io/@nova-violet-role/caliber-provider-sdk/score)
 
 </div>
 

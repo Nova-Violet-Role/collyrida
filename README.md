@@ -25,6 +25,7 @@ measured on the wire, proved in Lean 4*
 [![Tests](https://img.shields.io/badge/tests-810_passing-27ae60?style=flat-square)](#-verify-it-yourself)
 [![Figures](https://img.shields.io/badge/figures-13_%2B_7_verified-27ae60?style=flat-square)](#-measured-2026-12-25)
 [![Proofs](https://img.shields.io/badge/proofs-556_prints_38_roots_zero_sorry-2C3E50?style=flat-square)](#-what-is-proved-not-merely-tested)
+[![JSR](https://jsr.io/badges/@nova-violet-role/caliber-user-sdk)](https://jsr.io/@nova-violet-role/caliber-user-sdk) [![JSR Score](https://jsr.io/badges/@nova-violet-role/caliber-user-sdk/score)](https://jsr.io/@nova-violet-role/caliber-user-sdk/score) [![JSR](https://jsr.io/badges/@nova-violet-role/caliber-provider-sdk)](https://jsr.io/@nova-violet-role/caliber-provider-sdk) [![JSR Score](https://jsr.io/badges/@nova-violet-role/caliber-provider-sdk/score)](https://jsr.io/@nova-violet-role/caliber-provider-sdk/score) [![JSR](https://jsr.io/badges/@nova-violet-role/regile)](https://jsr.io/@nova-violet-role/regile) [![JSR Score](https://jsr.io/badges/@nova-violet-role/regile/score)](https://jsr.io/@nova-violet-role/regile/score)
 
 </div>
 
