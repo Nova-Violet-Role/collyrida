@@ -296,3 +296,10 @@ fails with missing `effect` / `@awesome-agent/agent-core`.
   caliber-surface.test.ts now measures exactly that set by default
   (user suite 810 pass / 3 skip). The provider profile's 125-name
   engine catalog keeps its own semantics and test.
+- 2026-12-25: P2 (PR #13) and README rewrite (PR #14) merged. Then,
+  per operator rule, the em-dash hunt: 849 em-dashes replaced across
+  309 files (headings take colons, prose commas), dists and figures
+  regenerated, every gate green. The only em-dashes left in the tree
+  are 185 that may not be edited: 121 inside the hash-frozen
+  dist-caliber build and 64 inside the verbatim EUPL-1.2 licence
+  texts. Zero remain in anything this project authors.
