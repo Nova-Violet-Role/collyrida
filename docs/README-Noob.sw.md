@@ -301,7 +301,7 @@ Hizi kumi hufanya kazi ya kimya. Kila moja imejaribiwa, chache zimethibitishwa k
 
 ## Faili hii haifunikii nini (kwa makusudi)
 
-- **Uthibitisho wenyewe**: nadharia 603 juu ya mizizi 45, na risiti. Anzia `Caliber-Provider-SDK/proofs/METHOD.md` kisha soma faili za Lean zinazotajwa na mistari ya sajili. Noob hii inakuambia kila uwezo *unafanya* nini; uthibitisho unakuambia *lazima*.
+- **Uthibitisho wenyewe**: nadharia 615 juu ya mizizi 46, na risiti. Anzia `Caliber-Provider-SDK/proofs/METHOD.md` kisha soma faili za Lean zinazotajwa na mistari ya sajili. Noob hii inakuambia kila uwezo *unafanya* nini; uthibitisho unakuambia *lazima*.
 - **Hoja ya pesa**: kwa nini kuumba huokoa pesa za kweli. Hiyo ni hadithi ya README kuu (fremu ya Benki ya Midas), na faili hii hukataa kuibana katika aya.
 - **Urekebishaji wa uzalishaji**: thamani saba za usanidi na michanganuo yake zinakaa `TUNING_DERIVATION` (`types.ts`) na mchanganuo kwa sehemu. Usinakili chochote upofu.
 

@@ -24,9 +24,10 @@ fix, never a weakened test or proof.
        generator script plus CI drift check (branch p0/truth-counts;
        the CI workflow landed with step 3 fragment 1 — see log)
 3. [ ] Lean: whole feature algebra formalised from scratch, ported back
-       (fragments 1-2 done: YeAH window law, bucket + fair shares;
-       remaining: CoDel, queue + stride, envelope, settlement — then
-       the legacy cover roots are retired fragment by fragment)
+       (fragments 1-3 done: YeAH window law, bucket + fair shares,
+       CoDel + Welford; remaining: queue + stride incl. cluster,
+       envelope, settlement — then the legacy cover roots are retired
+       fragment by fragment)
 4. [ ] P1: installs (provider INSTALL and AI-INSTALL), quickstart tutorials,
        package and engines parity, CI on push, governance files, API pages
 5. [ ] P2: translations stamped, internal pointers restated, licence
@@ -222,3 +223,12 @@ fails with missing `effect` / `@awesome-agent/agent-core`.
   Receipt: 603 prints over 45 roots, standard axioms only.
   Noted for the queue/fleet fragment: cluster.ts carries a second
   bucket under the same floor law.
+- 2026-12-25: Lean fragment 3 on lean/codel-welford. CodelWelford.lean
+  from welford.ts + codel.ts: delta2_eq and m2_growth_nonneg (the
+  growth term is a square times a count ratio, so the code's
+  m2 < 0 clamp is dead in exact arithmetic), fold non-negativity and
+  count, variance_nonneg; floor positivity under the leaky step,
+  target_between for the configured clamp, pace delay bounds.
+  Probe first: Welford matched naive two-pass variance; CoDel held
+  all bounds with unusable readings mixed in. Port-back: both files
+  cite CodelWelford in both copies. Receipt: 615 prints, 46 roots.

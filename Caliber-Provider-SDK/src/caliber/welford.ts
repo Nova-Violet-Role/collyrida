@@ -19,8 +19,8 @@
  * pins the order and names the sample form `sqrt(m2 / (n - 1))`, reported only
  * once `n >= 2` and zero before that.
  *
- * Proved in `lean-cover/CaliberWelford.lean`: `m2_mono`, `m2_nonneg`,
- * `fold_m2_nonneg`, `variance_nonneg`. The model is over the rationals because
+ * Proved in `proofs/CodelWelford.lean`: `wStep_m2_mono`,
+ * `fold_m2_nonneg`, `variance_nonneg`, `m2_growth_nonneg`. The model is over the rationals because
  * the reference divides in real arithmetic; a truncating integer model would
  * prove a different function.
  */
