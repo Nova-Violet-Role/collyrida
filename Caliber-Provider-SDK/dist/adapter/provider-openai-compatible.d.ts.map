@@ -1,1 +1,1 @@
-{"version":3,"file":"provider-openai-compatible.d.ts","sourceRoot":"","sources":["../../adapter/provider-openai-compatible.ts"],"names":[],"mappings":"AAEA,OAAO,KAAK,EAAE,sBAAsB,EAAmB,MAAM,YAAY,CAAA;AA0BzE,wBAAgB,+BAA+B,CAAC,OAAO,EAAE,sBAAsB,2CAM9E;AAED,YAAY,EAAE,sBAAsB,EAAE,CAAA"}
+{"version":3,"file":"provider-openai-compatible.d.ts","sourceRoot":"","sources":["../../adapter/provider-openai-compatible.ts"],"names":[],"mappings":"AAMA,OAAO,KAAK,EAAE,sBAAsB,EAAmB,MAAM,YAAY,CAAA;AA0BzE,wBAAgB,+BAA+B,CAAC,OAAO,EAAE,sBAAsB,2CAM9E;AAED,YAAY,EAAE,sBAAsB,EAAE,CAAA"}

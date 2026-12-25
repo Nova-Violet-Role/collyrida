@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+//
+// SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 import { HookEvent } from "./types.js";
 import { DuplicateRegistrationError } from "../errors.js";
 const DEFAULT_HOOK_PRIORITY = 100;

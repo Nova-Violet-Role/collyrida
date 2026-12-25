@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+//
+// SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 /** Match a tool+action against permission rules. First matching rule wins. Default: "ask". */
 export function matchPermission(rules, toolName, action) {
     for (const rule of rules) {

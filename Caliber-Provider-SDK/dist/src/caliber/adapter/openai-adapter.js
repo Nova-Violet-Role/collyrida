@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+//
+// SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 import { DefaultLLMStream } from "../llm/stream.js";
 import { LLMRequestError, LLMStreamError, parseRetryAfterMs } from "../errors.js";
 import { OpenAIStreamParser } from "./openai-stream-parser.js";

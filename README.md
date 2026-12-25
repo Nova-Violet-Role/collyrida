@@ -176,14 +176,16 @@ Regenerate all twenty from their JSONs with the two render commands in
 ```
 collyrida/
 ├── README.md                  this page
-├── TODO.md · ROADMAP.md       the plan and its locks (TODO.lock.json, ROADMAP.lock.json)
-├── RECAP.md                   the session record
+├── LICENSE · LICENSES/      the triple grant + its texts
+├── LICENSING.md               the grant, stated once
+├── REUSE.toml · sbom.spdx     machine-readable cover + bill of materials
 ├── DEDICA.md · media/         the dedication and its monument
-├── docs/the-two-drivers.md    the axis document: user and provider, one story
+├── docs/                      axis, ledger, exploration, Noob in 21 speeches, cover
 ├── profiles/                  the two pack profiles (what ships, what it must carry)
-├── scripts/                   locks, packer, refreeze: the instruments behind the page
-├── demo/                      export probes: the packs import through their own maps
-├── Caliber-User-SDK/          user driver: src/ test/ eval/ demo/ proofs/
+├── scripts/                   the packer behind the release zips
+├── regile/                    the REUSE badge plugin (opencode + Claude shapes)
+├── lean/                      Nova and Violet agree: the 604/604 theorem
+├── Caliber-User-SDK/          user driver: src/ test/ eval/ demo/
 └── Caliber-Provider-SDK/      provider driver: src/ test/ eval/ demo/ proofs/
 ```
 

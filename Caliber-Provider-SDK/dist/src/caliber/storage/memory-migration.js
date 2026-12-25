@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+//
+// SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 import { slugOf } from "../memory/slug.js";
 export async function migrateMemoryIds(backend, collection = "memories") {
     const records = await backend.read(collection);

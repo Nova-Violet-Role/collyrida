@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+//
+// SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 // ─── Scoring Constants ───────────────────────────────────────
 const EXACT_NAME_SCORE = 1.0;
 const NAME_CONTAINS_SCORE = 0.9;

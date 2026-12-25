@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+//
+// SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 export const DEFAULT_KEYWORD_EXACT_SCORE = 0.8;
 export const DEFAULT_KEYWORD_PARTIAL_SCORE = 0.5;
 export const DEFAULT_PATTERN_SCORE = 0.9;

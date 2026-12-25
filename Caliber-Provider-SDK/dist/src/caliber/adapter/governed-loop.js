@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+//
+// SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
 import { AgenticLoop, DefaultContextBuilder, DefaultHookManager, DefaultToolExecutor, DefaultToolRegistry, } from "@awesome-agent/agent-core";
 import { GovernedLLMAdapter } from "./governed-llm-adapter";
 import { RETRYABLE_STATUSES, RetryLLMAdapter } from "../llm/retry-adapter";

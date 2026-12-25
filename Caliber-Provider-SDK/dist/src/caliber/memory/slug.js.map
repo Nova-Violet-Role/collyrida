@@ -1,1 +1,1 @@
-{"version":3,"file":"slug.js","sourceRoot":"","sources":["../../../../src/caliber/memory/slug.ts"],"names":[],"mappings":"AAAA,wEAAwE;AACxE,MAAM,UAAU,MAAM,CAAC,IAAY;IACjC,OAAO,IAAI,CAAC,WAAW,EAAE,CAAC,OAAO,CAAC,MAAM,EAAE,GAAG,CAAC,CAAA;AAChD,CAAC"}
+{"version":3,"file":"slug.js","sourceRoot":"","sources":["../../../../src/caliber/memory/slug.ts"],"names":[],"mappings":"AAAA,+DAA+D;AAC/D,EAAE;AACF,uEAAuE;AAEvE,wEAAwE;AACxE,MAAM,UAAU,MAAM,CAAC,IAAY;IACjC,OAAO,IAAI,CAAC,WAAW,EAAE,CAAC,OAAO,CAAC,MAAM,EAAE,GAAG,CAAC,CAAA;AAChD,CAAC"}

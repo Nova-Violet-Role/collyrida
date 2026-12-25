@@ -27,3 +27,22 @@ HANDOFF.md
 .secret.txt
 *.pem
 *.key
+
+# Internal process docs stay local (partner decision 2026-12-25): the
+# public repo carries source, docs, licences, and workflows only. The
+# working list, the plan, the locks, the session records, and the
+# lane instruments live on disk and keep working there; they are
+# simply not published.
+TODO.md
+ROADMAP.md
+TODO.lock.json
+ROADMAP.lock.json
+RECAP.md
+RESIDUAL-RISKS.md
+initial-prompt.md
+live-tree-manifest.json
+scripts/check-lock.mjs
+scripts/check-receipt-clean.mjs
+scripts/check-receipt-coverage.mjs
+scripts/refreeze-caliber.mjs
+scripts/snapshot-live-tree.mjs
