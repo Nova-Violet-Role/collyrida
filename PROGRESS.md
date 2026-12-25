@@ -1,5 +1,5 @@
-<!-- SPDX-License-Identifier: AGPL-3.0-or-later OR EUPL-1.2 -->
-<!-- Copyright 2026 Saimonokuma. -->
+<!-- SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com> -->
+<!-- SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2 -->
 
 # Collyrida 1.0.2 — progress
 
