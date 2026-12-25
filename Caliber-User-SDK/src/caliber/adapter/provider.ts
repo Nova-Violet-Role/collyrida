@@ -48,7 +48,7 @@ export interface CaliberProviderOptions extends CaliberOptions {
    * inside the provider's window. An envelope can only tighten — a value above
    * the window changes nothing.
    *
-   * Proved in `lean-cover/CaliberEnvelope.lean`.
+   * Proved in `proofs/EnvelopeNest.lean`.
    */
   readonly envelope?: CaliberEnvelope
   /** Anything else is passed to the upstream factory untouched. */

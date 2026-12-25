@@ -446,7 +446,7 @@ Lean, and none needs your attention until it does.
 
 ## What this file does not cover (on purpose)
 
-- **The proofs themselves**: 663 theorems over 49 roots, receipted.
+- **The proofs themselves**: 556 theorems over 38 roots, receipted.
   Start at `Caliber-Provider-SDK/proofs/METHOD.md`, then read the Lean
   files the ledger rows cite. This Noob tells you what each faculty
   *does*; the proofs tell you it *must*.

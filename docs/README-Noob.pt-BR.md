@@ -481,7 +481,7 @@ provados em Lean, e nenhum precisa da sua atenção até precisar.
 
 ## O que este arquivo não cobre (de propósito)
 
-- **As provas em si**: 663 teoremas sobre 49 raízes, com recibo.
+- **As provas em si**: 556 teoremas sobre 38 raízes, com recibo.
   Comece em `Caliber-Provider-SDK/proofs/METHOD.md`, depois leia os
   arquivos Lean que as linhas do registro citam. Este Noob diz o que
   cada faculdade *faz*; as provas dizem que ela *tem que fazer*.

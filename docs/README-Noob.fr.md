@@ -499,7 +499,7 @@ qu'il en ait besoin.
 
 ## Ce que ce fichier ne couvre pas (exprès)
 
-- **Les preuves elles-mêmes**: 663 théorèmes sur 49 racines,
+- **Les preuves elles-mêmes**: 556 théorèmes sur 38 racines,
   quittancés. Commencez à
   `Caliber-Provider-SDK/proofs/METHOD.md`, puis lisez les fichiers
   Lean que les lignes du registre citent. Ce Noob vous dit ce que

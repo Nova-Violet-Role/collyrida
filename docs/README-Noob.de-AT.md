@@ -301,7 +301,7 @@ Diese zehn tun die stille Arbeit. Jedes ist getestet, mehrere sind in Lean bewie
 
 ## Was diese Datei nicht abdeckt (mit Absicht)
 
-- **Die Beweise selbst**: 663 Sätze über 49 Wurzeln, mit Quittung. Beginn in `Caliber-Provider-SDK/proofs/METHOD.md`, lies dann die Lean-Dateien, die die Registerzeilen nennen. Dieser Noob erzählt, was jede Fähigkeit *tut*; die Beweise erzählen, dass sie es *muss*.
+- **Die Beweise selbst**: 556 Sätze über 38 Wurzeln, mit Quittung. Beginn in `Caliber-Provider-SDK/proofs/METHOD.md`, lies dann die Lean-Dateien, die die Registerzeilen nennen. Dieser Noob erzählt, was jede Fähigkeit *tut*; die Beweise erzählen, dass sie es *muss*.
 - **Das Geldargument**: warum Formen echtes Geld spart. Das ist die Geschichte des Haupt-README (der Midas-Bank-Rahmen), und diese Datei weigert sich, sie auf einen Absatz zu pressen.
 - **Produktionstuning**: die sieben Einstellungswerte und ihre Herleitungen wohnen in `TUNING_DERIVATION` (`types.ts`) mit einer Herleitung pro Feld. Kopier nichts blind.
 

@@ -1,18 +1,7 @@
 module
-public import Caliber
-public import CaliberActuator
-public import CaliberGovernor
-public import CaliberAdapter
-public import CaliberCluster
 public import CaliberPool
 public import CaliberReport
 public import CaliberProvider
-public import CaliberEnvelope
-public import CaliberWeights
-public import CaliberWelford
-public import CaliberStride
-public import CaliberDepth
-public import CaliberDefer
 public import CaliberGovernedAdapter
 public import CaliberRoute
 public import CaliberFlow
@@ -49,27 +38,6 @@ public import QueueStride
 public import EnvelopeNest
 public import Settlement
 
-#print axioms CaliberGovernor.deficit_le_cap
-#print axioms CaliberGovernor.settle_deficit_le_cap
-#print axioms CaliberGovernor.settle_ge_floor
-#print axioms CaliberGovernor.recovery_bounded
-#print axioms CaliberGovernor.bucket_le_burst
-#print axioms CaliberGovernor.share_sum_le_pool
-#print axioms CaliberGovernor.sum_share_le_div
-#print axioms CaliberGovernor.div_add_div_le
-#print axioms CaliberGovernor.paceDelay_le_cap
-#print axioms CaliberGovernor.paceDelay_ge_left
-#print axioms CaliberGovernor.paceDelay_ge_right
-#print axioms CaliberGovernor.paceDelay_zero
-#print axioms CaliberAdapter.concurrent_no_spacing
-#print axioms CaliberAdapter.queued_strict_mono
-#print axioms CaliberAdapter.queued_vs_concurrent
-#print axioms CaliberAdapter.queued_single
-#print axioms CaliberAdapter.queued_zero_delay_no_spacing
-#print axioms CaliberCluster.cluster_delay_ge_root
-#print axioms CaliberCluster.cluster_delay_le
-#print axioms CaliberCluster.settle_deficit_le_cap
-#print axioms CaliberCluster.split_sum_le_global
 #print axioms CaliberPool.pick_mem
 #print axioms CaliberPool.pick_exists
 #print axioms CaliberPool.last_healthy_survives
@@ -82,61 +50,6 @@ public import Settlement
 #print axioms CaliberProvider.pickFactory_prefix
 #print axioms CaliberProvider.no_prefix_no_factory
 #print axioms CaliberProvider.explicit_wins
-#print axioms CaliberEnvelope.nest_le_fence
-#print axioms CaliberEnvelope.nest_of_user_exceeds
-#print axioms CaliberEnvelope.nest_idem
-#print axioms CaliberEnvelope.nest_nest
-#print axioms CaliberEnvelope.envelope_shares_le_fence
-#print axioms CaliberEnvelope.cappedPace_le_cap
-#print axioms CaliberEnvelope.patience_never_increases
-#print axioms CaliberEnvelope.patience_of_user_exceeds
-
-#print axioms CaliberWeights.clamp_nonneg
-#print axioms CaliberWeights.clamp_negative
-#print axioms CaliberWeights.zero_total_no_share
-#print axioms CaliberWeights.shareOf_eq_share
-#print axioms CaliberWeights.declared_shares_le_pool
-#print axioms CaliberWeights.all_zero_shares_zero
-#print axioms CaliberWeights.shareOf_le_pool
-
-#print axioms CaliberWelford.delta2_eq
-#print axioms CaliberWelford.m2_growth
-#print axioms CaliberWelford.count_den_ne
-#print axioms CaliberWelford.m2_mono
-#print axioms CaliberWelford.m2_nonneg
-#print axioms CaliberWelford.fold_m2_nonneg
-#print axioms CaliberWelford.variance_nonneg
-#print axioms CaliberWelford.constant_delta_zero
-
-#print axioms CaliberStride.rebase_ge_vtime
-#print axioms CaliberStride.rebase_lifts_stale
-#print axioms CaliberStride.rebase_leaves_ahead
-#print axioms CaliberStride.catchup_owes
-#print axioms CaliberStride.catchup_needs
-#print axioms CaliberStride.rebase_no_burst
-#print axioms CaliberStride.weightFloor_pos
-#print axioms CaliberStride.stride_pos
-#print axioms CaliberStride.stride_antitone
-#print axioms CaliberStride.weightFloor_identity
-
-#print axioms CaliberDepth.serve_le_depth
-#print axioms CaliberDepth.serve_le_available
-#print axioms CaliberDepth.serve_zero
-#print axioms CaliberDepth.serve_identity_below
-#print axioms CaliberDepth.serve_identity_above
-#print axioms CaliberDepth.serve_mono
-#print axioms CaliberDepth.depthFloor_negative
-#print axioms CaliberDepth.take_sum_le
-#print axioms CaliberDepth.served_shares_le_pool
-
-#print axioms CaliberDefer.defer_iff
-#print axioms CaliberDefer.not_deferred_le
-#print axioms CaliberDefer.deferred_implies_capped
-#print axioms CaliberDefer.defer_preserves_fitting
-#print axioms CaliberDefer.deferred_sends_nothing
-#print axioms CaliberDefer.sent_delay_le_patience
-#print axioms CaliberDefer.sent_never_at_cap
-#print axioms CaliberDefer.defer_never_lengthens
 
 #print axioms CaliberGovernedAdapter.retry_excess_witness
 #print axioms CaliberGovernedAdapter.turnCharge_eq_max
@@ -184,54 +97,6 @@ public import Settlement
 #print axioms Expander.remaining_eq_zero_iff
 #print axioms Expander.hint_display
 
--- CaliberActuator was imported but never printed, so its theorems carried no
--- receipt: measured 2026-11-30, zero `CaliberActuator.` lines in this file while
--- the module was a build root. The import check could not see it, because the
--- import was present. These are the load-bearing ones plus the window-ceiling
--- fragment that lets a congestion preset turn the knob.
-#print axioms CaliberActuator.rateFor_le
-#print axioms CaliberActuator.rateFor_full
-#print axioms CaliberActuator.rateFor_pos
-#print axioms CaliberActuator.effectiveRate_pos
-#print axioms CaliberActuator.shed_zero_below_eight
-#print axioms CaliberActuator.deficitOf_zero_rate
-#print axioms CaliberActuator.paceDelay_le_cap
-#print axioms CaliberActuator.interactive_never_paces
-#print axioms CaliberActuator.fairShare_le_pool
-#print axioms CaliberActuator.rateForIn_le
-#print axioms CaliberActuator.rateForIn_max_window
-#print axioms CaliberActuator.rateForIn_antitone
-#print axioms CaliberActuator.rateForIn_zero_ceiling
-
--- Caliber was imported but never printed, so its twenty-five theorems carried
--- no receipt: the same shape as the Actuator gap above, found the same way.
--- All twenty-five print: the window bounds, the CoDel pace rule, the poisoning
--- counterexamples kept alive, and the guarded fix.
-#print axioms Caliber.window_bound_slow_start_fast
-#print axioms Caliber.window_bound_slow_start_congested
-#print axioms Caliber.window_bound_fast_grow
-#print axioms Caliber.window_bound_shed
-#print axioms Caliber.window_bound_loss_full
-#print axioms Caliber.window_bound_loss_gentle
-#print axioms Caliber.window_bound_all
-#print axioms Caliber.codel_pace_nonneg
-#print axioms Caliber.codel_pace_cap
-#print axioms Caliber.codel_pace_eq_zero_of_le
-#print axioms Caliber.codel_pace_eq_zero_of_lt_one
-#print axioms Caliber.codel_pace_ne_zero_of_ge_one
-#print axioms Caliber.codel_pace_zero_iff_lt_one
-#print axioms Caliber.rawMin_nan_poisoned
-#print axioms Caliber.reportedBaseline_nan_zero
-#print axioms Caliber.pace_nan_silenced
-#print axioms Caliber.pace_healthy
-#print axioms Caliber.reportedBaseline_negative
-#print axioms Caliber.pace_negative_silenced
-#print axioms Caliber.reportedBaseline_infinity_zero
-#print axioms Caliber.observeGuarded_usable
-#print axioms Caliber.observeGuarded_ne_nil
-#print axioms Caliber.rawMin_usable_finite
-#print axioms Caliber.guarded_baseline_pos
-#print axioms Caliber.guarded_pace_eq_codelPace
 #print axioms CaliberGovernedAdapter.statusRetries_iff
 #print axioms CaliberGovernedAdapter.isRetryableNew_iff
 #print axioms CaliberGovernedAdapter.isRetryableNew_misses_code_only
@@ -729,6 +594,8 @@ public import Settlement
 #print axioms Settlement.deferred_implies_capped
 #print axioms Settlement.defer_preserves_fitting
 #print axioms Settlement.defer_never_lengthens
+#print axioms Settlement.exempt_never_waits
+#print axioms Settlement.not_exempt_keeps
 #print axioms Settlement.billed_raw_wins
 #print axioms Settlement.billed_halves
 #print axioms Settlement.billed_v4

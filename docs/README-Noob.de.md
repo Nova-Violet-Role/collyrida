@@ -496,7 +496,7 @@ braucht.
 
 ## Was diese Datei nicht abdeckt (mit Absicht)
 
-- **Die Beweise selbst**: 663 Sätze über 49 Wurzeln, quittiert.
+- **Die Beweise selbst**: 556 Sätze über 38 Wurzeln, quittiert.
   Beginnen Sie bei `Caliber-Provider-SDK/proofs/METHOD.md`, dann
   lesen Sie die Lean-Dateien, die die Registerzeilen nennen. Dieser
   Noob sagt Ihnen, was jede Fähigkeit *tut*; die Beweise sagen Ihnen,
