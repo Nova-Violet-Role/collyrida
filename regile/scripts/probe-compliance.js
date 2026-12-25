@@ -20,7 +20,15 @@ const TRIO = ['LICENSES/AGPL-3.0-only.txt', 'LICENSES/GPL-3.0-only.txt', 'LICENS
 const LICENSE_LINE = 'SPDX-License-Identifier: ' + TRIPLE;
 
 function firstTomlIdentifier(toml) {
-  const m = String(toml).match(/SPDX-License-Identifier\s*=\s*"([^"]*)"/);
+  // Comment lines must not count: a commented exact identifier may not
+  // mask a widened live cover (seed R3a), and a commented widened line
+  // may not fail an exact live cover (seed R3b). A comment line is one
+  // whose first non-space character is '#'.
+  const live = String(toml)
+    .split(/\r?\n/)
+    .filter((line) => !/^\s*#/.test(line))
+    .join('\n');
+  const m = live.match(/SPDX-License-Identifier\s*=\s*"([^"]*)"/);
   return m ? m[1] : null;
 }
 
