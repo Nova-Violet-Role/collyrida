@@ -45,6 +45,7 @@ public import CaliberPgStore
 public import YeahWindow
 public import BucketShare
 public import CodelWelford
+public import QueueStride
 
 #print axioms CaliberGovernor.deficit_le_cap
 #print axioms CaliberGovernor.settle_deficit_le_cap
@@ -682,3 +683,19 @@ public import CodelWelford
 #print axioms CodelWelford.target_nonneg
 #print axioms CodelWelford.paceDelay_le
 #print axioms CodelWelford.paceDelay_zero_of_no_excess
+#print axioms QueueStride.slot_ge_next
+#print axioms QueueStride.slot_ge_now
+#print axioms QueueStride.slot_strict
+#print axioms QueueStride.fold_slot_ge
+#print axioms QueueStride.stride_pos
+#print axioms QueueStride.stride_antitone
+#print axioms QueueStride.rebase_ge_vtime
+#print axioms QueueStride.rebase_ge_pass
+#print axioms QueueStride.rebase_leaves_ahead
+#print axioms QueueStride.rebase_lifts_stale
+#print axioms QueueStride.vtime_mono
+#print axioms QueueStride.clusterDelay_le
+#print axioms QueueStride.clusterDelay_ge_root
+#print axioms QueueStride.clusterDelay_ge_scope
+#print axioms QueueStride.split_sum_le_global
+#print axioms QueueStride.split_le_global

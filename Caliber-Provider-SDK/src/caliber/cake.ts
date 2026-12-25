@@ -127,9 +127,9 @@ export function fairShare(
  *   * the stride divisor is the DECLARED weight, floored at one, so a zero or
  *     negative declaration starves its class instead of dividing by zero.
  *
- * Proved in `lean-cover/CaliberStride.lean`: `rebase_ge_vtime`,
- * `rebase_lifts_stale`, `rebase_leaves_ahead`, `rebase_no_burst`,
- * `stride_pos`, `stride_antitone`.
+ * Proved in `proofs/QueueStride.lean`: `rebase_ge_vtime`,
+ * `rebase_lifts_stale`, `rebase_leaves_ahead`, `stride_pos`,
+ * `stride_antitone`.
  */
 export class StrideScheduler {
   private pass: Record<Tin, number> = { interactive: 0, bulk: 0, probe: 0 }
