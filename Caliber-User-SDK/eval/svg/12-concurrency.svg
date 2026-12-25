@@ -6,20 +6,20 @@
 <line x1="898" y1="162" x2="898" y2="216" stroke="#2fbf71" stroke-width="2.6"/>
 <circle cx="898" cy="189" r="6" fill="#2fbf71"/>
 <text x="106" y="193" font-size="12.5" text-anchor="end" fill="#f2e9d8">stream 1</text>
-<text x="898" y="156" font-size="11.5" text-anchor="middle" fill="#f2e9d8">3310 ms</text>
-<text x="906" y="193" font-size="11" fill="#8a7f68">12 chunks</text>
+<text x="898" y="156" font-size="11.5" text-anchor="middle" fill="#f2e9d8">2842 ms</text>
+<text x="906" y="193" font-size="11" fill="#8a7f68">8 chunks</text>
 <path d="M 118 281 L 898 281" stroke="#241f14" stroke-width="34" stroke-linecap="round" fill="none"/>
-<line x1="749.3051359516617" y1="254" x2="749.3051359516617" y2="308" stroke="#2fbf71" stroke-width="2.6"/>
-<circle cx="749.3051359516617" cy="281" r="6" fill="#2fbf71"/>
+<line x1="671.3004926108374" y1="254" x2="671.3004926108374" y2="308" stroke="#2fbf71" stroke-width="2.6"/>
+<circle cx="671.3004926108374" cy="281" r="6" fill="#2fbf71"/>
 <text x="106" y="285" font-size="12.5" text-anchor="end" fill="#f2e9d8">stream 2</text>
-<text x="749.3051359516617" y="248" font-size="11.5" text-anchor="middle" fill="#f2e9d8">2679 ms</text>
-<text x="906" y="285" font-size="11" fill="#8a7f68">11 chunks</text>
+<text x="671.3004926108374" y="248" font-size="11.5" text-anchor="middle" fill="#f2e9d8">2016 ms</text>
+<text x="906" y="285" font-size="11" fill="#8a7f68">12 chunks</text>
 <path d="M 118 373 L 898 373" stroke="#241f14" stroke-width="34" stroke-linecap="round" fill="none"/>
-<line x1="782.7673716012084" y1="346" x2="782.7673716012084" y2="400" stroke="#2fbf71" stroke-width="2.6"/>
-<circle cx="782.7673716012084" cy="373" r="6" fill="#2fbf71"/>
+<line x1="769.0063335679099" y1="346" x2="769.0063335679099" y2="400" stroke="#2fbf71" stroke-width="2.6"/>
+<circle cx="769.0063335679099" cy="373" r="6" fill="#2fbf71"/>
 <text x="106" y="377" font-size="12.5" text-anchor="end" fill="#f2e9d8">stream 3</text>
-<text x="782.7673716012084" y="340" font-size="11.5" text-anchor="middle" fill="#f2e9d8">2821 ms</text>
-<text x="906" y="377" font-size="11" fill="#8a7f68">11 chunks</text>
-<text x="118" y="580" font-size="12" fill="#f2e9d8">3 distinct departures, spread 631 ms, all three streams complete.</text>
+<text x="769.0063335679099" y="340" font-size="11.5" text-anchor="middle" fill="#f2e9d8">2372 ms</text>
+<text x="906" y="377" font-size="11" fill="#8a7f68">10 chunks</text>
+<text x="118" y="580" font-size="12" fill="#f2e9d8">3 distinct departures, spread 826 ms, all three streams complete.</text>
 <text x="118" y="600" font-size="11.5" fill="#8a7f68">Without the queue these three would leave together, and the pacing would have been advice rather than control.</text>
 </svg>

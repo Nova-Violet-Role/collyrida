@@ -1,11 +1,13 @@
 {
-  "generatedAt": "2026-11-28T03:20:21.466Z",
+  "generatedAt": "2026-12-25T15:48:28.964Z",
+  "build": "C:\\Users\\Saimono\\collyrida\\Caliber-User-SDK\\dist-collyrida",
+  "buildCurrent": true,
   "endpoint": "http://127.0.0.1:8317/v1",
   "model": "muse-spark-1.3-contributor",
   "effort": "max",
-  "maxTokens": 2048,
+  "maxTokens": 8192,
   "prompt": "Write numbered facts 1-5 about the number 7. One line each. List only.",
-  "repeats": 6,
+  "repeats": 2,
   "rates": [
     12000,
     60000,
@@ -14,107 +16,47 @@
   "arms": {
     "openai": {
       "label": "openai",
-      "runs": 6,
-      "ok": 6,
+      "runs": 2,
+      "ok": 2,
       "errors": [],
       "details": [
         {
           "textEqual": true,
           "reasoningEqual": false,
-          "reasoningLostChars": 182,
-          "wireReasoningLength": 182,
+          "reasoningLostChars": 199,
+          "wireReasoningLength": 199,
           "deliveredReasoningLength": 0,
-          "wireTextLength": 212,
-          "deliveredTextLength": 212,
+          "wireTextLength": 234,
+          "deliveredTextLength": 234,
           "orderEqual": false,
           "finishReason": {
             "unified": "stop",
             "raw": "stop"
           },
-          "costUsd": 0.00012859999999999998
+          "costUsd": 0.00016779999999999999
         },
         {
           "textEqual": true,
           "reasoningEqual": false,
-          "reasoningLostChars": 181,
-          "wireReasoningLength": 181,
+          "reasoningLostChars": 195,
+          "wireReasoningLength": 195,
           "deliveredReasoningLength": 0,
-          "wireTextLength": 195,
-          "deliveredTextLength": 195,
+          "wireTextLength": 170,
+          "deliveredTextLength": 170,
           "orderEqual": false,
           "finishReason": {
             "unified": "stop",
             "raw": "stop"
           },
-          "costUsd": 0.00015680000000000002
-        },
-        {
-          "textEqual": true,
-          "reasoningEqual": false,
-          "reasoningLostChars": 123,
-          "wireReasoningLength": 123,
-          "deliveredReasoningLength": 0,
-          "wireTextLength": 198,
-          "deliveredTextLength": 198,
-          "orderEqual": false,
-          "finishReason": {
-            "unified": "stop",
-            "raw": "stop"
-          },
-          "costUsd": 0.00013279999999999998
-        },
-        {
-          "textEqual": true,
-          "reasoningEqual": false,
-          "reasoningLostChars": 77,
-          "wireReasoningLength": 77,
-          "deliveredReasoningLength": 0,
-          "wireTextLength": 220,
-          "deliveredTextLength": 220,
-          "orderEqual": false,
-          "finishReason": {
-            "unified": "stop",
-            "raw": "stop"
-          },
-          "costUsd": 0.00012180000000000002
-        },
-        {
-          "textEqual": true,
-          "reasoningEqual": false,
-          "reasoningLostChars": 197,
-          "wireReasoningLength": 197,
-          "deliveredReasoningLength": 0,
-          "wireTextLength": 212,
-          "deliveredTextLength": 212,
-          "orderEqual": false,
-          "finishReason": {
-            "unified": "stop",
-            "raw": "stop"
-          },
-          "costUsd": 0.00017480000000000002
-        },
-        {
-          "textEqual": true,
-          "reasoningEqual": false,
-          "reasoningLostChars": 183,
-          "wireReasoningLength": 183,
-          "deliveredReasoningLength": 0,
-          "wireTextLength": 239,
-          "deliveredTextLength": 239,
-          "orderEqual": false,
-          "finishReason": {
-            "unified": "stop",
-            "raw": "stop"
-          },
-          "costUsd": 0.00015260000000000002
+          "costUsd": 0.0001292
         }
       ],
-      "textEqual": "6/6",
-      "reasoningEqual": "0/6",
-      "reasoningLostChars": 181.5,
-      "orderEqual": "0/6",
-      "reasoningBeforeContent": "0/6",
-      "answerComplete": "6/6",
+      "textEqual": "2/2",
+      "reasoningEqual": "0/2",
+      "reasoningLostChars": 197,
+      "orderEqual": "0/2",
+      "reasoningBeforeContent": "0/2",
+      "answerComplete": "2/2",
       "finishReasons": [
         {
           "unified": "stop",
@@ -123,138 +65,62 @@
         {
           "unified": "stop",
           "raw": "stop"
-        },
-        {
-          "unified": "stop",
-          "raw": "stop"
-        },
-        {
-          "unified": "stop",
-          "raw": "stop"
-        },
-        {
-          "unified": "stop",
-          "raw": "stop"
-        },
-        {
-          "unified": "stop",
-          "raw": "stop"
         }
       ],
-      "costUsd": 0.0001427,
-      "promptTokens": 28,
-      "outputTokens": 699.5,
-      "reasoningTokens": 607.5,
+      "costUsd": 0.00014849999999999998,
+      "promptTokens": 30,
+      "outputTokens": 727.5,
+      "reasoningTokens": 623,
       "sdkOverheadMs": 0,
-      "appFirstPartMs": 4477.5,
-      "wireTextLength": 212,
-      "deliveredTextLength": 212,
-      "wireReasoningLength": 181.5,
+      "appFirstPartMs": 5057.5,
+      "wireTextLength": 202,
+      "deliveredTextLength": 202,
+      "wireReasoningLength": 197,
       "deliveredReasoningLength": 0
     },
     "openai-compatible": {
       "label": "openai-compatible",
-      "runs": 6,
-      "ok": 6,
+      "runs": 2,
+      "ok": 2,
       "errors": [],
       "details": [
         {
           "textEqual": true,
           "reasoningEqual": true,
           "reasoningLostChars": 0,
-          "wireReasoningLength": 110,
-          "deliveredReasoningLength": 110,
-          "wireTextLength": 171,
-          "deliveredTextLength": 171,
+          "wireReasoningLength": 158,
+          "deliveredReasoningLength": 158,
+          "wireTextLength": 181,
+          "deliveredTextLength": 181,
           "orderEqual": true,
           "finishReason": {
             "unified": "stop",
             "raw": "stop"
           },
-          "costUsd": 0.0001222
+          "costUsd": 0.00014179999999999998
         },
         {
           "textEqual": true,
           "reasoningEqual": true,
           "reasoningLostChars": 0,
-          "wireReasoningLength": 204,
-          "deliveredReasoningLength": 204,
-          "wireTextLength": 170,
-          "deliveredTextLength": 170,
+          "wireReasoningLength": 74,
+          "deliveredReasoningLength": 74,
+          "wireTextLength": 199,
+          "deliveredTextLength": 199,
           "orderEqual": true,
           "finishReason": {
             "unified": "stop",
             "raw": "stop"
           },
-          "costUsd": 0.000149
-        },
-        {
-          "textEqual": true,
-          "reasoningEqual": true,
-          "reasoningLostChars": 0,
-          "wireReasoningLength": 95,
-          "deliveredReasoningLength": 95,
-          "wireTextLength": 235,
-          "deliveredTextLength": 235,
-          "orderEqual": true,
-          "finishReason": {
-            "unified": "stop",
-            "raw": "stop"
-          },
-          "costUsd": 0.0001078
-        },
-        {
-          "textEqual": true,
-          "reasoningEqual": true,
-          "reasoningLostChars": 0,
-          "wireReasoningLength": 116,
-          "deliveredReasoningLength": 116,
-          "wireTextLength": 232,
-          "deliveredTextLength": 232,
-          "orderEqual": true,
-          "finishReason": {
-            "unified": "stop",
-            "raw": "stop"
-          },
-          "costUsd": 0.0001194
-        },
-        {
-          "textEqual": true,
-          "reasoningEqual": true,
-          "reasoningLostChars": 0,
-          "wireReasoningLength": 185,
-          "deliveredReasoningLength": 185,
-          "wireTextLength": 227,
-          "deliveredTextLength": 227,
-          "orderEqual": true,
-          "finishReason": {
-            "unified": "stop",
-            "raw": "stop"
-          },
-          "costUsd": 0.0001608
-        },
-        {
-          "textEqual": true,
-          "reasoningEqual": true,
-          "reasoningLostChars": 0,
-          "wireReasoningLength": 189,
-          "deliveredReasoningLength": 189,
-          "wireTextLength": 201,
-          "deliveredTextLength": 201,
-          "orderEqual": true,
-          "finishReason": {
-            "unified": "stop",
-            "raw": "stop"
-          },
-          "costUsd": 0.00014639999999999998
+          "costUsd": 0.0001414
         }
       ],
-      "textEqual": "6/6",
-      "reasoningEqual": "6/6",
+      "textEqual": "2/2",
+      "reasoningEqual": "2/2",
       "reasoningLostChars": 0,
-      "orderEqual": "6/6",
-      "reasoningBeforeContent": "6/6",
-      "answerComplete": "6/6",
+      "orderEqual": "2/2",
+      "reasoningBeforeContent": "2/2",
+      "answerComplete": "2/2",
       "finishReasons": [
         {
           "unified": "stop",
@@ -263,47 +129,31 @@
         {
           "unified": "stop",
           "raw": "stop"
-        },
-        {
-          "unified": "stop",
-          "raw": "stop"
-        },
-        {
-          "unified": "stop",
-          "raw": "stop"
-        },
-        {
-          "unified": "stop",
-          "raw": "stop"
-        },
-        {
-          "unified": "stop",
-          "raw": "stop"
         }
       ],
-      "costUsd": 0.00013429999999999998,
-      "promptTokens": 28,
-      "outputTokens": 657.5,
-      "reasoningTokens": 564.5,
+      "costUsd": 0.00014159999999999997,
+      "promptTokens": 30,
+      "outputTokens": 693,
+      "reasoningTokens": 602.5,
       "sdkOverheadMs": 0,
-      "appFirstPartMs": 2776,
-      "wireTextLength": 214,
-      "deliveredTextLength": 214,
-      "wireReasoningLength": 150.5,
-      "deliveredReasoningLength": 150.5
+      "appFirstPartMs": 2728.5,
+      "wireTextLength": 190,
+      "deliveredTextLength": 190,
+      "wireReasoningLength": 116,
+      "deliveredReasoningLength": 116
     },
     "caliber-12000": {
       "label": "caliber-12000",
-      "runs": 6,
-      "ok": 6,
+      "runs": 2,
+      "ok": 2,
       "errors": [],
       "details": [
         {
           "textEqual": true,
           "reasoningEqual": true,
           "reasoningLostChars": 0,
-          "wireReasoningLength": 140,
-          "deliveredReasoningLength": 140,
+          "wireReasoningLength": 188,
+          "deliveredReasoningLength": 188,
           "wireTextLength": 212,
           "deliveredTextLength": 212,
           "orderEqual": true,
@@ -311,90 +161,30 @@
             "unified": "stop",
             "raw": "stop"
           },
-          "costUsd": 0.000129
+          "costUsd": 0.000135
         },
         {
           "textEqual": true,
           "reasoningEqual": true,
           "reasoningLostChars": 0,
-          "wireReasoningLength": 194,
-          "deliveredReasoningLength": 194,
-          "wireTextLength": 216,
-          "deliveredTextLength": 216,
+          "wireReasoningLength": 176,
+          "deliveredReasoningLength": 176,
+          "wireTextLength": 242,
+          "deliveredTextLength": 242,
           "orderEqual": true,
           "finishReason": {
             "unified": "stop",
             "raw": "stop"
           },
-          "costUsd": 0.00016600000000000002
-        },
-        {
-          "textEqual": true,
-          "reasoningEqual": true,
-          "reasoningLostChars": 0,
-          "wireReasoningLength": 183,
-          "deliveredReasoningLength": 183,
-          "wireTextLength": 240,
-          "deliveredTextLength": 240,
-          "orderEqual": true,
-          "finishReason": {
-            "unified": "stop",
-            "raw": "stop"
-          },
-          "costUsd": 0.00013680000000000002
-        },
-        {
-          "textEqual": true,
-          "reasoningEqual": true,
-          "reasoningLostChars": 0,
-          "wireReasoningLength": 115,
-          "deliveredReasoningLength": 115,
-          "wireTextLength": 237,
-          "deliveredTextLength": 237,
-          "orderEqual": true,
-          "finishReason": {
-            "unified": "stop",
-            "raw": "stop"
-          },
-          "costUsd": 0.00010940000000000002
-        },
-        {
-          "textEqual": true,
-          "reasoningEqual": true,
-          "reasoningLostChars": 0,
-          "wireReasoningLength": 104,
-          "deliveredReasoningLength": 104,
-          "wireTextLength": 219,
-          "deliveredTextLength": 219,
-          "orderEqual": true,
-          "finishReason": {
-            "unified": "stop",
-            "raw": "stop"
-          },
-          "costUsd": 0.0001054
-        },
-        {
-          "textEqual": true,
-          "reasoningEqual": true,
-          "reasoningLostChars": 0,
-          "wireReasoningLength": 174,
-          "deliveredReasoningLength": 174,
-          "wireTextLength": 191,
-          "deliveredTextLength": 191,
-          "orderEqual": true,
-          "finishReason": {
-            "unified": "stop",
-            "raw": "stop"
-          },
-          "costUsd": 0.00017240000000000002
+          "costUsd": 0.0001456
         }
       ],
-      "textEqual": "6/6",
-      "reasoningEqual": "6/6",
+      "textEqual": "2/2",
+      "reasoningEqual": "2/2",
       "reasoningLostChars": 0,
-      "orderEqual": "6/6",
-      "reasoningBeforeContent": "6/6",
-      "answerComplete": "6/6",
+      "orderEqual": "2/2",
+      "reasoningBeforeContent": "2/2",
+      "answerComplete": "2/2",
       "finishReasons": [
         {
           "unified": "stop",
@@ -403,39 +193,23 @@
         {
           "unified": "stop",
           "raw": "stop"
-        },
-        {
-          "unified": "stop",
-          "raw": "stop"
-        },
-        {
-          "unified": "stop",
-          "raw": "stop"
-        },
-        {
-          "unified": "stop",
-          "raw": "stop"
-        },
-        {
-          "unified": "stop",
-          "raw": "stop"
         }
       ],
-      "costUsd": 0.0001329,
-      "promptTokens": 28,
-      "outputTokens": 650.5,
-      "reasoningTokens": 547,
+      "costUsd": 0.0001403,
+      "promptTokens": 30,
+      "outputTokens": 686.5,
+      "reasoningTokens": 580,
       "sdkOverheadMs": 0,
-      "appFirstPartMs": 4989.5,
-      "wireTextLength": 217.5,
-      "deliveredTextLength": 217.5,
-      "wireReasoningLength": 157,
-      "deliveredReasoningLength": 157
+      "appFirstPartMs": 8505.5,
+      "wireTextLength": 227,
+      "deliveredTextLength": 227,
+      "wireReasoningLength": 182,
+      "deliveredReasoningLength": 182
     },
     "caliber-60000": {
       "label": "caliber-60000",
-      "runs": 6,
-      "ok": 6,
+      "runs": 2,
+      "ok": 2,
       "errors": [],
       "details": [
         {
@@ -444,316 +218,6 @@
           "reasoningLostChars": 0,
           "wireReasoningLength": 100,
           "deliveredReasoningLength": 100,
-          "wireTextLength": 169,
-          "deliveredTextLength": 169,
-          "orderEqual": true,
-          "finishReason": {
-            "unified": "stop",
-            "raw": "stop"
-          },
-          "costUsd": 0.000113
-        },
-        {
-          "textEqual": true,
-          "reasoningEqual": true,
-          "reasoningLostChars": 0,
-          "wireReasoningLength": 97,
-          "deliveredReasoningLength": 97,
-          "wireTextLength": 210,
-          "deliveredTextLength": 210,
-          "orderEqual": true,
-          "finishReason": {
-            "unified": "stop",
-            "raw": "stop"
-          },
-          "costUsd": 0.00009980000000000001
-        },
-        {
-          "textEqual": true,
-          "reasoningEqual": true,
-          "reasoningLostChars": 0,
-          "wireReasoningLength": 96,
-          "deliveredReasoningLength": 96,
-          "wireTextLength": 224,
-          "deliveredTextLength": 224,
-          "orderEqual": true,
-          "finishReason": {
-            "unified": "stop",
-            "raw": "stop"
-          },
-          "costUsd": 0.000123
-        },
-        {
-          "textEqual": true,
-          "reasoningEqual": true,
-          "reasoningLostChars": 0,
-          "wireReasoningLength": 93,
-          "deliveredReasoningLength": 93,
-          "wireTextLength": 191,
-          "deliveredTextLength": 191,
-          "orderEqual": true,
-          "finishReason": {
-            "unified": "stop",
-            "raw": "stop"
-          },
-          "costUsd": 0.0001248
-        },
-        {
-          "textEqual": true,
-          "reasoningEqual": true,
-          "reasoningLostChars": 0,
-          "wireReasoningLength": 133,
-          "deliveredReasoningLength": 133,
-          "wireTextLength": 215,
-          "deliveredTextLength": 215,
-          "orderEqual": true,
-          "finishReason": {
-            "unified": "stop",
-            "raw": "stop"
-          },
-          "costUsd": 0.0001846
-        },
-        {
-          "textEqual": true,
-          "reasoningEqual": true,
-          "reasoningLostChars": 0,
-          "wireReasoningLength": 96,
-          "deliveredReasoningLength": 96,
-          "wireTextLength": 198,
-          "deliveredTextLength": 198,
-          "orderEqual": true,
-          "finishReason": {
-            "unified": "stop",
-            "raw": "stop"
-          },
-          "costUsd": 0.00011240000000000001
-        }
-      ],
-      "textEqual": "6/6",
-      "reasoningEqual": "6/6",
-      "reasoningLostChars": 0,
-      "orderEqual": "6/6",
-      "reasoningBeforeContent": "6/6",
-      "answerComplete": "6/6",
-      "finishReasons": [
-        {
-          "unified": "stop",
-          "raw": "stop"
-        },
-        {
-          "unified": "stop",
-          "raw": "stop"
-        },
-        {
-          "unified": "stop",
-          "raw": "stop"
-        },
-        {
-          "unified": "stop",
-          "raw": "stop"
-        },
-        {
-          "unified": "stop",
-          "raw": "stop"
-        },
-        {
-          "unified": "stop",
-          "raw": "stop"
-        }
-      ],
-      "costUsd": 0.000118,
-      "promptTokens": 28,
-      "outputTokens": 576,
-      "reasoningTokens": 490,
-      "sdkOverheadMs": 0,
-      "appFirstPartMs": 8024,
-      "wireTextLength": 204,
-      "deliveredTextLength": 204,
-      "wireReasoningLength": 96.5,
-      "deliveredReasoningLength": 96.5
-    },
-    "caliber-240000": {
-      "label": "caliber-240000",
-      "runs": 6,
-      "ok": 6,
-      "errors": [],
-      "details": [
-        {
-          "textEqual": true,
-          "reasoningEqual": true,
-          "reasoningLostChars": 0,
-          "wireReasoningLength": 102,
-          "deliveredReasoningLength": 102,
-          "wireTextLength": 287,
-          "deliveredTextLength": 287,
-          "orderEqual": true,
-          "finishReason": {
-            "unified": "stop",
-            "raw": "stop"
-          },
-          "costUsd": 0.0001166
-        },
-        {
-          "textEqual": true,
-          "reasoningEqual": true,
-          "reasoningLostChars": 0,
-          "wireReasoningLength": 180,
-          "deliveredReasoningLength": 180,
-          "wireTextLength": 230,
-          "deliveredTextLength": 230,
-          "orderEqual": true,
-          "finishReason": {
-            "unified": "stop",
-            "raw": "stop"
-          },
-          "costUsd": 0.00014619999999999998
-        },
-        {
-          "textEqual": true,
-          "reasoningEqual": true,
-          "reasoningLostChars": 0,
-          "wireReasoningLength": 115,
-          "deliveredReasoningLength": 115,
-          "wireTextLength": 221,
-          "deliveredTextLength": 221,
-          "orderEqual": true,
-          "finishReason": {
-            "unified": "stop",
-            "raw": "stop"
-          },
-          "costUsd": 0.000113
-        },
-        {
-          "textEqual": true,
-          "reasoningEqual": true,
-          "reasoningLostChars": 0,
-          "wireReasoningLength": 109,
-          "deliveredReasoningLength": 109,
-          "wireTextLength": 170,
-          "deliveredTextLength": 170,
-          "orderEqual": true,
-          "finishReason": {
-            "unified": "stop",
-            "raw": "stop"
-          },
-          "costUsd": 0.0001028
-        },
-        {
-          "textEqual": true,
-          "reasoningEqual": true,
-          "reasoningLostChars": 0,
-          "wireReasoningLength": 109,
-          "deliveredReasoningLength": 109,
-          "wireTextLength": 221,
-          "deliveredTextLength": 221,
-          "orderEqual": true,
-          "finishReason": {
-            "unified": "stop",
-            "raw": "stop"
-          },
-          "costUsd": 0.00009580000000000001
-        },
-        {
-          "textEqual": true,
-          "reasoningEqual": true,
-          "reasoningLostChars": 0,
-          "wireReasoningLength": 198,
-          "deliveredReasoningLength": 198,
-          "wireTextLength": 214,
-          "deliveredTextLength": 214,
-          "orderEqual": true,
-          "finishReason": {
-            "unified": "stop",
-            "raw": "stop"
-          },
-          "costUsd": 0.0001496
-        }
-      ],
-      "textEqual": "6/6",
-      "reasoningEqual": "6/6",
-      "reasoningLostChars": 0,
-      "orderEqual": "6/6",
-      "reasoningBeforeContent": "6/6",
-      "answerComplete": "6/6",
-      "finishReasons": [
-        {
-          "unified": "stop",
-          "raw": "stop"
-        },
-        {
-          "unified": "stop",
-          "raw": "stop"
-        },
-        {
-          "unified": "stop",
-          "raw": "stop"
-        },
-        {
-          "unified": "stop",
-          "raw": "stop"
-        },
-        {
-          "unified": "stop",
-          "raw": "stop"
-        },
-        {
-          "unified": "stop",
-          "raw": "stop"
-        }
-      ],
-      "costUsd": 0.0001148,
-      "promptTokens": 28,
-      "outputTokens": 560,
-      "reasoningTokens": 464.5,
-      "sdkOverheadMs": 0,
-      "appFirstPartMs": 2996.5,
-      "wireTextLength": 221,
-      "deliveredTextLength": 221,
-      "wireReasoningLength": 112,
-      "deliveredReasoningLength": 112
-    },
-    "caliber-nopace": {
-      "label": "caliber-nopace",
-      "runs": 6,
-      "ok": 6,
-      "errors": [],
-      "details": [
-        {
-          "textEqual": true,
-          "reasoningEqual": true,
-          "reasoningLostChars": 0,
-          "wireReasoningLength": 168,
-          "deliveredReasoningLength": 168,
-          "wireTextLength": 237,
-          "deliveredTextLength": 237,
-          "orderEqual": true,
-          "finishReason": {
-            "unified": "stop",
-            "raw": "stop"
-          },
-          "costUsd": 0.00013739999999999998
-        },
-        {
-          "textEqual": true,
-          "reasoningEqual": true,
-          "reasoningLostChars": 0,
-          "wireReasoningLength": 171,
-          "deliveredReasoningLength": 171,
-          "wireTextLength": 219,
-          "deliveredTextLength": 219,
-          "orderEqual": true,
-          "finishReason": {
-            "unified": "stop",
-            "raw": "stop"
-          },
-          "costUsd": 0.0001248
-        },
-        {
-          "textEqual": true,
-          "reasoningEqual": true,
-          "reasoningLostChars": 0,
-          "wireReasoningLength": 92,
-          "deliveredReasoningLength": 92,
           "wireTextLength": 218,
           "deliveredTextLength": 218,
           "orderEqual": true,
@@ -761,60 +225,30 @@
             "unified": "stop",
             "raw": "stop"
           },
-          "costUsd": 0.0001028
+          "costUsd": 0.0001228
         },
         {
           "textEqual": true,
           "reasoningEqual": true,
           "reasoningLostChars": 0,
-          "wireReasoningLength": 146,
-          "deliveredReasoningLength": 146,
-          "wireTextLength": 212,
-          "deliveredTextLength": 212,
+          "wireReasoningLength": 172,
+          "deliveredReasoningLength": 172,
+          "wireTextLength": 208,
+          "deliveredTextLength": 208,
           "orderEqual": true,
           "finishReason": {
             "unified": "stop",
             "raw": "stop"
           },
-          "costUsd": 0.0001364
-        },
-        {
-          "textEqual": true,
-          "reasoningEqual": true,
-          "reasoningLostChars": 0,
-          "wireReasoningLength": 188,
-          "deliveredReasoningLength": 188,
-          "wireTextLength": 233,
-          "deliveredTextLength": 233,
-          "orderEqual": true,
-          "finishReason": {
-            "unified": "stop",
-            "raw": "stop"
-          },
-          "costUsd": 0.00015500000000000003
-        },
-        {
-          "textEqual": true,
-          "reasoningEqual": true,
-          "reasoningLostChars": 0,
-          "wireReasoningLength": 181,
-          "deliveredReasoningLength": 181,
-          "wireTextLength": 184,
-          "deliveredTextLength": 184,
-          "orderEqual": true,
-          "finishReason": {
-            "unified": "stop",
-            "raw": "stop"
-          },
-          "costUsd": 0.0001364
+          "costUsd": 0.0001504
         }
       ],
-      "textEqual": "6/6",
-      "reasoningEqual": "6/6",
+      "textEqual": "2/2",
+      "reasoningEqual": "2/2",
       "reasoningLostChars": 0,
-      "orderEqual": "6/6",
-      "reasoningBeforeContent": "6/6",
-      "answerComplete": "6/6",
+      "orderEqual": "2/2",
+      "reasoningBeforeContent": "2/2",
+      "answerComplete": "2/2",
       "finishReasons": [
         {
           "unified": "stop",
@@ -823,15 +257,63 @@
         {
           "unified": "stop",
           "raw": "stop"
+        }
+      ],
+      "costUsd": 0.0001366,
+      "promptTokens": 30,
+      "outputTokens": 668,
+      "reasoningTokens": 574.5,
+      "sdkOverheadMs": 0,
+      "appFirstPartMs": 7561.5,
+      "wireTextLength": 213,
+      "deliveredTextLength": 213,
+      "wireReasoningLength": 136,
+      "deliveredReasoningLength": 136
+    },
+    "caliber-240000": {
+      "label": "caliber-240000",
+      "runs": 2,
+      "ok": 2,
+      "errors": [],
+      "details": [
+        {
+          "textEqual": true,
+          "reasoningEqual": true,
+          "reasoningLostChars": 0,
+          "wireReasoningLength": 183,
+          "deliveredReasoningLength": 183,
+          "wireTextLength": 157,
+          "deliveredTextLength": 157,
+          "orderEqual": true,
+          "finishReason": {
+            "unified": "stop",
+            "raw": "stop"
+          },
+          "costUsd": 0.000175
         },
         {
-          "unified": "stop",
-          "raw": "stop"
-        },
-        {
-          "unified": "stop",
-          "raw": "stop"
-        },
+          "textEqual": true,
+          "reasoningEqual": true,
+          "reasoningLostChars": 0,
+          "wireReasoningLength": 92,
+          "deliveredReasoningLength": 92,
+          "wireTextLength": 180,
+          "deliveredTextLength": 180,
+          "orderEqual": true,
+          "finishReason": {
+            "unified": "stop",
+            "raw": "stop"
+          },
+          "costUsd": 0.0000894
+        }
+      ],
+      "textEqual": "2/2",
+      "reasoningEqual": "2/2",
+      "reasoningLostChars": 0,
+      "orderEqual": "2/2",
+      "reasoningBeforeContent": "2/2",
+      "answerComplete": "2/2",
+      "finishReasons": [
         {
           "unified": "stop",
           "raw": "stop"
@@ -841,16 +323,80 @@
           "raw": "stop"
         }
       ],
-      "costUsd": 0.0001364,
-      "promptTokens": 28,
-      "outputTokens": 668,
-      "reasoningTokens": 563.5,
+      "costUsd": 0.00013220000000000001,
+      "promptTokens": 30,
+      "outputTokens": 646,
+      "reasoningTokens": 561.5,
       "sdkOverheadMs": 0,
-      "appFirstPartMs": 2757,
-      "wireTextLength": 218.5,
-      "deliveredTextLength": 218.5,
-      "wireReasoningLength": 169.5,
-      "deliveredReasoningLength": 169.5
+      "appFirstPartMs": 4344.5,
+      "wireTextLength": 168.5,
+      "deliveredTextLength": 168.5,
+      "wireReasoningLength": 137.5,
+      "deliveredReasoningLength": 137.5
+    },
+    "caliber-nopace": {
+      "label": "caliber-nopace",
+      "runs": 2,
+      "ok": 2,
+      "errors": [],
+      "details": [
+        {
+          "textEqual": true,
+          "reasoningEqual": true,
+          "reasoningLostChars": 0,
+          "wireReasoningLength": 180,
+          "deliveredReasoningLength": 180,
+          "wireTextLength": 180,
+          "deliveredTextLength": 180,
+          "orderEqual": true,
+          "finishReason": {
+            "unified": "stop",
+            "raw": "stop"
+          },
+          "costUsd": 0.0001424
+        },
+        {
+          "textEqual": true,
+          "reasoningEqual": true,
+          "reasoningLostChars": 0,
+          "wireReasoningLength": 178,
+          "deliveredReasoningLength": 178,
+          "wireTextLength": 226,
+          "deliveredTextLength": 226,
+          "orderEqual": true,
+          "finishReason": {
+            "unified": "stop",
+            "raw": "stop"
+          },
+          "costUsd": 0.0001674
+        }
+      ],
+      "textEqual": "2/2",
+      "reasoningEqual": "2/2",
+      "reasoningLostChars": 0,
+      "orderEqual": "2/2",
+      "reasoningBeforeContent": "2/2",
+      "answerComplete": "2/2",
+      "finishReasons": [
+        {
+          "unified": "stop",
+          "raw": "stop"
+        },
+        {
+          "unified": "stop",
+          "raw": "stop"
+        }
+      ],
+      "costUsd": 0.0001549,
+      "promptTokens": 30,
+      "outputTokens": 759.5,
+      "reasoningTokens": 660,
+      "sdkOverheadMs": 0,
+      "appFirstPartMs": 2639.5,
+      "wireTextLength": 203,
+      "deliveredTextLength": 203,
+      "wireReasoningLength": 179,
+      "deliveredReasoningLength": 179
     }
   },
   "refusal": {
@@ -860,9 +406,9 @@
     "scopes": 2
   },
   "abortHoldsPipe": {
-    "concurrentSecondMs": 2563,
-    "soloMs": 963,
-    "firstElapsedMs": 3527,
+    "concurrentSecondMs": 241,
+    "soloMs": 82,
+    "firstElapsedMs": 323,
     "pacedCount": 2,
     "lossCount": 0
   }

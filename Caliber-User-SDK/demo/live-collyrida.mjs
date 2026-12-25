@@ -268,10 +268,12 @@ for (let turn = 0; turn < PROMPTS.length; turn++) {
   const model = factory.languageModel(MODEL)
   const result = await model.doStream({
     prompt: [{ role: "user", content: [{ type: "text", text: PROMPTS[turn] }] }],
-    // 2048: at 256 the turn ends length-cut with reasoning only (measured),
-    // and the longer second turn fills 1024 the same way, a cut turn
-    // proves nothing about the chain.
-    maxOutputTokens: 2048,
+    // 8192: at 256 the turn ends length-cut with reasoning only (measured),
+    // at 1024 the longer second turn fills the cap the same way, and at
+    // 2048 on muse-spark-1.3-contributor turn 2 billed exactly input+2048
+    // with empty text (measured 2026-12-25); a cut turn proves nothing
+    // about the chain.
+    maxOutputTokens: 8192,
     providerOptions: { openaiCompatible: { reasoningEffort: "max" } },
   })
   let text = ""
