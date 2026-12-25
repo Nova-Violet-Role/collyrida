@@ -1,0 +1,186 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-or-later OR EUPL-1.2 -->
+<!-- Copyright 2026 Saimonokuma. -->
+
+# Collyrida 1.0.2 — progress
+
+Started 2026-12-25 from `f6f7d66`. Source: "Collyrida massive review draft.md"
+plus the 28-answer intake of the same day (record:
+`artifacts/ask-me-many-questions-dtd/ask-me-many-questions-dtd.md`).
+
+Decisions in force: all P0+P1+P2; fix freely, show diffs; one branch per
+concern into an integration branch, PR per branch, branches deleted after
+release; sequence P0 truth, Lean, P1+P2, README last, release; Lean is a new
+formalisation from scratch of the algebra behind every feature claim;
+verification is both suites, figure verifiers, tsgo, Lean, `.mjs` probes and
+a clean-clone stranger test on Bun, Node and Deno; publish 1.0.2 for both
+drivers on JSR as `@nova-violet-role/*` plus regile as a third JSR package,
+and a GitHub release; any failure blocks the release and gets a root-cause
+fix, never a weakened test or proof.
+
+## Steps, in completion order
+
+1. [x] Audit every piece, measured, before any fix (CHECKPOINT: report shown 2026-12-25)
+2. [x] P0: counts, versions, live-tree row aligned to measured truth;
+       generator script plus CI drift check (branch p0/truth-counts;
+       the CI workflow file lands with step 4/3 once the provider
+       suite is machine-independent — see log)
+3. [ ] Lean: whole feature algebra formalised from scratch, ported back
+4. [ ] P1: installs (provider INSTALL and AI-INSTALL), quickstart tutorials,
+       package and engines parity, CI on push, governance files, API pages
+5. [ ] P2: translations stamped, internal pointers restated, licence
+       sentence, regile package, per-directory dist verdicts, Spine, naming
+6. [ ] Main README rewritten last, blueprint order, final numbers
+7. [ ] Massive final test including clean-clone stranger test
+8. [ ] Release 1.0.2: merge, JSR publish, GitHub release, branches deleted
+
+## Audit findings
+
+Measured 2026-12-25 at `f6f7d66` (Bun 1.4.5, Node 26.13.1, Deno 2.9.5,
+Lean/Lake 4.37.1, gh 2.98.0). Dependencies installed per SDK first
+(`bun install`, 30 packages each, exit 0); a bare clone without install
+fails with missing `effect` / `@awesome-agent/agent-core`.
+
+- User suite (`Caliber-User-SDK`, `bun test`): 806 ran across 42 files,
+  805 pass, 1 fail, exit 1. The failure is
+  `test/caliber-profiles.test.ts:83`: a profile declares
+  `Caliber-User-SDK/demo/live-collyrida.log`, which does not exist in the
+  tree. This is the same absence as the README live-tree row.
+- Provider suite (`Caliber-Provider-SDK`, `bun test`): 129 ran across 14
+  files, 129 pass, 0 fail, exit 0.
+- Suite counts: 806 is the true user ran-count. `799` is stale and appears
+  in README.md, docs/the-two-drivers.md, Caliber-User-SDK/README.md and
+  media/dedica.svg. `806` appears in 25 files (21 Noob guides, INSTALL,
+  AI-INSTALL, parity-ledger, one provider eval SVG). Provider counts in
+  docs still to cross-check against 129.
+- Test files: the suites themselves print 42 and 14 files, matching the
+  test directories (42 `.test.ts` plus a `helpers` directory in the user
+  SDK). The draft's 44 counts directory entries the suite does not run;
+  the generator will use the suites' own printed rule.
+- Versions: both package.json files say 1.0.0 and `private: true`
+  (Caliber-User-SDK/package.json:3, Caliber-Provider-SDK/package.json:3),
+  while tags and GitHub releases v1.0.1 exist for both drivers
+  (2026-12-25). The user package declares no types, exports or files;
+  the provider declares all three. Neither declares engines.
+- regile: already a package (regile/package.json, 0.1.0). Its own suite
+  (`node --test tests/*.test.js`) measures 22 pass, 2 fail today — a
+  finding the draft did not carry; root cause to read before packaging.
+- Root test behaviour: `bun test` at the repository root discovers all
+  suites plus regile's node tests mixed (811 tests, 62 files). There is
+  no root-level test command; CI design must run each suite in its own
+  directory.
+- CI: only .github/workflows/release.yml and reuse.yml exist. No
+  workflow runs the suites on push. CHANGELOG.md, SECURITY.md,
+  CONTRIBUTING.md, CODE_OF_CONDUCT.md and .github/ISSUE_TEMPLATE are
+  all absent.
+- dist directories: Caliber-Provider-SDK/dist, Caliber-User-SDK/
+  dist-caliber and dist-collyrida ship in the clone (per-directory
+  verdicts still owed). lean/ holds a single NovaViolet.lean at the
+  root; where the 578-print proof tree actually builds is still to pin
+  down in this audit.
+- Root cause, live-collyrida: the failing profile path is an `excludes`
+  entry (profiles/caliber-user-sdk.profile.json:71), the test requires
+  non-glob excludes to exist (Caliber-User-SDK/test/
+  caliber-profiles.test.ts:72), `*.log` is gitignored (.gitignore) and
+  nothing in the public tree generates that file (`bun
+  demo/live-collyrida.mjs` exits 0 in toy phase, writes no log). The
+  repo suite is therefore structurally red on a clean tree, while the
+  packed artifact (profiles test is a named repo check, not shipped)
+  can be green: repo and artifact disagree.
+- Figures: user verifier exit 0 over 13 SVGs, provider verifier exit 0
+  over 7 SVGs. The printed 13 + 7 is true today, before any count fix.
+- tsgo: user tsconfig.collyrida and tsconfig.caliber both exit 0;
+  provider tsconfig.build exit 0 (all with --noEmit).
+- regile failures: seed-comment cover checks R3a and R3b in
+  regile/tests (commented identifier above a widened/exact live cover).
+- Provider doc counts: 129 pass / 0 fail in README:128 and every Noob
+  guide matches the measured 129. Stale 799 also at
+  docs/the-two-drivers.md:185 ("Adapter driver's suites"),
+  Caliber-User-SDK/README.md:31 and media/dedica.svg:11
+  ("799 + 129 suites green" — a third surface the draft missed).
+- Links and Spine: probe artifacts/audit-links-spine.mjs scans 41 md
+  files; Spine paths all exist; simple relative links 0 broken. The
+  probe is blind to nested badge links; manual check confirms exactly
+  one broken link, regile/skills/regile/SKILL.md:354 badge target
+  `LICENSE` (no LICENSE in that directory; regile/LICENSE exists one
+  level up). The probe must be taught nested links before it gates CI.
+- dist evidence for the per-directory verdicts: 686 dist files tracked
+  in git (provider/dist 1.4 MB, user dist-caliber 465 KB, user
+  dist-collyrida 970 KB). .gitignore states tracking is deliberate
+  ("Built artifacts that travel in the release zips are tracked on
+  purpose") but the README Spine never explains the directories to a
+  visitor. Nothing yet proves tracked dist equals current source;
+  that check belongs to the massive test.
+- Internal pointers confirmed at docs/parity-ledger.md:9 (TODO-8),
+  docs/exploration.md:9 (TODO.md), .github/workflows/release.yml:13
+  (TODO [9.4]) and Caliber-Provider-SDK/proofs/lakefile.toml:27
+  (TODO-11, plus Ax2/Ax3/Axioms repair notes for files absent from the
+  public tree). .gitignore also shows the README's "structural locks"
+  scripts (check-lock, check-receipt-*) are local-only, as is
+  live-tree-manifest.json: the public tree cannot run its own locks.
+- Release workflow: manual dispatch only; its unpacked proof greps
+  "0 fail" in the shipped subset, so it can pass while the repo suite
+  is red (see live-collyrida above). REUSE workflow runs on push/PR;
+  no suite/verifier/tsgo/Lean workflow exists.
+- Lean: proofs/ holds 45 .lean files, 43 lakefile roots (matches the
+  printed 43); `sorry` grep 0. 578 prints = `#print axioms` lines in
+  AxiomAudit.lean (578; +4 in AxiomFlowProbe.lean = 582 total).
+  Toolchain pinned v4.36.0, Mathlib v4.36.0. Dec 22/Dec 20 receipt
+  dates disagree between README (Dec 22) and proofs/METHOD.md:113
+  (2026-12-20). First `LAKE_JOBS=1 lake build` after
+  `lake exe cache get` (exit 0): 37 roots built, 6 failed only with
+  the METHOD section 7 instrument failure (unreadable Mathlib olean
+  named differently per root, one bad_alloc); named oleans verified
+  present with real sizes. Serial one-by-one rebuild running; axiom
+  receipt (`lake env lean AxiomAudit.lean`) after that.
+- Lean, closed: the 6 heavy roots (Caliber, CaliberActuator,
+  CaliberFlow, CaliberGovernor, CaliberReport, CaliberStride) each
+  build alone with exit 0; full `LAKE_JOBS=1 lake build` then exits 0
+  (18336 jobs). Receipt `lake env lean AxiomAudit.lean` exits 0 with
+  exactly 578 lines: 319 theorems on axioms, 259 on none, zero
+  sorryAx, distinct base only propext (319), Quot.sound (115),
+  Classical.choice (52). The printed proof claim is true today at
+  f6f7d66; only its date (Dec 22 / Dec 20) is stale. Receipt kept at
+  artifacts/axiom-receipt-2026-12-25.txt. lean/NovaViolet.lean also
+  compiles standalone (exit 0). Note for CI: parallel lake build is
+  not trustworthy on this Windows machine; serial is the instrument.
+- dist vs source, closed: provider/dist, user/dist-collyrida rebuild
+  byte-identical for every .js and .d.ts (sourcemaps differ only by
+  scratch path, 176 provider map files). user/dist-caliber identical
+  plus one extra tracked file, caliber-freeze.json (the frozen
+  artifact the freeze suite reads). Per-directory verdict input for
+  step 5: all three dists currently tell the truth about source;
+  their only defect is being unexplained to a visitor.
+
+## Log
+
+- 2026-12-25: intake complete (7 rounds, 28 questions, gate start at round
+  7, terminal add-to-todo). Steps above are the sorted todo.
+- 2026-12-25: audit begun. Both suites measured (user 805/806 with one
+  real failure, provider 129/129). No fix made yet; remaining audit items
+  listed above. Lockfiles may have been created by `bun install`; check
+  `git status` before the first branch.
+- 2026-12-25: audit complete. Figures 13+7 verified green, tsgo green
+  both drivers, Lean build and 578-line axiom receipt green (standard
+  axioms only), tracked dists equal fresh builds, one broken badge
+  link in regile SKILL, regile suite 22/24, live-collyrida root cause
+  pinned. Audit report shown to the partner before any fix branch.
+  Working tree carries only PROGRESS.md, the draft file and ignored
+  artifacts/node_modules/.lake.
+- 2026-12-25: P0 on p0/truth-counts (off integration/1.0.2). Profiles
+  test root-caused (excludes are not must-exist paths): user suite
+  807 pass / 0 fail / 42 files, provider 129 / 0 / 14.
+  scripts/measure-counts.mjs measures both suites plus proof prints
+  (578) and roots (43), rewrites 27 present-tense surfaces and fails
+  on drift with --check; dated records (parity ledger) are never
+  rewritten; translated proof lines are verified, not blindly edited.
+  Live-tree row replaced by the public toy-phase measurement
+  (DUMMY-TOY-OK faculties=8, exit 0). Versions set to 1.0.2 in both
+  package.json files. New finding carried to step 3: proofs/ is a
+  byte-mirror of the out-of-tree site D:/OPENCODE-SRC/lean-cover and
+  proofs-mirror.test.ts compares against it, so the provider suite
+  cannot be green on a machine without that site; the audit's .lake
+  build directory was removed from the mirror. The counts CI
+  workflow therefore lands with steps 3/4, when that coupling is
+  retired — adding it now would ship a permanently red gate.
+  Also found while writing the generator: media/dedica.svg printed
+  567 prints (stale), now measured 578.

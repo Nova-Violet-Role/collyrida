@@ -25,7 +25,7 @@ measured on the wire, proved in Lean 4*
 [![License](https://img.shields.io/badge/license-AGPL--3.0--only%20AND%20GPL--3.0--only%20AND%20EUPL--1.2-blue?style=for-the-badge)](#-licence)
 [![REUSE status](https://api.reuse.software/badge/github.com/Nova-Violet-Role/collyrida)](https://api.reuse.software/info/github.com/Nova-Violet-Role/collyrida)
 
-[![Tests](https://img.shields.io/badge/tests-799_passing-27ae60?style=flat-square)](#-verify-it-yourself)
+[![Tests](https://img.shields.io/badge/tests-807_passing-27ae60?style=flat-square)](#-verify-it-yourself)
 [![Figures](https://img.shields.io/badge/figures-13_%2B_7_verified-27ae60?style=flat-square)](#-measured-dec-22)
 [![Proofs](https://img.shields.io/badge/proofs-578_prints_43_roots_zero_sorry-2C3E50?style=flat-square)](#-what-is-proved-not-merely-tested)
 
@@ -117,21 +117,21 @@ the same state.
 
 ---
 
-## 📏 Measured, Dec 22
+## 📏 Measured, 2026-12-25
 
 These are not claims. They are the last runs, with the commands beside them.
 Re-run any row before you believe it.
 
 | what | result | command |
 |:--|:--|---|
-| user suites | **799 passing, 0 failing**, 42 files | `bun test` in `Caliber-User-SDK/` |
+| user suites | **807 passing, 0 failing**, 42 files | `bun test` in `Caliber-User-SDK/` |
 | provider suites | **129 passing, 0 failing**, 14 files | `bun test` in `Caliber-Provider-SDK/` |
-| live-tree suites | **77 passing, 0 failing**, 11 files | `bun test` in the live package |
+| live demo, toy phase (no key) | **DUMMY-TOY-OK faculties=8**, exit 0; the live phase needs a provider key and is not counted here | `bun demo/live-collyrida.mjs` in `Caliber-User-SDK/` |
 | adapter cost, same model/prompt | Caliber **1.03x–1.17x** the compatible path; the cheapest arm drops the thinking chain | `bun eval/caliber-eval-integrity.mjs` with a key |
 | one governed turn | charged **604 against a bill of 604** | `bun eval/caliber-eval-ledgers.mjs` |
 | thinking chain | `openai` path delivers **0 of 2**, compatible and Caliber whole | `eval/README.md` §1 |
 | figures | **13 + 7 SVGs**, distinct grammars, every number traced | `bun eval/caliber-*-render.mjs` + `-verify.mjs` |
-| proofs | **578 prints over 43 roots**, zero `sorry`, zero custom axioms (Dec 22 receipt, R-4) | `lake build` with the receipt scripts |
+| proofs | **578 prints over 43 roots**, zero `sorry`, zero custom axioms (receipt 2026-12-25, R-4) | `lake build` with the receipt scripts |
 
 Two honest non-reproductions from the December runs, printed rather than
 smoothed: the November time-to-first-byte gradient across rates came back
@@ -196,7 +196,7 @@ collyrida/
 Some properties must hold for **every** input, not for the inputs a test
 happens to supply. Those are proved in **Lean 4**: machine-checked, with an
 axiom receipt printed per root so the claim *zero sorry, zero custom axioms*
-is a reading, not a hope. Last measured Dec 22: **578 prints over 43 roots**.
+is a reading, not a hope. Last measured 2026-12-25: **578 prints over 43 roots**.
 
 The proofs live beside the provider driver (`proofs/`, the mirror) and in the
 Lean cover they are checked against. Re-run `lake build` with the receipt
@@ -215,9 +215,15 @@ cd ../Caliber-Provider-SDK && bun test ; echo "exit=$?"
 # figures: render from measurement JSON, then hold every number to its source
 cd Caliber-User-SDK && bun eval/caliber-eval-render.mjs && bun eval/caliber-eval-verify.mjs
 cd ../Caliber-Provider-SDK && bun eval/caliber-prov-render.mjs && bun eval/caliber-prov-verify.mjs
+
+# counts: every number printed on this page, re-measured from the suites
+node scripts/measure-counts.mjs --check ; echo "exit=$?"
 ```
 
-> The structural locks that re-check every count on this page run locally against the working list and plan, which stay unpublished; everything above runs from this tree alone.
+> Every count on this page is written by `scripts/measure-counts.mjs`, which
+> runs the suites and holds each printed number to the measured run; it is
+> in this tree and anyone can run it. Other working instruments stay local,
+> but nothing printed here depends on them.
 
 A green that cannot go red is decoration. The locks fail on a stale count,
 the verifiers fail on an untraced number, and the suites fail on a broken

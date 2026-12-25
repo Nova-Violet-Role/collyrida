@@ -38,7 +38,7 @@ Dit start de speelgoedbatterij: acht bekwaamheden, elk getoetst aan een vooraf b
 bun test
 ```
 
-Verwacht `806 pass / 0 fail`. Dan de aanbiederdriver:
+Verwacht `807 pass / 0 fail`. Dan de aanbiederdriver:
 
 ```bash
 cd ../Caliber-Provider-SDK && bun test

@@ -32,7 +32,7 @@ bun demo/live-collyrida.mjs
 bun test
 ```
 
-Ожидайте `806 pass / 0 fail`. Затем драйвер поставщика:
+Ожидайте `807 pass / 0 fail`. Затем драйвер поставщика:
 
 ```bash
 cd ../Caliber-Provider-SDK && bun test

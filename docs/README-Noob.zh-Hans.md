@@ -38,7 +38,7 @@ bun demo/live-collyrida.mjs
 bun test
 ```
 
-期待看到 `806 pass / 0 fail`。然后是供应商驱动:
+期待看到 `807 pass / 0 fail`。然后是供应商驱动:
 
 ```bash
 cd ../Caliber-Provider-SDK && bun test
