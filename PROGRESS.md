@@ -22,9 +22,11 @@ fix, never a weakened test or proof.
 1. [x] Audit every piece, measured, before any fix (CHECKPOINT: report shown 2026-12-25)
 2. [x] P0: counts, versions, live-tree row aligned to measured truth;
        generator script plus CI drift check (branch p0/truth-counts;
-       the CI workflow file lands with step 4/3 once the provider
-       suite is machine-independent — see log)
+       the CI workflow landed with step 3 fragment 1 — see log)
 3. [ ] Lean: whole feature algebra formalised from scratch, ported back
+       (fragment 1 of the sequence done: YeAH window law; remaining:
+       bucket/fair-share, CoDel, queue, envelope, settlement — then the
+       legacy cover roots are retired fragment by fragment)
 4. [ ] P1: installs (provider INSTALL and AI-INSTALL), quickstart tutorials,
        package and engines parity, CI on push, governance files, API pages
 5. [ ] P2: translations stamped, internal pointers restated, licence
@@ -184,3 +186,28 @@ fails with missing `effect` / `@awesome-agent/agent-core`.
   retired — adding it now would ship a permanently red gate.
   Also found while writing the generator: media/dedica.svg printed
   567 prints (stale), now measured 578.
+- 2026-12-25: Lean fragment 1 on lean/in-tree-algebra. proofs/ is now
+  the proof site (builds in-tree; the D:/ site stays untouched as an
+  archive). proofs-mirror.test.ts replaced by proofs-site.test.ts
+  (internal consistency only, ships with the artifact). New root
+  YeahWindow.lean written from yeah.ts: all eight cwnd transitions and
+  rateFor modelled over Nat, RTT abstracted to the branch predicates;
+  run_inv (any trace keeps 1 ≤ cwnd ≤ maxWindow), shed_shrinks,
+  rateFor_le/mono/full proved; probe before modelling: 200 seeded
+  traces x 500 steps, zero invariant breaks. Port-back: yeah.ts and
+  caliber.test.ts now cite YeahWindow by name (both engine copies).
+  Receipt: 590 prints over 44 roots, axioms only propext /
+  Classical.choice / Quot.sound, zero sorry.
+  The same machine-coupling class was retired in the user suite:
+  caliber-live-sync compares checkouts only when CALIBER_REPO_FORK_DIR
+  is set, caliber-surface compares builds only when CALIBER_LINKED_BUILD
+  is set, caliber-presets now reads the in-tree tracked build.
+  Default user suite: 798 pass / 9 skip / 0 fail; provider 126 / 0.
+  Counts CI workflow added (.github/workflows/counts.yml).
+  Findings carried to step 4: (a) the in-tree build declares 59
+  surface names by the old scan vs the linked build's 43 (16 error
+  classes and adapter internals not re-exported by the entry, and the
+  package has no exports map) — the public-surface definition is the
+  API-reference decision; (b) the two engines are identical apart from
+  licence headers (82/82 files differ by header only, diff measured),
+  so the printed "hash-identical" sentence was corrected.

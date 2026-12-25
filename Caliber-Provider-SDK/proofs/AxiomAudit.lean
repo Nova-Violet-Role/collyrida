@@ -42,6 +42,7 @@ public import CaliberOpenAI
 public import CaliberMCP
 public import CaliberFileStore
 public import CaliberPgStore
+public import YeahWindow
 
 #print axioms CaliberGovernor.deficit_le_cap
 #print axioms CaliberGovernor.settle_deficit_le_cap
@@ -642,3 +643,15 @@ public import CaliberPgStore
 #print axioms CaliberPgStore.quote_default
 #print axioms CaliberPgStore.quote_custom
 #print axioms CaliberPgStore.sweep_holds
+#print axioms YeahWindow.div8_le_div2
+#print axioms YeahWindow.shedAmt_pos
+#print axioms YeahWindow.shedAmt_le
+#print axioms YeahWindow.halve_ge
+#print axioms YeahWindow.halve_le
+#print axioms YeahWindow.clamp_ge
+#print axioms YeahWindow.step_inv
+#print axioms YeahWindow.run_inv
+#print axioms YeahWindow.shed_shrinks
+#print axioms YeahWindow.rateFor_le
+#print axioms YeahWindow.rateFor_mono
+#print axioms YeahWindow.rateFor_full

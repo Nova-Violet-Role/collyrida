@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+#
+# SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
+
+# The printed-counts gate: every number the documents print about the
+# suites and the proofs is re-measured from the suites themselves.
+# A stale count fails the run instead of reaching a reader.
+name: Counts
+on: [push, pull_request]
+jobs:
+  counts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install the user driver
+        run: bun install --cwd Caliber-User-SDK
+      - name: Install the provider driver
+        run: bun install --cwd Caliber-Provider-SDK
+      - name: Every printed count matches the measured suites
+        run: node scripts/measure-counts.mjs --check

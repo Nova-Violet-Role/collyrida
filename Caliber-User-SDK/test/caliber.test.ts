@@ -167,7 +167,7 @@ describe("yeah faithful port (canonical brain)", () => {
     // `cwnd >> 3` is zero for every window under 8, so the shed branch used to
     // increment renoCount and flip the mode while removing nothing — the flow
     // stayed at its rate through congestion. The branch must always shed at
-    // least one window unit (proved: CaliberActuator.shed_fixed_pos).
+    // least one window unit (proved: YeahWindow.shedAmt_pos, YeahWindow.shed_shrinks).
     const law = new YeahLaw()
     growToEight(law) // ends at 8
     law.onSample(500) // shed: 8 → 7

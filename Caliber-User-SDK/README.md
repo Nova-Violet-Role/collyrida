@@ -28,7 +28,7 @@ provider billed. 604 against 604, re-measured Dec 22. Its companion, the
 provider driver, accounts the same turn from the other side; both read one
 engine.
 
-- **Measured:** 807 passing over 42 suites; 13 figures rendered from live
+- **Measured:** 798 passing over 42 suites; 13 figures rendered from live
   measurement JSON. See [`eval/README.md`](eval/README.md), the record this
   driver stands on.
 - **Verify:** `bun test` for the suites; `bun eval/caliber-eval-verify.mjs`
