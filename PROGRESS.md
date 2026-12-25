@@ -40,20 +40,27 @@ fix, never a weakened test or proof.
        demos, counts check; stranger clone from GitHub installed,
        built, tested, ran the quickstart turn under Bun and Node,
        and passed counts + all three JSR dry runs. All green.)
-8. [~] Release 1.0.2: merged to main (PR #17, 38a7714), GitHub
+8. [x] Release 1.0.2: merged to main (PR #17, 38a7714), GitHub
        releases cut by the Release workflow (caliber-user-sdk-v1.0.2,
        caliber-provider-sdk-v1.0.2, both zips re-proved unpacked in
-       CI), all 17 topic branches deleted local and remote.
-       REMAINING: JSR publish x3, blocked on partner-held input:
-       the @nova-violet-role scope does not exist on jsr.io yet
-       (api/scopes/nova-violet-role = 404) and no JSR token is in
-       the environment (deno publish: "No means to authenticate").
-       Dry runs succeed for all three packages; once the scope
-       exists and a token is available it is three commands:
-       deno publish in Caliber-User-SDK/, Caliber-Provider-SDK/,
-       regile/ (or with --token). Live-key measurements
-       (CALIBER_EVAL_KEY live turns, DeepSeek figures) likewise
-       await a provider key from the partner.
+       CI), all topic branches deleted local and remote. JSR scope
+       and token arrived from the partner the same day; the packages
+       were created through the JSR API and 1.0.2 published with the
+       token. JSR cannot express the conjunctive licence triple in
+       its metadata, so per partner decision the registry names
+       AGPL-3.0-only, strictest of the three, with the triple stated
+       in every package README.
+       Followed immediately by 1.0.3 (regile 0.1.2), the score
+       release: JSR publishes the TypeScript sources, slow types
+       zero, symbol docs 100%, module docs everywhere, descriptions
+       and measured runtime compatibility set, repositories linked,
+       published from GitHub Actions by OIDC with provenance.
+       Measured at close, 2026-12-25: JSR score 100 on all three
+       packages, score badges worn in the READMEs, GitHub releases
+       caliber-user-sdk-v1.0.3 and caliber-provider-sdk-v1.0.3.
+       Still partner-held and honestly open: the live-key
+       measurements (CALIBER_EVAL_KEY live turns, DeepSeek figures)
+       await a provider key; every keyless number is printed.
 
 ## Audit findings
 
