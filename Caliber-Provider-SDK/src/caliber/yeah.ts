@@ -148,8 +148,8 @@ export class YeahLaw {
       // branch spend a congestion signal and remove nothing. The window is a
       // 1..16 multiplier here, not the reference's packet count, so the shed is
       // floored at one unit: it always bites, and above 8 it is exactly
-      // cwnd/8. Proved in lean-cover/CaliberActuator.lean (shed_fixed_pos,
-      // shed_fixed_eq_of_le).
+      // cwnd/8. Proved in proofs/YeahWindow.lean (shedAmt_pos,
+      // shed_shrinks, step_inv).
       const shed = Math.max(1, Math.min(q / YEAH.GAMMA, s.cwnd >> YEAH.EPSILON_SHIFT))
       this.s = {
         ...s,

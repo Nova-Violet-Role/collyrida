@@ -80,16 +80,15 @@
     "enforcement",
     "metrics",
     "pool",
+    "proofs-site",
     "provider",
     "report"
   ],
   "repoChecks": [
-    "proofs-mirror",
     "provider-raw",
     "provider-surface"
   ],
   "repoCheckReasons": {
-    "proofs-mirror": "compares proofs/ against the proof site at an absolute path on the development machine; the site is not in the repo and does not travel with this artifact",
     "provider-raw": "reads the profiles at the repo root, which are not shipped inside the artifact; measured red on the unpacked tree, Dec 22",
     "provider-surface": "reads the profiles and both builds at repo paths that do not exist inside the artifact; measured red on the unpacked tree, Dec 22"
   },
@@ -105,7 +104,7 @@
   },
   "notes": [
     "The engine set is identical to the user profile's by design. The two drivers are one SDK; a difference here would make them two products that happen to look alike.",
-    "proofs/ is a mirror of the proof site and is never a build site. A .lake under it means someone built the copy, which is how a copy starts disagreeing with its source."
+    "proofs/ is the proof site since 2026-12-25: it builds in this tree (its .lake is excluded from the artifact) and AxiomAudit.lean is its receipt. It was previously a mirror of an out-of-tree site, which made this suite machine-dependent."
   ],
   "surface": {
     "control": [
