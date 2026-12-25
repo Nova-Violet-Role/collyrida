@@ -38,7 +38,7 @@ Tím se spouští hračková baterie: osm schopností, každá ověřená vůči
 bun test
 ```
 
-Očekávejte `801 pass / 0 fail`. Pak ovladač poskytovatele:
+Očekávejte `804 pass / 0 fail`. Pak ovladač poskytovatele:
 
 ```bash
 cd ../Caliber-Provider-SDK && bun test
@@ -301,7 +301,7 @@ Těchto deset dělá tichou práci. Každý je otestovaný, několik je dokázá
 
 ## Co tento soubor nepokrývá (záměrně)
 
-- **Samotné důkazy**: 643 vět nad 48 kořeny, s účtenkou. Začněte v `Caliber-Provider-SDK/proofs/METHOD.md`, pak čtěte Lean soubory, které jmenují řádky registru. Tento Noob říká, co každá schopnost *dělá*; důkazy říkají, že to *musí*.
+- **Samotné důkazy**: 663 vět nad 49 kořeny, s účtenkou. Začněte v `Caliber-Provider-SDK/proofs/METHOD.md`, pak čtěte Lean soubory, které jmenují řádky registru. Tento Noob říká, co každá schopnost *dělá*; důkazy říkají, že to *musí*.
 - **Peněžní argument**: proč tvarování šetří skutečné peníze. To je příběh hlavního README (rámec banky Midas) a tento soubor odmítá stlačit jej do jednoho odstavce.
 - **Ladění produkce**: sedm hodnot nastavení a jejich odvození bydlí v `TUNING_DERIVATION` (`types.ts`) s jedním odvozením na pole. Nic nekopírujte naslepo.
 

@@ -30,6 +30,15 @@ interface FlowState {
 
 const MAX_PACE_MS = 10_000
 
+/**
+ * A token count the arithmetic may use: finite and not below zero.
+ *
+ * `Math.max`/`Math.min` pass NaN through untouched, so an unclamped NaN
+ * charged NaN into `chargedTokens` permanently (fragment-6 probe,
+ * 2026-12-25). A count that is not usable is no count at all.
+ */
+const usableCount = (n: number): number => (Number.isFinite(n) ? Math.max(0, n) : 0)
+
 /** How long a quiet flow keeps its share before the others reclaim it. */
 const FLOW_TTL_MS = 60_000
 
@@ -206,7 +215,7 @@ export class Governor {
    *
    * The law is narrow on purpose — deferral only ever removes a send that was
    * ALREADY being capped, so it cannot touch a send that fits inside patience.
-   * Proved in `lean-cover/CaliberDefer.lean`: `defer_preserves_fitting`,
+   * Proved in `proofs/Settlement.lean`: `defer_preserves_fitting`,
    * `deferred_implies_capped`, `sent_delay_le_patience`, `defer_never_lengthens`.
    */
   pace(
@@ -218,7 +227,7 @@ export class Governor {
     const e = this.entry(scope)
     const state = this.touchFlow(scope, flow, tin)
     const share = this.shareOf(scope, flow, tin)
-    const cost = Math.max(0, costTokens)
+    const cost = usableCount(costTokens)
     const deficit = this.drain(scope, flow, share, cost)
     e.chargedTokens += cost
     state.pendingTokens = (state.pendingTokens ?? 0) + cost
@@ -238,11 +247,16 @@ export class Governor {
    *
    * The request estimate went in before the send; the bill comes back after
    * the response. The flow is charged the REST of the bill, so the turn ends
-   * charged exactly what the provider billed. A settlement that arrives twice
+   * charged what the provider billed when the bill covers the estimate, and
+   * the estimate itself (never refunded) when it does not — charged, in
+   * short, max(estimate, billed). A settlement that arrives twice
    * finds nothing pending and charges nothing.
-   * Proved: CaliberGovernor.turn_charge_is_billed, CaliberGovernor.owed_none_zero.
+   * Proved: Settlement.turn_charge, Settlement.settle_none_eq.
    */
   settle(scope: string, flow: string, billedTokens: number): void {
+    // A bill that is not a usable count is no report: the estimate stands
+    // and the turn stays open for a report that is one.
+    if (!Number.isFinite(billedTokens) || billedTokens < 0) return
     const e = this.entries.get(scope)
     const state = this.flows.get(scope)?.get(flow)
     if (!e || !state || state.pendingTokens === undefined) return
@@ -267,14 +281,14 @@ export class Governor {
    * Forgive releases the CHARGE, not the bucket deficit: failed sends
    * used the link, so future pacing stays conservative while the token
    * accounting is restored. Proved in
-   * `lean-cover/CaliberGovernedAdapter.lean`: `forgive_full`,
-   * `forgive_none`, `forgive_clamp`, `forgive_self`, `forgive_turn`.
+   * `proofs/Settlement.lean`: `forgive_full`, `forgive_none_eq`,
+   * `forgive_le`, `forgive_exact`, `turn_charge`.
    */
   forgive(scope: string, flow: string, costTokens: number): void {
     const e = this.entries.get(scope)
     const state = this.flows.get(scope)?.get(flow)
     if (!e || !state || state.pendingTokens === undefined) return
-    const forgiven = Math.min(Math.max(0, costTokens), state.pendingTokens)
+    const forgiven = Math.min(usableCount(costTokens), state.pendingTokens)
     state.pendingTokens -= forgiven
     e.chargedTokens -= forgiven
   }

@@ -35,7 +35,7 @@ What each step does:
 2. `bun run build:collyrida` compiles `src/caliber/` to
    `dist-collyrida/` with the TypeScript native preview compiler.
    The build is the governed surface: 43 names, engine plus adapter.
-3. `bun test` runs the 42 suites. Expect `801 pass / 0 fail`.
+3. `bun test` runs the 42 suites. Expect `804 pass / 0 fail`.
 
 ## Prove it
 
