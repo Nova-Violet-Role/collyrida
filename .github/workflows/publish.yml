@@ -1,0 +1,55 @@
+# SPDX-FileCopyrightText: 2026, Saimono <saimonflor@gmail.com>
+#
+# SPDX-License-Identifier: AGPL-3.0-only AND GPL-3.0-only AND EUPL-1.2
+
+# Publish the three packages to JSR without secrets: GitHub Actions
+# OIDC is the credential. This works only for packages that are
+# linked to this repository in their JSR package settings
+# (jsr.io/@nova-violet-role/<package>/settings); an unlinked package
+# fails closed. Dispatch manually after a release; each package can
+# be published alone or all three together.
+name: Publish to JSR
+on:
+  workflow_dispatch:
+    inputs:
+      package:
+        description: "Which package to publish"
+        required: true
+        default: "all"
+        type: choice
+        options: ["all", "user", "provider", "regile"]
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish-user:
+    if: inputs.package == 'all' || inputs.package == 'user'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+      - name: Publish caliber-user-sdk
+        run: deno publish
+        working-directory: Caliber-User-SDK
+
+  publish-provider:
+    if: inputs.package == 'all' || inputs.package == 'provider'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+      - name: Publish caliber-provider-sdk
+        run: deno publish
+        working-directory: Caliber-Provider-SDK
+
+  publish-regile:
+    if: inputs.package == 'all' || inputs.package == 'regile'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: denoland/setup-deno@v2
+      - name: Publish regile
+        run: deno publish
+        working-directory: regile
