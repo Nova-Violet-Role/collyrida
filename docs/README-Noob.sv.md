@@ -38,13 +38,13 @@ Detta startar leksaksbatteriet: åtta förmågor, var och en prövad mot ett på
 bun test
 ```
 
-Förvänta `807 pass / 0 fail`. Sedan leverantörsdrivern:
+Förvänta `798 pass / 0 fail`. Sedan leverantörsdrivern:
 
 ```bash
 cd ../Caliber-Provider-SDK && bun test
 ```
 
-Förvänta `129 pass / 0 fail`.
+Förvänta `126 pass / 0 fail`.
 
 **Steg 3. Kör leverantörens proof-of-work-batteri (offline).**
 
@@ -301,7 +301,7 @@ Dessa tio gör det tysta arbetet. Varje är testat, flera är bevisade i Lean, o
 
 ## Vad denna fil inte täcker (med vilje)
 
-- **Bevisen själva**: 578 satser över 43 rötter, med kvitto. Börja i `Caliber-Provider-SDK/proofs/METHOD.md`, läs sedan de Lean-filer som registrets rader nämner. Denna Noob berättar vad varje förmåga *gör*; bevisen berättar att den *måste*.
+- **Bevisen själva**: 590 satser över 44 rötter, med kvitto. Börja i `Caliber-Provider-SDK/proofs/METHOD.md`, läs sedan de Lean-filer som registrets rader nämner. Denna Noob berättar vad varje förmåga *gör*; bevisen berättar att den *måste*.
 - **Pengargumentet**: varför formning sparar äkta pengar. Det är huvud-README:ns historia (Midasbankens ram), och denna fil vägrar pressa den till ett stycke.
 - **Produktionstuning**: de sju inställningsvärdena och deras härledningar bor i `TUNING_DERIVATION` (`types.ts`) med en härledning per fält. Kopiera inget blint.
 

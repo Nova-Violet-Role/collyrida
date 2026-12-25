@@ -52,13 +52,13 @@ verificata contro una risposta nota in anticipo. Aspettatevi
 bun test
 ```
 
-Aspettatevi `807 pass / 0 fail`. Poi il pilota fornitore:
+Aspettatevi `798 pass / 0 fail`. Poi il pilota fornitore:
 
 ```bash
 cd ../Caliber-Provider-SDK && bun test
 ```
 
-Aspettatevi `129 pass / 0 fail`.
+Aspettatevi `126 pass / 0 fail`.
 
 **Passo 3. Lanciare la batteria di prove di lavoro (offline).**
 
@@ -485,7 +485,7 @@ finché non ne ha bisogno.
 
 ## Cosa questo file non copre (apposta)
 
-- **Le prove stesse**: 578 teoremi su 43 radici, con ricevuta.
+- **Le prove stesse**: 590 teoremi su 44 radici, con ricevuta.
   Cominciate da `Caliber-Provider-SDK/proofs/METHOD.md`, poi leggete
   i file Lean che citano le righe del registro. Questo Noob vi dice
   cosa ogni facoltà *fa*; le prove vi dicono che lo *deve*.

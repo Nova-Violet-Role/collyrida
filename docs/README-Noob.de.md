@@ -53,13 +53,13 @@ nicht echt.
 bun test
 ```
 
-Erwarten Sie `807 pass / 0 fail`. Dann der Anbietertreiber:
+Erwarten Sie `798 pass / 0 fail`. Dann der Anbietertreiber:
 
 ```bash
 cd ../Caliber-Provider-SDK && bun test
 ```
 
-Erwarten Sie `129 pass / 0 fail`.
+Erwarten Sie `126 pass / 0 fail`.
 
 **Schritt 3. Die Anbieter-Arbeitsnachweis-Batterie starten (offline).**
 
@@ -496,7 +496,7 @@ braucht.
 
 ## Was diese Datei nicht abdeckt (mit Absicht)
 
-- **Die Beweise selbst**: 578 Sätze über 43 Wurzeln, quittiert.
+- **Die Beweise selbst**: 590 Sätze über 44 Wurzeln, quittiert.
   Beginnen Sie bei `Caliber-Provider-SDK/proofs/METHOD.md`, dann
   lesen Sie die Lean-Dateien, die die Registerzeilen nennen. Dieser
   Noob sagt Ihnen, was jede Fähigkeit *tut*; die Beweise sagen Ihnen,

@@ -51,13 +51,13 @@ Rien ne quitte votre machine. Le « fournisseur » n'est pas un vrai.
 bun test
 ```
 
-Attendez `807 pass / 0 fail`. Puis le pilote fournisseur :
+Attendez `798 pass / 0 fail`. Puis le pilote fournisseur :
 
 ```bash
 cd ../Caliber-Provider-SDK && bun test
 ```
 
-Attendez `129 pass / 0 fail`.
+Attendez `126 pass / 0 fail`.
 
 **Étape 3. Lancer la batterie de preuves fournisseur (hors ligne).**
 
@@ -499,7 +499,7 @@ qu'il en ait besoin.
 
 ## Ce que ce fichier ne couvre pas (exprès)
 
-- **Les preuves elles-mêmes**: 578 théorèmes sur 43 racines,
+- **Les preuves elles-mêmes**: 590 théorèmes sur 44 racines,
   quittancés. Commencez à
   `Caliber-Provider-SDK/proofs/METHOD.md`, puis lisez les fichiers
   Lean que les lignes du registre citent. Ce Noob vous dit ce que

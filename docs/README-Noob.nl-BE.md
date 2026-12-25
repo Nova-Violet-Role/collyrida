@@ -38,13 +38,13 @@ Dit start de speelgoedbatterij: acht bekwaamheden, elk getoetst aan een vooraf b
 bun test
 ```
 
-Verwacht `807 pass / 0 fail`. Dan de aanbiederdriver:
+Verwacht `798 pass / 0 fail`. Dan de aanbiederdriver:
 
 ```bash
 cd ../Caliber-Provider-SDK && bun test
 ```
 
-Verwacht `129 pass / 0 fail`.
+Verwacht `126 pass / 0 fail`.
 
 **Stap 3. Laat de proof-of-work-batterij van de aanbieder lopen (offline).**
 
@@ -301,7 +301,7 @@ Deze tien doen het stille werk. Elk is getest, meerdere zijn in Lean bewezen, en
 
 ## Wat dit bestand niet dekt (met opzet)
 
-- **De bewijzen zelf**: 578 zinnen over 43 wortels, met kwijting. Begin in `Caliber-Provider-SDK/proofs/METHOD.md`, lees dan de Lean-bestanden die de registerregels noemen. Deze Noob vertelt wat elke bekwaamheid *doet*; de bewijzen vertellen dat ze het *moet*.
+- **De bewijzen zelf**: 590 zinnen over 44 wortels, met kwijting. Begin in `Caliber-Provider-SDK/proofs/METHOD.md`, lees dan de Lean-bestanden die de registerregels noemen. Deze Noob vertelt wat elke bekwaamheid *doet*; de bewijzen vertellen dat ze het *moet*.
 - **Het geldargument**: waarom vormen echt geld bespaart. Dat is het verhaal van het hoofd-README (het Midas-bank-raam), en dit bestand weigert het tot één alinea te persen.
 - **Productietuning**: de zeven instellingswaarden en hun afleidingen wonen in `TUNING_DERIVATION` (`types.ts`) met één afleiding per veld. Kopieer niets blind.
 
